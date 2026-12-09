@@ -78,3 +78,11 @@ recomputed to Pym. Gate: pair theorems counted two ways at exactly
 
 See `Pinning/` for declarations, import, adoption, correction.
 See `Theorems/` for each theorem, with its own README and gate.
+
+## License
+
+Dual-licensed, per the LICENSE file at the root: the code
+(the Lean files and CI) under the Apache License 2.0; the
+data and documents (corpus, Pym, records, documentation)
+under CC BY 4.0. The scripture texts themselves are
+public domain.
