@@ -1,0 +1,21 @@
+name: house-gate
+on: [push, pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sorry and axiom census
+        run: |
+          ! grep -rn --include='*.lean' -w sorry .
+          ! grep -rn --include='*.lean' -E '^\s*axiom ' .
+      - name: Verify Pym hash
+        run: echo "f465b38e29e066ac93f8962f763c9837de04e0dda6048d5aed46fd560e031f7e  Tapestry/Pym/PIN-INDEX-FULL-2026-12-08.tsv" | sha256sum -c -
+      - name: Install Lean 4.12.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.12.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Theorems 1-5
+        run: for f in $(find Theorems -name '*.lean'); do echo "== $f"; lean "$f"; done
+      - name: Build Tapestry sample (full set nightly)
+        run: for f in $(ls Tapestry/PairTheorems/*.lean | head -5); do echo "== $f"; lean "$f"; done
