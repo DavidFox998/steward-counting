@@ -1,99 +1,80 @@
 # Steward Counting
 
-A scientific study of three frozen texts — the Greek New
-Testament (MorphGNT SBLGNT), the Hebrew Tanakh (morphhb),
-and the delivered Quran text — under one discipline:
+Steward counting is an open-source method for counting in Lean as theorems —
+with level-typed facts, pins, and refusals.
 
-**Count truly, say what the measure says, and stop.**
-The steward keeps the entrusted text's account truly:
-measurement before assertion. Claims are declared before
-they are counted, with their falsifiers stated in advance;
-failures and refusals are printed beside passes, never
-hidden.
+**There is no sealed kernel here.** Every theorem, every pin, every corpus
+table, every gate report is open to read, to check, and to re-run.
+Nothing is hidden. Nothing is trusted from a relay alone.
 
-Every load-bearing claim in this repository is a Lean 4
-theorem (pinned toolchain: **Lean 4.12.0**), proved under
-the house gate: build green, sorry census 0, no
-file-declared axioms, and `#print axioms` inside the
-classical trio (propext, Classical.choice, Quot.sound) —
-most of the board depends on fewer, and the Tapestry's
-spot-checked pairs on none at all.
+## What steward counting does
 
-## The measure
+Counting is done as theorems, not as tables typed by hand.
 
-Three houses, three value tables, never merged
-(`Corpus/VALUE-TABLES-v1/`, frozen 2026-11-27):
+- A verse is a stream of letter-values.
+- `count = stream.length`, `sum = stream.foldl (+) 0`.
+- Sum + parse, never sum alone. Count and sum are different functions.
+- Every verse is two-way verified before it enters a fold:
+  stream length = banked count, stream sum = banked total.
+- Enumeration is by fold over the whole corpus, never from hand-entered
+  count/sum pairs.
 
-- **Greek** — isopsephy values (α 1 … ω 800), final sigma
-  ς = 200, accents stripped; a word is one MorphGNT row.
-- **Hebrew** — standard values (א 1 … ת 400), final forms
-  at base value.
-- **Arabic** — abjad values (ا 1 … غ 1000).
+## Levels and houses
 
-Levels are kept distinct — Letter, Word, Verse, Phrase,
-Root, Corpus, Map. The same integer is a different fact at
-different levels, and no relation is carried across levels
-without a bridge built for it. The whole-of-scripture pin
-index is **Pym** (`Tapestry/Pym/`): 37,376 verses with
-their (letter-count, total) pairs, SHA-256
-`f465b38e29e066ac93f8962f763c9837de04e0dda6048d5aed46fd560e031f7e`.
+- Levels: Letter, Word, Verse, Phrase, Root, Corpus, Map — seven levels,
+  pairwise distinct. Level is in the type. A fact at one level is not
+  a fact at another.
+- Houses: Greek, Hebrew, Arabic — three separate value functions from
+  the frozen tables. A Greek letter cannot be fed to the Hebrew function.
+  The type forbids it.
 
-## The proved board
+## Pins
 
-- **Theorem 1** — count ≠ sum, as measures: 1a proved over
-  a restricted subalphabet; Target1b proved over the whole
-  corpus — letter-count 191 occurs in exactly 3 verses,
-  verse-total 191 in exactly 0.
-- **Theorem 2** — the εὐθέως pair: 2a (Phrase passes for
-  John 6:21 / Matthew 4:20, fails for John 1:23), 2b/2c
-  (Root passes for the εὐθύς family by Strong's derivation,
-  fails for εὐθυμέω — the trap pair).
-- **Theorem 3** — the Level framework: three houses, seven
-  levels, three value functions; the 191 profile and the
-  non-meeting pin (Greek Δαυίδ 419 ≠ Arabic داوود 21).
-- **Theorem 4** — the 301 profile (אֵשׁ): letter value in
-  no house; a word in every house; a verse count or total
-  in none.
-- **Theorem 5** — the 2 Timothy 3:16 entry: θεόπνευστος
-  1389, ἐλεγμόν 203 beside its lemma ἐλεγμός 353, with
-  John 15:10 and Ali 'Imran 3:31–32 placed through Pym.
-- **The Tapestry** — every verse of the three corpora
-  in-kernel as a pair theorem recomputed to Pym: 237
-  files, 37,376 verses, all green. See `Tapestry/`.
+A pin has five parts, none optional: Level, Corpus, Claim, Falsifier,
+Bank record. Declaration before execution. No retrospective pin.
 
-Declarations come before execution throughout; the
-pinning record (declarations, the Strong's import and its
-adoption, the 308-vs-355 correction) is in `Pinning/`,
-with SHA-256 hashes in the assembly record.
+- Copy error vs named source corrects with STALE.
+- Edition change forks, no migration.
+- Whole-pin STALE, append-only re-verification.
+
+## What is proved here
+
+- Theorem 1a PROVED. Target1b — the 191 separation — proved off the Tapestry.
+- Theorem 2a PROVED (Phrase). Target2b PROVED (Root). Target2c PROVED (Root).
+  Trap phrase PROVED. Separating pair: Phrase FAIL / Root PASS.
+- Theorem 3 PROVED — the level framework itself, kernel-checked.
+- Theorems 4–5: as banked in their folders, with gate reports.
+
+## The Tapestry
+
+237 files, 37,376 verses, every verse in-kernel as a pair theorem
+recomputed to Pym. Gate: pair theorems counted two ways at exactly
+37,376, sorry 0, no declared axioms.
+
+- `Tapestry/Errors/` — failure log, closed, with full diagnosis.
+- `Tapestry/Finals/` — Tapestry record and gate reports, byte-identical copies.
+
+## Corpus
+
+- NT: MorphGNT SBLGNT. Tanakh: morphhb. Quran: delivered Quran text.
+- VALUE-TABLES v1, frozen 2026-11-27.
+- Pin-index: PIN-INDEX-FULL-2026-12-08.tsv, SHA f465b38e…
+  Called Pym — Tapestry Pym pin itself = this banked index.
 
 ## How to verify
 
-Install Lean 4.12.0 (elan, toolchain
-`leanprover/lean4:v4.12.0`). Every `.lean` file here is
-self-contained — no imports beyond the file itself — so
-any file checks directly:
+1. Read the README in the folder you are in. Every folder has one.
+2. Check path + hash for every file you use. Hash is single source of truth.
+3. Re-run the gate in that folder. Do not trust a relay alone.
+4. If a hash differs, stop. Report path + hash + diagnosis.
 
-```
-lean Theorems/Theorem3/StewardCounting_Theorem3_LevelFramework.lean
-lean Tapestry/PairTheorems/Tapestry_Quran_073_p1.lean
-```
+## What this repo is not
 
-Add `#print axioms <theorem>` to a copy of a file to see
-its axiom footprint. The Tapestry's full gate (counts two
-ways, censuses, spot-checks, the eight individually
-handled failures and their repair) is recorded in
-`Tapestry/Finals/` and `Tapestry/Errors/`.
+- Not a Clay submission. P vs NP itself lives in the `p-vs-np` repo,
+  in its own lane, under its own gate.
+- Not sealed. Not private. Open source, open kernel, open pinning.
 
-## Layout
+## Board
 
-- `Theorems/` — Theorems 1–5: Lean files and their records.
-- `Tapestry/` — Pym, the 237 pair-theorem files, the
-  failure log (Errors), the gate records (Finals).
-- `Pinning/` — declarations, import, adoption, correction.
-- `Corpus/` — the frozen value tables and the frozen
-  editions the counts were taken from.
-
-This repository is canonical. The `Steward counting`
-folder inside the p-vs-np repository is assembled from
-it, hash-checked; if a file ever differs between the two,
-the hash says so.
+See `Pinning/` for declarations, import, adoption, correction.
+See `Theorems/` for each theorem, with its own README and gate.
