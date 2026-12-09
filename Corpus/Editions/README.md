@@ -10,7 +10,7 @@
 - Word = one MorphGNT row (Greek); the other houses follow their sources as frozen
 
 ## How to verify
-- Count: 27 / 39 / 114 files per format; spot-check any verse's stream against ../.. /Tapestry/Pym/ — length and fold must equal its pair
+- Count: 27 / 39 / 114 files per format; spot-check any verse's stream against ../../Tapestry/Pym/ — length and fold must equal its pair
 - These files are inputs: if one differs from the frozen bank, every downstream pin citing it goes STALE
 - Path + hash is single source of truth. If a hash differs, stop and report.
 
