@@ -1,0 +1,36 @@
+{
+  "udhr-en-articles": {
+    "units": 30,
+    "sha256": "9b0540a738d1792a61da6e9c1aff46fdd1b8a320ac1730640f19f2418ac20de6",
+    "unique_pair": 30
+  },
+  "udhr-es-articles": {
+    "units": 30,
+    "sha256": "a4fae0a64b2eec0b37a04934144fb806bc1cdd2da8aef1c104bda2d9c7501e1b",
+    "unique_pair": 30
+  },
+  "udhr-en-sentences": {
+    "units": 60,
+    "sha256": "cf835b2e9049062444bfb611df97a3205081f2d65845a91ab6f3712d256b512d",
+    "unique_pair": 60
+  },
+  "udhr-es-sentences": {
+    "units": 57,
+    "sha256": "f8eda8684b5e3270828eab01960076a7234bc19df1c274016e388a75b31988ce",
+    "unique_pair": 57
+  },
+  "bill-of-rights": {
+    "units": 10,
+    "sha256": "cceebc39b1e35829b394da00e4d289e4035dab4be1d718fb291c83080feca7fa",
+    "unique_pair": 10
+  },
+  "gpl3-sentences": {
+    "units": 180,
+    "sha256": "9d1c413a86d0f05124d900582bba57e7065aee5c427f8b7b0ca213abaa7cf6a0",
+    "unique_pair": 178
+  },
+  "code-blocks-lean-theorems": {
+    "units": 561,
+    "sha256": "4d84068575556d44d85911836bce6fd6bad19836cc9aa263dbfaa2edfb22f527"
+  }
+}
