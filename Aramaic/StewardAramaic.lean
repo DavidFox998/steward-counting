@@ -24,6 +24,13 @@ theorem deuteronomy_6_4_peshitta :
 theorem john_1_1_peshitta :
     pairPin [2,200,300,10,400,1,10,400,6,5,10,5,6,1,40,30,400,1,6,5,6,40,30,400,1,1,10,400,6,5,10,5,6,1,30,6,400,1,30,5,1,6,1,30,5,1,1,10,400,6,5,10,5,6,1,5,6,40,30,400,1]
       = (61, 4201) := by decide
+
+theorem onkelos_genesis_1_1 : pairPin [2,100,4,40,10,50,2,200,1,10,10,10,400,300,40,10,1,6,10,400,1,200,70,1] = (24, 1878) := by decide
+theorem onkelos_deuteronomy_6_4 : pairPin [300,40,70,10,300,200,1,30,10,10,1,30,5,50,1,10,10,8,4] = (19, 1090) := by decide
+theorem biblical_daniel_2_4 : pairPin [6,10,4,2,200,6,5,20,300,4,10,40,30,40,30,20,1,200,40,10,400,40,30,20,1,30,70,30,40,10,50,8,10,10,1,40,200,8,30,40,1,30,70,2,4,10,20,6,80,300,200,1,50,8,6,1] = (56, 2835) := by decide
+theorem biblical_jeremiah_10_11 : pairPin [20,4,50,5,400,1,40,200,6,50,30,5,6,40,1,30,5,10,1,4,10,300,40,10,1,6,1,200,100,1,30,1,70,2,4,6,10,1,2,4,6,40,1,200,70,1,6,40,50,400,8,6,400,300,40,10,1,1,30,5] = (60, 3322) := by decide
 end StewardAramaic
-#print axioms StewardAramaic.genesis_1_1_peshitta
-#print axioms StewardAramaic.john_1_1_peshitta
+#print axioms StewardAramaic.onkelos_genesis_1_1
+#print axioms StewardAramaic.onkelos_deuteronomy_6_4
+#print axioms StewardAramaic.biblical_daniel_2_4
+#print axioms StewardAramaic.biblical_jeremiah_10_11
