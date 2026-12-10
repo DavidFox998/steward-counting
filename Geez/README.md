@@ -1,14 +1,12 @@
-# Steward Ge'ez — Kernel 5 (partial build)
+# Steward Ge'ez — Kernel 5 (81-book build)
 
-Built by Beacon 2026-12-09 on David's order. Corpus:
-biniama/ethiopic-bible-data (Apache-2.0 code; text sourced
-ethiopicbible.com, terms declared). Coverage measured:
-11,974 verses carry Ge'ez text; 19,306 verses missing Ge'ez
-(NT largely absent; Genesis begins at chapter 2). This is a
-partial kernel, printed as partial.
+Built by Beacon 2026-12-09 on David's order; Option 1 table
+ruled by David (consonant-order values, declared invented;
+methods 1-3 in Studies/STEWARD-TABLE-RULING-2026-12-09.md).
+Corpus: cpradmin/ethiopian-bible, Beta Masaheft TEI source,
+CC BY-NC-SA 4.0 declared. 81 books, 37,023 verses.
 
-Declared table (invented, see scope): consonant row value by
-fidel order. Pair unique 97.59%, Lite 98.16%, max class 64.
-G1 Lite >= 95% PASS on covered corpus. G3/G4 not testable
-here (no Gen 1:1, no 1 Enoch in this corpus) — the 81-book
-Beta Masaheft-sourced corpus is the completion path.
+- Pair unique 95.14%, Lite 96.60% — G1 PASS
+- 1 Enoch 1,058 verses, pair+Lite 100% unique — G4 PASS
+- Genesis 1:1 (21,27569) — fourth-house anchor, G3 PASS
+- StewardGeez.lean spot theorem green, no axioms
