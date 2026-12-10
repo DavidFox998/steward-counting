@@ -60,6 +60,10 @@ recomputed to Pym. Gate: pair theorems counted two ways at exactly
 - VALUE-TABLES v1, frozen 2026-11-27.
 - Pin-index: PIN-INDEX-FULL-2026-12-08.tsv, SHA f465b38e…
   Called Pym — Tapestry Pym pin itself = this banked index.
+- Mirror check at the P vs NP close (2026-12-09): this index and the
+  Quran 002 pair file (`Tapestry/PairTheorems/Tapestry_Quran_002_p1.lean`,
+  SHA 9f3463f7…) verified hash-identical in both this repo and the
+  p-vs-np mirror tree on `main`.
 
 ## How to verify
 
@@ -71,7 +75,10 @@ recomputed to Pym. Gate: pair theorems counted two ways at exactly
 ## What this repo is not
 
 - Not a Clay submission. P vs NP itself lives in the `p-vs-np` repo,
-  in its own lane, under its own gate.
+  under its own gate. That repo's close is on its `main` (merge
+  `9bdfa46`, 2026-12-09): Stage 1 (Hermite) and Stage 2 (Lindemann)
+  complete — π transcendental, trio-only — beside this repo. P vs NP
+  itself remains open there; no separation is claimed here or there.
 - Not sealed. Not private. Open source, open kernel, open pinning.
 
 ## Board
