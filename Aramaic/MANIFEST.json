@@ -1,0 +1,14 @@
+{
+  "peshitta-ot": {
+    "verses": 31341,
+    "sha256": "be31aa9d78a798fa6e34c8fb96918e01c53674e57d634e2271f4f9191c50a648",
+    "source": "k4-peshitta",
+    "license": "MIT (verified in repo LICENSE)"
+  },
+  "peshitta-nt": {
+    "verses": 7957,
+    "sha256": "d75faaca8a8c5fb2860c6f5e920f18af5cc8b6802be1ff3fad5446ab7cca1610",
+    "source": "k4-syrnt",
+    "license": "MIT (verified in repo LICENSE)"
+  }
+}
