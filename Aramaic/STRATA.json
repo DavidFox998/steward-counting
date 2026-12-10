@@ -1,0 +1,17 @@
+{
+  "peshitta-ot": {
+    "verses": 31341,
+    "canonical_stratum": 29041,
+    "variant_stratum": 2300
+  },
+  "peshitta-nt": {
+    "verses": 7957,
+    "canonical_stratum": 7957,
+    "variant_stratum": 0
+  },
+  "onkelos": {
+    "verses": 5846,
+    "canonical_stratum": 5846,
+    "variant_stratum": 0
+  }
+}
