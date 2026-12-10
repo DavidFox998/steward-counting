@@ -20,3 +20,4 @@
 
 ## Board for this folder
 - The Tapestry PROVED — all 237 files green; the eight first-run failures are closed in Errors/
+- Mirror: at the P vs NP close (2026-12-09), Pym (f465b38e…) and the Quran 002 pair file (9f3463f7…) verified hash-identical in this repo and in the p-vs-np mirror tree on `main`
