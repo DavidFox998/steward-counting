@@ -1,0 +1,18 @@
+{
+  "peshitta-ot": {
+    "verses": 31341,
+    "distinct_statements_pair_lite": 30863,
+    "distinct_pair": 24698,
+    "refrain_verses": 478,
+    "max_multiplicity": 65,
+    "classes_sha256": "96efe3515414bb2dba8e85d0f665fed073286a1dfd5ea779e0172fdcb544c741"
+  },
+  "peshitta-nt": {
+    "verses": 7957,
+    "distinct_statements_pair_lite": 7928,
+    "distinct_pair": 7758,
+    "refrain_verses": 29,
+    "max_multiplicity": 5,
+    "classes_sha256": "9a233ed8f155302778ad9aac892710e411be5433f22f4453c57c924d5699974b"
+  }
+}
