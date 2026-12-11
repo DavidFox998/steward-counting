@@ -3,7 +3,13 @@
    Greek — the text as given in the K1 Greek NT corpus
    (Corpus/Editions/nt/01-Mt.tsv), Greek isopsephy values;
    English — King James text, a1z26 table, same method as
+   NASB — New American Standard Bible, 1995 update (the edition
+   David calls NASB 1994), quoted with the Lockman copyright
+   notice below; five verses only, within the permission to quote.
    K3 General Writing and Studies/StewardVerses.lean.
+   NASB notice: Scripture taken from the NEW AMERICAN STANDARD
+   BIBLE, Copyright (c) 1960, 1962, 1963, 1968, 1971, 1972, 1973,
+   1975, 1977, 1995 by The Lockman Foundation. Used by permission.
    Each verse is its list of letter values; litePin recomputes
    its pin in-kernel. No imports, no sorry, no axioms beyond
    the standard trio. -/
@@ -61,7 +67,30 @@ theorem matthew_6_12_en :
 theorem matthew_6_13_en :
     litePin [1, 14, 4, 12, 5, 1, 4, 21, 19, 14, 15, 20, 9, 14, 20, 15, 20, 5, 13, 16, 20, 1, 20, 9, 15, 14, 2, 21, 20, 4, 5, 12, 9, 22, 5, 18, 21, 19, 6, 18, 15, 13, 5, 22, 9, 12, 6, 15, 18, 20, 8, 9, 14, 5, 9, 19, 20, 8, 5, 11, 9, 14, 7, 4, 15, 13, 1, 14, 4, 20, 8, 5, 16, 15, 23, 5, 18, 1, 14, 4, 20, 8, 5, 7, 12, 15, 18, 25, 6, 15, 18, 5, 22, 5, 18, 1, 13, 5, 14] = (99, 58771) := by decide
 
+-- NASB stratum (New American Standard Bible, 1995 update)
+-- Matthew 6:9: "Pray, then, in this way: Our Father who is in heaven, Hallowed be Your name."
+theorem matthew_6_9_nasb :
+    litePin [16, 18, 1, 25, 20, 8, 5, 14, 9, 14, 20, 8, 9, 19, 23, 1, 25, 15, 21, 18, 6, 1, 20, 8, 5, 18, 23, 8, 15, 9, 19, 9, 14, 8, 5, 1, 22, 5, 14, 8, 1, 12, 12, 15, 23, 5, 4, 2, 5, 25, 15, 21, 18, 14, 1, 13, 5] = (57, 19220) := by decide
+
+-- Matthew 6:10: "Your kingdom come. Your will be done, On earth as it is in heaven."
+theorem matthew_6_10_nasb :
+    litePin [25, 15, 21, 18, 11, 9, 14, 7, 4, 15, 13, 3, 15, 13, 5, 25, 15, 21, 18, 23, 9, 12, 12, 2, 5, 4, 15, 14, 5, 15, 14, 5, 1, 18, 20, 8, 1, 19, 9, 20, 9, 19, 9, 14, 8, 5, 1, 22, 5, 14] = (50, 14448) := by decide
+
+-- Matthew 6:11: "Give us this day our daily bread."
+theorem matthew_6_11_nasb :
+    litePin [7, 9, 22, 5, 21, 19, 20, 8, 9, 19, 4, 1, 25, 15, 21, 18, 4, 1, 9, 12, 25, 2, 18, 5, 1, 4] = (26, 3728) := by decide
+
+-- Matthew 6:12: "And forgive us our debts, as we also have forgiven our debtors."
+theorem matthew_6_12_nasb :
+    litePin [1, 14, 4, 6, 15, 18, 7, 9, 22, 5, 21, 19, 15, 21, 18, 4, 5, 2, 20, 19, 1, 19, 23, 5, 1, 12, 19, 15, 8, 1, 22, 5, 6, 15, 18, 7, 9, 22, 5, 14, 15, 21, 18, 4, 5, 2, 20, 15, 18, 19] = (50, 16012) := by decide
+
+-- Matthew 6:13: "And do not lead us into temptation, but deliver us from evil. For Yours is the kingdom and the power and the glory forever. Amen."
+theorem matthew_6_13_nasb :
+    litePin [1, 14, 4, 4, 15, 14, 15, 20, 12, 5, 1, 4, 21, 19, 9, 14, 20, 15, 20, 5, 13, 16, 20, 1, 20, 9, 15, 14, 2, 21, 20, 4, 5, 12, 9, 22, 5, 18, 21, 19, 6, 18, 15, 13, 5, 22, 9, 12, 6, 15, 18, 25, 15, 21, 18, 19, 9, 19, 20, 8, 5, 11, 9, 14, 7, 4, 15, 13, 1, 14, 4, 20, 8, 5, 16, 15, 23, 5, 18, 1, 14, 4, 20, 8, 5, 7, 12, 15, 18, 25, 6, 15, 18, 5, 22, 5, 18, 1, 13, 5, 14] = (101, 63375) := by decide
+
 end LordsPrayer
 
 #print axioms LordsPrayer.matthew_6_9
 #print axioms LordsPrayer.matthew_6_13_en
+
+#print axioms LordsPrayer.matthew_6_13_nasb
