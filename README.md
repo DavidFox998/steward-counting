@@ -57,6 +57,7 @@ One DOI per frozen release; separate kernels, separate DOIs.
 | K5 | Ge'ez — the 81-book Ethiopic Bible | 10.5281/zenodo.25146003 |
 | K6 | Coptic — Coptic Scriptorium sentences | 10.5281/zenodo.25145747 |
 | K10 | Esperanto — the Londona Biblio | 10.5281/zenodo.25147374 |
+| K11 | Toki Pona — Wikipesija | 10.5281/zenodo.25147769 |
 
 Further kernels (K4 Aramaic, K5 Ge'ez, K7 Slavonic, K8 Pali,
 K9 Sanskrit, K10 Esperanto, K11 Toki Pona, K12 Armenian,
