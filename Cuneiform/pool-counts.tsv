@@ -1,0 +1,77 @@
+text_id	division	n_lines	counted	L	T	S_mod_1000003	note
+Q000751	e A	21	1	228	701	80786	
+Q000751	e B	23	1	210	570	61216	
+Q000751	e C	14	1	173	479	41368	
+Q000751	e D	18	0	212			excluded:ellipsisx4;unknown-signx1
+Q000751	e E	16	0	185			excluded:unknown-signx2
+Q000751	e F	13	1	153	458	32530	
+Q000751	e G	17	0	193			excluded:ellipsisx1;unknown-signx4
+Q000751	e H	12	1	120	303	17198	
+Q000751	e I	24	1	251	675	80300	
+Q000751	e J	7	1	75	191	6919	
+Q000444	barsud A	5	0	59			excluded:unknown-signx3
+Q000444	cagbatuku B	7	1	93	271	12097	
+Q000444	barsud C	5	1	62	217	6933	
+Q000444	cagbatuku D	7	1	99	249	12052	
+Q000444	barsud E	5	1	70	192	7056	
+Q000444	barsud F	9	1	130	349	23526	
+Q000444	sa-jara H	25	0	364			excluded:ellipsisx2;unknown-signx4;unresolved-valuex2
+Q000444	uru I	5	1	61	202	6302	
+Q000427	barsud A	7	0	42			excluded:ellipsisx9;unknown-signx2
+Q000427	cagbatuku B	6	0	49			excluded:unknown-signx4
+Q000427	barsud C	6	1	54	130	3231	
+Q000427	cagbatuku D	6	0	52			excluded:ellipsisx6;unknown-signx10
+Q000427	sa-barsuda E	14	0	100			excluded:ellipsisx13;unknown-signx18
+Q000427	sa-jara G	25	0	207			excluded:ellipsisx20;unknown-signx16
+Q000427	uru I	4	0	29			excluded:ellipsisx3;unknown-signx5
+Q000483	barsud A	3	1	18	42	427	
+Q000483	cagbatuku B	7	1	51	168	4223	
+Q000483	cagbatuku C	9	1	93	290	11662	
+Q000483	barsud D	3	1	23	52	595	
+Q000483	sa-gida E	10	1	105	262	14275	
+Q000483	sa-jara G	21	0	308			excluded:unknown-signx1
+Q000483	uru I	5	0	45			excluded:ellipsisx1
+Q000439	barsud A	5	1	64	207	7032	
+Q000439	cagbatuku B	7	1	86	248	10219	
+Q000439	barsud C	5	1	60	198	6120	
+Q000439	cagbatuku D	6	0	75			excluded:ellipsisx6;unknown-signx1
+Q000439	sa-gida E	5	1	55	167	5104	
+Q000439	sa-jara G	15	0	203			excluded:unknown-signx2
+Q000449	barsud A	5	0	55			excluded:ellipsisx4;unknown-signx11
+Q000449	cagbatuku B	13	1	174	440	40849	
+Q000449	barsud C	5	0	45			excluded:ellipsisx6;unknown-signx18
+Q000449	unknown D	9	0	107			excluded:ellipsisx13;unknown-signx8
+Q000449	sa-jara E	27	0	328			excluded:ellipsisx22;unknown-signx9
+Q000449	uru G	5	1	53	151	4243	
+Q000484	barsud A	4	0	49			excluded:ellipsisx1;unknown-signx1
+Q000484	cagbatuku B	8	1	118	365	19949	
+Q000484	barsud C	4	1	52	131	3214	
+Q000484	sa-gida D	11	0	147			excluded:ellipsisx4;unknown-signx2
+Q000484	sa-jara F	18	0	226			excluded:ellipsisx5;unknown-signx1
+Q000484	uru H	6	1	59	120	3674	
+Q000492	barsud A	5	0	47			excluded:ellipsisx1
+Q000492	cagbatuku B	7	1	84	239	10194	
+Q000492	barsud C	4	1	53	148	3674	
+Q000492	sa-gida D	10	0	139			excluded:ellipsisx4;unknown-signx4
+Q000492	sa-jara F	23	0	325			excluded:ellipsisx5;unknown-signx4
+Q000492	uru H	6	1	65	153	4656	
+Q000425	barsud A	5	0	62			excluded:unknown-signx2
+Q000425	cagbatuku B	10	0	131			excluded:ellipsisx5;unknown-signx4
+Q000425	barsud C	6	0	51			excluded:ellipsisx10;unknown-signx12
+Q000425	sa-gida D	10	0	122			excluded:ellipsisx7;unknown-signx13
+Q000425	sa-jara F	31	0	431			excluded:ellipsisx8;unknown-signx8
+Q000426	cagbatuku A	2	0	9			excluded:ellipsisx2
+Q000426	barsud B	5	0	44			excluded:ellipsisx8;unknown-signx12
+Q000426	unknown C	4	0	15			excluded:ellipsisx5;unknown-signx1
+Q000426	sa-gida D	5	0	29			excluded:ellipsisx4;unknown-signx4
+Q000426	uru F	5	0	47			excluded:ellipsisx4;unknown-signx1
+Q000494	barsud A	5	1	39	84	1753	
+Q000494	cagbatuku B	15	1	151	466	33305	
+Q000494	sa-gida C	6	1	47	134	3114	
+Q000494	sa-jara D	19	1	267	773	102087	
+Q000494	uru E	5	1	50	99	2594	
+Q000500	barsud A	3	0	20			excluded:ellipsisx4;unknown-signx2
+Q000500	cagbatuku B	9	0	117			excluded:ellipsisx3;unknown-signx5
+Q000500	unknown C	5	0	31			excluded:ellipsisx9;unknown-signx6
+Q000500	sa-jara D	10	0	131			excluded:ellipsisx10;unknown-signx6
+Q000500	uru E	5	1	60	139	3958	
