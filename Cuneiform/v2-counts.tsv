@@ -1,0 +1,5 @@
+cell	n	distinct_pair	pair_uniq_pct	pair_max_class	distinct_lite	lite_uniq_pct	lite_max_class	status
+line_x_v1	404	221	33.91	13	307	63.12	9	counted
+reign_entry_x_v1	62	61	96.77	2	62	100.0	1	counted
+line_x_wedge_element								blocked: no reproducible derivation (see V2-DECLARATION.md)
+reign_entry_x_wedge_element								blocked: no reproducible derivation (see V2-DECLARATION.md)

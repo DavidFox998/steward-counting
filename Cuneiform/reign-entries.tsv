@@ -1,0 +1,81 @@
+entry	status	line_labels	n_lines	L	pair_T	lite_S_mod_1000003	reason
+1	counted	1 2 3 4	4	30	72	967	
+2	counted	5	1	7	23	63	
+3	counted	6 7	2	16	25	205	
+4	counted	8 9 10 11 12	5	28	73	989	
+5	counted	13 14	2	17	25	208	
+6	counted	15	1	8	21	89	
+7	counted	16 17	2	11	22	143	
+8	counted	18 19 20 21	4	37	82	1368	
+9	counted	22 23	2	14	22	157	
+10	counted	24 25 26 27	4	39	77	1386	
+11	counted	28 29	2	16	24	194	
+12	counted	30 31 32 33	4	30	98	1391	
+13	counted	34 35	2	12	20	124	
+14	counted	36 37 38	3	30	42	677	
+15	counted	39 40 41 42 43 44 45	7	39	103	2116	
+16	excluded	46 None 48 None 50 None 52 None None 55 None None 58 None None None 62 63	18				contains v1-excluded line(s): None(excluded:unknown-sign), 52(excluded:unknown-sign)
+17	counted	64 65 66 None 68 69 None None 72 73	10	102	208	9870	
+18	counted	73A None 75	3	34	75	1452	
+19	counted	76 77	2	15	33	256	
+20	counted	78 79	2	20	33	310	
+21	excluded	79A 80	2				contains v1-excluded line(s): 79A(excluded:ellipsis;unknown-sign)
+22	counted	81 82	2	10	19	95	
+23	counted	83 84 85 86	4	30	61	788	
+24	counted	87 88 89	3	21	48	458	
+25	counted	89A 89B 90 91 92	5	64	94	2847	
+26	excluded	93 94 95 96 97 None 99 100 101 102 103 None 105 None 106A 106B 107 108	18				contains v1-excluded line(s): None(excluded:unknown-sign), 106B(excluded:ellipsis)
+27	counted	109 110 None 111A 111B	5	36	71	1365	
+28	counted	112 113 114 115	4	23	61	519	
+29	excluded	116 117 118	3				contains v1-excluded line(s): 117(excluded:unresolved-value)
+30	counted	119 None 121	3	22	71	615	
+31	counted	122 123	2	16	27	185	
+32	counted	124 125	2	16	34	213	
+33	counted	126	1	15	30	162	
+34	excluded	None None None 130 None 132 133 134 135 136	10				contains v1-excluded line(s): None(excluded:ellipsis;unknown-sign)
+35	excluded	None 138 139 None None None None None 145 146 147 148 149 150 152 153 154	17				contains v1-excluded line(s): 149(excluded:ellipsis), 150(excluded:ellipsis), 152(excluded:ellipsis), 153(excluded:ellipsis)
+36	counted	155 156	2	24	32	392	
+37	excluded	157 158 159 160 161 162 None 164 None 166 None None 169	13				contains v1-excluded line(s): 162(excluded:unknown-sign)
+38	excluded	None 171 172	3				contains v1-excluded line(s): 171(excluded:unknown-sign)
+39	counted	None 174 None 176 177 178 179 180 181	9	91	145	7117	
+40	counted	182 183	2	14	23	169	
+41	counted	184 None 186 187	4	48	104	2647	
+42	counted	None 189	2	31	65	1002	
+43	excluded	None None 192 193 194 None 196 None 198 199 None None None A B None 204 205 None None None None 210 211 None 213 None 215	28				contains v1-excluded line(s): None(excluded:unknown-sign), 198(excluded:ellipsis), 199(excluded:ellipsis;unknown-sign), B(excluded:unknown-sign)
+44	counted	216	1	9	29	94	
+45	counted	217	1	10	26	104	
+46	counted	None 219 None None 222 223 224 225 226 227	10	95	186	9724	
+47	counted	228 229	2	11	17	89	
+48	counted	None 231 232 233	4	30	74	1192	
+49	counted	None None None None None None None None 242 243 244 245 246	13	169	312	27262	
+50	excluded	247 248 None 249A None None None 253	8				contains v1-excluded line(s): None(excluded:unknown-sign), None(excluded:unknown-sign)
+51	counted	253A 253B	2	13	16	126	
+52	excluded	None None None None None 259 None 261 None None 264 265 266 267 268 269 None None 272 None 274 275 276 None 278 279 None 281 282 None 283A 283B None 285 286 287 288 None 290	39				contains v1-excluded line(s): None(excluded:ellipsis)
+53	counted	291 None None None None 296 297 None 299 None 301	11	181	294	26677	
+54	counted	None None None None 306 None None 309 310	9	146	286	24479	
+55	counted	Š D	2	15	23	166	
+56	excluded	None 312	2				contains v1-excluded line(s): None(excluded:ellipsis)
+57	counted	None None None None None 318	6	112	211	11261	
+58	excluded	None None 321	3				contains v1-excluded line(s): None(excluded:ellipsis)
+59	counted	322	1	10	20	94	
+60	counted	323	1	9	18	76	
+61	counted	324	1	8	13	62	
+62	counted	325	1	8	14	59	
+63	counted	326 326A	2	17	38	230	
+64	counted	327	1	16	37	217	
+65	counted	328	1	12	15	96	
+66	counted	329	1	10	18	86	
+67	excluded	330 None 332 None 334 335 None 337 None 339 340 341 342	13				contains v1-excluded line(s): None(excluded:ellipsis), None(excluded:ellipsis)
+68	excluded	343 None 345 None 347 None 349 None None None None 353A 354 355 None 357 None 359 None 361 None None None None 366 367	26				contains v1-excluded line(s): None(excluded:unknown-sign), None(excluded:unknown-sign), None(excluded:unknown-sign)
+69	counted	368 369	2	20	64	549	
+70	excluded	None 370A 371	3				contains v1-excluded line(s): 370A(excluded:ellipsis;unknown-sign)
+71	counted	372	1	11	23	127	
+72	counted	373	1	13	28	170	
+73	counted	374	1	12	23	141	
+74	counted	375	1	9	18	78	
+75	counted	375A	1	19	37	357	
+76	excluded	376 None 378 379 380 381 382 383 384 385 386 387	12				contains v1-excluded line(s): 379(excluded:ellipsis), 383(excluded:ellipsis)
+77	counted	388 389 390 391	4	37	52	988	
+78	counted	392 393 394 395	4	25	39	488	
+79	counted	396 397 414 415	4	32	55	848	
+trailing	excluded	416 417 None None 420 421 422 None None 425 426 427 None 429 None 431	16				lines after final AK closure; not an entry
