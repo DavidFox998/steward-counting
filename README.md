@@ -54,6 +54,7 @@ One DOI per frozen release; separate kernels, separate DOIs.
 | K1 | Kernels — three scripture corpora | 10.5281/zenodo.25025984 |
 | K2 | Lite — positional count index | 10.5281/zenodo.25030790 |
 | K3 | General — legal, human-rights and code texts | 10.5281/zenodo.25034324 |
+| K4 | Aramaic — Peshitta and Targum Onkelos | 10.5281/zenodo.25149642 |
 | K5 | Ge'ez — the 81-book Ethiopic Bible | 10.5281/zenodo.25146003 |
 | K6 | Coptic — Coptic Scriptorium sentences | 10.5281/zenodo.25145747 |
 | K10 | Esperanto — the Londona Biblio | 10.5281/zenodo.25147374 |
