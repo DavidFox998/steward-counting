@@ -10,3 +10,4 @@ order after omega, declared.
 Pair unique 98.84%, Lite 99.29%, max class 2 — C1 PASS.
 Verse-level Sahidic NT completion path: full Scriptorium
 corpora. Gate with Talitha.
+DOI: 10.5281/zenodo.25145747 (v1.0.0, minted 2026-12-12; tag k6-v1.0.0).
