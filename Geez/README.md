@@ -10,3 +10,4 @@ CC BY-NC-SA 4.0 declared. 81 books, 37,023 verses.
 - 1 Enoch 1,058 verses, pair+Lite 100% unique — G4 PASS
 - Genesis 1:1 (21,27569) — fourth-house anchor, G3 PASS
 - StewardGeez.lean spot theorem green, no axioms
+DOI: 10.5281/zenodo.25146003 (v1.0.0, minted 2026-12-12; tag k5-v1.0.0).
