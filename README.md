@@ -45,6 +45,22 @@ Bank record. Declaration before execution. No retrospective pin.
 - Theorem 3 PROVED — the level framework itself, kernel-checked.
 - Theorems 4–5: as banked in their folders, with gate reports.
 
+## Kernels
+
+One DOI per frozen release; separate kernels, separate DOIs.
+
+| Kernel | Package | DOI |
+|---|---|---|
+| K1 | Kernels — three scripture corpora | 10.5281/zenodo.25025984 |
+| K2 | Lite — positional count index | 10.5281/zenodo.25030790 |
+| K3 | General — legal, human-rights and code texts | 10.5281/zenodo.25034324 |
+| K6 | Coptic — Coptic Scriptorium sentences | 10.5281/zenodo.25145747 |
+
+Further kernels (K4 Aramaic, K5 Ge'ez, K7 Slavonic, K8 Pali,
+K9 Sanskrit, K10 Esperanto, K11 Toki Pona, K12 Armenian,
+K13 Chinese) land in their folders and mint in the order set
+by the release plan in `Studies/`.
+
 ## The Tapestry
 
 237 files, 37,376 verses, every verse in-kernel as a pair theorem
