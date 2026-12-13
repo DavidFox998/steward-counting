@@ -1,0 +1,68 @@
+kind	statement	table	result
+exact	psalm-36	interval	ps36-ex,ps68-ex,psalm-68
+exact	psalm-36	rhythm	ps36-ex,ps68-ex,psalm-68
+exact	psalm-36	absolute	ps36-ex,ps68-ex,psalm-68
+exact	psalm-36	joint	psalm-68
+exact	psalm-98	interval	ps118-ex,ps98-ex,psalm-118
+exact	psalm-98	rhythm	ps98-ex
+exact	psalm-98	absolute	ps118-ex,ps98-ex,psalm-118
+exact	psalm-98	joint	ps98-ex
+exact	ps23-st1	text	none
+exact	ps23-st1	interval	ps23-st2,ps23-transposed
+exact	ps23-st1	rhythm	ps23-st2,ps23-transposed
+exact	ps23-st1	absolute	ps23-st2
+exact	ps23-st1	joint	none
+exact	ode-theme	interval	ode-theme+5
+exact	ode-theme	rhythm	ode-theme+5
+exact	ode-theme	absolute	none
+exact	ode-theme	joint	ode-theme+5
+exact	ps36-ex	text	none
+exact	ps36-ex	interval	ps68-ex,psalm-36,psalm-68
+exact	ps36-ex	rhythm	ps68-ex,psalm-36,psalm-68
+exact	ps36-ex	absolute	ps68-ex,psalm-36,psalm-68
+exact	ps36-ex	joint	none
+exact-vs-41	ps23-st1	interval	none
+collision-rate-41	interval	41	6 colliding in 3 classes: psalm-36,psalm-68; psalm-108,psalm-60; psalm-118,psalm-98
+collision-rate-41	rhythm	41	4 colliding in 2 classes: psalm-36,psalm-68; psalm-108,psalm-60
+collision-rate-41	absolute	41	4 colliding in 2 classes: psalm-36,psalm-68; psalm-118,psalm-98
+collision-rate-41	joint	41	4 colliding in 2 classes: psalm-36,psalm-68; psalm-108,psalm-60
+near	psalm-98~psalm-118	interval	d=0 norm=0.0 in_band=True
+near	psalm-98~psalm-118	rhythm	d=2 norm=0.0294 in_band=True
+near-partial	Q000500/barsud A	wedge	nearest=Q000483/barsud A d=7 norm=0.3889 legibility=0.7 in_band=False
+near-partial	Q000483/uru I	wedge	nearest=Q000484/uru H d=23 norm=0.3898 legibility=0.9778 in_band=False
+near-partial	Q000751/e G	wedge	nearest=Q000751/e F d=79 norm=0.4202 legibility=0.9741 in_band=False
+near-partial	Q000426/uru F	wedge	nearest=Q000494/uru E d=22 norm=0.44 legibility=0.8936 in_band=False
+near-partial	Q000751/e E	wedge	nearest=Q000751/e F d=81 norm=0.4426 legibility=0.9892 in_band=False
+near-partial	Q000751/e D	wedge	nearest=Q000751/e B d=97 norm=0.4619 legibility=0.9764 in_band=False
+near-partial	Q000449/unknown D	wedge	nearest=Q000751/e J d=41 norm=0.4767 legibility=0.8037 in_band=False
+near-partial	Q000427/sa-barsuda E	wedge	nearest=Q000484/uru H d=34 norm=0.4928 legibility=0.69 in_band=False
+near-partial	Q000492/barsud A	wedge	nearest=Q000494/uru E d=25 norm=0.5 legibility=0.9787 in_band=False
+near-partial	Q000444/barsud A	wedge	nearest=Q000492/uru H d=33 norm=0.5077 legibility=0.9492 in_band=False
+near-partial	Q000425/sa-gida D	wedge	nearest=Q000444/barsud F d=66 norm=0.5077 legibility=0.8361 in_band=False
+near-partial	Q000427/cagbatuku B	wedge	nearest=Q000494/barsud A d=23 norm=0.5111 legibility=0.9184 in_band=False
+near-partial	Q000427/cagbatuku D	wedge	nearest=Q000484/barsud C d=27 norm=0.5192 legibility=0.6923 in_band=False
+near-partial	Q000425/barsud C	wedge	nearest=Q000484/barsud C d=27 norm=0.5192 legibility=0.5686 in_band=False
+near-partial	Q000426/sa-gida D	wedge	nearest=Q000483/barsud A d=11 norm=0.5238 legibility=0.7241 in_band=False
+near-partial	Q000425/cagbatuku B	wedge	nearest=Q000483/sa-gida E d=64 norm=0.5246 legibility=0.9313 in_band=False
+near-partial	Q000500/sa-jara D	wedge	nearest=Q000444/cagbatuku D d=61 norm=0.5304 legibility=0.8779 in_band=False
+near-partial	Q000492/sa-gida D	wedge	nearest=Q000483/sa-gida E d=70 norm=0.5344 legibility=0.9424 in_band=False
+near-partial	Q000427/barsud A	wedge	nearest=Q000494/barsud A d=21 norm=0.5385 legibility=0.7381 in_band=False
+near-partial	Q000500/cagbatuku B	wedge	nearest=Q000444/cagbatuku B d=59 norm=0.5413 legibility=0.9316 in_band=False
+near-partial	Q000484/barsud A	wedge	nearest=Q000494/barsud A d=26 norm=0.5532 legibility=0.9592 in_band=False
+near-partial	Q000484/sa-gida D	wedge	nearest=Q000483/sa-gida E d=78 norm=0.5532 legibility=0.9592 in_band=False
+near-partial	Q000427/sa-jara G	wedge	nearest=Q000444/barsud F d=95 norm=0.5556 legibility=0.8261 in_band=False
+near-partial	Q000492/sa-jara F	wedge	nearest=Q000751/e B d=176 norm=0.557 legibility=0.9723 in_band=False
+near-partial	Q000439/cagbatuku D	wedge	nearest=Q000484/uru H d=38 norm=0.5588 legibility=0.9067 in_band=False
+near-partial	Q000449/sa-jara E	wedge	nearest=Q000751/e B d=166 norm=0.5589 legibility=0.9055 in_band=False
+near-partial	Q000449/barsud A	wedge	nearest=Q000494/uru E d=28 norm=0.56 legibility=0.7273 in_band=False
+near-partial	Q000444/sa-jara H	wedge	nearest=Q000751/e I d=200 norm=0.5618 legibility=0.978 in_band=False
+near-partial	Q000425/barsud A	wedge	nearest=Q000449/uru G d=34 norm=0.5667 legibility=0.9677 in_band=False
+near-partial	Q000439/sa-jara G	wedge	nearest=Q000449/cagbatuku B d=115 norm=0.5721 legibility=0.9901 in_band=False
+near-partial	Q000483/sa-jara G	wedge	nearest=Q000751/e B d=176 norm=0.5733 legibility=0.9968 in_band=False
+near-partial	Q000484/sa-jara F	wedge	nearest=Q000751/e C d=127 norm=0.5773 legibility=0.9735 in_band=False
+near-partial	Q000425/sa-jara F	wedge	nearest=Q000751/e I d=242 norm=0.5831 legibility=0.9629 in_band=False
+near-partial	Q000426/barsud B	wedge	nearest=Q000483/barsud A d=14 norm=0.5833 legibility=0.5455 in_band=False
+near-partial	Q000427/uru I	wedge	nearest=Q000494/barsud A d=23 norm=0.5897 legibility=0.7241 in_band=False
+near-partial	Q000426/unknown C	wedge	nearest=Q000483/barsud A d=11 norm=0.6111 legibility=0.6 in_band=False
+near-partial	Q000500/unknown C	wedge	nearest=Q000483/barsud A d=11 norm=0.6111 legibility=0.5161 in_band=False
+near-partial	Q000426/cagbatuku A	wedge	nearest=Q000483/barsud A d=12 norm=0.6667 legibility=0.7778 in_band=False
