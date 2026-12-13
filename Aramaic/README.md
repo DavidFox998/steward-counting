@@ -31,3 +31,5 @@ distinct statement once with multiplicity and all refs.
 Lite primary address; pair scholarly layer. A1 stands as a
 refrain-density measure; A2 Lite >= 95% is the address gate.
 See Studies/STEWARD-K4-FAILURE-STUDY-2026-12-09.md.
+
+DOI: 10.5281/zenodo.25149642 (v1.0.0, minted 2026-12-12; tag k4-v1.0.0). Gate corrections of 2026-12-10 verified closed at the gate 2026-12-12: every figure above reproduces from the frozen TSVs.
