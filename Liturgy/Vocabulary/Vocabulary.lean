@@ -1,0 +1,317 @@
+/-
+Psalter vocabulary richness + hapax census (David order 2026-12-13 22:58 PST).
+Declaration in extract.py: WLC 4.20 Ps.xml freeze f8ca52eb...ec334 via OSHB;
+lemma grain = content-lemma segment of the OSHB lemma attribute (full segment
+string, homograph subletter kept; inseparable-prefix segments excluded);
+superscription in verse 1 included; note words excluded. Tanakh panel:
+morphhb master tarball b60320c7...bc79, its Ps.xml byte-identical to freeze.
+Prover limit: theorems are over the extracted tables/spectrum, not extraction.
+No axiom, no sorry.
+-/
+set_option maxRecDepth 16384
+
+def table : List (Nat × Nat × Nat × Nat × Nat) :=
+  [(1,67,47,3,0)
+  ,(2,90,75,6,1)
+  ,(3,69,54,2,0)
+  ,(4,75,63,2,0)
+  ,(5,107,89,3,2)
+  ,(6,83,62,5,1)
+  ,(7,140,105,8,1)
+  ,(8,77,59,4,0)
+  ,(9,161,106,5,2)
+  ,(10,161,113,5,0)
+  ,(11,68,52,4,0)
+  ,(12,77,60,5,3)
+  ,(13,55,42,0,0)
+  ,(14,73,57,0,0)
+  ,(15,55,44,2,0)
+  ,(16,94,76,5,2)
+  ,(17,123,99,6,2)
+  ,(18,383,236,28,4)
+  ,(19,123,102,11,1)
+  ,(20,69,50,1,0)
+  ,(21,102,78,5,1)
+  ,(22,246,165,13,4)
+  ,(23,57,53,1,0)
+  ,(24,88,54,1,0)
+  ,(25,155,93,0,0)
+  ,(26,85,68,0,0)
+  ,(27,146,102,2,1)
+  ,(28,91,64,2,0)
+  ,(29,91,48,5,0)
+  ,(30,94,72,4,1)
+  ,(31,214,154,4,2)
+  ,(32,108,82,8,3)
+  ,(33,156,105,1,0)
+  ,(34,162,108,7,0)
+  ,(35,224,148,12,3)
+  ,(36,100,82,1,0)
+  ,(37,294,157,9,0)
+  ,(38,165,120,11,0)
+  ,(39,128,98,12,2)
+  ,(40,181,129,3,1)
+  ,(41,110,84,2,0)
+  ,(42,131,77,7,3)
+  ,(43,59,44,0,0)
+  ,(44,193,131,9,1)
+  ,(45,158,116,18,3)
+  ,(46,97,72,2,0)
+  ,(47,76,47,0,0)
+  ,(48,111,86,9,3)
+  ,(49,163,113,7,2)
+  ,(50,172,134,6,2)
+  ,(51,150,112,9,0)
+  ,(52,89,73,7,0)
+  ,(53,77,58,0,0)
+  ,(54,60,51,1,0)
+  ,(55,185,148,21,8)
+  ,(56,114,76,4,2)
+  ,(57,105,69,2,0)
+  ,(58,98,82,12,3)
+  ,(59,153,107,2,0)
+  ,(60,109,95,15,4)
+  ,(61,67,54,1,0)
+  ,(62,114,76,6,1)
+  ,(63,87,72,3,1)
+  ,(64,78,64,5,2)
+  ,(65,107,97,5,1)
+  ,(66,146,105,6,2)
+  ,(67,53,31,0,0)
+  ,(68,303,197,38,13)
+  ,(69,282,194,13,4)
+  ,(70,45,38,0,0)
+  ,(71,197,126,6,4)
+  ,(72,158,107,9,3)
+  ,(73,188,142,17,3)
+  ,(74,192,139,12,2)
+  ,(75,86,60,4,1)
+  ,(76,90,77,7,0)
+  ,(77,154,112,6,2)
+  ,(78,520,306,23,2)
+  ,(79,130,100,5,0)
+  ,(80,137,106,11,2)
+  ,(81,119,94,10,1)
+  ,(82,61,49,1,0)
+  ,(83,127,107,25,1)
+  ,(84,112,81,8,3)
+  ,(85,93,67,2,0)
+  ,(86,147,88,2,1)
+  ,(87,51,42,2,1)
+  ,(88,141,111,12,3)
+  ,(89,377,213,15,3)
+  ,(90,138,95,8,3)
+  ,(91,108,94,10,3)
+  ,(92,111,87,5,1)
+  ,(93,45,33,2,1)
+  ,(94,164,111,3,0)
+  ,(95,86,66,6,1)
+  ,(96,111,67,0,0)
+  ,(97,94,69,1,0)
+  ,(98,73,55,3,0)
+  ,(99,81,54,2,1)
+  ,(100,42,34,0,0)
+  ,(101,81,58,2,0)
+  ,(102,211,140,8,2)
+  ,(103,165,101,5,0)
+  ,(104,267,179,16,3)
+  ,(105,287,181,11,0)
+  ,(106,321,197,21,0)
+  ,(107,272,171,15,1)
+  ,(108,96,79,0,0)
+  ,(109,223,149,11,0)
+  ,(110,64,54,6,1)
+  ,(111,73,53,1,0)
+  ,(112,79,63,1,0)
+  ,(113,60,40,2,0)
+  ,(114,51,36,2,1)
+  ,(115,128,68,2,0)
+  ,(116,128,81,1,1)
+  ,(117,17,14,1,0)
+  ,(118,188,93,6,0)
+  ,(119,1046,331,30,7)
+  ,(120,46,36,4,1)
+  ,(121,56,41,1,0)
+  ,(122,58,44,3,0)
+  ,(123,40,27,4,1)
+  ,(124,54,39,1,1)
+  ,(125,48,38,2,0)
+  ,(126,50,36,6,1)
+  ,(127,57,46,5,0)
+  ,(128,46,36,1,1)
+  ,(129,53,44,7,2)
+  ,(130,54,37,2,0)
+  ,(131,33,26,0,0)
+  ,(132,128,93,8,2)
+  ,(133,40,32,0,0)
+  ,(134,25,18,0,0)
+  ,(135,162,94,3,0)
+  ,(136,165,65,3,0)
+  ,(137,80,54,4,1)
+  ,(138,76,58,3,0)
+  ,(139,172,128,17,5)
+  ,(140,114,91,8,5)
+  ,(141,91,79,10,4)
+  ,(142,72,57,1,0)
+  ,(143,115,84,0,0)
+  ,(144,125,93,10,4)
+  ,(145,151,90,1,0)
+  ,(146,83,62,3,1)
+  ,(147,141,110,9,0)
+  ,(148,111,71,0,0)
+  ,(149,62,53,5,1)
+  ,(150,37,22,3,2)]
+
+def bookTable : List (Nat × Nat × Nat × Nat × Nat) :=
+  [(1,5147,1130,208,37)
+  ,(2,3937,1123,223,62)
+  ,(3,2725,905,162,25)
+  ,(4,2385,778,103,15)
+  ,(5,4970,1103,202,43)]
+
+def spectrum : List (Nat × Nat) :=
+  [(1,898)
+  ,(2,351)
+  ,(3,203)
+  ,(4,134)
+  ,(5,93)
+  ,(6,67)
+  ,(7,49)
+  ,(8,47)
+  ,(9,31)
+  ,(10,29)
+  ,(11,21)
+  ,(12,23)
+  ,(13,27)
+  ,(14,15)
+  ,(15,17)
+  ,(16,9)
+  ,(17,11)
+  ,(18,10)
+  ,(19,10)
+  ,(20,6)
+  ,(21,9)
+  ,(22,10)
+  ,(23,11)
+  ,(24,8)
+  ,(25,5)
+  ,(26,7)
+  ,(27,6)
+  ,(28,6)
+  ,(29,4)
+  ,(30,7)
+  ,(31,5)
+  ,(32,5)
+  ,(33,3)
+  ,(34,5)
+  ,(35,8)
+  ,(36,3)
+  ,(37,1)
+  ,(38,3)
+  ,(39,3)
+  ,(41,2)
+  ,(42,4)
+  ,(43,1)
+  ,(44,2)
+  ,(45,4)
+  ,(46,2)
+  ,(47,1)
+  ,(48,1)
+  ,(49,2)
+  ,(51,2)
+  ,(52,3)
+  ,(53,3)
+  ,(55,2)
+  ,(56,2)
+  ,(57,4)
+  ,(59,3)
+  ,(60,2)
+  ,(62,2)
+  ,(65,2)
+  ,(66,3)
+  ,(67,4)
+  ,(69,1)
+  ,(70,1)
+  ,(71,3)
+  ,(74,2)
+  ,(75,1)
+  ,(76,1)
+  ,(77,1)
+  ,(79,2)
+  ,(82,1)
+  ,(83,1)
+  ,(88,1)
+  ,(90,1)
+  ,(93,1)
+  ,(94,1)
+  ,(95,1)
+  ,(98,1)
+  ,(100,2)
+  ,(101,1)
+  ,(102,1)
+  ,(104,1)
+  ,(109,1)
+  ,(110,1)
+  ,(114,1)
+  ,(115,1)
+  ,(116,1)
+  ,(120,1)
+  ,(127,1)
+  ,(133,1)
+  ,(143,1)
+  ,(144,1)
+  ,(148,1)
+  ,(152,1)
+  ,(190,1)
+  ,(318,1)
+  ,(337,1)
+  ,(350,1)
+  ,(362,1)
+  ,(442,1)
+  ,(687,1)]
+
+def segmentsTotal : Nat := 19164
+def distinctTotal : Nat := 2255
+def hapaxPsalter : Nat := 898
+def hapaxTanakhInPsalter : Nat := 182
+
+theorem table_length : table.length = 150 := by decide
+theorem segments_sum : (table.map (·.2.1)).foldl (· + ·) 0 = segmentsTotal := by decide
+theorem hapax_ps_sum : (table.map (·.2.2.2.1)).foldl (· + ·) 0 = hapaxPsalter := by decide
+theorem hapax_tan_sum : (table.map (·.2.2.2.2)).foldl (· + ·) 0 = hapaxTanakhInPsalter := by decide
+theorem book_segments_sum : (bookTable.map (·.2.1)).foldl (· + ·) 0 = segmentsTotal := by decide
+theorem book_hapax_ps_sum : (bookTable.map (·.2.2.2.1)).foldl (· + ·) 0 = hapaxPsalter := by decide
+theorem book_hapax_tan_sum : (bookTable.map (·.2.2.2.2)).foldl (· + ·) 0 = hapaxTanakhInPsalter := by decide
+theorem spectrum_lemmas : (spectrum.map (·.2)).foldl (· + ·) 0 = distinctTotal := by decide
+theorem spectrum_segments : (spectrum.map (fun p => p.1 * p.2)).foldl (· + ·) 0 = segmentsTotal := by decide
+theorem spectrum_hapax : spectrum.lookup 1 = some hapaxPsalter := by decide
+theorem hapax_tan_le_ps : hapaxTanakhInPsalter ≤ hapaxPsalter := by decide
+
+/-- Richest type-token ratio, exact cross-multiplication over all 150. -/
+theorem richest_ttr : ∀ r ∈ table, r.2.2.1 * 57 ≤ 53 * r.2.1 := by decide
+theorem richest_ttr_attainers :
+    (table.filter (fun r => r.2.2.1 * 57 = 53 * r.2.1)).map (·.1)
+      = [23] := by decide
+/-- Sparsest type-token ratio, exact cross-multiplication over all 150. -/
+theorem sparsest_ttr : ∀ r ∈ table, 331 * r.2.1 ≤ r.2.2.1 * 1046 := by decide
+theorem sparsest_ttr_attainers :
+    (table.filter (fun r => r.2.2.1 * 1046 = 331 * r.2.1)).map (·.1)
+      = [119] := by decide
+/-- Declared secondary ranking: psalms with at least 100 segments. -/
+theorem richest_ttr_ge100 :
+    ∀ r ∈ table, 100 ≤ r.2.1 → r.2.2.1 * 107 ≤ 97 * r.2.1 := by decide
+theorem richest_ttr_ge100_attainers :
+    (table.filter (fun r => 100 ≤ r.2.1 ∧ r.2.2.1 * 107 = 97 * r.2.1)).map (·.1)
+      = [65] := by decide
+theorem sparsest_ttr_ge100 :
+    ∀ r ∈ table, 100 ≤ r.2.1 → 331 * r.2.1 ≤ r.2.2.1 * 1046 := by decide
+theorem sparsest_ttr_ge100_attainers :
+    (table.filter (fun r => 100 ≤ r.2.1 ∧ r.2.2.1 * 1046 = 331 * r.2.1)).map (·.1)
+      = [119] := by decide
+theorem most_distinct : ∀ r ∈ table, r.2.2.1 ≤ 331 := by decide
+theorem fewest_distinct : ∀ r ∈ table, 14 ≤ r.2.2.1 := by decide
+theorem most_hapax_ps : ∀ r ∈ table, r.2.2.2.1 ≤ 38 := by decide
+theorem most_hapax_tan : ∀ r ∈ table, r.2.2.2.2 ≤ 13 := by decide
+
+#print axioms richest_ttr
+#print axioms spectrum_segments
