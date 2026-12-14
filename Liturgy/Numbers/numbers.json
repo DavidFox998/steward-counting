@@ -1,0 +1,497 @@
+{
+ "freeze_sha256": "f8ca52eb40aff5bbcc69f5d9a4e6a668d93a5756d616e233986fa6602abec334",
+ "tokens": 19587,
+ "lexicon": {
+  "259": {
+   "value": "1",
+   "gloss": "echad one",
+   "count": 9,
+   "locations": [
+    "Ps.14.3",
+    "Ps.27.4",
+    "Ps.34.21",
+    "Ps.53.4",
+    "Ps.62.12",
+    "Ps.82.7",
+    "Ps.89.36",
+    "Ps.106.11",
+    "Ps.139.16"
+   ]
+  },
+  "8147": {
+   "value": "2",
+   "gloss": "shnayim two",
+   "count": 2,
+   "locations": [
+    "Ps.60.2",
+    "Ps.62.12"
+   ]
+  },
+  "7969": {
+   "value": "3",
+   "gloss": "shalosh three",
+   "count": 0,
+   "locations": []
+  },
+  "702": {
+   "value": "4",
+   "gloss": "arba four",
+   "count": 0,
+   "locations": []
+  },
+  "2568": {
+   "value": "5",
+   "gloss": "chamesh five",
+   "count": 0,
+   "locations": []
+  },
+  "8337": {
+   "value": "6",
+   "gloss": "shesh six",
+   "count": 0,
+   "locations": []
+  },
+  "7651": {
+   "value": "7",
+   "gloss": "sheva seven",
+   "count": 1,
+   "locations": [
+    "Ps.119.164"
+   ]
+  },
+  "8083": {
+   "value": "8",
+   "gloss": "shemoneh eight",
+   "count": 0,
+   "locations": []
+  },
+  "8672": {
+   "value": "9",
+   "gloss": "tesha nine",
+   "count": 0,
+   "locations": []
+  },
+  "6235": {
+   "value": "10",
+   "gloss": "eser ten",
+   "count": 0,
+   "locations": []
+  },
+  "6240": {
+   "value": "-teen",
+   "gloss": "asar (in 11-19)",
+   "count": 1,
+   "locations": [
+    "Ps.60.2"
+   ]
+  },
+  "6242": {
+   "value": "20",
+   "gloss": "esrim twenty",
+   "count": 0,
+   "locations": []
+  },
+  "7970": {
+   "value": "30",
+   "gloss": "sheloshim thirty",
+   "count": 0,
+   "locations": []
+  },
+  "705": {
+   "value": "40",
+   "gloss": "arbaim forty",
+   "count": 1,
+   "locations": [
+    "Ps.95.10"
+   ]
+  },
+  "2572": {
+   "value": "50",
+   "gloss": "chamishim fifty",
+   "count": 0,
+   "locations": []
+  },
+  "8346": {
+   "value": "60",
+   "gloss": "shishim sixty",
+   "count": 0,
+   "locations": []
+  },
+  "7657": {
+   "value": "70",
+   "gloss": "shivim seventy",
+   "count": 1,
+   "locations": [
+    "Ps.90.10"
+   ]
+  },
+  "8084": {
+   "value": "80",
+   "gloss": "shemonim eighty",
+   "count": 1,
+   "locations": [
+    "Ps.90.10"
+   ]
+  },
+  "8673": {
+   "value": "90",
+   "gloss": "tishim ninety",
+   "count": 0,
+   "locations": []
+  },
+  "3967": {
+   "value": "100",
+   "gloss": "meah hundred",
+   "count": 0,
+   "locations": []
+  },
+  "505": {
+   "value": "1000",
+   "gloss": "eleph thousand",
+   "count": 8,
+   "locations": [
+    "Ps.50.10",
+    "Ps.60.2",
+    "Ps.68.18",
+    "Ps.84.11",
+    "Ps.90.4",
+    "Ps.91.7",
+    "Ps.105.8",
+    "Ps.119.72"
+   ]
+  },
+  "7233": {
+   "value": "10000",
+   "gloss": "revavah myriad",
+   "count": 2,
+   "locations": [
+    "Ps.3.7",
+    "Ps.91.7"
+   ]
+  },
+  "7239": {
+   "value": "10000",
+   "gloss": "ribbo myriad",
+   "count": 1,
+   "locations": [
+    "Ps.68.18"
+   ]
+  },
+  "7659": {
+   "value": "x7",
+   "gloss": "shiv'atayim sevenfold",
+   "count": 2,
+   "locations": [
+    "Ps.12.7",
+    "Ps.79.12"
+   ]
+  },
+  "7223": {
+   "value": "1st",
+   "gloss": "rishon first",
+   "count": 2,
+   "locations": [
+    "Ps.79.8",
+    "Ps.89.50"
+   ]
+  },
+  "8145": {
+   "value": "2nd",
+   "gloss": "sheni second",
+   "count": 0,
+   "locations": []
+  },
+  "7992": {
+   "value": "3rd",
+   "gloss": "shelishi third",
+   "count": 0,
+   "locations": []
+  },
+  "7243": {
+   "value": "4th",
+   "gloss": "revii fourth",
+   "count": 0,
+   "locations": []
+  },
+  "2549": {
+   "value": "5th",
+   "gloss": "chamishi fifth",
+   "count": 0,
+   "locations": []
+  },
+  "8345": {
+   "value": "6th",
+   "gloss": "shishi sixth",
+   "count": 0,
+   "locations": []
+  },
+  "7637": {
+   "value": "7th",
+   "gloss": "shevi'i seventh",
+   "count": 0,
+   "locations": []
+  },
+  "8066": {
+   "value": "8th",
+   "gloss": "shemini eighth",
+   "count": 0,
+   "locations": []
+  },
+  "8067": {
+   "value": "8th",
+   "gloss": "sheminit the eighth (musical)",
+   "count": 2,
+   "locations": [
+    "Ps.6.1",
+    "Ps.12.1"
+   ]
+  },
+  "8671": {
+   "value": "9th",
+   "gloss": "teshi'i ninth",
+   "count": 0,
+   "locations": []
+  },
+  "6224": {
+   "value": "10th",
+   "gloss": "asiri tenth",
+   "count": 0,
+   "locations": []
+  }
+ },
+ "primary_total": 33,
+ "per_psalm_nonzero": {
+  "3": 1,
+  "6": 1,
+  "12": 2,
+  "14": 1,
+  "27": 1,
+  "34": 1,
+  "50": 1,
+  "53": 1,
+  "60": 3,
+  "62": 2,
+  "68": 2,
+  "79": 2,
+  "82": 1,
+  "84": 1,
+  "89": 2,
+  "90": 3,
+  "91": 2,
+  "95": 1,
+  "105": 1,
+  "106": 1,
+  "119": 2,
+  "139": 1
+ },
+ "psalms_with_numeral": 22,
+ "per_book": [
+  7,
+  9,
+  6,
+  8,
+  3
+ ],
+ "absent": [
+  "7969",
+  "702",
+  "2568",
+  "8337",
+  "8083",
+  "8672",
+  "6235",
+  "6242",
+  "7970",
+  "2572",
+  "8346",
+  "8673",
+  "3967",
+  "8145",
+  "7992",
+  "7243",
+  "2549",
+  "8345",
+  "7637",
+  "8066",
+  "8671",
+  "6224"
+ ],
+ "morph_panel_count": 28,
+ "morph_panel": [
+  [
+   "Ps.6.1",
+   "d/8067",
+   "HTd/Aobsa"
+  ],
+  [
+   "Ps.12.1",
+   "d/8067",
+   "HTd/Aobsa"
+  ],
+  [
+   "Ps.12.7",
+   "7659",
+   "HAcfda"
+  ],
+  [
+   "Ps.14.3",
+   "259",
+   "HAcmsa"
+  ],
+  [
+   "Ps.27.4",
+   "259",
+   "HAcfsa"
+  ],
+  [
+   "Ps.34.21",
+   "259",
+   "HAcfsa"
+  ],
+  [
+   "Ps.50.10",
+   "505",
+   "HAcbsa"
+  ],
+  [
+   "Ps.53.4",
+   "259",
+   "HAcmsa"
+  ],
+  [
+   "Ps.60.2",
+   "8147",
+   "HAcmda"
+  ],
+  [
+   "Ps.60.2",
+   "6240",
+   "HAcmsa"
+  ],
+  [
+   "Ps.60.2",
+   "505",
+   "HAcbsa"
+  ],
+  [
+   "Ps.62.12",
+   "259",
+   "HAcfsa"
+  ],
+  [
+   "Ps.62.12",
+   "8147",
+   "HAcfda"
+  ],
+  [
+   "Ps.68.18",
+   "7239",
+   "HAcbda"
+  ],
+  [
+   "Ps.68.18",
+   "505",
+   "HAcbpc"
+  ],
+  [
+   "Ps.82.7",
+   "c/k/259",
+   "HC/R/Acmsc"
+  ],
+  [
+   "Ps.84.11",
+   "m/505",
+   "HR/Acbsa"
+  ],
+  [
+   "Ps.89.36",
+   "259",
+   "HAcfsa"
+  ],
+  [
+   "Ps.90.4",
+   "505",
+   "HAcbsa"
+  ],
+  [
+   "Ps.90.10",
+   "7657",
+   "HAcbpa"
+  ],
+  [
+   "Ps.90.10",
+   "8084",
+   "HAcbpa"
+  ],
+  [
+   "Ps.91.7",
+   "505",
+   "HAcbsa"
+  ],
+  [
+   "Ps.95.10",
+   "705",
+   "HAcbpa"
+  ],
+  [
+   "Ps.105.8",
+   "l/505",
+   "HR/Acbsa"
+  ],
+  [
+   "Ps.106.11",
+   "259",
+   "HAcmsa"
+  ],
+  [
+   "Ps.119.72",
+   "m/505",
+   "HR/Acbpc"
+  ],
+  [
+   "Ps.119.164",
+   "7651",
+   "HAcfsa"
+  ],
+  [
+   "Ps.139.16",
+   "259",
+   "HAcmsa"
+  ]
+ ],
+ "secondary": {
+  "1755": {
+   "gloss": "dor generation",
+   "count": 59,
+   "per_book": [
+    8,
+    11,
+    15,
+    13,
+    12
+   ]
+  },
+  "6471": {
+   "gloss": "pa'am time",
+   "count": 8,
+   "per_book": [
+    1,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  "3173": {
+   "gloss": "yachid only",
+   "count": 4,
+   "per_book": [
+    3,
+    1,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
