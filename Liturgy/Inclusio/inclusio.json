@@ -1,0 +1,3297 @@
+{
+ "sha": "f8ca52eb40aff5bbcc69f5d9a4e6a668d93a5756d616e233986fa6602abec334",
+ "titled": 116,
+ "untitled": [
+  1,
+  2,
+  10,
+  33,
+  43,
+  71,
+  91,
+  93,
+  94,
+  95,
+  96,
+  97,
+  99,
+  104,
+  105,
+  106,
+  107,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  135,
+  136,
+  137,
+  146,
+  147,
+  148,
+  149,
+  150
+ ],
+ "strata": {
+  "NONE": 147,
+  "STRONG": 1,
+  "EXACT": 1,
+  "NEAR": 1
+ },
+ "strata_by_book": {
+  "1": {
+   "NONE": 40,
+   "STRONG": 1
+  },
+  "2": {
+   "NONE": 31
+  },
+  "3": {
+   "NONE": 17
+  },
+  "4": {
+   "NONE": 17
+  },
+  "5": {
+   "NONE": 42,
+   "EXACT": 1,
+   "NEAR": 1
+  }
+ },
+ "exact": [
+  118
+ ],
+ "strong": [
+  8
+ ],
+ "near": [
+  136
+ ],
+ "frame_token": [
+  27
+ ],
+ "frame_pair": [
+  106,
+  113,
+  135,
+  146,
+  147,
+  148,
+  149,
+  150
+ ],
+ "first_in_last": 25,
+ "last_in_first": 18,
+ "min_body_verses": 2,
+ "first_freq": [
+  [
+   "יהוה",
+   18
+  ],
+  [
+   "אלהימ",
+   11
+  ],
+  [
+   "הללו",
+   11
+  ],
+  [
+   "אשרי",
+   5
+  ],
+  [
+   "אל",
+   4
+  ],
+  [
+   "למה",
+   3
+  ],
+  [
+   "אליכ",
+   3
+  ],
+  [
+   "חנני",
+   3
+  ],
+  [
+   "הודו",
+   3
+  ],
+  [
+   "אמר",
+   2
+  ],
+  [
+   "שמעה",
+   2
+  ],
+  [
+   "שפטני",
+   2
+  ],
+  [
+   "ארוממכ",
+   2
+  ],
+  [
+   "בכ",
+   2
+  ],
+  [
+   "נאמ",
+   2
+  ],
+  [
+   "מה",
+   2
+  ],
+  [
+   "האזינה",
+   2
+  ],
+  [
+   "אכ",
+   2
+  ],
+  [
+   "הריעו",
+   2
+  ],
+  [
+   "קולי",
+   2
+  ],
+  [
+   "שירו",
+   2
+  ],
+  [
+   "ברכי",
+   2
+  ],
+  [
+   "הנה",
+   2
+  ],
+  [
+   "בקראי",
+   1
+  ],
+  [
+   "אמרי",
+   1
+  ],
+  [
+   "אודה",
+   1
+  ],
+  [
+   "ביהוה",
+   1
+  ],
+  [
+   "הושיעה",
+   1
+  ],
+  [
+   "עד",
+   1
+  ],
+  [
+   "שמרני",
+   1
+  ],
+  [
+   "ויאמר",
+   1
+  ],
+  [
+   "השמימ",
+   1
+  ],
+  [
+   "יענכ",
+   1
+  ],
+  [
+   "אלי",
+   1
+  ],
+  [
+   "ליהוה",
+   1
+  ],
+  [
+   "הבו",
+   1
+  ],
+  [
+   "רננו",
+   1
+  ],
+  [
+   "אברכה",
+   1
+  ],
+  [
+   "ריבה",
+   1
+  ],
+  [
+   "אמרתי",
+   1
+  ],
+  [
+   "קוה",
+   1
+  ],
+  [
+   "כאיל",
+   1
+  ],
+  [
+   "רחש",
+   1
+  ],
+  [
+   "כל",
+   1
+  ],
+  [
+   "גדול",
+   1
+  ],
+  [
+   "שמעו",
+   1
+  ],
+  [
+   "האמנמ",
+   1
+  ],
+  [
+   "הצילני",
+   1
+  ],
+  [
+   "שמע",
+   1
+  ],
+  [
+   "לכ",
+   1
+  ],
+  [
+   "יקומ",
+   1
+  ],
+  [
+   "הושיעני",
+   1
+  ],
+  [
+   "הודינו",
+   1
+  ],
+  [
+   "נודע",
+   1
+  ],
+  [
+   "רעה",
+   1
+  ],
+  [
+   "הרנינו",
+   1
+  ],
+  [
+   "רצית",
+   1
+  ],
+  [
+   "הטה",
+   1
+  ],
+  [
+   "יסודתו",
+   1
+  ],
+  [
+   "חסדי",
+   1
+  ],
+  [
+   "אדני",
+   1
+  ],
+  [
+   "ישב",
+   1
+  ],
+  [
+   "טוב",
+   1
+  ],
+  [
+   "לכו",
+   1
+  ],
+  [
+   "חסד",
+   1
+  ],
+  [
+   "הדו",
+   1
+  ],
+  [
+   "נכונ",
+   1
+  ],
+  [
+   "אלהי",
+   1
+  ],
+  [
+   "בצאת",
+   1
+  ],
+  [
+   "לא",
+   1
+  ],
+  [
+   "אהבתי",
+   1
+  ],
+  [
+   "אשא",
+   1
+  ],
+  [
+   "שמחתי",
+   1
+  ],
+  [
+   "לולי",
+   1
+  ],
+  [
+   "הבטחימ",
+   1
+  ],
+  [
+   "בשוב",
+   1
+  ],
+  [
+   "אמ",
+   1
+  ],
+  [
+   "רבת",
+   1
+  ],
+  [
+   "ממעמקימ",
+   1
+  ],
+  [
+   "זכור",
+   1
+  ],
+  [
+   "על",
+   1
+  ],
+  [
+   "אודכ",
+   1
+  ],
+  [
+   "חלצני",
+   1
+  ],
+  [
+   "ברוכ",
+   1
+  ]
+ ],
+ "first_distinct": 84,
+ "first_by_book": {
+  "1": [
+   [
+    "יהוה",
+    9
+   ],
+   [
+    "אשרי",
+    3
+   ],
+   [
+    "למה",
+    2
+   ],
+   [
+    "אליכ",
+    2
+   ],
+   [
+    "בקראי",
+    1
+   ]
+  ],
+  "2": [
+   [
+    "אלהימ",
+    8
+   ],
+   [
+    "חנני",
+    3
+   ],
+   [
+    "כאיל",
+    1
+   ],
+   [
+    "שפטני",
+    1
+   ],
+   [
+    "רחש",
+    1
+   ]
+  ],
+  "3": [
+   [
+    "אלהימ",
+    3
+   ],
+   [
+    "אכ",
+    1
+   ],
+   [
+    "למה",
+    1
+   ],
+   [
+    "הודינו",
+    1
+   ],
+   [
+    "נודע",
+    1
+   ]
+  ],
+  "4": [
+   [
+    "יהוה",
+    4
+   ],
+   [
+    "שירו",
+    2
+   ],
+   [
+    "ברכי",
+    2
+   ],
+   [
+    "אדני",
+    1
+   ],
+   [
+    "ישב",
+    1
+   ]
+  ],
+  "5": [
+   [
+    "הללו",
+    10
+   ],
+   [
+    "יהוה",
+    4
+   ],
+   [
+    "הודו",
+    2
+   ],
+   [
+    "אשרי",
+    2
+   ],
+   [
+    "הנה",
+    2
+   ]
+  ]
+ },
+ "first_distinct_by_book": [
+  29,
+  22,
+  15,
+  12,
+  29
+ ],
+ "last_freq": [
+  [
+   "יה",
+   13
+  ],
+  [
+   "יהוה",
+   5
+  ],
+  [
+   "בו",
+   4
+  ],
+  [
+   "סלה",
+   4
+  ],
+  [
+   "ישראל",
+   4
+  ],
+  [
+   "עולמ",
+   4
+  ],
+  [
+   "הארצ",
+   3
+  ],
+  [
+   "בכ",
+   3
+  ],
+  [
+   "תאבד",
+   2
+  ],
+  [
+   "עלי",
+   2
+  ],
+  [
+   "ימימ",
+   2
+  ],
+  [
+   "העולמ",
+   2
+  ],
+  [
+   "לב",
+   2
+  ],
+  [
+   "לכ",
+   2
+  ],
+  [
+   "תהלתכ",
+   2
+  ],
+  [
+   "תאחר",
+   2
+  ],
+  [
+   "ואמנ",
+   2
+  ],
+  [
+   "ואלהי",
+   2
+  ],
+  [
+   "ועד",
+   2
+  ],
+  [
+   "אלהימ",
+   2
+  ],
+  [
+   "צרינו",
+   2
+  ],
+  [
+   "ארצ",
+   2
+  ],
+  [
+   "אלהינו",
+   2
+  ],
+  [
+   "חסדו",
+   2
+  ],
+  [
+   "וארצ",
+   2
+  ],
+  [
+   "תושיבני",
+   1
+  ],
+  [
+   "תעטרנו",
+   1
+  ],
+  [
+   "רגע",
+   1
+  ],
+  [
+   "עליונ",
+   1
+  ],
+  [
+   "פנימו",
+   1
+  ],
+  [
+   "אדמ",
+   1
+  ],
+  [
+   "לעולמ",
+   1
+  ],
+  [
+   "נצח",
+   1
+  ],
+  [
+   "תמונתכ",
+   1
+  ],
+  [
+   "וגאלי",
+   1
+  ],
+  [
+   "קראנו",
+   1
+  ],
+  [
+   "גבורתכ",
+   1
+  ],
+  [
+   "עשה",
+   1
+  ],
+  [
+   "צרותיו",
+   1
+  ],
+  [
+   "בשלומ",
+   1
+  ],
+  [
+   "אודכ",
+   1
+  ],
+  [
+   "ליהוה",
+   1
+  ],
+  [
+   "קומ",
+   1
+  ],
+  [
+   "תשועתי",
+   1
+  ],
+  [
+   "ואינני",
+   1
+  ],
+  [
+   "חסדכ",
+   1
+  ],
+  [
+   "נעלה",
+   1
+  ],
+  [
+   "מות",
+   1
+  ],
+  [
+   "נדמו",
+   1
+  ],
+  [
+   "פרימ",
+   1
+  ],
+  [
+   "חסידיכ",
+   1
+  ],
+  [
+   "עיני",
+   1
+  ],
+  [
+   "החיימ",
+   1
+  ],
+  [
+   "כבודכ",
+   1
+  ],
+  [
+   "בארצ",
+   1
+  ],
+  [
+   "חסדי",
+   1
+  ],
+  [
+   "יומ",
+   1
+  ],
+  [
+   "כמעשהו",
+   1
+  ],
+  [
+   "שקר",
+   1
+  ],
+  [
+   "ישירו",
+   1
+  ],
+  [
+   "מאתי",
+   1
+  ],
+  [
+   "בה",
+   1
+  ],
+  [
+   "רעתי",
+   1
+  ],
+  [
+   "ישי",
+   1
+  ],
+  [
+   "מלאכותיכ",
+   1
+  ],
+  [
+   "תמיד",
+   1
+  ],
+  [
+   "צדיק",
+   1
+  ],
+  [
+   "ואהרנ",
+   1
+  ],
+  [
+   "ינחמ",
+   1
+  ],
+  [
+   "ונושעה",
+   1
+  ],
+  [
+   "אשביעכ",
+   1
+  ],
+  [
+   "הגוימ",
+   1
+  ],
+  [
+   "פעמיו",
+   1
+  ],
+  [
+   "ונחמתני",
+   1
+  ],
+  [
+   "מחשכ",
+   1
+  ],
+  [
+   "כוננהו",
+   1
+  ],
+  [
+   "בישועתי",
+   1
+  ],
+  [
+   "מנוחתי",
+   1
+  ],
+  [
+   "באמונתו",
+   1
+  ],
+  [
+   "קדשו",
+   1
+  ],
+  [
+   "במישרימ",
+   1
+  ],
+  [
+   "אמונתו",
+   1
+  ],
+  [
+   "אונ",
+   1
+  ],
+  [
+   "יכונ",
+   1
+  ],
+  [
+   "נפשו",
+   1
+  ],
+  [
+   "ראש",
+   1
+  ],
+  [
+   "לעד",
+   1
+  ],
+  [
+   "מימ",
+   1
+  ],
+  [
+   "שכחתי",
+   1
+  ],
+  [
+   "למלחמה",
+   1
+  ],
+  [
+   "לגאיונימ",
+   1
+  ],
+  [
+   "אלמתיו",
+   1
+  ],
+  [
+   "בשער",
+   1
+  ],
+  [
+   "עונתיו",
+   1
+  ],
+  [
+   "נזרו",
+   1
+  ],
+  [
+   "הסלע",
+   1
+  ],
+  [
+   "תרפ",
+   1
+  ],
+  [
+   "פניכ",
+   1
+  ],
+  [
+   "אעבור",
+   1
+  ],
+  [
+   "עבדכ",
+   1
+  ],
+  [
+   "אלהיו",
+   1
+  ]
+ ],
+ "last_distinct": 101,
+ "last_by_book": {
+  "1": [
+   [
+    "בו",
+    3
+   ],
+   [
+    "סלה",
+    3
+   ],
+   [
+    "הארצ",
+    2
+   ],
+   [
+    "יהוה",
+    2
+   ],
+   [
+    "תאבד",
+    1
+   ]
+  ],
+  "2": [
+   [
+    "ואלהי",
+    2
+   ],
+   [
+    "אלהימ",
+    2
+   ],
+   [
+    "חסדכ",
+    1
+   ],
+   [
+    "ועד",
+    1
+   ],
+   [
+    "סלה",
+    1
+   ]
+  ],
+  "3": [
+   [
+    "בכ",
+    2
+   ],
+   [
+    "מלאכותיכ",
+    1
+   ],
+   [
+    "תמיד",
+    1
+   ],
+   [
+    "צדיק",
+    1
+   ],
+   [
+    "ארצ",
+    1
+   ]
+  ],
+  "4": [
+   [
+    "יה",
+    3
+   ],
+   [
+    "אלהינו",
+    2
+   ],
+   [
+    "כוננהו",
+    1
+   ],
+   [
+    "בישועתי",
+    1
+   ],
+   [
+    "בו",
+    1
+   ]
+  ],
+  "5": [
+   [
+    "יה",
+    10
+   ],
+   [
+    "עולמ",
+    3
+   ],
+   [
+    "יהוה",
+    2
+   ],
+   [
+    "חסדו",
+    2
+   ],
+   [
+    "וארצ",
+    2
+   ]
+  ]
+ },
+ "last_distinct_by_book": [
+  35,
+  29,
+  16,
+  14,
+  29
+ ],
+ "strongest": [
+  {
+   "n": 8,
+   "stratum": "STRONG",
+   "lcs": 7,
+   "first_len": 12,
+   "last_len": 7,
+   "first_verse": [
+    "יהוה",
+    "אדנינו",
+    "מה",
+    "אדיר",
+    "שמכ",
+    "בכל",
+    "הארצ",
+    "אשר",
+    "תנה",
+    "הודכ",
+    "על",
+    "השמימ"
+   ],
+   "last_verse": [
+    "יהוה",
+    "אדנינו",
+    "מה",
+    "אדיר",
+    "שמכ",
+    "בכל",
+    "הארצ"
+   ]
+  },
+  {
+   "n": 118,
+   "stratum": "EXACT",
+   "lcs": 7,
+   "first_len": 7,
+   "last_len": 7,
+   "first_verse": [
+    "הודו",
+    "ליהוה",
+    "כי",
+    "טוב",
+    "כי",
+    "לעולמ",
+    "חסדו"
+   ],
+   "last_verse": [
+    "הודו",
+    "ליהוה",
+    "כי",
+    "טוב",
+    "כי",
+    "לעולמ",
+    "חסדו"
+   ]
+  },
+  {
+   "n": 136,
+   "stratum": "NEAR",
+   "lcs": 4,
+   "first_len": 7,
+   "last_len": 6,
+   "first_verse": [
+    "הודו",
+    "ליהוה",
+    "כי",
+    "טוב",
+    "כי",
+    "לעולמ",
+    "חסדו"
+   ],
+   "last_verse": [
+    "הודו",
+    "לאל",
+    "השמימ",
+    "כי",
+    "לעולמ",
+    "חסדו"
+   ]
+  },
+  {
+   "n": 103,
+   "stratum": "NONE",
+   "lcs": 4,
+   "first_len": 9,
+   "last_len": 11,
+   "first_verse": [
+    "ברכי",
+    "נפשי",
+    "את",
+    "יהוה",
+    "וכל",
+    "קרבי",
+    "את",
+    "שמ",
+    "קדשו"
+   ],
+   "last_verse": [
+    "ברכו",
+    "יהוה",
+    "כל",
+    "מעשיו",
+    "בכל",
+    "מקמות",
+    "ממשלתו",
+    "ברכי",
+    "נפשי",
+    "את",
+    "יהוה"
+   ]
+  },
+  {
+   "n": 70,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 5,
+   "last_len": 12,
+   "first_verse": [
+    "אלהימ",
+    "להצילני",
+    "יהוה",
+    "לעזרתי",
+    "חושה"
+   ],
+   "last_verse": [
+    "ואני",
+    "עני",
+    "ואביונ",
+    "אלהימ",
+    "חושה",
+    "לי",
+    "עזרי",
+    "ומפלטי",
+    "אתה",
+    "יהוה",
+    "אל",
+    "תאחר"
+   ]
+  },
+  {
+   "n": 84,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 5,
+   "last_len": 6,
+   "first_verse": [
+    "מה",
+    "ידידות",
+    "משכנותיכ",
+    "יהוה",
+    "צבאות"
+   ],
+   "last_verse": [
+    "יהוה",
+    "צבאות",
+    "אשרי",
+    "אדמ",
+    "בטח",
+    "בכ"
+   ]
+  },
+  {
+   "n": 104,
+   "stratum": "NONE",
+   "lcs": 4,
+   "first_len": 11,
+   "last_len": 13,
+   "first_verse": [
+    "ברכי",
+    "נפשי",
+    "את",
+    "יהוה",
+    "יהוה",
+    "אלהי",
+    "גדלת",
+    "מאד",
+    "הוד",
+    "והדר",
+    "לבשת"
+   ],
+   "last_verse": [
+    "יתמו",
+    "חטאימ",
+    "מנ",
+    "הארצ",
+    "ורשעימ",
+    "עוד",
+    "אינמ",
+    "ברכי",
+    "נפשי",
+    "את",
+    "יהוה",
+    "הללו",
+    "יה"
+   ]
+  },
+  {
+   "n": 20,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 8,
+   "last_len": 6,
+   "first_verse": [
+    "יענכ",
+    "יהוה",
+    "ביומ",
+    "צרה",
+    "ישגבכ",
+    "שמ",
+    "אלהי",
+    "יעקב"
+   ],
+   "last_verse": [
+    "יהוה",
+    "הושיעה",
+    "המלכ",
+    "יעננו",
+    "ביומ",
+    "קראנו"
+   ]
+  },
+  {
+   "n": 21,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 8,
+   "last_len": 6,
+   "first_verse": [
+    "יהוה",
+    "בעזכ",
+    "ישמח",
+    "מלכ",
+    "ובישועתכ",
+    "מה",
+    "יגיל",
+    "מאד"
+   ],
+   "last_verse": [
+    "רומה",
+    "יהוה",
+    "בעזכ",
+    "נשירה",
+    "ונזמרה",
+    "גבורתכ"
+   ]
+  },
+  {
+   "n": 122,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 6,
+   "last_len": 7,
+   "first_verse": [
+    "שמחתי",
+    "באמרימ",
+    "לי",
+    "בית",
+    "יהוה",
+    "נלכ"
+   ],
+   "last_verse": [
+    "למענ",
+    "בית",
+    "יהוה",
+    "אלהינו",
+    "אבקשה",
+    "טוב",
+    "לכ"
+   ]
+  },
+  {
+   "n": 146,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 6,
+   "last_len": 9,
+   "first_verse": [
+    "הללו",
+    "יה",
+    "הללי",
+    "נפשי",
+    "את",
+    "יהוה"
+   ],
+   "last_verse": [
+    "ימלכ",
+    "יהוה",
+    "לעולמ",
+    "אלהיכ",
+    "ציונ",
+    "לדר",
+    "ודר",
+    "הללו",
+    "יה"
+   ]
+  },
+  {
+   "n": 150,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 8,
+   "last_len": 6,
+   "first_verse": [
+    "הללו",
+    "יה",
+    "הללו",
+    "אל",
+    "בקדשו",
+    "הללוהו",
+    "ברקיע",
+    "עזו"
+   ],
+   "last_verse": [
+    "כל",
+    "הנשמה",
+    "תהלל",
+    "יה",
+    "הללו",
+    "יה"
+   ]
+  },
+  {
+   "n": 135,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 9,
+   "last_len": 7,
+   "first_verse": [
+    "הללו",
+    "יה",
+    "הללו",
+    "את",
+    "שמ",
+    "יהוה",
+    "הללו",
+    "עבדי",
+    "יהוה"
+   ],
+   "last_verse": [
+    "ברוכ",
+    "יהוה",
+    "מציונ",
+    "שכנ",
+    "ירושלמ",
+    "הללו",
+    "יה"
+   ]
+  },
+  {
+   "n": 145,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 7,
+   "last_len": 11,
+   "first_verse": [
+    "ארוממכ",
+    "אלוהי",
+    "המלכ",
+    "ואברכה",
+    "שמכ",
+    "לעולמ",
+    "ועד"
+   ],
+   "last_verse": [
+    "תהלת",
+    "יהוה",
+    "ידבר",
+    "פי",
+    "ויברכ",
+    "כל",
+    "בשר",
+    "שמ",
+    "קדשו",
+    "לעולמ",
+    "ועד"
+   ]
+  },
+  {
+   "n": 113,
+   "stratum": "NONE",
+   "lcs": 2,
+   "first_len": 9,
+   "last_len": 8,
+   "first_verse": [
+    "הללו",
+    "יה",
+    "הללו",
+    "עבדי",
+    "יהוה",
+    "הללו",
+    "את",
+    "שמ",
+    "יהוה"
+   ],
+   "last_verse": [
+    "מושיבי",
+    "עקרת",
+    "הבית",
+    "אמ",
+    "הבנימ",
+    "שמחה",
+    "הללו",
+    "יה"
+   ]
+  }
+ ],
+ "just_below": [
+  {
+   "n": 103,
+   "lcs": 4,
+   "first_len": 9,
+   "last_len": 11
+  },
+  {
+   "n": 104,
+   "lcs": 4,
+   "first_len": 11,
+   "last_len": 13
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "book": 1,
+   "title_tokens": 0,
+   "body_verses": 6,
+   "first": "אשרי",
+   "last": "תאבד",
+   "first_len": 15,
+   "last_len": 8,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 2,
+   "book": 1,
+   "title_tokens": 0,
+   "body_verses": 12,
+   "first": "למה",
+   "last": "בו",
+   "first_len": 6,
+   "last_len": 14,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 3,
+   "book": 1,
+   "title_tokens": 6,
+   "body_verses": 8,
+   "first": "יהוה",
+   "last": "סלה",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 4,
+   "book": 1,
+   "title_tokens": 4,
+   "body_verses": 8,
+   "first": "בקראי",
+   "last": "תושיבני",
+   "first_len": 10,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 5,
+   "book": 1,
+   "title_tokens": 5,
+   "body_verses": 12,
+   "first": "אמרי",
+   "last": "תעטרנו",
+   "first_len": 5,
+   "last_len": 8,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 6,
+   "book": 1,
+   "title_tokens": 6,
+   "body_verses": 10,
+   "first": "יהוה",
+   "last": "רגע",
+   "first_len": 7,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 7,
+   "book": 1,
+   "title_tokens": 10,
+   "body_verses": 17,
+   "first": "יהוה",
+   "last": "עליונ",
+   "first_len": 8,
+   "last_len": 7,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 8,
+   "book": 1,
+   "title_tokens": 5,
+   "body_verses": 9,
+   "first": "יהוה",
+   "last": "הארצ",
+   "first_len": 12,
+   "last_len": 7,
+   "lcs": 7,
+   "stratum": "STRONG"
+  },
+  {
+   "n": 9,
+   "book": 1,
+   "title_tokens": 5,
+   "body_verses": 20,
+   "first": "אודה",
+   "last": "סלה",
+   "first_len": 7,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 10,
+   "book": 1,
+   "title_tokens": 0,
+   "body_verses": 18,
+   "first": "למה",
+   "last": "הארצ",
+   "first_len": 7,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 11,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 7,
+   "first": "ביהוה",
+   "last": "פנימו",
+   "first_len": 8,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 12,
+   "book": 1,
+   "title_tokens": 5,
+   "body_verses": 8,
+   "first": "הושיעה",
+   "last": "אדמ",
+   "first_len": 10,
+   "last_len": 7,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 13,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 5,
+   "first": "עד",
+   "last": "עלי",
+   "first_len": 11,
+   "last_len": 11,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 14,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 7,
+   "first": "אמר",
+   "last": "ישראל",
+   "first_len": 11,
+   "last_len": 13,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 15,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 5,
+   "first": "יהוה",
+   "last": "לעולמ",
+   "first_len": 8,
+   "last_len": 14,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 16,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 11,
+   "first": "שמרני",
+   "last": "נצח",
+   "first_len": 5,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 17,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 15,
+   "first": "שמעה",
+   "last": "תמונתכ",
+   "first_len": 10,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 18,
+   "book": 1,
+   "title_tokens": 20,
+   "body_verses": 50,
+   "first": "ויאמר",
+   "last": "עולמ",
+   "first_len": 4,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 19,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 14,
+   "first": "השמימ",
+   "last": "וגאלי",
+   "first_len": 8,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 20,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 9,
+   "first": "יענכ",
+   "last": "קראנו",
+   "first_len": 8,
+   "last_len": 6,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 21,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 13,
+   "first": "יהוה",
+   "last": "גבורתכ",
+   "first_len": 8,
+   "last_len": 6,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 22,
+   "book": 1,
+   "title_tokens": 6,
+   "body_verses": 31,
+   "first": "אלי",
+   "last": "עשה",
+   "first_len": 8,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 23,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 6,
+   "first": "יהוה",
+   "last": "ימימ",
+   "first_len": 4,
+   "last_len": 12,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 24,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 10,
+   "first": "ליהוה",
+   "last": "סלה",
+   "first_len": 6,
+   "last_len": 11,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 25,
+   "book": 1,
+   "title_tokens": 1,
+   "body_verses": 22,
+   "first": "אליכ",
+   "last": "צרותיו",
+   "first_len": 4,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 26,
+   "book": 1,
+   "title_tokens": 1,
+   "body_verses": 12,
+   "first": "שפטני",
+   "last": "יהוה",
+   "first_len": 10,
+   "last_len": 6,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 27,
+   "book": 1,
+   "title_tokens": 1,
+   "body_verses": 14,
+   "first": "יהוה",
+   "last": "יהוה",
+   "first_len": 10,
+   "last_len": 9,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 28,
+   "book": 1,
+   "title_tokens": 1,
+   "body_verses": 9,
+   "first": "אליכ",
+   "last": "העולמ",
+   "first_len": 14,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 29,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 11,
+   "first": "הבו",
+   "last": "בשלומ",
+   "first_len": 8,
+   "last_len": 9,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 30,
+   "book": 1,
+   "title_tokens": 5,
+   "body_verses": 12,
+   "first": "ארוממכ",
+   "last": "אודכ",
+   "first_len": 8,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 31,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 24,
+   "first": "בכ",
+   "last": "ליהוה",
+   "first_len": 8,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 32,
+   "book": 1,
+   "title_tokens": 2,
+   "body_verses": 11,
+   "first": "אשרי",
+   "last": "לב",
+   "first_len": 5,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 33,
+   "book": 1,
+   "title_tokens": 0,
+   "body_verses": 22,
+   "first": "רננו",
+   "last": "לכ",
+   "first_len": 6,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 34,
+   "book": 1,
+   "title_tokens": 8,
+   "body_verses": 22,
+   "first": "אברכה",
+   "last": "בו",
+   "first_len": 8,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 35,
+   "book": 1,
+   "title_tokens": 1,
+   "body_verses": 28,
+   "first": "ריבה",
+   "last": "תהלתכ",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 36,
+   "book": 1,
+   "title_tokens": 4,
+   "body_verses": 12,
+   "first": "נאמ",
+   "last": "קומ",
+   "first_len": 10,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 37,
+   "book": 1,
+   "title_tokens": 1,
+   "body_verses": 40,
+   "first": "אל",
+   "last": "בו",
+   "first_len": 7,
+   "last_len": 9,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 38,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 22,
+   "first": "יהוה",
+   "last": "תשועתי",
+   "first_len": 6,
+   "last_len": 4,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 39,
+   "book": 1,
+   "title_tokens": 4,
+   "body_verses": 13,
+   "first": "אמרתי",
+   "last": "ואינני",
+   "first_len": 11,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 40,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 17,
+   "first": "קוה",
+   "last": "תאחר",
+   "first_len": 7,
+   "last_len": 12,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 41,
+   "book": 1,
+   "title_tokens": 3,
+   "body_verses": 13,
+   "first": "אשרי",
+   "last": "ואמנ",
+   "first_len": 8,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 42,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 11,
+   "first": "כאיל",
+   "last": "ואלהי",
+   "first_len": 10,
+   "last_len": 14,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 43,
+   "book": 2,
+   "title_tokens": 0,
+   "body_verses": 5,
+   "first": "שפטני",
+   "last": "ואלהי",
+   "first_len": 11,
+   "last_len": 14,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 44,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 26,
+   "first": "אלהימ",
+   "last": "חסדכ",
+   "first_len": 11,
+   "last_len": 6,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 45,
+   "book": 2,
+   "title_tokens": 8,
+   "body_verses": 17,
+   "first": "רחש",
+   "last": "ועד",
+   "first_len": 12,
+   "last_len": 11,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 46,
+   "book": 2,
+   "title_tokens": 6,
+   "body_verses": 11,
+   "first": "אלהימ",
+   "last": "סלה",
+   "first_len": 8,
+   "last_len": 8,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 47,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 9,
+   "first": "כל",
+   "last": "נעלה",
+   "first_len": 8,
+   "last_len": 12,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 48,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 14,
+   "first": "גדול",
+   "last": "מות",
+   "first_len": 8,
+   "last_len": 10,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 49,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 20,
+   "first": "שמעו",
+   "last": "נדמו",
+   "first_len": 8,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 50,
+   "book": 2,
+   "title_tokens": 2,
+   "body_verses": 23,
+   "first": "אל",
+   "last": "אלהימ",
+   "first_len": 10,
+   "last_len": 8,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 51,
+   "book": 2,
+   "title_tokens": 12,
+   "body_verses": 19,
+   "first": "חנני",
+   "last": "פרימ",
+   "first_len": 7,
+   "last_len": 11,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 52,
+   "book": 2,
+   "title_tokens": 15,
+   "body_verses": 9,
+   "first": "מה",
+   "last": "חסידיכ",
+   "first_len": 8,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 53,
+   "book": 2,
+   "title_tokens": 5,
+   "body_verses": 6,
+   "first": "אמר",
+   "last": "ישראל",
+   "first_len": 11,
+   "last_len": 13,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 54,
+   "book": 2,
+   "title_tokens": 12,
+   "body_verses": 7,
+   "first": "אלהימ",
+   "last": "עיני",
+   "first_len": 5,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 55,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 23,
+   "first": "האזינה",
+   "last": "בכ",
+   "first_len": 6,
+   "last_len": 14,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 56,
+   "book": 2,
+   "title_tokens": 11,
+   "body_verses": 13,
+   "first": "חנני",
+   "last": "החיימ",
+   "first_len": 9,
+   "last_len": 12,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 57,
+   "book": 2,
+   "title_tokens": 9,
+   "body_verses": 11,
+   "first": "חנני",
+   "last": "כבודכ",
+   "first_len": 13,
+   "last_len": 8,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 58,
+   "book": 2,
+   "title_tokens": 5,
+   "body_verses": 11,
+   "first": "האמנמ",
+   "last": "בארצ",
+   "first_len": 8,
+   "last_len": 10,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 59,
+   "book": 2,
+   "title_tokens": 11,
+   "body_verses": 17,
+   "first": "הצילני",
+   "last": "חסדי",
+   "first_len": 5,
+   "last_len": 8,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 60,
+   "book": 2,
+   "title_tokens": 24,
+   "body_verses": 12,
+   "first": "אלהימ",
+   "last": "צרינו",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 61,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 8,
+   "first": "שמעה",
+   "last": "יומ",
+   "first_len": 5,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 62,
+   "book": 2,
+   "title_tokens": 5,
+   "body_verses": 12,
+   "first": "אכ",
+   "last": "כמעשהו",
+   "first_len": 7,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 63,
+   "book": 2,
+   "title_tokens": 5,
+   "body_verses": 11,
+   "first": "אלהימ",
+   "last": "שקר",
+   "first_len": 15,
+   "last_len": 12,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 64,
+   "book": 2,
+   "title_tokens": 3,
+   "body_verses": 10,
+   "first": "שמע",
+   "last": "לב",
+   "first_len": 8,
+   "last_len": 9,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 65,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 13,
+   "first": "לכ",
+   "last": "ישירו",
+   "first_len": 8,
+   "last_len": 9,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 66,
+   "book": 2,
+   "title_tokens": 3,
+   "body_verses": 20,
+   "first": "הריעו",
+   "last": "מאתי",
+   "first_len": 4,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 67,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 7,
+   "first": "אלהימ",
+   "last": "ארצ",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 68,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 35,
+   "first": "יקומ",
+   "last": "אלהימ",
+   "first_len": 7,
+   "last_len": 12,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 69,
+   "book": 2,
+   "title_tokens": 4,
+   "body_verses": 36,
+   "first": "הושיעני",
+   "last": "בה",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 70,
+   "book": 2,
+   "title_tokens": 3,
+   "body_verses": 5,
+   "first": "אלהימ",
+   "last": "תאחר",
+   "first_len": 5,
+   "last_len": 12,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 71,
+   "book": 2,
+   "title_tokens": 0,
+   "body_verses": 24,
+   "first": "בכ",
+   "last": "רעתי",
+   "first_len": 6,
+   "last_len": 12,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 72,
+   "book": 2,
+   "title_tokens": 1,
+   "body_verses": 20,
+   "first": "אלהימ",
+   "last": "ישי",
+   "first_len": 7,
+   "last_len": 5,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 73,
+   "book": 3,
+   "title_tokens": 2,
+   "body_verses": 28,
+   "first": "אכ",
+   "last": "מלאכותיכ",
+   "first_len": 6,
+   "last_len": 12,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 74,
+   "book": 3,
+   "title_tokens": 2,
+   "body_verses": 23,
+   "first": "למה",
+   "last": "תמיד",
+   "first_len": 8,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 75,
+   "book": 3,
+   "title_tokens": 6,
+   "body_verses": 10,
+   "first": "הודינו",
+   "last": "צדיק",
+   "first_len": 8,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 76,
+   "book": 3,
+   "title_tokens": 5,
+   "body_verses": 12,
+   "first": "נודע",
+   "last": "ארצ",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 77,
+   "book": 3,
+   "title_tokens": 5,
+   "body_verses": 20,
+   "first": "קולי",
+   "last": "ואהרנ",
+   "first_len": 9,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 78,
+   "book": 3,
+   "title_tokens": 2,
+   "body_verses": 72,
+   "first": "האזינה",
+   "last": "ינחמ",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 79,
+   "book": 3,
+   "title_tokens": 2,
+   "body_verses": 13,
+   "first": "אלהימ",
+   "last": "תהלתכ",
+   "first_len": 12,
+   "last_len": 11,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 80,
+   "book": 3,
+   "title_tokens": 6,
+   "body_verses": 19,
+   "first": "רעה",
+   "last": "ונושעה",
+   "first_len": 9,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 81,
+   "book": 3,
+   "title_tokens": 4,
+   "body_verses": 16,
+   "first": "הרנינו",
+   "last": "אשביעכ",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 82,
+   "book": 3,
+   "title_tokens": 2,
+   "body_verses": 8,
+   "first": "אלהימ",
+   "last": "הגוימ",
+   "first_len": 7,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 83,
+   "book": 3,
+   "title_tokens": 3,
+   "body_verses": 18,
+   "first": "אלהימ",
+   "last": "הארצ",
+   "first_len": 9,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 84,
+   "book": 3,
+   "title_tokens": 6,
+   "body_verses": 12,
+   "first": "מה",
+   "last": "בכ",
+   "first_len": 5,
+   "last_len": 6,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 85,
+   "book": 3,
+   "title_tokens": 4,
+   "body_verses": 13,
+   "first": "רצית",
+   "last": "פעמיו",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 86,
+   "book": 3,
+   "title_tokens": 2,
+   "body_verses": 17,
+   "first": "הטה",
+   "last": "ונחמתני",
+   "first_len": 8,
+   "last_len": 12,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 87,
+   "book": 3,
+   "title_tokens": 4,
+   "body_verses": 7,
+   "first": "יסודתו",
+   "last": "בכ",
+   "first_len": 3,
+   "last_len": 5,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 88,
+   "book": 3,
+   "title_tokens": 11,
+   "body_verses": 18,
+   "first": "יהוה",
+   "last": "מחשכ",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 89,
+   "book": 3,
+   "title_tokens": 3,
+   "body_verses": 52,
+   "first": "חסדי",
+   "last": "ואמנ",
+   "first_len": 9,
+   "last_len": 5,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 90,
+   "book": 4,
+   "title_tokens": 4,
+   "body_verses": 17,
+   "first": "אדני",
+   "last": "כוננהו",
+   "first_len": 7,
+   "last_len": 12,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 91,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 16,
+   "first": "ישב",
+   "last": "בישועתי",
+   "first_len": 6,
+   "last_len": 5,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 92,
+   "book": 4,
+   "title_tokens": 4,
+   "body_verses": 15,
+   "first": "טוב",
+   "last": "בו",
+   "first_len": 6,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 93,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 5,
+   "first": "יהוה",
+   "last": "ימימ",
+   "first_len": 13,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 94,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 23,
+   "first": "אל",
+   "last": "אלהינו",
+   "first_len": 6,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 95,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 11,
+   "first": "לכו",
+   "last": "מנוחתי",
+   "first_len": 6,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 96,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 13,
+   "first": "שירו",
+   "last": "באמונתו",
+   "first_len": 8,
+   "last_len": 13,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 97,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 12,
+   "first": "יהוה",
+   "last": "קדשו",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 98,
+   "book": 4,
+   "title_tokens": 1,
+   "body_verses": 9,
+   "first": "שירו",
+   "last": "במישרימ",
+   "first_len": 12,
+   "last_len": 11,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 99,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 9,
+   "first": "יהוה",
+   "last": "אלהינו",
+   "first_len": 8,
+   "last_len": 10,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 100,
+   "book": 4,
+   "title_tokens": 2,
+   "body_verses": 5,
+   "first": "הריעו",
+   "last": "אמונתו",
+   "first_len": 4,
+   "last_len": 9,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 101,
+   "book": 4,
+   "title_tokens": 2,
+   "body_verses": 8,
+   "first": "חסד",
+   "last": "אונ",
+   "first_len": 6,
+   "last_len": 11,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 102,
+   "book": 4,
+   "title_tokens": 8,
+   "body_verses": 28,
+   "first": "יהוה",
+   "last": "יכונ",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 103,
+   "book": 4,
+   "title_tokens": 1,
+   "body_verses": 22,
+   "first": "ברכי",
+   "last": "יהוה",
+   "first_len": 9,
+   "last_len": 11,
+   "lcs": 4,
+   "stratum": "NONE"
+  },
+  {
+   "n": 104,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 35,
+   "first": "ברכי",
+   "last": "יה",
+   "first_len": 11,
+   "last_len": 13,
+   "lcs": 4,
+   "stratum": "NONE"
+  },
+  {
+   "n": 105,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 45,
+   "first": "הודו",
+   "last": "יה",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 106,
+   "book": 4,
+   "title_tokens": 0,
+   "body_verses": 48,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 9,
+   "last_len": 14,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 107,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 43,
+   "first": "הדו",
+   "last": "יהוה",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 108,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 13,
+   "first": "נכונ",
+   "last": "צרינו",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 109,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 31,
+   "first": "אלהי",
+   "last": "נפשו",
+   "first_len": 4,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 110,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 7,
+   "first": "נאמ",
+   "last": "ראש",
+   "first_len": 10,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 111,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 10,
+   "first": "הללו",
+   "last": "לעד",
+   "first_len": 9,
+   "last_len": 11,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 112,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 10,
+   "first": "הללו",
+   "last": "תאבד",
+   "first_len": 10,
+   "last_len": 9,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 113,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 9,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 9,
+   "last_len": 8,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 114,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 8,
+   "first": "בצאת",
+   "last": "מימ",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 115,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 18,
+   "first": "לא",
+   "last": "יה",
+   "first_len": 13,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 116,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 19,
+   "first": "אהבתי",
+   "last": "יה",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 117,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 2,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 8,
+   "last_len": 9,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 118,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 29,
+   "first": "הודו",
+   "last": "חסדו",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 7,
+   "stratum": "EXACT"
+  },
+  {
+   "n": 119,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 176,
+   "first": "אשרי",
+   "last": "שכחתי",
+   "first_len": 6,
+   "last_len": 9,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 120,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 7,
+   "first": "אל",
+   "last": "למלחמה",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 121,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 8,
+   "first": "אשא",
+   "last": "עולמ",
+   "first_len": 7,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 122,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 9,
+   "first": "שמחתי",
+   "last": "לכ",
+   "first_len": 6,
+   "last_len": 7,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 123,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 4,
+   "first": "אליכ",
+   "last": "לגאיונימ",
+   "first_len": 6,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 124,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 8,
+   "first": "לולי",
+   "last": "וארצ",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 125,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 5,
+   "first": "הבטחימ",
+   "last": "ישראל",
+   "first_len": 8,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 126,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 6,
+   "first": "בשוב",
+   "last": "אלמתיו",
+   "first_len": 7,
+   "last_len": 11,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 127,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 5,
+   "first": "אמ",
+   "last": "בשער",
+   "first_len": 17,
+   "last_len": 14,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 128,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 6,
+   "first": "אשרי",
+   "last": "ישראל",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 129,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 8,
+   "first": "רבת",
+   "last": "יהוה",
+   "first_len": 6,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 130,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 8,
+   "first": "ממעמקימ",
+   "last": "עונתיו",
+   "first_len": 3,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 131,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 3,
+   "first": "יהוה",
+   "last": "עולמ",
+   "first_len": 12,
+   "last_len": 7,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 132,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 18,
+   "first": "זכור",
+   "last": "נזרו",
+   "first_len": 6,
+   "last_len": 6,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 133,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 3,
+   "first": "הנה",
+   "last": "העולמ",
+   "first_len": 9,
+   "last_len": 15,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 134,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 3,
+   "first": "הנה",
+   "last": "וארצ",
+   "first_len": 11,
+   "last_len": 6,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 135,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 21,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 9,
+   "last_len": 7,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 136,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 26,
+   "first": "הודו",
+   "last": "חסדו",
+   "first_len": 7,
+   "last_len": 6,
+   "lcs": 4,
+   "stratum": "NEAR"
+  },
+  {
+   "n": 137,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 9,
+   "first": "על",
+   "last": "הסלע",
+   "first_len": 10,
+   "last_len": 7,
+   "lcs": 1,
+   "stratum": "NONE"
+  },
+  {
+   "n": 138,
+   "book": 5,
+   "title_tokens": 1,
+   "body_verses": 8,
+   "first": "אודכ",
+   "last": "תרפ",
+   "first_len": 6,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 139,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 24,
+   "first": "יהוה",
+   "last": "עולמ",
+   "first_len": 3,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 140,
+   "book": 5,
+   "title_tokens": 3,
+   "body_verses": 13,
+   "first": "חלצני",
+   "last": "פניכ",
+   "first_len": 7,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 141,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 10,
+   "first": "יהוה",
+   "last": "אעבור",
+   "first_len": 8,
+   "last_len": 7,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 142,
+   "book": 5,
+   "title_tokens": 5,
+   "body_verses": 7,
+   "first": "קולי",
+   "last": "עלי",
+   "first_len": 8,
+   "last_len": 12,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 143,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 12,
+   "first": "יהוה",
+   "last": "עבדכ",
+   "first_len": 9,
+   "last_len": 10,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 144,
+   "book": 5,
+   "title_tokens": 1,
+   "body_verses": 15,
+   "first": "ברוכ",
+   "last": "אלהיו",
+   "first_len": 8,
+   "last_len": 8,
+   "lcs": 0,
+   "stratum": "NONE"
+  },
+  {
+   "n": 145,
+   "book": 5,
+   "title_tokens": 2,
+   "body_verses": 21,
+   "first": "ארוממכ",
+   "last": "ועד",
+   "first_len": 7,
+   "last_len": 11,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 146,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 10,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 6,
+   "last_len": 9,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 147,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 20,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 10,
+   "last_len": 10,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 148,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 14,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 9,
+   "last_len": 12,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 149,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 9,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 9,
+   "last_len": 10,
+   "lcs": 2,
+   "stratum": "NONE"
+  },
+  {
+   "n": 150,
+   "book": 5,
+   "title_tokens": 0,
+   "body_verses": 6,
+   "first": "הללו",
+   "last": "יה",
+   "first_len": 8,
+   "last_len": 6,
+   "lcs": 2,
+   "stratum": "NONE"
+  }
+ ]
+}
