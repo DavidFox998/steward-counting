@@ -1,0 +1,1052 @@
+{
+ "order": [
+  "torah",
+  "edut",
+  "piqqudim",
+  "mitzvot",
+  "chuqqim",
+  "mishpatim",
+  "dabar",
+  "imrah"
+ ],
+ "stanzas": [
+  {
+   "stanza": 1,
+   "letter": "א",
+   "initials": "אאאאאאאא",
+   "covered": 7,
+   "distinct": 6,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "derech": 3,
+   "yhwh": 1,
+   "words": 48
+  },
+  {
+   "stanza": 2,
+   "letter": "ב",
+   "initials": "בבבבבבבב",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "derech": 1,
+   "yhwh": 1,
+   "words": 45
+  },
+  {
+   "stanza": 3,
+   "letter": "ג",
+   "initials": "גגגגגגגג",
+   "covered": 8,
+   "distinct": 6,
+   "vector": [
+    1,
+    2,
+    0,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "derech": 0,
+   "yhwh": 0,
+   "words": 50
+  },
+  {
+   "stanza": 4,
+   "letter": "ד",
+   "initials": "דדדדדדדד",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    0
+   ],
+   "derech": 5,
+   "yhwh": 1,
+   "words": 42
+  },
+  {
+   "stanza": 5,
+   "letter": "ה",
+   "initials": "הההההההה",
+   "covered": 7,
+   "distinct": 7,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "derech": 2,
+   "yhwh": 1,
+   "words": 48
+  },
+  {
+   "stanza": 6,
+   "letter": "ו",
+   "initials": "וווווווו",
+   "covered": 8,
+   "distinct": 8,
+   "vector": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    3,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 1,
+   "words": 49
+  },
+  {
+   "stanza": 7,
+   "letter": "ז",
+   "initials": "זזזזזזזז",
+   "covered": 8,
+   "distinct": 6,
+   "vector": [
+    3,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 2,
+   "words": 47
+  },
+  {
+   "stanza": 8,
+   "letter": "ח",
+   "initials": "חחחחחחחח",
+   "covered": 8,
+   "distinct": 8,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "derech": 1,
+   "yhwh": 2,
+   "words": 49
+  },
+  {
+   "stanza": 9,
+   "letter": "ט",
+   "initials": "טטטטטטטט",
+   "covered": 8,
+   "distinct": 6,
+   "vector": [
+    2,
+    0,
+    1,
+    1,
+    2,
+    0,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 1,
+   "words": 54
+  },
+  {
+   "stanza": 10,
+   "letter": "י",
+   "initials": "יייייייי",
+   "covered": 8,
+   "distinct": 8,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 1,
+   "words": 51
+  },
+  {
+   "stanza": 11,
+   "letter": "כ",
+   "initials": "ככככככככ",
+   "covered": 8,
+   "distinct": 8,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 0,
+   "words": 50
+  },
+  {
+   "stanza": 12,
+   "letter": "ל",
+   "initials": "לללללללל",
+   "covered": 7,
+   "distinct": 6,
+   "vector": [
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "derech": 0,
+   "yhwh": 1,
+   "words": 49
+  },
+  {
+   "stanza": 13,
+   "letter": "מ",
+   "initials": "ממממממממ",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 0,
+   "words": 54
+  },
+  {
+   "stanza": 14,
+   "letter": "נ",
+   "initials": "ננננננננ",
+   "covered": 8,
+   "distinct": 6,
+   "vector": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    2,
+    0
+   ],
+   "derech": 0,
+   "yhwh": 2,
+   "words": 49
+  },
+  {
+   "stanza": 15,
+   "letter": "ס",
+   "initials": "סססססססס",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 0,
+   "words": 46
+  },
+  {
+   "stanza": 16,
+   "letter": "ע",
+   "initials": "עעעעעעעע",
+   "covered": 7,
+   "distinct": 7,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 1,
+   "words": 49
+  },
+  {
+   "stanza": 17,
+   "letter": "פ",
+   "initials": "פפפפפפפפ",
+   "covered": 8,
+   "distinct": 8,
+   "vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 0,
+   "words": 50
+  },
+  {
+   "stanza": 18,
+   "letter": "צ",
+   "initials": "צצצצצצצצ",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    1,
+    2,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 1,
+   "words": 42
+  },
+  {
+   "stanza": 19,
+   "letter": "ק",
+   "initials": "קקקקקקקק",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "derech": 0,
+   "yhwh": 3,
+   "words": 44
+  },
+  {
+   "stanza": 20,
+   "letter": "ר",
+   "initials": "רררררררר",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2
+   ],
+   "derech": 0,
+   "yhwh": 2,
+   "words": 51
+  },
+  {
+   "stanza": 21,
+   "letter": "ש",
+   "initials": "שששששששש",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    2,
+    2,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "derech": 1,
+   "yhwh": 1,
+   "words": 48
+  },
+  {
+   "stanza": 22,
+   "letter": "ת",
+   "initials": "תתתתתתתת",
+   "covered": 8,
+   "distinct": 7,
+   "vector": [
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "derech": 0,
+   "yhwh": 2,
+   "words": 49
+  }
+ ],
+ "totals": {
+  "torah": 25,
+  "edut": 23,
+  "piqqudim": 21,
+  "mitzvot": 22,
+  "chuqqim": 21,
+  "mishpatim": 23,
+  "dabar": 24,
+  "imrah": 19
+ },
+ "total_hits": 178,
+ "covered_verses": 172,
+ "zero_verses": [
+  3,
+  37,
+  90,
+  122
+ ],
+ "zero_with_derech": [
+  3,
+  37
+ ],
+ "multi_verses": [
+  {
+   "verse": 42,
+   "hits": [
+    "dabar",
+    "dabar"
+   ]
+  },
+  {
+   "verse": 43,
+   "hits": [
+    "dabar",
+    "mishpatim"
+   ]
+  },
+  {
+   "verse": 48,
+   "hits": [
+    "mitzvot",
+    "chuqqim"
+   ]
+  },
+  {
+   "verse": 160,
+   "hits": [
+    "dabar",
+    "mishpatim"
+   ]
+  },
+  {
+   "verse": 168,
+   "hits": [
+    "piqqudim",
+    "edut"
+   ]
+  },
+  {
+   "verse": 172,
+   "hits": [
+    "imrah",
+    "mitzvot"
+   ]
+  }
+ ],
+ "derech_total": 13,
+ "yhwh_total": 24,
+ "words_total": 1064,
+ "initials": "אאאאאאאאבבבבבבבבגגגגגגגגדדדדדדדדההההההההווווווווזזזזזזזזחחחחחחחחטטטטטטטטייייייייככככככככללללללללממממממממננננננננססססססססעעעעעעעעפפפפפפפפצצצצצצצצקקקקקקקקררררררררששששששששתתתתתתתת",
+ "per_verse_hits": [
+  [
+   "torah"
+  ],
+  [
+   "edut"
+  ],
+  [],
+  [
+   "piqqudim"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "edut"
+  ],
+  [],
+  [
+   "imrah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "dabar",
+   "dabar"
+  ],
+  [
+   "dabar",
+   "mishpatim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "mitzvot",
+   "chuqqim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "dabar"
+  ],
+  [],
+  [
+   "mishpatim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "mishpatim"
+  ],
+  [],
+  [
+   "imrah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "dabar",
+   "mishpatim"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mitzvot"
+  ],
+  [
+   "edut"
+  ],
+  [
+   "piqqudim",
+   "edut"
+  ],
+  [
+   "dabar"
+  ],
+  [
+   "imrah"
+  ],
+  [
+   "chuqqim"
+  ],
+  [
+   "imrah",
+   "mitzvot"
+  ],
+  [
+   "piqqudim"
+  ],
+  [
+   "torah"
+  ],
+  [
+   "mishpatim"
+  ],
+  [
+   "mitzvot"
+  ]
+ ]
+}
