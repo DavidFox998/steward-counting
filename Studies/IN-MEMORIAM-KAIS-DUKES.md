@@ -18,6 +18,9 @@ remains. The first examiner it was meant for is remembered here.
 رحمه الله
 
 ---
+This memorial is deposited at DOI 10.5281/zenodo.25213810
+(concept DOI 10.5281/zenodo.25213809), CC BY 4.0.
+
 Verification note (2026-12-14): Dukes' death in March 2024 was
 reported on 2024-03-09 with confirmation attributed to his PhD
 supervisor, Dr Eric Atwell of the University of Leeds; two further
