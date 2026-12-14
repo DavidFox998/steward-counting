@@ -1,0 +1,533 @@
+{
+ "books": {
+  "Prov": {
+   "file": "Prov.xml",
+   "sha256": "964f99c00239b53b854c4686c99490c8d1ac7664784a30afdfc23781a3abb161",
+   "panel": "primary",
+   "chapters": 31,
+   "verses": 915,
+   "tokens": 6915,
+   "segments": 6832,
+   "distinct_lemmas": 1359,
+   "fields": {
+    "wisdom": 256,
+    "folly": 109,
+    "heart": 95,
+    "righteousness": 138,
+    "mercy_truth": 13,
+    "wealth_glory": 72,
+    "life_death": 22,
+    "king": 38
+   },
+   "names": {
+    "Solomon": 3,
+    "David": 1,
+    "YHWH": 87,
+    "Yah": 0,
+    "Elohim": 5,
+    "Adonai": 0,
+    "El": 1,
+    "Qohelet": 0
+   },
+   "detail": {
+    "2451": 39,
+    "3374": 14,
+    "3820 a": 93,
+    "3824": 2,
+    "1892": 3,
+    "4428": 32,
+    "8010": 3,
+    "3068": 87,
+    "430": 5,
+    "6953": 0
+   },
+   "per_chapter": {
+    "1": {
+     "verses": 33,
+     "tokens": 237
+    },
+    "2": {
+     "verses": 22,
+     "tokens": 143
+    },
+    "3": {
+     "verses": 35,
+     "tokens": 258
+    },
+    "4": {
+     "verses": 27,
+     "tokens": 200
+    },
+    "5": {
+     "verses": 23,
+     "tokens": 160
+    },
+    "6": {
+     "verses": 35,
+     "tokens": 271
+    },
+    "7": {
+     "verses": 27,
+     "tokens": 193
+    },
+    "8": {
+     "verses": 36,
+     "tokens": 258
+    },
+    "9": {
+     "verses": 18,
+     "tokens": 127
+    },
+    "10": {
+     "verses": 32,
+     "tokens": 234
+    },
+    "11": {
+     "verses": 31,
+     "tokens": 223
+    },
+    "12": {
+     "verses": 28,
+     "tokens": 202
+    },
+    "13": {
+     "verses": 25,
+     "tokens": 183
+    },
+    "14": {
+     "verses": 35,
+     "tokens": 248
+    },
+    "15": {
+     "verses": 33,
+     "tokens": 252
+    },
+    "16": {
+     "verses": 33,
+     "tokens": 252
+    },
+    "17": {
+     "verses": 28,
+     "tokens": 227
+    },
+    "18": {
+     "verses": 24,
+     "tokens": 175
+    },
+    "19": {
+     "verses": 29,
+     "tokens": 230
+    },
+    "20": {
+     "verses": 30,
+     "tokens": 226
+    },
+    "21": {
+     "verses": 31,
+     "tokens": 233
+    },
+    "22": {
+     "verses": 29,
+     "tokens": 225
+    },
+    "23": {
+     "verses": 35,
+     "tokens": 274
+    },
+    "24": {
+     "verses": 34,
+     "tokens": 269
+    },
+    "25": {
+     "verses": 28,
+     "tokens": 239
+    },
+    "26": {
+     "verses": 28,
+     "tokens": 211
+    },
+    "27": {
+     "verses": 27,
+     "tokens": 212
+    },
+    "28": {
+     "verses": 28,
+     "tokens": 229
+    },
+    "29": {
+     "verses": 27,
+     "tokens": 204
+    },
+    "30": {
+     "verses": 33,
+     "tokens": 301
+    },
+    "31": {
+     "verses": 31,
+     "tokens": 219
+    }
+   }
+  },
+  "Eccl": {
+   "file": "Eccl.xml",
+   "sha256": "2dfc858d19048f6479eca33b9fe781c2d7e9059e9ae3ab0b37b802d3afec02bb",
+   "panel": "primary",
+   "chapters": 12,
+   "verses": 222,
+   "tokens": 2987,
+   "segments": 2937,
+   "distinct_lemmas": 574,
+   "fields": {
+    "wisdom": 57,
+    "folly": 18,
+    "heart": 42,
+    "righteousness": 18,
+    "mercy_truth": 1,
+    "wealth_glory": 19,
+    "life_death": 44,
+    "king": 12
+   },
+   "names": {
+    "Solomon": 0,
+    "David": 1,
+    "YHWH": 0,
+    "Yah": 0,
+    "Elohim": 40,
+    "Adonai": 0,
+    "El": 0,
+    "Qohelet": 7
+   },
+   "detail": {
+    "2451": 28,
+    "3374": 0,
+    "3820 a": 41,
+    "3824": 1,
+    "1892": 38,
+    "4428": 12,
+    "8010": 0,
+    "3068": 0,
+    "430": 40,
+    "6953": 7
+   },
+   "per_chapter": {
+    "1": {
+     "verses": 18,
+     "tokens": 215
+    },
+    "2": {
+     "verses": 26,
+     "tokens": 381
+    },
+    "3": {
+     "verses": 22,
+     "tokens": 273
+    },
+    "4": {
+     "verses": 17,
+     "tokens": 237
+    },
+    "5": {
+     "verses": 19,
+     "tokens": 266
+    },
+    "6": {
+     "verses": 12,
+     "tokens": 170
+    },
+    "7": {
+     "verses": 29,
+     "tokens": 330
+    },
+    "8": {
+     "verses": 17,
+     "tokens": 281
+    },
+    "9": {
+     "verses": 18,
+     "tokens": 309
+    },
+    "10": {
+     "verses": 20,
+     "tokens": 196
+    },
+    "11": {
+     "verses": 10,
+     "tokens": 143
+    },
+    "12": {
+     "verses": 14,
+     "tokens": 186
+    }
+   }
+  },
+  "Song": {
+   "file": "Song.xml",
+   "sha256": "5cd6ae36d32c059aaf794af5a5eaed914ac643486db3e412eb0b969760db82ca",
+   "panel": "primary",
+   "chapters": 8,
+   "verses": 117,
+   "tokens": 1251,
+   "segments": 1210,
+   "distinct_lemmas": 502,
+   "fields": {
+    "wisdom": 0,
+    "folly": 0,
+    "heart": 3,
+    "righteousness": 0,
+    "mercy_truth": 0,
+    "wealth_glory": 8,
+    "life_death": 1,
+    "king": 7
+   },
+   "names": {
+    "Solomon": 7,
+    "David": 1,
+    "YHWH": 0,
+    "Yah": 1,
+    "Elohim": 0,
+    "Adonai": 0,
+    "El": 0,
+    "Qohelet": 0
+   },
+   "detail": {
+    "2451": 0,
+    "3374": 0,
+    "3820 a": 3,
+    "3824": 0,
+    "1892": 0,
+    "4428": 5,
+    "8010": 7,
+    "3068": 0,
+    "430": 0,
+    "6953": 0
+   },
+   "per_chapter": {
+    "1": {
+     "verses": 17,
+     "tokens": 150
+    },
+    "2": {
+     "verses": 17,
+     "tokens": 177
+    },
+    "3": {
+     "verses": 11,
+     "tokens": 133
+    },
+    "4": {
+     "verses": 16,
+     "tokens": 178
+    },
+    "5": {
+     "verses": 16,
+     "tokens": 185
+    },
+    "6": {
+     "verses": 12,
+     "tokens": 114
+    },
+    "7": {
+     "verses": 14,
+     "tokens": 139
+    },
+    "8": {
+     "verses": 14,
+     "tokens": 175
+    }
+   }
+  },
+  "1Kgs1-11": {
+   "file": "1Kgs.xml",
+   "sha256": "832ba10f605dce34c4888ee0a795d91edc2b293391d6ae9c36c36c6350761a3e",
+   "panel": "primary",
+   "chapters": 11,
+   "verses": 434,
+   "tokens": 6865,
+   "segments": 6746,
+   "distinct_lemmas": 969,
+   "fields": {
+    "wisdom": 27,
+    "folly": 0,
+    "heart": 28,
+    "righteousness": 23,
+    "mercy_truth": 5,
+    "wealth_glory": 46,
+    "life_death": 2,
+    "king": 200
+   },
+   "names": {
+    "Solomon": 152,
+    "David": 62,
+    "YHWH": 106,
+    "Yah": 0,
+    "Elohim": 46,
+    "Adonai": 4,
+    "El": 0,
+    "Qohelet": 0
+   },
+   "detail": {
+    "2451": 17,
+    "3374": 0,
+    "3820 a": 9,
+    "3824": 19,
+    "1892": 0,
+    "4428": 165,
+    "8010": 152,
+    "3068": 106,
+    "430": 46,
+    "6953": 0
+   },
+   "per_chapter": {
+    "1": {
+     "verses": 53,
+     "tokens": 813
+    },
+    "2": {
+     "verses": 46,
+     "tokens": 806
+    },
+    "3": {
+     "verses": 28,
+     "tokens": 472
+    },
+    "4": {
+     "verses": 20,
+     "tokens": 200
+    },
+    "5": {
+     "verses": 32,
+     "tokens": 503
+    },
+    "6": {
+     "verses": 38,
+     "tokens": 510
+    },
+    "7": {
+     "verses": 51,
+     "tokens": 791
+    },
+    "8": {
+     "verses": 66,
+     "tokens": 1146
+    },
+    "9": {
+     "verses": 28,
+     "tokens": 472
+    },
+    "10": {
+     "verses": 29,
+     "tokens": 462
+    },
+    "11": {
+     "verses": 43,
+     "tokens": 690
+    }
+   }
+  },
+  "2Chr1-9": {
+   "file": "2Chr.xml",
+   "sha256": "507294e8ca0fcf31ec25fe62fa24a7f2581f53116519bf08cfe96ff85e9c99fb",
+   "panel": "secondary",
+   "chapters": 9,
+   "verses": 201,
+   "tokens": 3319,
+   "segments": 3265,
+   "distinct_lemmas": 633,
+   "fields": {
+    "wisdom": 18,
+    "folly": 0,
+    "heart": 14,
+    "righteousness": 10,
+    "mercy_truth": 1,
+    "wealth_glory": 57,
+    "life_death": 0,
+    "king": 57
+   },
+   "names": {
+    "Solomon": 73,
+    "David": 33,
+    "YHWH": 63,
+    "Yah": 0,
+    "Elohim": 39,
+    "Adonai": 0,
+    "El": 0,
+    "Qohelet": 0
+   },
+   "detail": {
+    "2451": 9,
+    "3374": 0,
+    "3820 a": 6,
+    "3824": 8,
+    "1892": 0,
+    "4428": 46,
+    "8010": 73,
+    "3068": 63,
+    "430": 39,
+    "6953": 0
+   },
+   "per_chapter": {
+    "1": {
+     "verses": 18,
+     "tokens": 284
+    },
+    "2": {
+     "verses": 17,
+     "tokens": 327
+    },
+    "3": {
+     "verses": 17,
+     "tokens": 238
+    },
+    "4": {
+     "verses": 22,
+     "tokens": 311
+    },
+    "5": {
+     "verses": 14,
+     "tokens": 246
+    },
+    "6": {
+     "verses": 42,
+     "tokens": 741
+    },
+    "7": {
+     "verses": 22,
+     "tokens": 395
+    },
+    "8": {
+     "verses": 18,
+     "tokens": 291
+    },
+    "9": {
+     "verses": 31,
+     "tokens": 486
+    }
+   }
+  }
+ },
+ "primary_totals": {
+  "verses": 1688,
+  "tokens": 18018,
+  "segments": 17725,
+  "fields": {
+   "wisdom": 340,
+   "folly": 127,
+   "heart": 168,
+   "righteousness": 179,
+   "mercy_truth": 19,
+   "wealth_glory": 145,
+   "life_death": 69,
+   "king": 257
+  },
+  "names": {
+   "Solomon": 162,
+   "David": 65,
+   "YHWH": 193,
+   "Yah": 1,
+   "Elohim": 91,
+   "Adonai": 4,
+   "El": 1,
+   "Qohelet": 7
+  }
+ }
+}
