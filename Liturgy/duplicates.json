@@ -2,9 +2,9 @@
  "pairs": [
   {
    "name": "Ps14/Ps53",
-   "lenA": 60,
+   "lenA": 71,
    "lenB": 72,
-   "lcs": 46
+   "lcs": 55
   },
   {
    "name": "Ps40:14-18/Ps70:2-6",

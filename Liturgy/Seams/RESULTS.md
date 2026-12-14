@@ -28,8 +28,8 @@ extracted counts/lists; extraction is script-computed from the frozen source.
 - YHWH-prefix tokens: Ps 1 = 2, Ps 2 = 3, Ps 150 = 0.
 
 ## Adjacent-pair baseline (149 pairs, same method)
-- (1,2) Jaccard 5/129: 121 adjacent pairs strictly greater, no ties —
-  rank 122 of 149. (149,150) 5/79: 51 greater, 2 equal incl. self.
+- (1,2) Jaccard 5/129: 122 adjacent pairs strictly greater, no ties —
+  rank 123 of 149 (audit `c0c99561` corrected published 121 / rank 122). (149,150) 5/79: 51 greater, 2 equal incl. self.
 
 ## Honest reading
 The seam is real but it is not vocabulary overlap. Under the strict declared

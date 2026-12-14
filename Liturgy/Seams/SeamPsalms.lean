@@ -62,7 +62,7 @@ def yhwhCounts : List Nat := [2, 3, 0]
 
 /-- Adjacent-pair baseline: (pair start, shared, union, pairs strictly
     greater in Jaccard, pairs equal incl. self, total pairs). -/
-def adjacentRank12 : Nat × Nat × Nat × Nat × Nat × Nat := (1, 5, 129, 121, 1, 149)
+def adjacentRank12 : Nat × Nat × Nat × Nat × Nat × Nat := (1, 5, 129, 122, 1, 149)
 def adjacentRank149 : Nat × Nat × Nat × Nat × Nat × Nat := (149, 5, 79, 51, 2, 149)
 
 theorem gateway_tokens : gateway.1 = ps1.2.1 + ps2.2.1 := by decide
@@ -85,11 +85,11 @@ theorem ashrei_is_first_token_of_book :
     frameTokens[0]!.2.1 = "אשרי" ∧ frameTokens[2]!.2.1 = "הללו" ∧
     frameTokens[2]!.2.2 = "יה" := by decide
 /-- Honest negative, printed: under the strict declared method the twin
-    pillars share only 5 types, Jaccard 5/129, below 121 of 149 adjacent
-    pairs; Ps 1 and Ps 150 share zero types. The seam is carried by the
+    pillars share only 5 types, Jaccard 5/129, below 122 of 149 adjacent
+    pairs (rank 123; audit c0c99561 corrected published 121/rank 122); Ps 1 and Ps 150 share zero types. The seam is carried by the
     ashrei frame and placement, not by vocabulary overlap. -/
 theorem pillars_overlap_is_low :
-    adjacentRank12.2.2.2.1 = 121 ∧ adjacentRank12.2.2.2.2.2 = 149 ∧
+    adjacentRank12.2.2.2.1 = 122 ∧ adjacentRank12.2.2.2.2.2 = 149 ∧
     5 * 149 < 129 * 6 := by decide
 theorem close_overlap_rank :
     adjacentRank149.2.2.2.1 = 51 ∧ adjacentRank149.2.2.2.2.1 = 2 := by decide

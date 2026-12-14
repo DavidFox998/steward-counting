@@ -2,8 +2,15 @@
 Declaration in Lean/script headers. WLC freeze f8ca52eb, MT numbering. Builds clean, no axiom/sorry.
 Prover limit: LCS/counts script-computed from declared extraction; Lean checks relations.
 
-## Duplicates (token LCS, superscriptions excluded)
-- Ps 14 / Ps 53: 60 vs 72 tokens, LCS 46 (77% / 64%) — Elohistic reworking, divine-name substitution visible.
+## Duplicates (token LCS, title tokens excluded)
+Grain declared (audit `c0c99561`): maqqef-split consonantal tokens
+(verses.json splits maqqef-joined words) — counts at this grain, not
+word grain. Exact-duplicate-verse scan is likewise at this grain
+(title verses effectively excluded by grain; at slash-segment grain a
+10th class, the למנצח לדוד title verse, appears).
+- Ps 14 / Ps 53: 71 vs 72 tokens, LCS 55 (77% / 76%) — audit correction:
+  published 60/72 LCS 46 wrongly dropped all of Ps 14:1; only its first
+  2 tokens are title, the rest content. Ps 53:1 is pure title. — Elohistic reworking, divine-name substitution visible.
 - Ps 40:14-18 / Ps 70:2-6: 48 vs 44, LCS 35 (73% / 80%).
 - Ps 57:8-12 + Ps 60:7-14 / Ps 108:2-14: 100 vs 96, LCS 86 (86% / 90%) — strongest; 108 is a composite.
 ## Whole-psalter exact duplicate verses (>=4 tokens, cross-psalm): 9 classes
