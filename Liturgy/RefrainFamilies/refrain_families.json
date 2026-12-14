@@ -1,0 +1,1835 @@
+{
+ "eligible_verses": 2511,
+ "near_edges": 66,
+ "near_edges_cross": 50,
+ "near_edges_within": 16,
+ "exact_pairs_all": 23,
+ "exact_pairs_cross": 12,
+ "exact_pairs_within": 11,
+ "families": [
+  {
+   "locs": [
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     22,
+     1
+    ],
+    [
+     47,
+     1
+    ],
+    [
+     49,
+     1
+    ],
+    [
+     62,
+     1
+    ],
+    [
+     77,
+     1
+    ],
+    [
+     84,
+     1
+    ],
+    [
+     85,
+     1
+    ]
+   ],
+   "size": 11,
+   "psalms": [
+    4,
+    6,
+    8,
+    12,
+    22,
+    47,
+    49,
+    62,
+    77,
+    84,
+    85
+   ],
+   "span": "cross-psalm",
+   "edges": 15,
+   "exact_pairs_inside": 3
+  },
+  {
+   "locs": [
+    [
+     106,
+     1
+    ],
+    [
+     107,
+     1
+    ],
+    [
+     118,
+     1
+    ],
+    [
+     118,
+     29
+    ],
+    [
+     136,
+     1
+    ]
+   ],
+   "size": 5,
+   "psalms": [
+    106,
+    107,
+    118,
+    136
+   ],
+   "span": "cross-psalm",
+   "edges": 7,
+   "exact_pairs_inside": 3
+  },
+  {
+   "locs": [
+    [
+     57,
+     6
+    ],
+    [
+     57,
+     12
+    ],
+    [
+     108,
+     6
+    ]
+   ],
+   "size": 3,
+   "psalms": [
+    57,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 3,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     67,
+     1
+    ],
+    [
+     75,
+     1
+    ],
+    [
+     76,
+     1
+    ]
+   ],
+   "size": 3,
+   "psalms": [
+    67,
+    75,
+    76
+   ],
+   "span": "cross-psalm",
+   "edges": 2,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     80,
+     4
+    ],
+    [
+     80,
+     8
+    ],
+    [
+     80,
+     20
+    ]
+   ],
+   "size": 3,
+   "psalms": [
+    80
+   ],
+   "span": "within-only",
+   "edges": 2,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    8
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     14,
+     1
+    ],
+    [
+     53,
+     2
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    14,
+    53
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     14,
+     2
+    ],
+    [
+     53,
+     3
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    14,
+    53
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     14,
+     3
+    ],
+    [
+     53,
+     4
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    14,
+    53
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     14,
+     4
+    ],
+    [
+     53,
+     5
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    14,
+    53
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     14,
+     7
+    ],
+    [
+     53,
+     7
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    14,
+    53
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     24,
+     7
+    ],
+    [
+     24,
+     9
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    24
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     31,
+     2
+    ],
+    [
+     71,
+     1
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    31,
+    71
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     40,
+     14
+    ],
+    [
+     70,
+     2
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    40,
+    70
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     40,
+     15
+    ],
+    [
+     70,
+     3
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    40,
+    70
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     40,
+     16
+    ],
+    [
+     70,
+     4
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    40,
+    70
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     40,
+     17
+    ],
+    [
+     70,
+     5
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    40,
+    70
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     44,
+     14
+    ],
+    [
+     79,
+     4
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    44,
+    79
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     56,
+     5
+    ],
+    [
+     56,
+     12
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    56
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     57,
+     1
+    ],
+    [
+     58,
+     1
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    57,
+    58
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     57,
+     8
+    ],
+    [
+     108,
+     2
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    57,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     57,
+     9
+    ],
+    [
+     108,
+     3
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    57,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     57,
+     11
+    ],
+    [
+     108,
+     5
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    57,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     59,
+     7
+    ],
+    [
+     59,
+     15
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    59
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     60,
+     7
+    ],
+    [
+     108,
+     7
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    60,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     60,
+     9
+    ],
+    [
+     108,
+     9
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    60,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     60,
+     10
+    ],
+    [
+     108,
+     10
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    60,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     60,
+     11
+    ],
+    [
+     108,
+     11
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    60,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     60,
+     12
+    ],
+    [
+     108,
+     12
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    60,
+    108
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     62,
+     3
+    ],
+    [
+     62,
+     7
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    62
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     79,
+     5
+    ],
+    [
+     89,
+     47
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    79,
+    89
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     86,
+     15
+    ],
+    [
+     103,
+     8
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    86,
+    103
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     96,
+     13
+    ],
+    [
+     98,
+     9
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    96,
+    98
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     107,
+     6
+    ],
+    [
+     107,
+     28
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    107
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     114,
+     4
+    ],
+    [
+     114,
+     6
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    114
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     115,
+     4
+    ],
+    [
+     135,
+     15
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    115,
+    135
+   ],
+   "span": "cross-psalm",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     115,
+     10
+    ],
+    [
+     115,
+     11
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    115
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     118,
+     3
+    ],
+    [
+     118,
+     4
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    118
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     118,
+     8
+    ],
+    [
+     118,
+     9
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    118
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     118,
+     10
+    ],
+    [
+     118,
+     11
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    118
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     135,
+     19
+    ],
+    [
+     135,
+     20
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    135
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  },
+  {
+   "locs": [
+    [
+     144,
+     8
+    ],
+    [
+     144,
+     11
+    ]
+   ],
+   "size": 2,
+   "psalms": [
+    144
+   ],
+   "span": "within-only",
+   "edges": 1,
+   "exact_pairs_inside": 0
+  }
+ ],
+ "edges": [
+  {
+   "a": [
+    4,
+    1
+   ],
+   "b": [
+    6,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 4,
+   "lenB": 6,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    6,
+    1
+   ],
+   "b": [
+    8,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 6,
+   "lenB": 5,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    6,
+    1
+   ],
+   "b": [
+    12,
+    1
+   ],
+   "lcs": 5,
+   "lenA": 6,
+   "lenB": 5,
+   "dice": 0.9091
+  },
+  {
+   "a": [
+    6,
+    1
+   ],
+   "b": [
+    62,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 6,
+   "lenB": 5,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    8,
+    1
+   ],
+   "b": [
+    12,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 5,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    8,
+    1
+   ],
+   "b": [
+    22,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 6,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    8,
+    1
+   ],
+   "b": [
+    62,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 5,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    8,
+    1
+   ],
+   "b": [
+    84,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 6,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    8,
+    2
+   ],
+   "b": [
+    8,
+    10
+   ],
+   "lcs": 7,
+   "lenA": 12,
+   "lenB": 7,
+   "dice": 0.7368
+  },
+  {
+   "a": [
+    12,
+    1
+   ],
+   "b": [
+    22,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 6,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    12,
+    1
+   ],
+   "b": [
+    62,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 5,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    14,
+    1
+   ],
+   "b": [
+    53,
+    2
+   ],
+   "lcs": 9,
+   "lenA": 13,
+   "lenB": 11,
+   "dice": 0.75
+  },
+  {
+   "a": [
+    14,
+    2
+   ],
+   "b": [
+    53,
+    3
+   ],
+   "lcs": 11,
+   "lenA": 12,
+   "lenB": 12,
+   "dice": 0.9167
+  },
+  {
+   "a": [
+    14,
+    3
+   ],
+   "b": [
+    53,
+    4
+   ],
+   "lcs": 8,
+   "lenA": 10,
+   "lenB": 10,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    14,
+    4
+   ],
+   "b": [
+    53,
+    5
+   ],
+   "lcs": 10,
+   "lenA": 12,
+   "lenB": 11,
+   "dice": 0.8696
+  },
+  {
+   "a": [
+    14,
+    7
+   ],
+   "b": [
+    53,
+    7
+   ],
+   "lcs": 11,
+   "lenA": 13,
+   "lenB": 13,
+   "dice": 0.8462
+  },
+  {
+   "a": [
+    22,
+    1
+   ],
+   "b": [
+    62,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 6,
+   "lenB": 5,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    24,
+    7
+   ],
+   "b": [
+    24,
+    9
+   ],
+   "lcs": 7,
+   "lenA": 9,
+   "lenB": 9,
+   "dice": 0.7778
+  },
+  {
+   "a": [
+    31,
+    2
+   ],
+   "b": [
+    71,
+    1
+   ],
+   "lcs": 6,
+   "lenA": 8,
+   "lenB": 6,
+   "dice": 0.8571
+  },
+  {
+   "a": [
+    40,
+    14
+   ],
+   "b": [
+    70,
+    2
+   ],
+   "lcs": 4,
+   "lenA": 6,
+   "lenB": 5,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    40,
+    15
+   ],
+   "b": [
+    70,
+    3
+   ],
+   "lcs": 9,
+   "lenA": 11,
+   "lenB": 9,
+   "dice": 0.9
+  },
+  {
+   "a": [
+    40,
+    16
+   ],
+   "b": [
+    70,
+    4
+   ],
+   "lcs": 6,
+   "lenA": 8,
+   "lenB": 7,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    40,
+    17
+   ],
+   "b": [
+    70,
+    5
+   ],
+   "lcs": 8,
+   "lenA": 11,
+   "lenB": 11,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    44,
+    14
+   ],
+   "b": [
+    79,
+    4
+   ],
+   "lcs": 5,
+   "lenA": 6,
+   "lenB": 6,
+   "dice": 0.8333
+  },
+  {
+   "a": [
+    47,
+    1
+   ],
+   "b": [
+    84,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 4,
+   "lenB": 6,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    49,
+    1
+   ],
+   "b": [
+    84,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 4,
+   "lenB": 6,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    56,
+    5
+   ],
+   "b": [
+    56,
+    12
+   ],
+   "lcs": 7,
+   "lenA": 11,
+   "lenB": 8,
+   "dice": 0.7368
+  },
+  {
+   "a": [
+    57,
+    1
+   ],
+   "b": [
+    58,
+    1
+   ],
+   "lcs": 5,
+   "lenA": 9,
+   "lenB": 5,
+   "dice": 0.7143
+  },
+  {
+   "a": [
+    57,
+    6
+   ],
+   "b": [
+    57,
+    12
+   ],
+   "lcs": 7,
+   "lenA": 8,
+   "lenB": 8,
+   "dice": 0.875
+  },
+  {
+   "a": [
+    57,
+    6
+   ],
+   "b": [
+    108,
+    6
+   ],
+   "lcs": 6,
+   "lenA": 8,
+   "lenB": 8,
+   "dice": 0.75
+  },
+  {
+   "a": [
+    57,
+    8
+   ],
+   "b": [
+    108,
+    2
+   ],
+   "lcs": 5,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.7143
+  },
+  {
+   "a": [
+    57,
+    9
+   ],
+   "b": [
+    108,
+    3
+   ],
+   "lcs": 5,
+   "lenA": 7,
+   "lenB": 5,
+   "dice": 0.8333
+  },
+  {
+   "a": [
+    57,
+    11
+   ],
+   "b": [
+    108,
+    5
+   ],
+   "lcs": 6,
+   "lenA": 8,
+   "lenB": 8,
+   "dice": 0.75
+  },
+  {
+   "a": [
+    57,
+    12
+   ],
+   "b": [
+    108,
+    6
+   ],
+   "lcs": 7,
+   "lenA": 8,
+   "lenB": 8,
+   "dice": 0.875
+  },
+  {
+   "a": [
+    59,
+    7
+   ],
+   "b": [
+    59,
+    15
+   ],
+   "lcs": 5,
+   "lenA": 6,
+   "lenB": 6,
+   "dice": 0.8333
+  },
+  {
+   "a": [
+    60,
+    7
+   ],
+   "b": [
+    108,
+    7
+   ],
+   "lcs": 6,
+   "lenA": 7,
+   "lenB": 6,
+   "dice": 0.9231
+  },
+  {
+   "a": [
+    60,
+    9
+   ],
+   "b": [
+    108,
+    9
+   ],
+   "lcs": 8,
+   "lenA": 9,
+   "lenB": 9,
+   "dice": 0.8889
+  },
+  {
+   "a": [
+    60,
+    10
+   ],
+   "b": [
+    108,
+    10
+   ],
+   "lcs": 9,
+   "lenA": 10,
+   "lenB": 10,
+   "dice": 0.9
+  },
+  {
+   "a": [
+    60,
+    11
+   ],
+   "b": [
+    108,
+    11
+   ],
+   "lcs": 7,
+   "lenA": 8,
+   "lenB": 8,
+   "dice": 0.875
+  },
+  {
+   "a": [
+    60,
+    12
+   ],
+   "b": [
+    108,
+    12
+   ],
+   "lcs": 6,
+   "lenA": 8,
+   "lenB": 7,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    62,
+    1
+   ],
+   "b": [
+    77,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 6,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    62,
+    3
+   ],
+   "b": [
+    62,
+    7
+   ],
+   "lcs": 7,
+   "lenA": 8,
+   "lenB": 7,
+   "dice": 0.9333
+  },
+  {
+   "a": [
+    67,
+    1
+   ],
+   "b": [
+    76,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 4,
+   "lenB": 5,
+   "dice": 0.8889
+  },
+  {
+   "a": [
+    75,
+    1
+   ],
+   "b": [
+    76,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 6,
+   "lenB": 5,
+   "dice": 0.7273
+  },
+  {
+   "a": [
+    79,
+    5
+   ],
+   "b": [
+    89,
+    47
+   ],
+   "lcs": 7,
+   "lenA": 9,
+   "lenB": 9,
+   "dice": 0.7778
+  },
+  {
+   "a": [
+    80,
+    4
+   ],
+   "b": [
+    80,
+    8
+   ],
+   "lcs": 5,
+   "lenA": 5,
+   "lenB": 6,
+   "dice": 0.9091
+  },
+  {
+   "a": [
+    80,
+    8
+   ],
+   "b": [
+    80,
+    20
+   ],
+   "lcs": 5,
+   "lenA": 6,
+   "lenB": 7,
+   "dice": 0.7692
+  },
+  {
+   "a": [
+    84,
+    1
+   ],
+   "b": [
+    85,
+    1
+   ],
+   "lcs": 4,
+   "lenA": 6,
+   "lenB": 4,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    86,
+    15
+   ],
+   "b": [
+    103,
+    8
+   ],
+   "lcs": 6,
+   "lenA": 10,
+   "lenB": 7,
+   "dice": 0.7059
+  },
+  {
+   "a": [
+    96,
+    13
+   ],
+   "b": [
+    98,
+    9
+   ],
+   "lcs": 10,
+   "lenA": 13,
+   "lenB": 11,
+   "dice": 0.8333
+  },
+  {
+   "a": [
+    106,
+    1
+   ],
+   "b": [
+    107,
+    1
+   ],
+   "lcs": 6,
+   "lenA": 9,
+   "lenB": 7,
+   "dice": 0.75
+  },
+  {
+   "a": [
+    106,
+    1
+   ],
+   "b": [
+    118,
+    1
+   ],
+   "lcs": 7,
+   "lenA": 9,
+   "lenB": 7,
+   "dice": 0.875
+  },
+  {
+   "a": [
+    106,
+    1
+   ],
+   "b": [
+    118,
+    29
+   ],
+   "lcs": 7,
+   "lenA": 9,
+   "lenB": 7,
+   "dice": 0.875
+  },
+  {
+   "a": [
+    106,
+    1
+   ],
+   "b": [
+    136,
+    1
+   ],
+   "lcs": 7,
+   "lenA": 9,
+   "lenB": 7,
+   "dice": 0.875
+  },
+  {
+   "a": [
+    107,
+    1
+   ],
+   "b": [
+    118,
+    1
+   ],
+   "lcs": 6,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.8571
+  },
+  {
+   "a": [
+    107,
+    1
+   ],
+   "b": [
+    118,
+    29
+   ],
+   "lcs": 6,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.8571
+  },
+  {
+   "a": [
+    107,
+    1
+   ],
+   "b": [
+    136,
+    1
+   ],
+   "lcs": 6,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.8571
+  },
+  {
+   "a": [
+    107,
+    6
+   ],
+   "b": [
+    107,
+    28
+   ],
+   "lcs": 5,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.7143
+  },
+  {
+   "a": [
+    114,
+    4
+   ],
+   "b": [
+    114,
+    6
+   ],
+   "lcs": 5,
+   "lenA": 6,
+   "lenB": 6,
+   "dice": 0.8333
+  },
+  {
+   "a": [
+    115,
+    4
+   ],
+   "b": [
+    135,
+    15
+   ],
+   "lcs": 5,
+   "lenA": 6,
+   "lenB": 7,
+   "dice": 0.7692
+  },
+  {
+   "a": [
+    115,
+    10
+   ],
+   "b": [
+    115,
+    11
+   ],
+   "lcs": 5,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.7143
+  },
+  {
+   "a": [
+    118,
+    3
+   ],
+   "b": [
+    118,
+    4
+   ],
+   "lcs": 5,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.7143
+  },
+  {
+   "a": [
+    118,
+    8
+   ],
+   "b": [
+    118,
+    9
+   ],
+   "lcs": 4,
+   "lenA": 5,
+   "lenB": 5,
+   "dice": 0.8
+  },
+  {
+   "a": [
+    118,
+    10
+   ],
+   "b": [
+    118,
+    11
+   ],
+   "lcs": 5,
+   "lenA": 7,
+   "lenB": 7,
+   "dice": 0.7143
+  },
+  {
+   "a": [
+    135,
+    19
+   ],
+   "b": [
+    135,
+    20
+   ],
+   "lcs": 7,
+   "lenA": 10,
+   "lenB": 10,
+   "dice": 0.7
+  },
+  {
+   "a": [
+    144,
+    8
+   ],
+   "b": [
+    144,
+    11
+   ],
+   "lcs": 7,
+   "lenA": 7,
+   "lenB": 12,
+   "dice": 0.7368
+  }
+ ]
+}
