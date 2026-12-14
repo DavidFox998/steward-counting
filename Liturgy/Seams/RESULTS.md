@@ -28,8 +28,15 @@ extracted counts/lists; extraction is script-computed from the frozen source.
 - YHWH-prefix tokens: Ps 1 = 2, Ps 2 = 3, Ps 150 = 0.
 
 ## Adjacent-pair baseline (149 pairs, same method)
-- (1,2) Jaccard 5/129: 122 adjacent pairs strictly greater, no ties —
-  rank 123 of 149 (audit `c0c99561` corrected published 121 / rank 122). (149,150) 5/79: 51 greater, 2 equal incl. self.
+- (1,2) Jaccard 5/129: **121 adjacent pairs strictly greater, one tie —
+  (78,79) at exactly 20/516 = 5/129 — rank 122 tied** of 149.
+  (149,150) 5/79: 52 greater, no other tie.
+- Correction history, openly: first published 121/no ties (extraction
+  double-counted ketiv+qere); audit `c0c99561` "corrected" to 122/rank 123
+  (its regex dropped the ketiv word entirely); reconciliation by third
+  route settles 121 greater with the (78,79) tie. Full account:
+  `RECONCILIATION-2026-12-13.md`. Main-text-only extraction (ketiv stands,
+  qere note excluded; qere-substituted route gives identical ranks).
 
 ## Honest reading
 The seam is real but it is not vocabulary overlap. Under the strict declared

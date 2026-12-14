@@ -128,8 +128,12 @@
   ],
   "shared": 5,
   "union": 129,
-  "greater": 122,
-  "equal_incl_self": 1,
+  "greater": 121,
+  "equal_incl_self": 2,
+  "equal_pairs": [
+   1,
+   78
+  ],
   "of": 149
  },
  "adjacent_rank_149_150": {
@@ -139,15 +143,18 @@
   ],
   "shared": 5,
   "union": 79,
-  "greater": 51,
-  "equal_incl_self": 2,
+  "greater": 52,
+  "equal_incl_self": 1,
+  "equal_pairs": [
+   149
+  ],
   "of": 149
  },
  "adjacent_top": [
   [
    42,
    21,
-   128
+   127
   ],
   [
    46,
