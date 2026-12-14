@@ -10,11 +10,11 @@ theorem dup_lcs_bounds : dupPairs.all (fun p => p.2.2 ≤ p.1 && p.2.2 ≤ p.2.1
 theorem dup_108_strongest : (86 * 100 / 100) > (46 * 100 / 60) := by decide
 def exactDupVerseClasses : Nat := 9
 def selahByBook : List Nat := [17,30,20,0,4]
-theorem selah_total : selahByBook.sum = 71 := by decide
+theorem selah_total : selahByBook.foldl (·+·) 0 = 71 := by decide
 theorem selah_book4_zero : selahByBook[3]? = some 0 := by decide
 def selahPsalms : Nat := 39
 -- refrain occurrence counts: 42/43 exact-final, 46, 57 near, 107 thanksgiving, 136
 def refrainCounts : List Nat := [2,2,2,4,26]
-theorem refrain_total : refrainCounts.sum = 36 := by decide
+theorem refrain_total : refrainCounts.foldl (·+·) 0 = 36 := by decide
 theorem refrain_136_all : refrainCounts[4]? = some 26 := by decide
 end DuplicatesSelah
