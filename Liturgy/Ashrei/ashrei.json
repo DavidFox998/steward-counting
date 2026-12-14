@@ -1,0 +1,1552 @@
+{
+ "ashrei": {
+  "hits": [
+   {
+    "psalm": 1,
+    "verse": 1,
+    "index": 0,
+    "form": "אַ֥שְֽׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 2,
+    "verse": 12,
+    "index": 10,
+    "form": "אַ֝שְׁרֵ֗י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "royal"
+   },
+   {
+    "psalm": 32,
+    "verse": 1,
+    "index": 2,
+    "form": "אַשְׁרֵ֥י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 32,
+    "verse": 2,
+    "index": 0,
+    "form": "אַ֥שְֽׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 33,
+    "verse": 12,
+    "index": 0,
+    "form": "אַשְׁרֵ֣י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 34,
+    "verse": 9,
+    "index": 5,
+    "form": "אַֽשְׁרֵ֥י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 40,
+    "verse": 5,
+    "index": 0,
+    "form": "אַ֥שְֽׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 41,
+    "verse": 2,
+    "index": 0,
+    "form": "אַ֭שְׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 65,
+    "verse": 5,
+    "index": 0,
+    "form": "אַשְׁרֵ֤י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 84,
+    "verse": 5,
+    "index": 0,
+    "form": "אַ֭שְׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 3,
+    "genre": "trust"
+   },
+   {
+    "psalm": 84,
+    "verse": 6,
+    "index": 0,
+    "form": "אַשְׁרֵ֣י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 3,
+    "genre": "trust"
+   },
+   {
+    "psalm": 84,
+    "verse": 13,
+    "index": 2,
+    "form": "אַֽשְׁרֵ֥י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 3,
+    "genre": "trust"
+   },
+   {
+    "psalm": 89,
+    "verse": 16,
+    "index": 0,
+    "form": "אַשְׁרֵ֣י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 3,
+    "genre": "royal"
+   },
+   {
+    "psalm": 94,
+    "verse": 12,
+    "index": 0,
+    "form": "אַשְׁרֵ֤י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 4,
+    "genre": "lament"
+   },
+   {
+    "psalm": 106,
+    "verse": 3,
+    "index": 0,
+    "form": "אַ֭שְׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 112,
+    "verse": 1,
+    "index": 2,
+    "form": "אַשְׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 119,
+    "verse": 1,
+    "index": 0,
+    "form": "אַשְׁרֵ֥י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 119,
+    "verse": 2,
+    "index": 0,
+    "form": "אַ֭שְׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 127,
+    "verse": 5,
+    "index": 0,
+    "form": "אַשְׁרֵ֤י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 128,
+    "verse": 1,
+    "index": 2,
+    "form": "אַ֭שְׁרֵי",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 128,
+    "verse": 2,
+    "index": 4,
+    "form": "אַ֝שְׁרֶ֗י/ךָ",
+    "lemma": "835",
+    "morph": "HNcmpc/Sp2ms",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 137,
+    "verse": 8,
+    "index": 3,
+    "form": "אַשְׁרֵ֥י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "lament"
+   },
+   {
+    "psalm": 137,
+    "verse": 9,
+    "index": 0,
+    "form": "אַשְׁרֵ֤י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "lament"
+   },
+   {
+    "psalm": 144,
+    "verse": 15,
+    "index": 0,
+    "form": "אַשְׁרֵ֣י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "royal"
+   },
+   {
+    "psalm": 144,
+    "verse": 15,
+    "index": 4,
+    "form": "אַֽשְׁרֵ֥י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "royal"
+   },
+   {
+    "psalm": 146,
+    "verse": 5,
+    "index": 0,
+    "form": "אַשְׁרֵ֗י",
+    "lemma": "835",
+    "morph": "HNcmpa",
+    "book": 5,
+    "genre": "hymn"
+   }
+  ],
+  "summary": {
+   "total": 26,
+   "psalms": [
+    1,
+    2,
+    32,
+    33,
+    34,
+    40,
+    41,
+    65,
+    84,
+    89,
+    94,
+    106,
+    112,
+    119,
+    127,
+    128,
+    137,
+    144,
+    146
+   ],
+   "n_psalms": 19,
+   "by_book": [
+    8,
+    1,
+    4,
+    2,
+    11
+   ],
+   "by_genre": {
+    "lament": 4,
+    "thanksgiving": 4,
+    "hymn": 4,
+    "wisdom": 7,
+    "royal": 4,
+    "trust": 3,
+    "other": 0
+   },
+   "verse_initial": 17
+  }
+ },
+ "barukh": {
+  "hits": [
+   {
+    "psalm": 18,
+    "verse": 47,
+    "index": 2,
+    "form": "וּ/בָר֣וּךְ",
+    "lemma": "c/1288",
+    "morph": "HC/Vqsmsa",
+    "book": 1,
+    "genre": "royal"
+   },
+   {
+    "psalm": 28,
+    "verse": 6,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 31,
+    "verse": 22,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 41,
+    "verse": 14,
+    "index": 0,
+    "form": "בָּ֘ר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 66,
+    "verse": 20,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 68,
+    "verse": 20,
+    "index": 0,
+    "form": "בָּ֤ר֣וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 68,
+    "verse": 36,
+    "index": 10,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 72,
+    "verse": 18,
+    "index": 0,
+    "form": "בָּר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "royal"
+   },
+   {
+    "psalm": 72,
+    "verse": 19,
+    "index": 0,
+    "form": "וּ/בָר֤וּךְ",
+    "lemma": "c/1288",
+    "morph": "HC/Vqsmsa",
+    "book": 2,
+    "genre": "royal"
+   },
+   {
+    "psalm": 89,
+    "verse": 53,
+    "index": 0,
+    "form": "בָּר֖וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 3,
+    "genre": "royal"
+   },
+   {
+    "psalm": 106,
+    "verse": 48,
+    "index": 0,
+    "form": "בָּר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 115,
+    "verse": 15,
+    "index": 0,
+    "form": "בְּרוּכִ֣ים",
+    "lemma": "1288",
+    "morph": "HVqsmpa",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 118,
+    "verse": 26,
+    "index": 0,
+    "form": "בָּר֣וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 119,
+    "verse": 12,
+    "index": 0,
+    "form": "בָּר֖וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 124,
+    "verse": 6,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 135,
+    "verse": 21,
+    "index": 0,
+    "form": "בָּ֘ר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 144,
+    "verse": 1,
+    "index": 1,
+    "form": "בָּ֘ר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "royal"
+   }
+  ],
+  "summary": {
+   "total": 17,
+   "psalms": [
+    18,
+    28,
+    31,
+    41,
+    66,
+    68,
+    72,
+    89,
+    106,
+    115,
+    118,
+    119,
+    124,
+    135,
+    144
+   ],
+   "n_psalms": 15,
+   "by_book": [
+    4,
+    5,
+    1,
+    1,
+    6
+   ],
+   "by_genre": {
+    "lament": 3,
+    "thanksgiving": 3,
+    "hymn": 5,
+    "wisdom": 1,
+    "royal": 5,
+    "trust": 0,
+    "other": 0
+   },
+   "verse_initial": 14
+  }
+ },
+ "mevorakh": {
+  "hits": [
+   {
+    "psalm": 37,
+    "verse": 22,
+    "index": 1,
+    "form": "מְ֭בֹרָכָי/ו",
+    "lemma": "1288",
+    "morph": "HVPsmpc/Sp3ms",
+    "book": 1,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 113,
+    "verse": 2,
+    "index": 3,
+    "form": "מְבֹרָ֑ךְ",
+    "lemma": "1288",
+    "morph": "HVPsmsa",
+    "book": 5,
+    "genre": "hymn"
+   }
+  ],
+  "summary": {
+   "total": 2,
+   "psalms": [
+    37,
+    113
+   ],
+   "n_psalms": 2,
+   "by_book": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "by_genre": {
+    "lament": 0,
+    "thanksgiving": 0,
+    "hymn": 1,
+    "wisdom": 1,
+    "royal": 0,
+    "trust": 0,
+    "other": 0
+   },
+   "verse_initial": 0
+  }
+ },
+ "verb1288": {
+  "hits": [
+   {
+    "psalm": 5,
+    "verse": 13,
+    "index": 2,
+    "form": "תְּבָרֵ֪ךְ",
+    "lemma": "1288",
+    "morph": "HVpi2ms",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 10,
+    "verse": 3,
+    "index": 7,
+    "form": "בֵּ֝רֵ֗ךְ",
+    "lemma": "1288",
+    "morph": "HVpp3ms",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 16,
+    "verse": 7,
+    "index": 0,
+    "form": "אֲבָרֵ֗ךְ",
+    "lemma": "1288",
+    "morph": "HVpi1cs",
+    "book": 1,
+    "genre": "trust"
+   },
+   {
+    "psalm": 18,
+    "verse": 47,
+    "index": 2,
+    "form": "וּ/בָר֣וּךְ",
+    "lemma": "c/1288",
+    "morph": "HC/Vqsmsa",
+    "book": 1,
+    "genre": "royal"
+   },
+   {
+    "psalm": 26,
+    "verse": 12,
+    "index": 4,
+    "form": "אֲבָרֵ֥ךְ",
+    "lemma": "1288",
+    "morph": "HVpi1cs",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 28,
+    "verse": 6,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 28,
+    "verse": 9,
+    "index": 3,
+    "form": "וּ/בָרֵ֥ךְ",
+    "lemma": "c/1288",
+    "morph": "HC/Vpv2ms",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 29,
+    "verse": 11,
+    "index": 5,
+    "form": "יְבָרֵ֖ךְ",
+    "lemma": "1288",
+    "morph": "HVpi3ms",
+    "book": 1,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 31,
+    "verse": 22,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 34,
+    "verse": 2,
+    "index": 0,
+    "form": "אֲבָרֲכָ֣ה",
+    "lemma": "1288",
+    "morph": "HVph1cs",
+    "book": 1,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 37,
+    "verse": 22,
+    "index": 1,
+    "form": "מְ֭בֹרָכָי/ו",
+    "lemma": "1288",
+    "morph": "HVPsmpc/Sp3ms",
+    "book": 1,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 41,
+    "verse": 14,
+    "index": 0,
+    "form": "בָּ֘ר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 45,
+    "verse": 3,
+    "index": 8,
+    "form": "בֵּֽרַכְ/ךָ֖",
+    "lemma": "1288",
+    "morph": "HVpp3ms/Sp2ms",
+    "book": 2,
+    "genre": "royal"
+   },
+   {
+    "psalm": 49,
+    "verse": 19,
+    "index": 3,
+    "form": "יְבָרֵ֑ךְ",
+    "lemma": "1288",
+    "morph": "HVpi3ms",
+    "book": 2,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 62,
+    "verse": 5,
+    "index": 7,
+    "form": "יְבָרֵ֑כוּ",
+    "lemma": "1288",
+    "morph": "HVpi3mp",
+    "book": 2,
+    "genre": "trust"
+   },
+   {
+    "psalm": 63,
+    "verse": 5,
+    "index": 1,
+    "form": "אֲבָרֶכְ/ךָ֣",
+    "lemma": "1288",
+    "morph": "HVpi1cs/Sp2ms",
+    "book": 2,
+    "genre": "lament"
+   },
+   {
+    "psalm": 65,
+    "verse": 11,
+    "index": 7,
+    "form": "תְּבָרֵֽךְ",
+    "lemma": "1288",
+    "morph": "HVpi2ms",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 66,
+    "verse": 8,
+    "index": 0,
+    "form": "בָּרְכ֖וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 2,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 66,
+    "verse": 20,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 67,
+    "verse": 2,
+    "index": 2,
+    "form": "וִֽ/יבָרְכֵ֑/נוּ",
+    "lemma": "c/1288",
+    "morph": "HC/Vpi3ms/Sp1cp",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 67,
+    "verse": 7,
+    "index": 3,
+    "form": "יְ֝בָרְכֵ֗/נוּ",
+    "lemma": "1288",
+    "morph": "HVpi3ms/Sp1cp",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 67,
+    "verse": 8,
+    "index": 0,
+    "form": "יְבָרְכֵ֥/נוּ",
+    "lemma": "1288",
+    "morph": "HVpi3ms/Sp1cp",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 68,
+    "verse": 20,
+    "index": 0,
+    "form": "בָּ֤ר֣וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 68,
+    "verse": 27,
+    "index": 1,
+    "form": "בָּרְכ֣וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 68,
+    "verse": 36,
+    "index": 10,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 72,
+    "verse": 15,
+    "index": 10,
+    "form": "יְבָרֲכֶֽ/נְהֽוּ",
+    "lemma": "1288",
+    "morph": "HVpj3ms/Sp3ms",
+    "book": 2,
+    "genre": "royal"
+   },
+   {
+    "psalm": 72,
+    "verse": 17,
+    "index": 7,
+    "form": "וְ/יִתְבָּ֥רְכוּ",
+    "lemma": "c/1288",
+    "morph": "HC/Vti3mp",
+    "book": 2,
+    "genre": "royal"
+   },
+   {
+    "psalm": 72,
+    "verse": 18,
+    "index": 0,
+    "form": "בָּר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 2,
+    "genre": "royal"
+   },
+   {
+    "psalm": 72,
+    "verse": 19,
+    "index": 0,
+    "form": "וּ/בָר֤וּךְ",
+    "lemma": "c/1288",
+    "morph": "HC/Vqsmsa",
+    "book": 2,
+    "genre": "royal"
+   },
+   {
+    "psalm": 89,
+    "verse": 53,
+    "index": 0,
+    "form": "בָּר֖וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 3,
+    "genre": "royal"
+   },
+   {
+    "psalm": 95,
+    "verse": 6,
+    "index": 3,
+    "form": "נִ֝בְרְכָ֗ה",
+    "lemma": "1288",
+    "morph": "HVqh1cp",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 96,
+    "verse": 2,
+    "index": 2,
+    "form": "בָּרֲכ֣וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 100,
+    "verse": 4,
+    "index": 7,
+    "form": "בָּרֲכ֥וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 103,
+    "verse": 1,
+    "index": 1,
+    "form": "בָּרֲכִ֣י",
+    "lemma": "1288",
+    "morph": "HVpv2fs",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 103,
+    "verse": 2,
+    "index": 0,
+    "form": "בָּרֲכִ֣י",
+    "lemma": "1288",
+    "morph": "HVpv2fs",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 103,
+    "verse": 20,
+    "index": 0,
+    "form": "בָּרֲכ֥וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 103,
+    "verse": 21,
+    "index": 0,
+    "form": "בָּרֲכ֣וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 103,
+    "verse": 22,
+    "index": 0,
+    "form": "בָּרֲכ֤וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 103,
+    "verse": 22,
+    "index": 7,
+    "form": "בָּרֲכִ֥י",
+    "lemma": "1288",
+    "morph": "HVpv2fs",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 104,
+    "verse": 1,
+    "index": 0,
+    "form": "בָּרֲכִ֥י",
+    "lemma": "1288",
+    "morph": "HVpv2fs",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 104,
+    "verse": 35,
+    "index": 7,
+    "form": "בָּרֲכִ֣י",
+    "lemma": "1288",
+    "morph": "HVpv2fs",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 106,
+    "verse": 48,
+    "index": 0,
+    "form": "בָּר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 4,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 107,
+    "verse": 38,
+    "index": 0,
+    "form": "וַ/יְבָרֲכֵ֣/ם",
+    "lemma": "c/1288",
+    "morph": "HC/Vpw3ms/Sp3mp",
+    "book": 5,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 109,
+    "verse": 28,
+    "index": 3,
+    "form": "תְבָ֫רֵ֥ךְ",
+    "lemma": "1288",
+    "morph": "HVpi2ms",
+    "book": 5,
+    "genre": "lament"
+   },
+   {
+    "psalm": 112,
+    "verse": 2,
+    "index": 6,
+    "form": "יְבֹרָֽךְ",
+    "lemma": "1288",
+    "morph": "HVPi3ms",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 113,
+    "verse": 2,
+    "index": 3,
+    "form": "מְבֹרָ֑ךְ",
+    "lemma": "1288",
+    "morph": "HVPsmsa",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 115,
+    "verse": 12,
+    "index": 2,
+    "form": "יְבָ֫רֵ֥ךְ",
+    "lemma": "1288",
+    "morph": "HVpi3ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 115,
+    "verse": 12,
+    "index": 3,
+    "form": "יְ֭בָרֵךְ",
+    "lemma": "1288",
+    "morph": "HVpi3ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 115,
+    "verse": 12,
+    "index": 7,
+    "form": "יְ֝בָרֵ֗ךְ",
+    "lemma": "1288",
+    "morph": "HVpi3ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 115,
+    "verse": 13,
+    "index": 0,
+    "form": "יְ֭בָרֵךְ",
+    "lemma": "1288",
+    "morph": "HVpi3ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 115,
+    "verse": 15,
+    "index": 0,
+    "form": "בְּרוּכִ֣ים",
+    "lemma": "1288",
+    "morph": "HVqsmpa",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 115,
+    "verse": 18,
+    "index": 1,
+    "form": "נְבָ֘רֵ֤ךְ",
+    "lemma": "1288",
+    "morph": "HVpi1cp",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 118,
+    "verse": 26,
+    "index": 0,
+    "form": "בָּר֣וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 118,
+    "verse": 26,
+    "index": 4,
+    "form": "בֵּ֝רַֽכְנוּ/כֶ֗ם",
+    "lemma": "1288",
+    "morph": "HVpp1cp/Sp2mp",
+    "book": 5,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 119,
+    "verse": 12,
+    "index": 0,
+    "form": "בָּר֖וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 124,
+    "verse": 6,
+    "index": 0,
+    "form": "בָּר֥וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "thanksgiving"
+   },
+   {
+    "psalm": 128,
+    "verse": 4,
+    "index": 3,
+    "form": "יְבֹ֥רַךְ",
+    "lemma": "1288",
+    "morph": "HVPi3ms",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 128,
+    "verse": 5,
+    "index": 0,
+    "form": "יְבָרֶכְ/ךָ֥",
+    "lemma": "1288",
+    "morph": "HVpi3ms/Sp2ms",
+    "book": 5,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 129,
+    "verse": 8,
+    "index": 6,
+    "form": "בֵּרַ֥כְנוּ",
+    "lemma": "1288",
+    "morph": "HVpp1cp",
+    "book": 5,
+    "genre": "lament"
+   },
+   {
+    "psalm": 132,
+    "verse": 15,
+    "index": 1,
+    "form": "בָּרֵ֣ךְ",
+    "lemma": "1288",
+    "morph": "HVpa",
+    "book": 5,
+    "genre": "royal"
+   },
+   {
+    "psalm": 132,
+    "verse": 15,
+    "index": 2,
+    "form": "אֲבָרֵ֑ךְ",
+    "lemma": "1288",
+    "morph": "HVpi1cs",
+    "book": 5,
+    "genre": "royal"
+   },
+   {
+    "psalm": 134,
+    "verse": 1,
+    "index": 3,
+    "form": "בָּרֲכ֣וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 134,
+    "verse": 2,
+    "index": 3,
+    "form": "וּ֝/בָרֲכוּ",
+    "lemma": "c/1288",
+    "morph": "HC/Vpv2mp",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 134,
+    "verse": 3,
+    "index": 0,
+    "form": "יְבָרֶכְ/ךָ֣",
+    "lemma": "1288",
+    "morph": "HVpi3ms/Sp2ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 135,
+    "verse": 19,
+    "index": 2,
+    "form": "בָּרֲכ֣וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 135,
+    "verse": 19,
+    "index": 7,
+    "form": "בָּרֲכ֥וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 135,
+    "verse": 20,
+    "index": 2,
+    "form": "בָּרֲכ֣וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 135,
+    "verse": 20,
+    "index": 7,
+    "form": "בָּרֲכ֥וּ",
+    "lemma": "1288",
+    "morph": "HVpv2mp",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 135,
+    "verse": 21,
+    "index": 0,
+    "form": "בָּ֘ר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 144,
+    "verse": 1,
+    "index": 1,
+    "form": "בָּ֘ר֤וּךְ",
+    "lemma": "1288",
+    "morph": "HVqsmsa",
+    "book": 5,
+    "genre": "royal"
+   },
+   {
+    "psalm": 145,
+    "verse": 1,
+    "index": 5,
+    "form": "וַ/אֲבָרֲכָ֥ה",
+    "lemma": "c/1288",
+    "morph": "HC/Vph1cs",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 145,
+    "verse": 2,
+    "index": 2,
+    "form": "אֲבָרֲכֶ֑/ךָּ",
+    "lemma": "1288",
+    "morph": "HVph1cs/Sp2ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 145,
+    "verse": 10,
+    "index": 5,
+    "form": "יְבָרֲכֽוּ/כָה",
+    "lemma": "1288",
+    "morph": "HVpi3mp/Sp2ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 145,
+    "verse": 21,
+    "index": 4,
+    "form": "וִ/יבָרֵ֣ךְ",
+    "lemma": "c/1288",
+    "morph": "HC/Vpi3ms",
+    "book": 5,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 147,
+    "verse": 13,
+    "index": 4,
+    "form": "בֵּרַ֖ךְ",
+    "lemma": "1288",
+    "morph": "HVpp3ms",
+    "book": 5,
+    "genre": "hymn"
+   }
+  ],
+  "summary": {
+   "total": 75,
+   "psalms": [
+    5,
+    10,
+    16,
+    18,
+    26,
+    28,
+    29,
+    31,
+    34,
+    37,
+    41,
+    45,
+    49,
+    62,
+    63,
+    65,
+    66,
+    67,
+    68,
+    72,
+    89,
+    95,
+    96,
+    100,
+    103,
+    104,
+    106,
+    107,
+    109,
+    112,
+    113,
+    115,
+    118,
+    119,
+    124,
+    128,
+    129,
+    132,
+    134,
+    135,
+    144,
+    145,
+    147
+   ],
+   "n_psalms": 43,
+   "by_book": [
+    12,
+    17,
+    1,
+    12,
+    33
+   ],
+   "by_genre": {
+    "lament": 10,
+    "thanksgiving": 7,
+    "hymn": 40,
+    "wisdom": 6,
+    "royal": 10,
+    "trust": 2,
+    "other": 0
+   },
+   "verse_initial": 27
+  }
+ },
+ "berakhah": {
+  "hits": [
+   {
+    "psalm": 3,
+    "verse": 9,
+    "index": 4,
+    "form": "בִרְכָתֶ֣/ךָ",
+    "lemma": "1293",
+    "morph": "HNcfsc/Sp2ms",
+    "book": 1,
+    "genre": "lament"
+   },
+   {
+    "psalm": 21,
+    "verse": 4,
+    "index": 2,
+    "form": "בִּרְכ֣וֹת",
+    "lemma": "1293",
+    "morph": "HNcfpc",
+    "book": 1,
+    "genre": "royal"
+   },
+   {
+    "psalm": 21,
+    "verse": 7,
+    "index": 2,
+    "form": "בְרָכ֣וֹת",
+    "lemma": "1293",
+    "morph": "HNcfpa",
+    "book": 1,
+    "genre": "royal"
+   },
+   {
+    "psalm": 24,
+    "verse": 5,
+    "index": 1,
+    "form": "בְ֭רָכָה",
+    "lemma": "1293",
+    "morph": "HNcfsa",
+    "book": 1,
+    "genre": "hymn"
+   },
+   {
+    "psalm": 37,
+    "verse": 26,
+    "index": 5,
+    "form": "לִ/בְרָכָֽה",
+    "lemma": "l/1293",
+    "morph": "HR/Ncfsa",
+    "book": 1,
+    "genre": "wisdom"
+   },
+   {
+    "psalm": 84,
+    "verse": 7,
+    "index": 6,
+    "form": "בְּ֝רָכ֗וֹת",
+    "lemma": "1293",
+    "morph": "HNcfpa",
+    "book": 3,
+    "genre": "trust"
+   },
+   {
+    "psalm": 109,
+    "verse": 17,
+    "index": 5,
+    "form": "בִּ֝/בְרָכָ֗ה",
+    "lemma": "b/1293",
+    "morph": "HR/Ncfsa",
+    "book": 5,
+    "genre": "lament"
+   },
+   {
+    "psalm": 129,
+    "verse": 8,
+    "index": 3,
+    "form": "בִּרְכַּֽת",
+    "lemma": "1293",
+    "morph": "HNcfsc",
+    "book": 5,
+    "genre": "lament"
+   },
+   {
+    "psalm": 133,
+    "verse": 3,
+    "index": 11,
+    "form": "הַ/בְּרָכָ֑ה",
+    "lemma": "d/1293",
+    "morph": "HTd/Ncfsa",
+    "book": 5,
+    "genre": "wisdom"
+   }
+  ],
+  "summary": {
+   "total": 9,
+   "psalms": [
+    3,
+    21,
+    24,
+    37,
+    84,
+    109,
+    129,
+    133
+   ],
+   "n_psalms": 8,
+   "by_book": [
+    5,
+    0,
+    1,
+    0,
+    3
+   ],
+   "by_genre": {
+    "lament": 3,
+    "thanksgiving": 0,
+    "hymn": 1,
+    "wisdom": 2,
+    "royal": 2,
+    "trust": 1,
+    "other": 0
+   },
+   "verse_initial": 0
+  }
+ },
+ "overlap": {
+  "both_psalms": [
+   41,
+   89,
+   106,
+   119,
+   144
+  ],
+  "ashrei_only": [
+   1,
+   2,
+   32,
+   33,
+   34,
+   40,
+   65,
+   84,
+   94,
+   112,
+   127,
+   128,
+   137,
+   146
+  ],
+  "barukh_only": [
+   18,
+   28,
+   31,
+   66,
+   68,
+   72,
+   115,
+   118,
+   124,
+   135
+  ],
+  "neither_count": 121
+ }
+}
