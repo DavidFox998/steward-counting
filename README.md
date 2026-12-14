@@ -66,6 +66,10 @@ K9 Sanskrit, K10 Esperanto, K11 Toki Pona, K12 Armenian,
 K13 Chinese) land in their folders and mint in the order set
 by the release plan in `Studies/`.
 
+In memoriam: [Kais Dukes](Studies/IN-MEMORIAM-KAIS-DUKES.md),
+builder of the Quranic Arabic Corpus — the cousin work of the
+Arabic counting in this repository — died March 2024.
+
 ## The Tapestry
 
 237 files, 37,376 verses, every verse in-kernel as a pair theorem
