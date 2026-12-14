@@ -1,0 +1,742 @@
+{
+ "events": [
+  {
+   "rank": 1,
+   "name": "creation",
+   "locus": "Gen 1"
+  },
+  {
+   "rank": 2,
+   "name": "patriarchal covenant and land promise",
+   "locus": "Gen 12-35"
+  },
+  {
+   "rank": 3,
+   "name": "patriarchs sojourn, protected",
+   "locus": "Gen 12-35"
+  },
+  {
+   "rank": 4,
+   "name": "famine; Joseph sold",
+   "locus": "Gen 37, 41"
+  },
+  {
+   "rank": 5,
+   "name": "Joseph imprisoned and exalted",
+   "locus": "Gen 39-41"
+  },
+  {
+   "rank": 6,
+   "name": "Israel goes down to Egypt",
+   "locus": "Gen 46"
+  },
+  {
+   "rank": 7,
+   "name": "multiplication and oppression",
+   "locus": "Ex 1"
+  },
+  {
+   "rank": 8,
+   "name": "Moses and Aaron sent; signs",
+   "locus": "Ex 3-7"
+  },
+  {
+   "rank": 9,
+   "name": "plague: blood",
+   "locus": "Ex 7"
+  },
+  {
+   "rank": 10,
+   "name": "plague: frogs",
+   "locus": "Ex 8:1"
+  },
+  {
+   "rank": 11,
+   "name": "plague: gnats",
+   "locus": "Ex 8:16"
+  },
+  {
+   "rank": 12,
+   "name": "plague: flies",
+   "locus": "Ex 8:21"
+  },
+  {
+   "rank": 13,
+   "name": "plague: livestock pestilence",
+   "locus": "Ex 9:3"
+  },
+  {
+   "rank": 14,
+   "name": "plague: boils",
+   "locus": "Ex 9:8"
+  },
+  {
+   "rank": 15,
+   "name": "plague: hail",
+   "locus": "Ex 9:18"
+  },
+  {
+   "rank": 16,
+   "name": "plague: locusts",
+   "locus": "Ex 10:4"
+  },
+  {
+   "rank": 17,
+   "name": "plague: darkness",
+   "locus": "Ex 10:21"
+  },
+  {
+   "rank": 18,
+   "name": "plague: firstborn",
+   "locus": "Ex 12"
+  },
+  {
+   "rank": 19,
+   "name": "exodus departure",
+   "locus": "Ex 12-13"
+  },
+  {
+   "rank": 20,
+   "name": "sea crossing; Egyptians covered",
+   "locus": "Ex 14"
+  },
+  {
+   "rank": 21,
+   "name": "cloud and fire guidance",
+   "locus": "Ex 13:21"
+  },
+  {
+   "rank": 22,
+   "name": "manna",
+   "locus": "Ex 16"
+  },
+  {
+   "rank": 23,
+   "name": "quail",
+   "locus": "Ex 16 / Num 11"
+  },
+  {
+   "rank": 24,
+   "name": "water from the rock (first)",
+   "locus": "Ex 17"
+  },
+  {
+   "rank": 25,
+   "name": "Torah/testimony established",
+   "locus": "Ex 19-24"
+  },
+  {
+   "rank": 26,
+   "name": "golden calf at Horeb",
+   "locus": "Ex 32"
+  },
+  {
+   "rank": 27,
+   "name": "wilderness craving and testing",
+   "locus": "Num 11"
+  },
+  {
+   "rank": 28,
+   "name": "spies; land despised",
+   "locus": "Num 13-14"
+  },
+  {
+   "rank": 29,
+   "name": "Dathan and Abiram rebellion",
+   "locus": "Num 16"
+  },
+  {
+   "rank": 30,
+   "name": "waters of Meribah",
+   "locus": "Num 20"
+  },
+  {
+   "rank": 31,
+   "name": "Sihon and Og defeated",
+   "locus": "Num 21"
+  },
+  {
+   "rank": 32,
+   "name": "Baal-Peor; Phinehas",
+   "locus": "Num 25"
+  },
+  {
+   "rank": 33,
+   "name": "land inheritance; nations dispossessed",
+   "locus": "Josh"
+  },
+  {
+   "rank": 34,
+   "name": "peoples not destroyed; idolatry in the land",
+   "locus": "Judg"
+  },
+  {
+   "rank": 35,
+   "name": "child sacrifice",
+   "locus": "106:37-38"
+  },
+  {
+   "rank": 36,
+   "name": "Shiloh abandoned; ark to captivity",
+   "locus": "1 Sam 4"
+  },
+  {
+   "rank": 37,
+   "name": "Ephraim rejected; Judah and Zion chosen",
+   "locus": "78:67-69"
+  },
+  {
+   "rank": 38,
+   "name": "David chosen shepherd",
+   "locus": "1 Sam 16"
+  }
+ ],
+ "psalms": {
+  "78": {
+   "verses": 72,
+   "tokens": 530,
+   "segments": 520,
+   "distinct": 306,
+   "mentions": [
+    {
+     "event": "Torah/testimony established",
+     "rank": 25,
+     "verse": 5
+    },
+    {
+     "event": "sea crossing; Egyptians covered",
+     "rank": 20,
+     "verse": 13
+    },
+    {
+     "event": "cloud and fire guidance",
+     "rank": 21,
+     "verse": 14
+    },
+    {
+     "event": "water from the rock (first)",
+     "rank": 24,
+     "verse": 15
+    },
+    {
+     "event": "wilderness craving and testing",
+     "rank": 27,
+     "verse": 17
+    },
+    {
+     "event": "manna",
+     "rank": 22,
+     "verse": 24
+    },
+    {
+     "event": "quail",
+     "rank": 23,
+     "verse": 27
+    },
+    {
+     "event": "plague: blood",
+     "rank": 9,
+     "verse": 44
+    },
+    {
+     "event": "plague: flies",
+     "rank": 12,
+     "verse": 45
+    },
+    {
+     "event": "plague: frogs",
+     "rank": 10,
+     "verse": 45
+    },
+    {
+     "event": "plague: locusts",
+     "rank": 16,
+     "verse": 46
+    },
+    {
+     "event": "plague: hail",
+     "rank": 15,
+     "verse": 47
+    },
+    {
+     "event": "plague: livestock pestilence",
+     "rank": 13,
+     "verse": 48
+    },
+    {
+     "event": "plague: firstborn",
+     "rank": 18,
+     "verse": 51
+    },
+    {
+     "event": "exodus departure",
+     "rank": 19,
+     "verse": 52
+    },
+    {
+     "event": "sea crossing; Egyptians covered",
+     "rank": 20,
+     "verse": 53
+    },
+    {
+     "event": "land inheritance; nations dispossessed",
+     "rank": 33,
+     "verse": 54
+    },
+    {
+     "event": "peoples not destroyed; idolatry in the land",
+     "rank": 34,
+     "verse": 58
+    },
+    {
+     "event": "Shiloh abandoned; ark to captivity",
+     "rank": 36,
+     "verse": 60
+    },
+    {
+     "event": "Ephraim rejected; Judah and Zion chosen",
+     "rank": 37,
+     "verse": 67
+    },
+    {
+     "event": "David chosen shepherd",
+     "rank": 38,
+     "verse": 70
+    }
+   ],
+   "ranks": [
+    25,
+    20,
+    21,
+    24,
+    27,
+    22,
+    23,
+    9,
+    12,
+    10,
+    16,
+    15,
+    13,
+    18,
+    19,
+    20,
+    33,
+    34,
+    36,
+    37,
+    38
+   ],
+   "inversions": 75,
+   "concordant": 134,
+   "ties": 1,
+   "pairs": 210,
+   "lnds": 11,
+   "distinct_events": 20,
+   "plague_ranks": [
+    9,
+    12,
+    10,
+    16,
+    15,
+    13,
+    18
+   ],
+   "plague_inversions": 4,
+   "plague_pairs": 21,
+   "unplaced": [
+    [
+     9,
+     "Ephraim turning back in day of battle — no agreed locus"
+    ]
+   ]
+  },
+  "105": {
+   "verses": 45,
+   "tokens": 294,
+   "segments": 287,
+   "distinct": 181,
+   "mentions": [
+    {
+     "event": "patriarchal covenant and land promise",
+     "rank": 2,
+     "verse": 8
+    },
+    {
+     "event": "patriarchs sojourn, protected",
+     "rank": 3,
+     "verse": 12
+    },
+    {
+     "event": "famine; Joseph sold",
+     "rank": 4,
+     "verse": 16
+    },
+    {
+     "event": "Joseph imprisoned and exalted",
+     "rank": 5,
+     "verse": 18
+    },
+    {
+     "event": "Israel goes down to Egypt",
+     "rank": 6,
+     "verse": 23
+    },
+    {
+     "event": "multiplication and oppression",
+     "rank": 7,
+     "verse": 24
+    },
+    {
+     "event": "Moses and Aaron sent; signs",
+     "rank": 8,
+     "verse": 26
+    },
+    {
+     "event": "plague: darkness",
+     "rank": 17,
+     "verse": 28
+    },
+    {
+     "event": "plague: blood",
+     "rank": 9,
+     "verse": 29
+    },
+    {
+     "event": "plague: frogs",
+     "rank": 10,
+     "verse": 30
+    },
+    {
+     "event": "plague: flies",
+     "rank": 12,
+     "verse": 31
+    },
+    {
+     "event": "plague: gnats",
+     "rank": 11,
+     "verse": 31
+    },
+    {
+     "event": "plague: hail",
+     "rank": 15,
+     "verse": 32
+    },
+    {
+     "event": "plague: locusts",
+     "rank": 16,
+     "verse": 34
+    },
+    {
+     "event": "plague: firstborn",
+     "rank": 18,
+     "verse": 36
+    },
+    {
+     "event": "exodus departure",
+     "rank": 19,
+     "verse": 37
+    },
+    {
+     "event": "cloud and fire guidance",
+     "rank": 21,
+     "verse": 39
+    },
+    {
+     "event": "quail",
+     "rank": 23,
+     "verse": 40
+    },
+    {
+     "event": "manna",
+     "rank": 22,
+     "verse": 40
+    },
+    {
+     "event": "water from the rock (first)",
+     "rank": 24,
+     "verse": 41
+    },
+    {
+     "event": "land inheritance; nations dispossessed",
+     "rank": 33,
+     "verse": 44
+    }
+   ],
+   "ranks": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    17,
+    9,
+    10,
+    12,
+    11,
+    15,
+    16,
+    18,
+    19,
+    21,
+    23,
+    22,
+    24,
+    33
+   ],
+   "inversions": 8,
+   "concordant": 202,
+   "ties": 0,
+   "pairs": 210,
+   "lnds": 18,
+   "distinct_events": 21,
+   "plague_ranks": [
+    17,
+    9,
+    10,
+    12,
+    11,
+    15,
+    16,
+    18
+   ],
+   "plague_inversions": 7,
+   "plague_pairs": 28,
+   "unplaced": []
+  },
+  "106": {
+   "verses": 48,
+   "tokens": 331,
+   "segments": 321,
+   "distinct": 197,
+   "mentions": [
+    {
+     "event": "sea crossing; Egyptians covered",
+     "rank": 20,
+     "verse": 7
+    },
+    {
+     "event": "wilderness craving and testing",
+     "rank": 27,
+     "verse": 14
+    },
+    {
+     "event": "Dathan and Abiram rebellion",
+     "rank": 29,
+     "verse": 16
+    },
+    {
+     "event": "golden calf at Horeb",
+     "rank": 26,
+     "verse": 19
+    },
+    {
+     "event": "spies; land despised",
+     "rank": 28,
+     "verse": 24
+    },
+    {
+     "event": "Baal-Peor; Phinehas",
+     "rank": 32,
+     "verse": 28
+    },
+    {
+     "event": "waters of Meribah",
+     "rank": 30,
+     "verse": 32
+    },
+    {
+     "event": "peoples not destroyed; idolatry in the land",
+     "rank": 34,
+     "verse": 34
+    },
+    {
+     "event": "child sacrifice",
+     "rank": 35,
+     "verse": 37
+    }
+   ],
+   "ranks": [
+    20,
+    27,
+    29,
+    26,
+    28,
+    32,
+    30,
+    34,
+    35
+   ],
+   "inversions": 4,
+   "concordant": 32,
+   "ties": 0,
+   "pairs": 36,
+   "lnds": 6,
+   "distinct_events": 9,
+   "plague_ranks": [],
+   "plague_inversions": 0,
+   "plague_pairs": 0,
+   "unplaced": [
+    [
+     41,
+     "oppression/captivity/gathering summary vv.41-47 — cycle/exile, no single locus"
+    ]
+   ]
+  },
+  "136": {
+   "verses": 26,
+   "tokens": 166,
+   "segments": 165,
+   "distinct": 65,
+   "mentions": [
+    {
+     "event": "creation",
+     "rank": 1,
+     "verse": 5
+    },
+    {
+     "event": "plague: firstborn",
+     "rank": 18,
+     "verse": 10
+    },
+    {
+     "event": "exodus departure",
+     "rank": 19,
+     "verse": 11
+    },
+    {
+     "event": "sea crossing; Egyptians covered",
+     "rank": 20,
+     "verse": 13
+    },
+    {
+     "event": "Sihon and Og defeated",
+     "rank": 31,
+     "verse": 19
+    },
+    {
+     "event": "land inheritance; nations dispossessed",
+     "rank": 33,
+     "verse": 21
+    }
+   ],
+   "ranks": [
+    1,
+    18,
+    19,
+    20,
+    31,
+    33
+   ],
+   "inversions": 0,
+   "concordant": 15,
+   "ties": 0,
+   "pairs": 15,
+   "lnds": 6,
+   "distinct_events": 6,
+   "plague_ranks": [
+    18
+   ],
+   "plague_inversions": 0,
+   "plague_pairs": 0,
+   "unplaced": [
+    [
+     16,
+     "led through the wilderness — guidance summary, no single locus"
+    ],
+    [
+     23,
+     "low estate / rescue / food for all flesh vv.23-25 — summary"
+    ]
+   ]
+  }
+ },
+ "pairs": {
+  "78-105": {
+   "inter": 87,
+   "union": 400,
+   "jaccard": "87/400"
+  },
+  "78-106": {
+   "inter": 78,
+   "union": 425,
+   "jaccard": "78/425"
+  },
+  "78-136": {
+   "inter": 37,
+   "union": 334,
+   "jaccard": "37/334"
+  },
+  "105-106": {
+   "inter": 63,
+   "union": 315,
+   "jaccard": "1/5"
+  },
+  "105-136": {
+   "inter": 28,
+   "union": 218,
+   "jaccard": "14/109"
+  },
+  "106-136": {
+   "inter": 28,
+   "union": 234,
+   "jaccard": "14/117"
+  }
+ },
+ "shared_all_four": 18,
+ "distinctive": {
+  "78": 174,
+  "105": 69,
+  "106": 92,
+  "136": 21
+ },
+ "event_union": 37,
+ "event_intersection": [],
+ "catalogue_size": 38,
+ "ps78_panels": {
+  "frame_and_first_telling_vv5_39": {
+   "ranks": [
+    25,
+    20,
+    21,
+    24,
+    27,
+    22,
+    23
+   ],
+   "inversions": 9
+  },
+  "first_telling_vv13_39": {
+   "ranks": [
+    20,
+    21,
+    24,
+    27,
+    22,
+    23
+   ],
+   "inversions": 4
+  },
+  "second_telling_vv44_72": {
+   "ranks": [
+    9,
+    12,
+    10,
+    16,
+    15,
+    13,
+    18,
+    19,
+    20,
+    33,
+    34,
+    36,
+    37,
+    38
+   ],
+   "inversions": 4
+  }
+ }
+}
