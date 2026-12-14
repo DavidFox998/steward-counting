@@ -1,0 +1,173 @@
+{
+ "ps1": {
+  "verses": 6,
+  "tokens": 67,
+  "types": 50,
+  "first": "אשרי",
+  "last": "תאבד",
+  "ashrei": 1,
+  "yhwh": 2,
+  "haleluyah": 0,
+  "ashrei_positions": [
+   [
+    1,
+    1,
+    15
+   ]
+  ]
+ },
+ "ps2": {
+  "verses": 12,
+  "tokens": 92,
+  "types": 84,
+  "first": "למה",
+  "last": "בו",
+  "ashrei": 1,
+  "yhwh": 3,
+  "haleluyah": 0,
+  "ashrei_positions": [
+   [
+    12,
+    11,
+    14
+   ]
+  ]
+ },
+ "ps150": {
+  "verses": 6,
+  "tokens": 37,
+  "types": 24,
+  "first": "הללו",
+  "last": "יה",
+  "ashrei": 0,
+  "yhwh": 0,
+  "haleluyah": 0,
+  "ashrei_positions": []
+ },
+ "gateway": {
+  "tokens": 159,
+  "types": 129,
+  "ashrei": 2
+ },
+ "pairs": [
+  {
+   "a": 1,
+   "b": 2,
+   "shared": 5,
+   "union": 129,
+   "jaccard": [
+    5,
+    129
+   ],
+   "containment": [
+    5,
+    50
+   ],
+   "shared_types": [
+    "אשרי",
+    "דרכ",
+    "יהוה",
+    "כי",
+    "על"
+   ]
+  },
+  {
+   "a": 1,
+   "b": 150,
+   "shared": 0,
+   "union": 74,
+   "jaccard": [
+    0,
+    74
+   ],
+   "containment": [
+    0,
+    24
+   ],
+   "shared_types": []
+  },
+  {
+   "a": 2,
+   "b": 150,
+   "shared": 2,
+   "union": 106,
+   "jaccard": [
+    2,
+    106
+   ],
+   "containment": [
+    2,
+    24
+   ],
+   "shared_types": [
+    "אל",
+    "כל"
+   ]
+  }
+ ],
+ "gateway150": {
+  "shared": 2,
+  "union": 151,
+  "jaccard": [
+   2,
+   151
+  ],
+  "shared_types": [
+   "אל",
+   "כל"
+  ]
+ },
+ "ashrei_book": {
+  "occurrences": 28,
+  "psalms": 21
+ },
+ "adjacent_rank_1_2": {
+  "pair": [
+   1,
+   2
+  ],
+  "shared": 5,
+  "union": 129,
+  "greater": 121,
+  "equal_incl_self": 1,
+  "of": 149
+ },
+ "adjacent_rank_149_150": {
+  "pair": [
+   149,
+   150
+  ],
+  "shared": 5,
+  "union": 79,
+  "greater": 51,
+  "equal_incl_self": 2,
+  "of": 149
+ },
+ "adjacent_top": [
+  [
+   42,
+   21,
+   128
+  ],
+  [
+   46,
+   17,
+   118
+  ],
+  [
+   130,
+   8,
+   65
+  ],
+  [
+   3,
+   14,
+   117
+  ],
+  [
+   47,
+   15,
+   132
+  ]
+ ]
+}
