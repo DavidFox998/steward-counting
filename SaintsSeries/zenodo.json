@@ -1,5 +1,5 @@
 {
-  "title": "Steward Counting \u2014 The Saints Series: Declared-Grain Pin Kernels over Public-Domain Editions of Fourteen Saints' Writings (with Failures Study)",
+  "title": "Steward Counting — The Saints Series: Declared-Grain Pin Kernels over Public-Domain Editions of Fourteen Saints' Writings (with Failures Study)",
   "creators": [
     {
       "name": "Fox, David",
@@ -33,5 +33,6 @@
       "scheme": "doi"
     }
   ],
-  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; carve-outs in LICENSE-CARVEOUTS.md. Proposed GitHub tag saints-series-v1.0.0."
+  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; carve-outs in LICENSE-CARVEOUTS.md. GitHub release/tag saints-series-v1.0.0. Minted 2026-12-20, DOI 10.5281/zenodo.25458984.",
+  "doi": "10.5281/zenodo.25458984"
 }
