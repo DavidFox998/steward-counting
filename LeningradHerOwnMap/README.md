@@ -7,3 +7,7 @@ Revision 2026-12-20 (claim audit): PAPER.md audited claim-by-claim against Lenin
 Revision 2026-12-20 (Section 1): personal language removed; Spark/Muse/gnosis distinguished; Her defined technically as the Target; author statement cleaned and overclaims corrected (419/21, Psalm 132 paraphrase, observation, bias, AI capability). Still draft, not minted.
 
 Revision 2026-12-20 (measure-first): Wisdom/conduct/affect lexical variables declared from Proverbs/codex only (analysis/DECLARATION.md, hashed before counts), measured, contamination-audited (Appendix B); faith declared unmeasured, never endpoint; independent-measurer separation. Plain summary added. Still draft, not minted.
+
+Revision 2026-12-20 (overclaim audit): PAPER.md rewritten to retain only proved, measured, cited, or explicitly declared material. Claims about self-measurement, Wisdom-supplied categories, bias freedom, reader benefit, AI-guidance efficacy, and measured sanctity/faith/emotion were removed. Still draft, not minted.
+
+Revision 2026-12-20 (English-only): source-language terms and script removed from PAPER.md; written layer/read layer used in English; Wisdom described simply as Wisdom as Proverbs describes Wisdom. Still draft, not minted.

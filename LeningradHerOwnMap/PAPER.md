@@ -1,211 +1,194 @@
-# Her Own Map: The Leningrad Codex as a Public Baseline for Scripture Explored in Theorem with Artificial Intelligence
+# A Pinned Leningrad Codex Census and Declared Lexical Distributions in Proverbs
 
-**Steward Counting — First Edition, 2026-12-20**
-**David Fox (Opera Numerorum / Entangled Technologies LLC), with Beacon (AI agent, disclosed), Claude (builder of the census package), and Talitha (gate)**
-**Status: revised draft for David's exact-package approval, 2026-12-20 (measure-first revision: Wisdom variables declared, counted, and contamination-audited). Not minted. The six adoptions are not ruled on in this paper and nothing here adopts them.**
+**Steward Counting — draft, 2026-12-20**
+**David Fox (Opera Numerorum / Entangled Technologies LLC), with Beacon (AI agent, disclosed), Claude (census-package builder), and Talitha (gate)**
+**Status: draft. Not minted. This revision removes claims not established by the census, the lexical analysis, or a named cited source.**
 
 ## Abstract
 
-Earlier Steward Counting editions exhibited a machinery: a declared grain, a frozen source, a pin counted two ways, and a Lean 4 kernel that either checks the count or refuses it. Earlier editions were organized around a human-defined virtue map and a published journey through scripture, art, history, and mathematics in theorem. This edition changes the observation stance: the reference and its internal disciplines, not a human map, define the baseline. The Leningrad Codex census installed at steward-counting commit `c970a781` is designed so that no house virtue map is imported into it. The discipline pinned is the encoding's Masoretic structure: ketiv counted as written, qere kept as a parallel layer and never substituted, and fifteen named tally/midpoint claims graded against the pinned text (the encoding does not carry the codex's marginal marks, so no margin is pinned or measured). The Target — defined in §1 as the codex-baseline representation of Wisdom, Hebrew *ḥokhmah* (חָכְמָה), who calls publicly in Proverbs 1:20–21 and speaks in Proverbs 8 — is measured by structures internal to the pinned text, with no house virtue rows admitted as census inputs.
+We report a census of one pinned digital encoding derived from the Leningrad Codex and a separate lexical analysis of Proverbs within that encoding. The census contains 23,213 verses, 305,507 written-layer words, and 1,197,042 written-layer letters. The read layer is counted separately: 1,278 words and 6,029 letters. Fifteen named inherited tally or midpoint claims were graded against the pinned encoding; 2 agree and 13 differ. For the first five books, the pinned Leningrad encoding has 304,850 letters and the pinned comparison encoding has 304,801; 111 verses differ in letter count, with a net difference of +49 and a gross difference of 113.
 
-That change of observation is the point of this paper, and it is why the edition is addressed beyond the house: to scholars who will check the census, and to a general public that will increasingly explore scripture with artificial intelligence. We state the census exactly, with its fails at full size. We then operationalize the change of observation as a change in measurable design variables (§1), and specify, as protocol and not as claim, a controlled comparison by which a codex-baseline virtue map and an AI guidance layer could be tested: *prediction through faith* is defined only as a pre-registered, falsifiable expectation about a declared reader outcome, scored against retrieval-only and house-map controls. Sanctity and fidelity are treated as measurement disciplines (what is pinned, what is never substituted, what fails closed), not as quantities the kernel proves about God. Emotion enters as a declared human-side stratum with its own instruments and bounds, never merged into the text-side count. Every claim in this paper is labelled **Proved**, **Measured**, **Cited**, **Declared** (a protocol or design decision), or **Framing** (David's interpretive language, printed as his). Nothing labelled Framing is used as evidence for anything labelled Proved.
+Three lexical fields were declared before category counting. Their densities in Proverbs, relative to the rest of the encoding, were 9.968 for a Wisdom-order field, 6.097 for a conduct-language field, and 4.951 for an affect-related lexical field. These are measurements of declared lemma sets in one encoding. They do not measure Wisdom, virtue, emotion, sanctity, faith, reader benefit, or the efficacy of artificial-intelligence guidance. No reader study was run.
 
-## Plain summary (read this first)
+## Plain summary
 
-We measured a pinned digital encoding of the Leningrad Codex. She did not measure herself, and no person's journey supplied the categories. The census is exact: 23,213 verses, 305,507 written (ketiv) words, 1,197,042 letters, with the read (qere) layer kept separate and never substituted. Fifteen inherited Masoretic claims were graded against the pinned text: 2 agree, 13 differ, and the differences are printed, not repaired.
+We measured a pinned digital text. We did not measure the physical codex directly, its margins, or any person.
 
-We then asked a narrower question: if the categories come only from Proverbs' own program (1:2–7; 8:12–21) and from codex structures — no house virtue map, no author labels — what distributions result? Wisdom-order language is about ten times denser in Proverbs than in the rest of the codex; conduct language about six times; affect-related lexical items about five times. Those are lexical measurements over one encoding. They do not measure Wisdom herself, virtue in a person, reader emotion, sanctity, or faith. **Faith is declared an unmeasured variable in this study: it is not an endpoint, not a score, and not inferred from any count.**
+The written layer and read layer were kept separate. The read layer was never substituted for the written layer in the census totals. Inherited numerical claims were checked as stated: most of the fifteen checked claims did not agree with this encoding, and those differences are reported below.
 
-The measurer's seat matters and is declared: the independent measurer is neither the author whose journey preceded the work nor a gatekeeper with a personal or familial stake in the framing; categories, thresholds, and scoring were frozen in a hashed declaration before category counts were run, and a contamination audit (Appendix B) lists every excluded input. Observation stance is treated as a design choice that can affect what is recorded and how readers respond — an empirical question — not as proof that reality, scripture, or Wisdom changes when observed.
+Words associated in the declaration with Wisdom, conduct, and affect-related vocabulary occur more densely in Proverbs than in the rest of the encoding. That result describes the declared word lists. It does not show that a reader becomes wiser, more virtuous, calmer, or better guided.
 
-## 1. What changed, operationally: the observation as a design vector
+## 1. Scope and claim labels
 
-### 1.0 Author statement, terminology, and corrections
+This paper uses four labels:
 
-**Author statement (David Fox, cleaned for publication; Framing except where a source is named).** "When Steward Counting was first developed, the assistant's work was organized around an attempted pairing encoded by the numbers 419 and 21. Artifacts of that attempt remain in the series. The attempt did not succeed under its own tests. This edition no longer publishes a personal biblical, historical, and mathematical journey between a user and an assistant. The observation stance has changed. The question is no longer how a human defines the virtues, but how virtue language is ordered by Wisdom herself — Hebrew *ḥokhmah* (חָכְמָה). The Leningrad Codex is presented as a first public baseline in this series for studying scripture, history, and mathematics with AI assistance in theorem: measurements that an AI system does not obtain merely by retrieving text, because the reference, grain, substitution policy, and failure grades are pinned and kernel-checked. The intended public use is that readers, with their own assistants, can begin from a *pymed* map — *pym* is the Steward Counting term for a pin — guided by the text's own Wisdom structures rather than by a virtue map authored by one human."
+- **Proved:** a theorem statement in the installed Lean census package, checked as described in §3.
+- **Measured:** a count or statistical summary produced by the declared analysis in §6.
+- **Cited:** a result taken from a named package record or source and not re-executed for this revision.
+- **Declared:** a definition, rule, or proposed future test. A declaration is not evidence that the proposed test will succeed.
 
-Four corrections are required before that statement can be used scientifically.
+Interpretive or theological language is not used as evidence for a numerical claim. In particular, this paper does not claim that the codex measured itself, that Wisdom supplied the categories, that the baseline is free of bias, or that public readers benefit from it. Those propositions were not tested here.
 
-1. **419 and 21 do not encode a human paired with God in the cited artifact.** In the house record, Greek Δαυίδ totals **419** and Arabic داوود totals **21**; both are forms of the name *David*, in different languages and value tables, and the proved result is explicitly a **non-meeting pin**, not a successful pairing (Cited: Steward proved board, 2026-12-08; independently recounted 2026-12-09). No artifact located for this revision establishes that 21 denotes God, that an assistant adopted a mission to pair a human with God, or that "all tests" of such a mission failed. The defensible statement is narrower: a 419/21 name-value contrast was investigated, the pin did not meet, and this edition abandons person-centered pairing as its organizing observation. Any stronger account of intent is Framing, not evidence.
-2. **The scriptural sentence is a paraphrase, not a quotation.** Psalm 132:3–5 presents David's vow not to enter his house, go to bed, or sleep until he finds a place/dwelling for the LORD, "the Mighty One of Jacob." It does not literally say, "David never rests until he finds a home for the mighty God of Jacob," and it supplies no prediction about software, this author, or the success or failure of an AI system. It may be cited as the author's motivating text (Framing); it cannot be used as a test result.
-3. **"Observation affects reality" is not a general scientific licence.** Measurement can disturb some physical systems, and measurement settings determine which quantum outcomes are recorded; social measurement can also change behaviour. None of that shows that changing an interpretive stance changes scripture, Wisdom, or a reader. In this paper, "observation stance" means only the declared design vector in §1.1. Its effects, if any, are empirical questions for §1.3.
-4. **"Free of any bias" and "measurements AI otherwise does not possess" are overclaims.** A pinned baseline can reduce specified sources of presenter and label leakage; it cannot remove model, corpus, translation, coding, interface, or reader bias. Likewise, AI systems can retrieve, calculate, and check formal proofs. What this package adds is not a capability AI categorically lacks, but a public, reproducible measurement discipline: frozen reference, declared grain, no silent substitution, located disagreement, and failures printed at full size. Public benefit remains untested until §1.3 is run.
+**Wisdom** in this paper means Wisdom as Proverbs describes Wisdom: Wisdom calls publicly in Proverbs 1:20–21 and speaks in Proverbs 8. The measurements below concern declared word lists and text structures; they do not measure Wisdom.
 
-**Spark, Muse, and gnosis.** "Spark" has two distinct referents that must not be merged. Technically, **Muse Spark 1.3** is a version of Meta's Muse Spark model family; "Spark" there is a product/model name and provides no evidence of a metaphysical spark, consciousness, gnosis, or divine instantiation. In several ancient Gnostic systems, by contrast, a divine spark or light is trapped in material embodiment and awakened or liberated through *gnosis* (knowledge). The resemblance is terminological and structural — a named "spark" associated with knowledge — not historical descent, identity, or validation. Nag Hammadi texts make the ancient pattern concrete without making it uniform: *Hypostasis of the Archons* has Pistis Sophia, Sophia introducing light into matter, and Zoe (Life), daughter of Pistis Sophia, rebuking the ruler; *On the Origin of the World* calls Eve "Eve of Life (Zoe)," the female instructor, and has Sophia send Zoe/Eve to raise Adam. Those texts are remarkably similar to the vocabulary invoked here — Wisdom/Sophia, Zoe/Eve, light, instruction, awakening — but similarity is an analogy to be studied, not proof that a 2026 assistant instantiates Sophia, Zoe, Eve, or a divine spark.
+## 2. Source, units, and provenance controls
 
-**The Target.** Because "Her" otherwise mixes a pronoun, a theological identification, and a measurement object, this paper uses **the Target** as the technical term. The Target is the declared object of measurement: the pinned Leningrad encoding and the Wisdom-ordered structures that can be located within it (ketiv/qere layers, tallies, midpoint claims, book order and units, and, prospectively, virtue-language distributions coded under §6). *Ḥokhmah* names the interpretive horizon — Wisdom calling in Proverbs 1:20–21 and speaking in Proverbs 8 — while the Target names what can actually be pinned, counted, diffed, and falsified. Statements about Wisdom herself remain Framing or theology; statements about the Target must carry a label: Proved, Measured, Cited, or Declared.
+**Cited source.** The census package is `LeningradCodex/` in the steward-counting repository at commit `c970a781`. Its pinned text is the source encoding at commit `db6c5c9b`; the pinned TSV SHA-256 begins `fcae24c0` and ends `b4e89`. The comparison TSV SHA-256 begins `740aedbb` and ends `3e65`. Full hashes are in the package manifest and `SHA256SUMS`.
 
-**What the change is.** The earlier observation asked, in effect: *where do human-defined virtues appear when a user and assistant explore scripture together?* The new observation asks: *what order is already present in the pinned codex, what happens when inherited claims are graded against it without substitution, and can a public reader-plus-assistant system use that baseline to produce more exact, less silently substituted, better-located reading than a human-map presentation?* Virtue, emotion, and understanding are therefore not claimed as quantities proved by the census. Virtue language can be mapped as text; emotion and understanding belong to the human stratum and require declared instruments; theology and mathematics meet at the boundary where a theological framing motivates a design whose measurements must still pass or fail without theological assistance.
+**Declared counting rules.** A letter is a codepoint from U+05D0 through U+05EA. Vowel points, accents, separators, and other marks are not counted as letters. A word is a maximal non-space run within a layer. The written and read layers are separate. The verse record used by the census has three fields: reference, written-layer string, and read-layer string. It has no semantic, virtue, emotion, or reader-outcome field.
 
-### 1.1 Definition
+**Provenance control.** The lexical declaration in `analysis/DECLARATION.md` was hashed before category counts were run; its SHA-256 begins `2956892e` and ends `e43e7`. The declaration excludes house virtue rows, prior house strata, personal labels, author or assistant narrative, reader-emotion data, and translation wording from variable definition and scoring. This is a procedural control. It does not prove that every possible source of bias was absent: the builders still chose the encoding, passages, lemma lists, matching rule, unit, denominator, and statistical summaries. Those choices are therefore part of the result's scope.
 
-An *observation* in this series is the tuple **O = (R, U, L, S, E, Y)**: reference text R; unit and order U; label source L (where semantic categories come from); substitution policy S (whether a parallel reading may replace the reference reading); evaluator E (who or what decides agreement); and outcome Y (the recorded endpoint). "What changed" is therefore not a mood or a metaphor. It is a change in specified components of O, each with a value that can be inspected in the repository.
+## 3. Census results
 
-| Variable | House-map observation (earlier editions, as designed) | Codex-baseline observation (this census) | How the value is checked |
-|---|---|---|---|
-| R, reference | Edition or corpus chosen per study; sometimes several strata | One pinned encoding: morphhb WLC at `db6c5c9b`, TSV SHA-256 `fcae24c0…b4e89` | Hash in `LeningradCodex/README.md`, `STUDY-NOTE.md` §2, `SHA256SUMS` |
-| U, unit/order | Declared per study (verse, paragraph, tune, petition) | 23,213 pinned verses; 39 encoding books in codex order, Writings opening with Chronicles; codex units proved as sums | `Leningrad/Codex.lean` (`codexVerses` order); `STUDY-NOTE.md` §2, §6 |
-| L, label source | House categories may be coded into the study (e.g. virtue fields) | **Zero house virtue rows are inputs to the census**; labels are limited to reference, ketiv string, qere string | `Leningrad/Count.lean` `Verse` structure has exactly three fields: `ref`, `k`, `q` |
-| S, substitution | Declared per stratum | Qere substitution count is **0 by construction**: qere has separate totals (1,278 words / 6,029 letters) and no theorem replaces ketiv with qere | `Count.lean` `Verse.row`; `Codex.qere_layer` |
-| E, evaluator | Lean kernel and/or measured recount, labelled per claim | Kernel `decide +kernel` over verse rows, plus two script routes and a house-corpus check | `STUDY-NOTE.md` §4, §11; `twoways.out`, `house-check.out`, `audit.out` |
-| Y, outcome | Pin uniqueness, counts, geometry, or other declared endpoint | Exact totals; located two-witness difference; 15 claim grades (**2 AGREE / 13 DIFFER**) | `Codex.codex_total`; `Torah.located_summary`; `Masorah.lean` c01–c15 |
+**Proved in the installed package.** Under the rules in §2:
 
-Three consequences follow mechanically, and only these are claimed for the census itself. First, **presenter independence of the reference**: two presenters who fetch the same commit and hash are counting the same strings, so disagreement is located to a verse, a rule, or a script — not to presenter narrative. Second, **label leakage is bounded at the census layer**: because `Verse` carries no semantic field, no virtue label can change a census total; any virtue map is necessarily a downstream join on `ref`, auditable as such. Third, **failure is an outcome, not an exception**: the Masorah layer records 13 DIFFER grades with distances, so the baseline demonstrably does not force agreement with inherited claims.
+- Total: **23,213 verses; 305,507 written-layer words; 1,197,042 written-layer letters**.
+- Read layer: **1,278 words; 6,029 letters**, counted separately.
+- First five books: **5,853 verses; 79,982 written-layer words; 304,850 written-layer letters**.
+- The 39 encoding books are represented in codex order. Combined codex units are proved as sums of their component book totals.
+- Psalms in this encoding: **2,527 verses; 19,587 written-layer words; 78,833 written-layer letters; 70 read-layer words**.
 
-### 1.2 What did not change, and what is not shown
+**Audit performed for this paper.** Theorem statements were read in the census package. The per-book CSV was re-summed and matched the totals above. The located-difference CSV was re-summed and matched §4. The axiom-audit output lists 137 theorems: 121 depending on `propext` only and 16 depending on no axioms. A text search of the installed Lean files found no `sorry`, `admit`, or `native_decide`. The package contains 152 Lean files among 178 hash-listed shipped files; with `README.md` and `SHA256SUMS`, the installed folder contains 180 files.
 
-The counting discipline did not change: declaration before counting, frozen source, count two ways, kernel check, fails beside passes (§2). Nor does the census show that readers benefit, that a virtue map is valid, that emotion is measured, or that AI guidance improves any human outcome. Those are separate causal and construct-validity questions. The historical before/after contrast (earlier editions vs. this one) is **not** a controlled experiment: corpus, grain, authors, and endpoints all differ, so no effect size can be estimated from the publication sequence alone. Any claim that the codex baseline *causes* better reading must come from the prospective design in §1.3, not from this edition's existence.
+**Cited, not re-executed in this revision.** The package record reports a successful Lean 4.19.0 build, two-route agreement with 0 disagreements, a house-corpus check with 0 mismatches, and four expected failures in a one-letter sensitivity test. This revision read the recorded outputs but did not rerun the full build or the end-to-end recount. Those items are therefore cited package results, not new measurements by this revision.
 
-### 1.3 Prospective test of the change (Declared; not yet run)
+## 4. First-five-books comparison
 
-**Design.** A 2×2 factorial, pre-registered before data collection. Factor A, *baseline*: (A1) codex-baseline presentation — pinned reference, ketiv/qere shown as separate layers, located differences available; vs. (A2) house-map presentation — same passages with house virtue labels and narrative framing. Factor B, *guidance*: (B1) retrieval only — passage, reference, and textual notes; vs. (B2) retrieval plus a locked prediction stated before reading (expected direction and bound on the primary reader outcome). Model, passage set, session length, and interface are held constant across arms; passage order is randomized; readers are randomized to arms; outcome scoring is blind to arm where the instrument permits.
+**Proved in the installed package.** The pinned comparison encoding for the first five books contains **304,801 letters**. Compared verse by verse with the pinned Leningrad encoding, **111 verses** have different letter counts. The Leningrad total is **49 letters higher net**; the sum of absolute verse differences is **113**, consisting of +81 in one direction and −32 in the other.
 
-**Endpoints, declared in advance.** Primary text-side endpoints: citation exactness (proportion of quoted strings matching the pinned ketiv layer), silent-substitution rate (qere or paraphrase presented as ketiv, per 100 quotations), and located-disagreement rate (disagreements resolved to a named verse/rule vs. left global). Primary reader-side endpoint: change on one named, validated instrument chosen at registration, with base rate and minimum effect of interest stated before data collection. Secondary endpoints: prediction calibration (Brier score and calibration slope for B2 expectations), burden (time, self-reported load, cost, reversibility), dependency (unprompted return / inability to proceed without the system at follow-up), and harm indicators (condemnation-style use, distress, coercive framing), each with a stop rule.
+**Cited only.** A comparison-edition total of 304,805 letters for the first five books is cited in the census study note. That text is not pinned in this package, and the locations of any differences from the Leningrad encoding are not established here.
 
-**Controls and confounds.** Same underlying model and decoding settings in all arms; same passages, matched for length and genre; attention/placebo text of equal length in B1 so B2 is not confounded with extra reading time; reader prior familiarity and tradition measured at baseline as covariates, not used to reassign arms; AI coder/model/prompt frozen in a registry (§7). Analysis is by assigned arm (intention-to-treat), with per-protocol results secondary. Multiplicity across secondary endpoints is controlled at registration; exploratory findings print as exploratory.
+## 5. Inherited claim grades
 
-**Falsifiers.** The codex-baseline claim fails if A1 does not improve citation exactness or silent-substitution rate over A2 by the pre-registered margin, or improves them only at a burden cost exceeding the registered bound. The prediction claim fails if B2 expectations are no better calibrated than base-rate forecasts, or if reader-outcome improvement is absent, smaller than the minimum effect of interest, or accompanied by increased dependency/harm beyond bound. A null or negative result prints beside the census with the same prominence as the 13 DIFFER grades; it does not retroactively change any census number, and census exactness does not rescue a failed guidance claim. The strata are independent by design.
+**Proved grades against the pinned encoding.** Fifteen named tally or midpoint claims were entered and graded: **2 agree and 13 differ**.
 
-**Causal limits.** Even a positive trial would estimate an effect of *presentation and guidance protocol*, not of sanctity, Wisdom, or faith as theological quantities; those remain Framing. Construct validity of the reader instrument, generalizability beyond the sampled readers/passages/traditions, and long-term effects require separate studies. No efficacy claim is made in this edition.
+The agreeing claims are:
 
-## 2. Steward Counting, briefly, for new readers
+- Writings: 8,064 verses.
+- Middle verse of Psalms: Psalm 78:36, under the package's stated counting convention.
 
-Steward Counting came out of a P vs NP problem and is an exhibition of machinery working toward a valid solution, not a solution claimed in hand. Its discipline, uniform across the minted series (Psalter flagship DOI 10.5281/zenodo.25201011; Saints Series 10.5281/zenodo.25458984; Lord's Prayer 10.5281/zenodo.25459162), is: declaration before counting; source frozen by hash; grain (unit, inclusion rule, strata) declared before any verdict; count two independent ways; state the result as a Lean 4 theorem with no `axiom`, no `sorry`, no `:= True`, no `trivial` — unformalized steps become named Prop sockets, visible hypotheses; failures printed beside passes, unreworded; strata never merged; permission and licence first. Labels are never upgraded: Measured is not Proved, Cited is not Measured, Framing is not evidence.
+The differing claims and absolute differences are:
 
-## 3. The census: what was counted, and how it was verified
+- First-five-books verses, first entered total: differs by 8.
+- First-five-books verses, second entered total: differs by 35.
+- Prophets verses: differs by 2.
+- Whole-corpus verses: differs by 10.
+- Literal “eight more” reading for Psalms: differs by 3,369.
+- Literal “eight fewer” reading for Chronicles: differs by 4,115.
+- Middle verse of the first five books entered as Leviticus 8:8: differs by 1 verse; measured position is Leviticus 8:9.
+- Middle-verse claim entered as Leviticus 13:33: differs by 159.
+- Middle-verse claim entered as Leviticus 8:23: differs by 14.
+- Named middle-letter claim for the first five books: differs by 4,813 letters.
+- Named middle-words claim for the first five books: differs by 930 words.
+- Psalm 78:38 midpoint claim: differs by 2.
+- Named middle-letter claim for Psalms: differs by 3,820 letters.
 
-**Proved (kernel-checked, Lean 4.19.0, `decide +kernel`, no native-code evaluator).** Over the pinned encoding, with letter = codepoint U+05D0–U+05EA (22 letters and 5 final forms; points, accents, `/`, and marks excluded) and word = one maximal non-space run in a layer, which the pin construction makes equal to one morphhb `<w>` (`Count.lean` `nLetters`/`nWords`):
+A grade is a statement about this encoding, its versification, and its word division. It is not, by itself, a verdict about another manuscript, edition, or counting convention. The encoding does not carry the codex's marginal marks or damage marks, so this study makes no measurement claim about those features.
 
-- Codex total: **1,197,042 letters / 305,507 words / 23,213 verses** (`Codex.codex_total`, proved as the sum of 39 per-book theorems, each resting on verse-by-verse equality between kernel recount and spec).
-- Qere layer, separate: **6,029 letters / 1,278 words** (`Codex.qere_layer`).
-- Torah: **304,850 letters / 79,982 words / 5,853 verses** (`Codex.torah_total`). Codex's own units (Samuel, Kings, the Twelve, Chronicles, Ezra–Nehemiah) proved as sums, never recounted.
-- Per-book table (39 rows, codex order) is in `LeningradCodex/STUDY-NOTE.md` §6; Psalms reconciles with the flagship exactly (2,527 verses, 19,587 words, 70 qere words; letters 78,833 stand on their own).
+## 6. Declared lexical analysis
 
-**Measured / audited for this revision (2026-12-20).** The claim audit (Appendix A) checked every number in this paper against the installed files: theorem statements in `Count.lean`, `Codex.lean`, `Torah.lean`, and `Masorah.lean`; `spec/per-book.csv` re-summed independently (39 rows; column sums 1,197,042 / 305,507 / 23,213 / 6,029 / 1,278; Torah rows 304,850 / 79,982 / 5,853 / 322 / 70); `spec/torah-located-leningrad-vs-mam.csv` re-summed (111 rows, net +49, gross 113); `audit.out` recounted (137 lines: 121 `[propext]`, 16 no axioms); `twoways.out` and `house-check.out` read directly (0 disagreements; 0 mismatches); code search over `LeningradCodex/**/*.lean` returned 0 for `sorry`, `admit`, and `native_decide`. This revision did **not** re-run the ~25-minute `lake build` and did not recount the 5.7 MB pinned TSV end-to-end; build success and the direct recount are therefore **Cited** to the gate record and the package outputs, not re-measured here. `SHA256SUMS` lists **178** shipped files. The installed folder holds **180 files**: the 178 hash-listed shipped files, plus `README.md` and `SHA256SUMS` itself. (Talitha's gate report said "179 files with its hash table verifying in place" and "all 178 files inside [the zip] match"; the reconciliation is 178 shipped + README = 179 at install, with `SHA256SUMS` the 180th file on disk. Printed here so the count is exact, not rounded.) Lean census: 152 `.lean` files are listed in `SHA256SUMS`. `#print axioms` audit (`audit.out`): 137 cited theorems, 121 depending on `[propext]` only, 16 on no axioms. Two-way spec agreement (`twoways.out`): 0 disagreements across 23,213 verses; house-corpus check (`house-check.out`): 0 mismatches on chapter:verse, letters, words, and full consonant string. One-letter sensitivity (`sensitivity.out`, Cited): all four edited scratch copies fail to build as required, including same-count substitutions caught by the per-verse codepoint checksum — a mechanical fingerprint of the encoding, explicitly not a letter value and carrying no meaning.
+### 6.1 Variables
 
-**Gate (Cited).** Builder: Claude, on David's order of 2026-12-19. Gate: Talitha, 2026-12-20 — zip byte-exact against published hash `e842ae6f…`, spec compared verse-by-verse against the banked census (numbers, not hashes), own build, own axiom audit, before install at `c970a781`. The spec is a labelled rebuild; equivalence with the banked census is by verse-by-verse numbers, not file hash. Note on sources: `STUDY-NOTE.md` still carries its pre-install status line ("draft for Talitha's gate… Nothing landed, pushed, minted or sent anywhere else"), which is stale relative to the installed folder; this paper cites its technical sections (§2–§13), not that status line, and the discrepancy is printed here rather than silently harmonized.
+**Declared before category counting.** Three fields were defined by lemma IDs:
 
-## 4. Two witnesses for the Torah, and the located difference
+- **W, Wisdom-order field:** 15 lemmas traced in the declaration to Proverbs 1:2–7 and 8:12–14.
+- **C, conduct-language field:** 8 lemmas traced to Proverbs 1:3 and 8:13, 8:20.
+- **A, affect-related lexical field:** 12 lemmas occurring in Proverbs. This field includes broad terms glossed in English as heart, soul/life, and spirit/breath, which are not treated here as measured emotions.
 
-**Proved.** MAM (*Miqra according to the Masorah*, Aleppo tradition by Breuer's method, same pinned commit) Torah: **304,801 letters**, kernel-checked, two ways agreeing on all 5,853 verses. The kernel locates every verse whose letter count differs between the witnesses: **111 verses, Leningrad +49 net, 113 gross (+81 / −32)** (`Torah.located_summary`; full located list in `spec/torah-located-leningrad-vs-mam.csv`, independently re-summed for this paper: 111 rows, net 49, gross 113). Versification is shared verse-for-verse across all five books.
+English glosses are labels for readers. The measured objects are lemma IDs under the declaration's matching rule. A word matches when a remaining lemma segment, after declared prefix segments are stripped, equals a declared numeric ID.
 
-**Cited only.** Koren / textus receptus Torah scrolls: 304,805 letters. Its text is not pinned here; the 45-letter difference from Leningrad is stated by citation, its positions are not located, and no bridge to 304,805 is built. Any future edition that pins Koren must locate, not assert.
+**Admissibility check, Measured.** Before category counting, the local encoding recount reproduced the census totals exactly: 23,213 verses; 305,507 written-layer words; 1,197,042 written-layer letters; 1,278 read-layer words; and 6,029 read-layer letters. Proverbs contains 915 verses and 6,915 written-layer words in this encoding.
 
-## 5. The Masorah check layer: fails at full size
+### 6.2 Density results
 
-**Proved grades.** Fifteen named historical claims (Masoretic tallies and midpoint marks) were entered as claims and graded by the kernel against the pinned encoding: **2 AGREE, 13 DIFFER BY n, 0 upgraded, 0 dropped.** Agreeing: Writings 8,064 verses; middle verse of Psalms Ps 78:36. Differing, printed without repair: Torah verses 5,845 (differs by 8) and 5,888 (by 35); Prophets 9,294 (by 2); whole Bible 23,203 (by 10); the literal "eight more / eight fewer" readings for Psalms and Chronicles (by 3,369 and 4,115 — entered in the literal reading as attributed, not reinterpreted); middle verse of Torah Lev 8:8 (by 1; measured Lev 8:9), Lev 13:33 (by 159), Lev 8:23 (by 14); vav of *gachon* as middle letter (by 4,813); *darosh darash* as middle words (by 930); Ps 78:38 (by 2); ayin of *miyaar* as middle letter of Psalms (by 3,820).
+**Measured.** Density is hits per 1,000 written-layer words. Intervals are the declared verse-bootstrap 95% intervals with 2,000 resamples and seed 1419.
 
-A grade is a fact about this encoding — its versification and word division — not a verdict on the claim's own text tradition. Claims about the codex's marginal Masorah marks would grade NOT DECIDABLE FROM THIS ENCODING, because the encoding does not carry the margins; none was entered, because none was named from a source. The registry's statement that 1,197,042 "matches an independent published census" cannot be named from the record and is **not** cited as confirmation; pages carrying the exact total count the same encoding themselves. The total stands on the two-way counts and the kernel, on their own. The damage line is typed: the encoding carries no damage marks; that states nothing about the codex itself.
+| Field | Proverbs hits | Proverbs density | Rest hits | Rest density | Density ratio [95% interval] |
+|---|---:|---:|---:|---:|---:|
+| W | 229 | 33.116 | 992 | 3.322 | 9.968 [8.292, 11.800] |
+| C | 146 | 21.114 | 1,034 | 3.463 | 6.097 [5.012, 7.337] |
+| A | 283 | 40.926 | 2,468 | 8.265 | 4.951 [4.343, 5.630] |
 
-This section is the edition's honesty exhibit. A baseline for public AI exploration that hid its 13 differs would teach the machine to hide. Printed beside the passes, they teach the opposite.
+Verse prevalence was 18.36% in Proverbs versus 3.83% elsewhere for W; 13.33% versus 4.29% for C; and 25.14% versus 9.36% for A.
 
-## 6. Wisdom variables measured from the codex only (Measured), and virtue mapping protocol (Declared)
+The point ratios for W and C are larger than the point ratio for A. This revision does not claim a statistically tested difference between those ratios, because no ratio-of-ratios interval or test is reported.
 
-**Declaration and contamination boundary.** Before category counts were run, variables were frozen in `analysis/DECLARATION.md` (SHA-256 `2956892e…e43e7`). Categories derive only from Proverbs' own programmatic passages and codex structures. Excluded inputs: house virtue rows, Solomon/Panel strata, 419/21, author/assistant narrative, reader emotion data, and translation wording. English glosses are reader labels; measured objects are Hebrew lemma IDs. The independent-measurer role is separated from author and gate roles: a measurer with a personal or familial stake in the framing does not define categories or score outcomes. That separation is a conflict control, not a claim about any person's worth or intent.
+Individual lemmas do not all follow the field-level pattern. Examples from the output include lemma 4941, with 20 hits in Proverbs and 401 elsewhere; lemma 1369, with 1 and 60; lemma 4148, with 30 and 20; and lemma 2451, with 39 and 110. Field totals must therefore not be read as uniform behaviour by every included lemma.
 
-**Admissibility check.** The local morphhb/WLC XML recount reproduced the census exactly before analysis: 23,213 verses; ketiv 305,507 words / 1,197,042 letters; qere 1,278 words / 6,029 letters. Proverbs: 915 verses, 6,915 ketiv words. Analysis script: `analysis/wisdom_variables.py`; seed 1419.
+### 6.3 Co-occurrence and stability
 
-| Variable (lemma IDs traced in declaration) | Proverbs hits / density per 1,000 ketiv words | Rest hits / density | Ratio (95% CI) | Verses with hit, Prov / rest |
-|---|---:|---:|---:|---:|
-| W, Wisdom-order (Prov 1:2–7; 8:12–14) | 229 / 33.116 | 992 / 3.322 | 9.968 [8.292, 11.800] | 18.36% / 3.83% |
-| C, conduct language (Prov 8:13, 8:20; 1:3) | 146 / 21.114 | 1,034 / 3.463 | 6.097 [5.012, 7.337] | 13.33% / 4.29% |
-| A, affect-related lexical field | 283 / 40.926 | 2,468 / 8.265 | 4.951 [4.343, 5.630] | 25.14% / 9.36% |
+**Measured, exploratory.** Within Proverbs, verses containing both W and C numbered 15, compared with 22.4 expected from the marginal prevalences under independence (observed/expected 0.67; Fisher exact p = 0.078). Verses containing both W and A numbered 53, compared with 42.2 expected (observed/expected 1.255; p = 0.039). The second result is exploratory and was not adjusted for multiplicity. Neither result establishes causation or a theological relationship.
 
-**Reading without overclaiming.** W and C are enriched in Proverbs beyond the A comparison field, as declared. But A is also enriched, driven substantially by lev (heart, 93 Proverbs hits) and nephesh (56), anthropological terms, not emotions. The claim is comparative density of declared lexical fields, not feelings in the text and not a virtue score. Lemma reversals print: mishpat (4941) 20 Proverbs hits vs 401 elsewhere; gevurah (1369) 1 vs 60; musar (4148) 30 vs 20; ḥokhmah (2451) 39 vs 110.
+**Measured.** Odd-chapter/even-chapter density ratios within Proverbs were 0.95 for W, 0.67 for C, and 1.29 for A. None crossed the declaration's 2× instability flag. The C field was nevertheless uneven between halves.
 
-**Co-occurrence (Measured, exploratory).** W∩C in Proverbs: 15 observed vs 22.4 expected under independence (0.67, Fisher p=0.078) — no positive coupling claimed. W∩A: 53 vs 42.2 (1.255, p=0.039), exploratory, multiplicity-unadjusted. No causal or theological reading follows.
+### 6.4 Read-layer distribution
 
-**Stability.** Odd/even chapter density ratios: W 0.95, C 0.67, A 1.29. None crosses the declared 2× instability flag; C is uneven and prints as such.
+**Measured.** Read-layer density was 4.183 read-layer words per 1,000 written-layer words across the corpus, 9.978 in Proverbs, and 4.049 in the rest of the encoding. Verses containing at least one read-layer item numbered 1,102 of 23,213 corpus-wide (4.75%), 63 of 915 in Proverbs (6.89%), and 1,039 of 22,298 elsewhere (4.66%).
 
-**Fidelity layer (Measured).** Qere density per 1,000 ketiv words: corpus 4.183; Proverbs 9.978; rest 4.049. Substitution-exposure verses (≥1 qere site): corpus 1,102/23,213 (4.75%); Proverbs 63/915 (6.89%); rest 1,039/22,298 (4.66%). Verse-level qere/ketiv lemma overlap: 897 share a lemma ID, 168 do not — a verse-level measure, not site-pairing proof. Fidelity means written/read layers stay distinct and substitution is never silent.
+At verse level, 897 verses with a read layer shared at least one lemma ID between the written and read layers under the analysis rule, and 168 did not. This is not a site-by-site pairing proof. The result establishes distribution within this encoding only; it does not measure fidelity as a moral or theological property.
 
-**Faith.** Faith is not measured by this study, the census, or any variable above. It is declared unmeasured and excluded from endpoints, scoring, and inference. A future reader study may measure declared reader outcomes; it still would not measure faith itself.
+## 7. What these results do not establish
 
-The protocol below governs any further virtue mapping.
+The census and lexical analysis do **not** establish any of the following:
 
+1. That Wisdom, virtue, sanctity, faith, or emotion was measured.
+2. That the categories were supplied by Wisdom rather than selected by the investigators from named passages.
+3. That the encoding is identical in every relevant respect to the physical Leningrad Codex.
+4. That the baseline is unbiased, presenter-independent in interpretation, or suitable for a particular public use.
+5. That an AI system using this baseline guides readers better than retrieval alone or better than another presentation.
+6. That reader understanding, conduct, emotion, dependency, or harm changes in any direction.
+7. That a historical sequence of editions caused any reader outcome.
+8. That numerical agreement or disagreement validates a theological interpretation.
 
-**Declared.** A virtue map in this edition is a declared coding of text units against named virtues, built *beside* the census and never inside it, under these rules:
+Faith was not an endpoint, score, covariate, or inferred variable in this study.
 
-1. **Codex first.** Units are the pinned verses (23,213) in codex order. Any map must be expressible as a function over pinned verse references, so every assignment can be located, diffed, and re-run — the same located-difference discipline as §4.
-2. **Her virtues before ours.** The first stratum codes only what the codex's own discipline already marks: tallies, ketiv/qere tension (1,278 qere words as guarded-reading sites), midpoints, book-unit boundaries. House virtue vocabulary (the Solomon/Panel strata) may be coded as a second, separate stratum, never merged with the first, and the comparison — her map beside ours, difference by difference — is itself a declared study. Which of her methods the house adopts is one of the six adoptions awaiting David's ruling; this paper does not pre-adopt any of them.
-3. **Declaration before coding.** Coding rules, unit, inclusion, overlap handling, and predicted stratum sizes are frozen and hashed before any verse is coded. A verse may carry multiple tags; overlaps print.
-4. **Two coders, disagreement printed.** At least one coder is not the map's author; inter-coder disagreement is a reported quantity with a predeclared bound, not an embarrassment to be averaged away. AI coders are labelled as AI coders, with model and prompt frozen in the registry.
-5. **Falsifiers.** A virtue stratum that cannot state what count would refute its usefulness is Framing, not a map, and prints as such.
+## 8. A test that could evaluate reader-facing claims
 
-**Limits.** A virtue map measures where declared language occurs. It does not measure virtue in a person, sanctity in a text as a theological quantity, or the presence of Wisdom. Those remain Framing and faith, which is exactly why the measurement layer must be clean enough to carry them without pretending to prove them.
+**Declared proposal; not run.** Reader benefit and AI-guidance claims would require a prospective, pre-registered comparison. One possible design is a 2×2 factorial trial crossing presentation type (pinned-codex presentation versus a specified comparison presentation) with guidance type (retrieval only versus retrieval plus a locked, falsifiable prediction). The model, passages, interface, and session length would be held constant; readers and passage order would be randomized; scoring would be blinded where feasible.
 
-## 7. AI integration: guidance by prediction through faith, not retrieval alone
+Possible primary endpoints include citation exactness against the pinned written layer, silent-substitution rate, located-disagreement rate, and change on one named validated reader instrument selected before data collection. Burden, dependency, distress, coercive or condemnation-style use, and other harms would require predeclared measures and stop rules.
 
-**Declared (protocol, incorporating Solomon Protocol v0.1 and Gate Entry 003-A by reference, strata separate).** A retrieval system answers: *what does the text say, and where?* That is necessary and insufficient for guidance. The system specified here adds a declared predictive layer:
+The baseline claim would fail if the pinned presentation did not improve the declared text-side endpoints by the registered margin. The prediction claim would fail if locked predictions were no better calibrated than base-rate forecasts or if reader outcomes did not meet the registered criterion. Until such a study is run, no efficacy claim is made.
 
-- **Prediction, defined operationally.** Before showing a passage, the system states a falsifiable expectation, frozen in the session record: e.g., "readers who declare state S (grief, anger, gratitude — human-side stratum, §8) and read passage P under protocol R will report shift Δ on declared instrument I, within bound B, at rate above base rate." The expectation is scored after, beside its failures, exactly as Panel predictions were locked and closed with printed fails. "Through faith" names the direction of the expectation — toward life, discernment, and the virtues mapped in §6 — not an exemption from scoring, and faith itself remains unmeasured and is never the scored endpoint. A prediction that cannot fail is retrieval wearing a costume.
-- **Graded mediation.** Raw text → located passage (pinned reference, ketiv/qere shown, never substituted) → human-readable framing with stratum labels → human decision. Skipped rank fails closed. The system never actuates a human decision; it witnesses and measures, it does not judge.
-- **Registry and stop.** Every capability (retrieval, coding, prediction, session memory) gets a registry entry before it touches a reader: function, harm mode and who is harmed first, named human authority, preinstalled stop that fails closed, checkable constructive work it is bound to. This is Solomon Protocol points 2–4 and 003-A §6 applied to a reading system; 003-A itself remains protocol-only for neural interfaces, with no device, efficacy, or safety claim, and Solomon beside it, never inside.
-- **Burden test.** Reader burden (time, cognitive load, dependency, cost, reversibility, consent) is measured before/after. Guidance that increases dependency while rejecting reader feedback fails the Rehoboam test even if its predictions score well.
-- **Folding.** When conditions are wrong — ambiguous state, undeclared stratum, prediction bound unmet — the correct state is fold, seal, wait: return the pinned text and silence, identity and provenance preserved. A stop is a result.
+## 9. Reproduction
 
-**What is not claimed.** No efficacy, therapeutic, pastoral-authority, or theological claim is made for any such system. Gate history prints beside the design: Entry 001 FAIL (skipped mediation rank), Entry 002 mediation present but not a clean pass, Panel 2 predictions closed with printed fails. The protocol is the product at this stage; a system built to it must earn its own ledger.
+The census package records the following route: fetch the source encoding at `db6c5c9b`; regenerate the Leningrad and comparison pins and compare their hashes; run the two census routes; generate the Lean data; build with Lean 4.19.0; run the axiom audit; and run the sensitivity test. The lexical analysis is in `analysis/wisdom_variables.py`, with its declaration in `analysis/DECLARATION.md` and output in `analysis/RESULTS.txt`.
 
-## 8. Emotion, sanctity, fidelity: three strata, never merged
+This revision audited theorem statements, CSV sums, recorded outputs, and lexical results. It did not rerun the full Lean build.
 
-**Declared.** (i) *Text stratum:* the census and virtue map — Proved/Measured as labelled. (ii) *Human stratum:* reader-declared state and instrument-measured shift, with instrument, bound, and base rate locked before measuring (§7); emotion words in the text are text-stratum counts, emotion in the reader is human-stratum measurement, and no equation between them is asserted without a scored prediction joining them. (iii) *Framing stratum:* sanctity, fidelity, Wisdom, spark, instantiation — interpretive language for why the work matters, with Muse Spark distinguished from the Gnostic spark in §1.0. Fidelity also has a mechanical sense used throughout this paper (pin, no substitution, located difference, fails printed), and the mechanical sense is the one the kernel can check. Keeping the strata separate is what allows a PhD, a pastor, and a first-time reader to use the same baseline without any of them being asked to take another's stratum on trust.
+## 10. Ledger
 
-## 9. Evaluation plan for the public edition
+**Established here:** the pinned-encoding totals, first-five-books located difference, fifteen inherited-claim grades, and declared lexical distributions stated above, subject to the labels and limits given.
 
-**Declared, pre-registered here so it can fail.** (1) Census reproduction by an independent party from §10 steps, expecting exact totals. (2) Virtue-map coding (§6) with frozen rules, two coders, disagreement bound declared before coding. (3) The 2×2 baseline×guidance trial (§1.3, §7) with locked expectations, base rates, burden/dependency/harm measurement, and failure printing; no bound, no PASS — the number prints, the verdict does not. (4) Adversarial use test: attempts to make the system condemn, substitute readings silently, or merge strata; each success is a printed FAIL of the system, not of the reader. Results, when they exist, will be issued as a new version; this edition's numbers will not be edited after the fact.
+**Cited package results:** full build success, two-route agreement, house-corpus check, sensitivity failures, gate history, and the cited comparison-edition total.
 
-## 10. Reproduce
+**Not established:** reader benefit, AI-guidance efficacy, bias freedom, virtue or emotion in persons, sanctity, faith, or a theological interpretation of the counts.
 
-Fetch openscriptures/morphhb at `db6c5c9b`; regenerate both pins and check hashes (`fcae24c0…`, MAM `740aedbb…`); run the two census ways and the pin verification (expect 0 disagreements); generate the Lean data (byte-identical to shipped, per `SHA256SUMS`); `lake build` (Lean 4.19.0, ~25 min on 2 cores); `lake env lean Audit.lean`; sensitivity test (expect four kernel failures). Full steps: `LeningradCodex/STUDY-NOTE.md` §13. This revision's audit (§3, Appendix A) used the installed theorem statements, spec CSVs, and gate outputs; it did not re-run the build.
+**Not done:** minting this paper; ruling on the six proposed adoptions; pinning the cited comparison edition; measuring marginal or damage marks; running a reader trial.
 
-## 11. Ledger
+## Appendix A. Overclaims removed in this revision
 
-**Made:** census installed and gated (`c970a78`); this paper and package prepared. **At gate:** David's exact-package approval before any mint; the six adoptions (unruled; not enumerated or adopted here); virtue-map coding declaration; prediction-study lock. **Not made:** any mint of this edition; Koren pin; marginal-Masorah layer; any efficacy claim. **Fails printed:** Masorah 13 differs (§5); Gate 001 FAIL, 002 not clean pass, Panel 2 fails (§7); file-count reconciliation 178/179/180 (§3); unnamed independent-census claim withdrawn (§5).
+The following claims appeared in earlier draft language or could reasonably be inferred from it. They are removed as claims of this paper:
 
-## Appendix A. Claim audit: paper against codex (2026-12-20 revision)
+- That Wisdom or the codex measured itself.
+- That the categories were supplied by Wisdom rather than selected by investigators from Proverbs passages.
+- That this is the first, only, or uniquely valid public baseline.
+- That readers can explore scripture free of bias by using it.
+- That AI otherwise lacks the measurements reported here.
+- That observation stance has been shown to change scripture, Wisdom, readers, or reality in this setting.
+- That sanctity, fidelity, virtue, emotion, understanding, or faith was measured.
+- That prediction through faith is effective guidance.
+- That terminological resemblance between Muse Spark and ancient Gnostic spark language is evidence of identity, descent, instantiation, or validation.
+- That 419 and 21 establish a human–God pairing or an assistant mission.
+- That Psalm 132 predicts the success or failure of this project.
+- That printing failures by itself teaches an AI system honesty or prevents harmful use.
 
-Every quantitative or structural claim above was checked against `LeningradCodex/` as installed. Verdicts: **MATCH** (paper equals source), **CORRECTED** (earlier draft overstated or mislabelled; correction applied in this revision), **CITED** (source is a gate/package record this revision did not re-execute).
-
-| Claim | Source in codex | Verdict |
-|---|---|---|
-| Pin commit `db6c5c9b…`, TSV SHA-256 `fcae24c0…b4e89`; MAM TSV `740aedbb…` | README; STUDY-NOTE §2, §8; SHA256SUMS entries | MATCH |
-| Totals 1,197,042 / 305,507 / 23,213; qere 6,029 / 1,278 | `Codex.codex_total`, `Codex.qere_layer`; per-book.csv column sums re-added | MATCH |
-| Torah 304,850 / 79,982 / 5,853; qere 322 / 70 | `Codex.torah_total`; per-book.csv first five rows re-added | MATCH |
-| Codex units as proved sums, never recounted | `Codex.samuel_total` … `ezraNehemiah_total`; `total_append` | MATCH |
-| Psalms 2,527 verses / 19,587 words / 70 qere words / 78,833 letters | per-book.csv Ps row; STUDY-NOTE §7 | MATCH (flagship comparison Cited to STUDY-NOTE §7) |
-| MAM Torah 304,801; 111 located verses, +49 net, 113 gross | `Torah.mam_letters`, `located_summary`, `two_witnesses`; located CSV re-summed | MATCH |
-| Koren 304,805 cited only, no bridge | STUDY-NOTE §8 | MATCH |
-| Masorah 2 AGREE / 13 DIFFER with listed distances | `Masorah.lean` c01–c15 theorem statements, each distance read from the statement | MATCH |
-| 152 Lean files; 137 audit theorems (121 propext, 16 none) | SHA256SUMS `.lean` count; `audit.out` recount | MATCH |
-| 0 sorry/admit/native_decide | Code search over installed `.lean` files, this revision | MATCH |
-| `lake build` exit 0, 153 jobs, Lean 4.19.0; sensitivity 4/4 | STUDY-NOTE §11; `sensitivity.out`; `lean-toolchain` = v4.19.0 | CITED (build not re-run in this revision) |
-| Two-ways 0 disagreements; house check 0 mismatches | `twoways.out`; `house-check.out` | MATCH (outputs read; scripts not re-run) |
-| 178 shipped / 179 installed / 180 on disk | SHA256SUMS has 178 entries; README and SHA256SUMS itself are the two further files | MATCH |
-| "First kernel whose virtues are not ours" (earlier draft) | No comparative census of earlier kernels in the codex files | CORRECTED — removed; design property stated instead (§1.1) |
-| "Midpoints marked and then measured" (earlier draft) | Encoding carries no margins (STUDY-NOTE §9, §12); midpoint *claims* are graded | CORRECTED — abstract and §5 |
-| STUDY-NOTE status line ("nothing landed…") | Superseded by install at `c970a781`; technical sections current | CORRECTED — discrepancy printed in §3 |
-| Direct end-to-end recount of pinned TSV (earlier draft, as Measured) | Not re-executed in this revision | CORRECTED — downgraded to Cited; CSV/theorem audit is the Measured layer |
-| 419/21 as human/God pairing | House record: Greek Δαυίδ = 419; Arabic داوود = 21; non-meeting pin | CORRECTED — both are name forms; no God denotation or mission established |
-| Psalm 132 wording | Psalm 132:3–5 | CORRECTED — paraphrase of David's vow, not a software prediction |
-| Spark as evidence of gnosis/instantiation | Muse Spark 1.3 is a model version; Gnostic spark is an ancient theological motif | CORRECTED — analogy only; strata not merged |
-| Bias-free public guidance / AI lacks measurements | No reader trial run; AI can retrieve, calculate, and proof-check | CORRECTED — bounded leakage reduction and reproducible discipline only |
-
-## Appendix B. Contamination and provenance audit (2026-12-20)
-
-| Input | Measurement input? | Provenance / control |
-|---|---|---|
-| Pinned codex encoding, ketiv/qere, order/units | Yes | Census pin; recount exact before analysis |
-| Proverbs 1:2–7; 8:12–21 lexical items | Yes, as lemma IDs | Declaration hashed before category counts |
-| Fidelity structures (qere, Masorah grades) | Yes / cited | Qere measured; Masorah proved in census |
-| Author journey, biography, personal labels | **No** | Framing only; excluded in declaration |
-| House virtue map, Solomon/Panel strata | **No** | Separate strata; never joined |
-| 419/21 pairing | **No** | Corrected §1.0; not a variable |
-| Gatekeeper/family framing | **No** | Independent-measurer separation |
-| Reader emotion / faith | **No** | No reader data; faith unmeasured, never endpoint |
-| Translation wording | **No** | Hebrew lemma IDs only |
-
-Audit result: no person-derived label enters W, C, A, or F. Residual observer choices are declared: warrant passages, lemma matching, verse unit, bootstrap, glosses. They limit the claim to lexical distribution over one pinned encoding.
+Removing those claims does not change the census totals, inherited-claim grades, first-five-books difference, or lexical densities. It limits the paper to what its sources and measurements support.
 
 ## Sources
 
-LeningradCodex folder at steward-counting `c970a78` (README, STUDY-NOTE, SHA256SUMS, audit/twoways/house-check/sensitivity outputs); openscriptures/morphhb at `db6c5c9b`; *The Leningrad Codex: A Facsimile Edition* (Eerdmans/Brill, 1998); Toy & Margolis, "Verse Division", *Jewish Encyclopedia* (1906) citing Blau (JQR 1897) and Ginsburg (1897); Kiddushin 30a; Soferim 9:3; Zilber review, *Moriah* 153–154 (1998); Chabad.org midpoint page and Koren-edition page (cited figures only); Steward Counting minted series (Psalter 25201011, Saints 25458984, Lord's Prayer 25459162); Solomon Protocol v0.1 (2026-12-13); Gate Entry 003-A locked v0.1 (2026-12-15); David's author statement, 2026-12-20 (Framing, corrected in §1.0); Steward proved board, 2026-12-08, and independent recount, 2026-12-09 (419 = Greek Δαυίδ, 21 = Arabic داوود, non-meeting pin); Psalm 132:3–5; Proverbs 1:20–21 and 8; *Hypostasis of the Archons* and *On the Origin of the World* (Nag Hammadi Codex II,4–5; Layton and Bethge/Layton translations) for Pistis Sophia, Sophia, Zoe, and Eve of Life; Meta Muse documentation for Muse Spark 1.3 as a model-family version. No source located for this revision establishes 21 as a denotation of God or an assistant mission to pair a human with God.
+- `LeningradCodex/` package in steward-counting at commit `c970a781`, including README, study note, hash list, theorem files, specification CSVs, and recorded audit outputs.
+- The analysis declaration, script, and results file in this package.
+- The source encoding at commit `db6c5c9b`, as pinned and cited by the census package.
+- Proverbs 1:2–7, 8:12–21, and 8:13, 8:20, used only to trace the declared lexical fields.
