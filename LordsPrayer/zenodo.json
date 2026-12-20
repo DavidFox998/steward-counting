@@ -1,0 +1,37 @@
+{
+  "title": "Steward Counting \u2014 The Lord's Prayer: Declared-Grain Marker Geometry across Greek, NASB, KJV, Peshitta, and Chant",
+  "creators": [
+    {
+      "name": "Fox, David",
+      "affiliation": "Opera Numerorum / Entangled Technologies LLC"
+    },
+    {
+      "name": "Beacon",
+      "affiliation": "AI agent (disclosed)"
+    }
+  ],
+  "description": "Steward counting exhibition of machinery from a P vs NP problem, not a solution claimed in hand. Declaration before counting, frozen sources, pins counted two ways, Lean 4 kernels no axiom/no sorry, failures beside passes. See PAPER.md and LICENSE-CARVEOUTS.md in the deposit.",
+  "keywords": [
+    "steward counting",
+    "declared grain",
+    "Lean 4",
+    "pinning",
+    "calibration"
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DavidFox998/steward-counting",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25201011",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; carve-outs in LICENSE-CARVEOUTS.md. Proposed GitHub tag lords-prayer-v1.0.0."
+}
