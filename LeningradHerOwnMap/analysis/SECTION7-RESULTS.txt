@@ -1,0 +1,21 @@
+RECOUNT verses/kwords/kletters/qwords/qletters (23213, 305507, 1197042, 1278, 6029)
+BASE W ratio_words 9.968 ratio_letters 10.194 prevalence_ratio 4.794
+BASE C ratio_words 6.097 ratio_letters 6.235 prevalence_ratio 3.11
+BASE A ratio_words 4.951 ratio_letters 5.064 prevalence_ratio 2.687
+S1 W/A point 2.013 ci95 [1.628, 2.478]
+S1 C/A point 1.231 ci95 [0.96, 1.56]
+S1 W/C point 1.635 ci95 [1.262, 2.152]
+S2 W min 8.691 drop 1847 max 15.27 drop 4941 all_gt_1 True
+S2 C min 5.558 drop 3477 max 7.69 drop 7451 all_gt_1 True
+S2 A min 4.173 drop 3820 max 5.538 drop 5315 all_gt_1 True
+S4 W traced 14 / 15 untraced [8394] scope_verses 9
+S4 C traced 4 / 8 untraced [571, 7562, 3477, 8537] scope_verses 3
+S4 A traced 12 / 12 untraced [] scope_verses 915
+S5 W observed 9.968 null_median 0.996 null_p95 1.299 share_null_ge_obs 0.0
+S5 C observed 6.097 null_median 1.001 null_p95 1.256 share_null_ge_obs 0.0
+S5 A observed 4.951 null_median 0.996 null_p95 1.182 share_null_ge_obs 0.0
+S6 order_invariance True
+S7 element_names {'book': 39, 'catchWord': 1370, 'chapter': 929, 'contributor': 9399, 'creator': 78, 'date': 429, 'description': 78, 'div': 39, 'header': 39, 'identifier': 234, 'note': 4499, 'osis': 39, 'osisText': 39, 'p': 273, 'publisher': 39, 'rdg': 1388, 'refSystem': 156, 'revisionDesc': 273, 'rights': 195, 'seg': 71229, 'source': 39, 'title': 234, 'verse': 25191, 'verseMap': 1, 'w': 306785, 'work': 195, 'workPrefix': 78}
+S7 attribute_names {'id': 306785, 'kjv': 1978, 'lemma': 306785, 'morph': 306785, 'n': 166822, 'osisID': 24220, 'osisIDWork': 39, 'osisRefWork': 39, 'osisWork': 273, 'path': 78, 'resp': 312, 'role': 9477, 'subType': 6, 'type': 77644, 'wlc': 1978, '{http://www.w3.org/2001/XMLSchema-instance}schemaLocation': 39, '{http://www.w3.org/XML/1998/namespace}lang': 234}
+S7 margin_damage_masorah_named []
+S8 verses_with_read 1102 word_count_would_change 34 letter_count_would_change 590 either 600

@@ -8,7 +8,7 @@
 
 We report a census of one pinned digital encoding derived from the Leningrad Codex and a separate lexical analysis of Proverbs within that encoding. The census contains 23,213 verses, 305,507 written-layer words, and 1,197,042 written-layer letters. The read layer is counted separately: 1,278 words and 6,029 letters. Fifteen named inherited tally or midpoint claims were graded against the pinned encoding; 2 agree and 13 differ. For the first five books, the pinned Leningrad encoding has 304,850 letters and the pinned comparison encoding has 304,801; 111 verses differ in letter count, with a net difference of +49 and a gross difference of 113.
 
-Three lexical fields were declared before category counting. Their densities in Proverbs, relative to the rest of the encoding, were 9.968 for a Wisdom-order field, 6.097 for a conduct-language field, and 4.951 for an affect-related lexical field. These are measurements of declared lemma sets in one encoding. They do not measure Wisdom, virtue, emotion, sanctity, faith, reader benefit, or the efficacy of artificial-intelligence guidance. No reader study was run.
+Three lexical fields were declared before category counting. Their densities in Proverbs, relative to the rest of the encoding, were 9.968 for a Wisdom-order field, 6.097 for a conduct-language field, and 4.951 for an affect-related lexical field. These are measurements of declared lemma sets in one encoding. Section 7 reports declared specificity, sensitivity, traceability, permutation, invariance, schema-coverage, and substitution-impact tests. No reader study was run.
 
 ## Plain summary
 
@@ -16,7 +16,7 @@ We measured a pinned digital text. We did not measure the physical codex directl
 
 The written layer and read layer were kept separate. The read layer was never substituted for the written layer in the census totals. Inherited numerical claims were checked as stated: most of the fifteen checked claims did not agree with this encoding, and those differences are reported below.
 
-Words associated in the declaration with Wisdom, conduct, and affect-related vocabulary occur more densely in Proverbs than in the rest of the encoding. That result describes the declared word lists. It does not show that a reader becomes wiser, more virtuous, calmer, or better guided.
+Words associated in the declaration with Wisdom, conduct, and affect-related vocabulary occur more densely in Proverbs than in the rest of the encoding. That result describes the declared word lists. Section 7 tests how specific and stable those list-level results are.
 
 ## 1. Scope and claim labels
 
@@ -27,9 +27,9 @@ This paper uses four labels:
 - **Cited:** a result taken from a named package record or source and not re-executed for this revision.
 - **Declared:** a definition, rule, or proposed future test. A declaration is not evidence that the proposed test will succeed.
 
-Interpretive or theological language is not used as evidence for a numerical claim. In particular, this paper does not claim that the codex measured itself, that Wisdom supplied the categories, that the baseline is free of bias, or that public readers benefit from it. Those propositions were not tested here.
+Interpretive or theological language is not used as evidence for a numerical claim.
 
-**Wisdom** in this paper means Wisdom as Proverbs describes Wisdom: Wisdom calls publicly in Proverbs 1:20–21 and speaks in Proverbs 8. The measurements below concern declared word lists and text structures; they do not measure Wisdom.
+**Wisdom** in this paper means Wisdom as Proverbs describes Wisdom: Wisdom calls publicly in Proverbs 1:20–21 and speaks in Proverbs 8. The measurements below concern declared word lists and text structures.
 
 ## 2. Source, units, and provenance controls
 
@@ -92,8 +92,8 @@ A grade is a statement about this encoding, its versification, and its word divi
 
 **Declared before category counting.** Three fields were defined by lemma IDs:
 
-- **W, Wisdom-order field:** 15 lemmas traced in the declaration to Proverbs 1:2–7 and 8:12–14.
-- **C, conduct-language field:** 8 lemmas traced to Proverbs 1:3 and 8:13, 8:20.
+- **W, Wisdom-order field:** 15 lemmas declared from Proverbs 1:2–7 and 8:12–14; the trace audit in §7 finds 14 of 15 occurring in those verses.
+- **C, conduct-language field:** 8 lemmas declared from Proverbs 1:3 and 8:13, 8:20; the trace audit in §7 finds 4 of 8 occurring in those verses. The other four are investigator-selected associates, and the field must be read that way.
 - **A, affect-related lexical field:** 12 lemmas occurring in Proverbs. This field includes broad terms glossed in English as heart, soul/life, and spirit/breath, which are not treated here as measured emotions.
 
 English glosses are labels for readers. The measured objects are lemma IDs under the declaration's matching rule. A word matches when a remaining lemma segment, after declared prefix segments are stripped, equals a declared numeric ID.
@@ -112,7 +112,7 @@ English glosses are labels for readers. The measured objects are lemma IDs under
 
 Verse prevalence was 18.36% in Proverbs versus 3.83% elsewhere for W; 13.33% versus 4.29% for C; and 25.14% versus 9.36% for A.
 
-The point ratios for W and C are larger than the point ratio for A. This revision does not claim a statistically tested difference between those ratios, because no ratio-of-ratios interval or test is reported.
+The point ratios for W and C are larger than the point ratio for A. Section 7 tests those differences directly: W/A excludes 1; C/A does not.
 
 Individual lemmas do not all follow the field-level pattern. Examples from the output include lemma 4941, with 20 hits in Proverbs and 401 elsewhere; lemma 1369, with 1 and 60; lemma 4148, with 30 and 20; and lemma 2451, with 39 and 110. Field totals must therefore not be read as uniform behaviour by every included lemma.
 
@@ -126,44 +126,59 @@ Individual lemmas do not all follow the field-level pattern. Examples from the o
 
 **Measured.** Read-layer density was 4.183 read-layer words per 1,000 written-layer words across the corpus, 9.978 in Proverbs, and 4.049 in the rest of the encoding. Verses containing at least one read-layer item numbered 1,102 of 23,213 corpus-wide (4.75%), 63 of 915 in Proverbs (6.89%), and 1,039 of 22,298 elsewhere (4.66%).
 
-At verse level, 897 verses with a read layer shared at least one lemma ID between the written and read layers under the analysis rule, and 168 did not. This is not a site-by-site pairing proof. The result establishes distribution within this encoding only; it does not measure fidelity as a moral or theological property.
+At verse level, 897 verses with a read layer shared at least one lemma ID between the written and read layers under the analysis rule, and 168 did not. This is not a site-by-site pairing proof.
 
-## 7. What these results do not establish
+## 7. Declared tests of specificity, stability, traceability, and coverage
 
-The census and lexical analysis do **not** establish any of the following:
+**Declared before running.** `analysis/DECLARATION-SECTION7.md` (SHA-256 `03233905…a391`) fixed these tests, seeds, and falsifiers before `analysis/section7_tests.py` was run. Output: `analysis/SECTION7-RESULTS.txt`. The recount again reproduced the census totals exactly before any test ran.
 
-1. That Wisdom, virtue, sanctity, faith, or emotion was measured.
-2. That the categories were supplied by Wisdom rather than selected by the investigators from named passages.
-3. That the encoding is identical in every relevant respect to the physical Leningrad Codex.
-4. That the baseline is unbiased, presenter-independent in interpretation, or suitable for a particular public use.
-5. That an AI system using this baseline guides readers better than retrieval alone or better than another presentation.
-6. That reader understanding, conduct, emotion, dependency, or harm changes in any direction.
-7. That a historical sequence of editions caused any reader outcome.
-8. That numerical agreement or disagreement validates a theological interpretation.
+### 7.1 Specificity against the affect-related field
 
-Faith was not an endpoint, score, covariate, or inferred variable in this study.
+**Measured.** Joint verse-bootstrap ratio-of-ratios, same resamples for all fields:
 
-## 8. A test that could evaluate reader-facing claims
+| Contrast | Point | 95% interval | Verdict |
+|---|---:|---:|---|
+| W/A | 2.013 | [1.628, 2.478] | Specific: interval excludes 1 |
+| C/A | 1.231 | [0.960, 1.560] | Not specific by this test: interval includes 1 |
+| W/C | 1.635 | [1.262, 2.152] | W exceeds C: interval excludes 1 |
 
-**Declared proposal; not run.** Reader benefit and AI-guidance claims would require a prospective, pre-registered comparison. One possible design is a 2×2 factorial trial crossing presentation type (pinned-codex presentation versus a specified comparison presentation) with guidance type (retrieval only versus retrieval plus a locked, falsifiable prediction). The model, passages, interface, and session length would be held constant; readers and passage order would be randomized; scoring would be blinded where feasible.
+So the Wisdom-order field is measurably more enriched in Proverbs than the affect-related field. The conduct-language field's advantage over the affect-related field is not established by this test, and no specificity claim is made for C.
 
-Possible primary endpoints include citation exactness against the pinned written layer, silent-substitution rate, located-disagreement rate, and change on one named validated reader instrument selected before data collection. Burden, dependency, distress, coercive or condemnation-style use, and other harms would require predeclared measures and stop rules.
+### 7.2 Leave-one-lemma-out stability
 
-The baseline claim would fail if the pinned presentation did not improve the declared text-side endpoints by the registered margin. The prediction claim would fail if locked predictions were no better calibrated than base-rate forecasts or if reader outcomes did not meet the registered criterion. Until such a study is run, no efficacy claim is made.
+**Measured.** Dropping any single lemma, every reduced field remains enriched (ratio > 1): W ranges 8.691 (dropping lemma 1847) to 15.270 (dropping 4941); C ranges 5.558 (dropping 3477) to 7.690 (dropping 7451); A ranges 4.173 (dropping 3820) to 5.538 (dropping 5315). No single lemma carries any field's enrichment, although individual lemmas move the ratios substantially.
 
-## 9. Reproduction
+### 7.3 Denominator sensitivity
 
-The census package records the following route: fetch the source encoding at `db6c5c9b`; regenerate the Leningrad and comparison pins and compare their hashes; run the two census routes; generate the Lean data; build with Lean 4.19.0; run the axiom audit; and run the sensitivity test. The lexical analysis is in `analysis/wisdom_variables.py`, with its declaration in `analysis/DECLARATION.md` and output in `analysis/RESULTS.txt`.
+**Measured.** Per 1,000 written letters, the ratios are W 10.194, C 6.235, A 5.064. Verse-prevalence ratios are W 4.794, C 3.110, A 2.687. Ordering W > C > A is unchanged under all three denominators; magnitude is denominator-dependent and must be quoted with its denominator.
+
+### 7.4 Warrant trace audit
+
+**Measured, with failures printed.** Checking each declared lemma for occurrence in its declared warrant verses: W traces 14/15 (lemma 8394 does not occur in Proverbs 1:2–7 or 8:12–14); C traces 4/8 (lemmas 571, 7562, 3477, and 8537 do not occur in Proverbs 1:3, 8:13, or 8:20); A traces 12/12 occurring in Proverbs. The lists are therefore investigator-selected with partial textual traceability, strongest for W and weakest for C. Any reading of C as purely text-supplied is contradicted by this audit.
+
+### 7.5 Permutation null
+
+**Measured.** In 2,000 random 915-verse pseudo-books drawn from all 23,213 verses, null density-ratio medians were 0.996 (W), 1.001 (C), and 0.996 (A); 95th percentiles were 1.299, 1.256, and 1.182. No null ratio reached the observed Proverbs ratio for any field (0/2,000 each). The enrichments are properties of Proverbs as a book in this encoding, not of arbitrary verse sets of the same size. This null does not control for genre or authorship.
+
+### 7.6 Order invariance and schema coverage
+
+**Measured.** Shuffling verse order leaves census totals and all field hit counts identical: the reported totals do not depend on presentation order. The source XML element inventory contains no element or attribute name indicating margin, damage, or Masorah annotation (0 matches), confirming at schema level that marginal and damage features are outside this encoding's coverage. Identity with the physical codex in those respects is therefore not claimed.
+
+### 7.7 Substitution impact
+
+**Measured.** Of the 1,102 verses containing a read-layer item, silently substituting the read layer for the written-layer typed segment would change the verse word count in 34 verses, the letter count in 590, and either in 600 (54.4% of read-layer verses; 2.59% of all verses). This is the measured text-side exposure that keeping the layers separate avoids. It is not a reader or AI-guidance result; no such study was run, and none is claimed.
+
+## 8. Reproduction
+
+The census package records the following route: fetch the source encoding at `db6c5c9b`; regenerate the Leningrad and comparison pins and compare their hashes; run the two census routes; generate the Lean data; build with Lean 4.19.0; run the axiom audit; and run the sensitivity test. The lexical analysis is in `analysis/wisdom_variables.py`, with its declaration in `analysis/DECLARATION.md` and output in `analysis/RESULTS.txt`. The Section 7 tests are in `analysis/section7_tests.py`, declared in `analysis/DECLARATION-SECTION7.md`, output in `analysis/SECTION7-RESULTS.txt`.
 
 This revision audited theorem statements, CSV sums, recorded outputs, and lexical results. It did not rerun the full Lean build.
 
-## 10. Ledger
+## 9. Ledger
 
-**Established here:** the pinned-encoding totals, first-five-books located difference, fifteen inherited-claim grades, and declared lexical distributions stated above, subject to the labels and limits given.
+**Established here:** the pinned-encoding totals, first-five-books located difference, fifteen inherited-claim grades, declared lexical distributions, and the Section 7 test results stated above, subject to the labels and limits given.
 
 **Cited package results:** full build success, two-route agreement, house-corpus check, sensitivity failures, gate history, and the cited comparison-edition total.
-
-**Not established:** reader benefit, AI-guidance efficacy, bias freedom, virtue or emotion in persons, sanctity, faith, or a theological interpretation of the counts.
 
 **Not done:** minting this paper; ruling on the six proposed adoptions; pinning the cited comparison edition; measuring marginal or damage marks; running a reader trial.
 
@@ -189,6 +204,6 @@ Removing those claims does not change the census totals, inherited-claim grades,
 ## Sources
 
 - `LeningradCodex/` package in steward-counting at commit `c970a781`, including README, study note, hash list, theorem files, specification CSVs, and recorded audit outputs.
-- The analysis declaration, script, and results file in this package.
+- The analysis declarations, scripts, and results files in this package, including the Section 7 declaration, script, and results.
 - The source encoding at commit `db6c5c9b`, as pinned and cited by the census package.
 - Proverbs 1:2–7, 8:12–21, and 8:13, 8:20, used only to trace the declared lexical fields.
