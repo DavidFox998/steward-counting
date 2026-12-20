@@ -1,0 +1,49 @@
+RECOUNT {'verses': 23213, 'k_words': 305507, 'k_letters': 1197042, 'q_words': 1278, 'q_letters': 6029}
+Prov verses 915 ketiv words 6915
+W_wisdom_order {'prov_hits': 229, 'prov_verses_with': 168, 'prov_density': 33.116, 'rest_hits': 992, 'rest_verses_with': 854, 'rest_density': 3.322, 'ratio': 9.968, 'ci95': [8.292, 11.8], 'prov_prevalence': 0.1836, 'rest_prevalence': 0.0383}
+C_conduct {'prov_hits': 146, 'prov_verses_with': 122, 'prov_density': 21.114, 'rest_hits': 1034, 'rest_verses_with': 956, 'rest_density': 3.463, 'ratio': 6.097, 'ci95': [5.012, 7.337], 'prov_prevalence': 0.1333, 'rest_prevalence': 0.0429}
+A_affect_lexical {'prov_hits': 283, 'prov_verses_with': 230, 'prov_density': 40.926, 'rest_hits': 2468, 'rest_verses_with': 2086, 'rest_density': 8.265, 'ratio': 4.951, 'ci95': [4.343, 5.63], 'prov_prevalence': 0.2514, 'rest_prevalence': 0.0936}
+LEMMA ('W_wisdom_order', 2451, 39, 38, 110, 103)
+LEMMA ('W_wisdom_order', 998, 14, 14, 24, 24)
+LEMMA ('W_wisdom_order', 1847, 40, 39, 53, 52)
+LEMMA ('W_wisdom_order', 4148, 30, 30, 20, 20)
+LEMMA ('W_wisdom_order', 7919, 13, 13, 50, 50)
+LEMMA ('W_wisdom_order', 6664, 9, 9, 110, 103)
+LEMMA ('W_wisdom_order', 4941, 20, 20, 401, 386)
+LEMMA ('W_wisdom_order', 4339, 5, 5, 14, 14)
+LEMMA ('W_wisdom_order', 6195, 3, 3, 2, 2)
+LEMMA ('W_wisdom_order', 4209, 8, 8, 11, 11)
+LEMMA ('W_wisdom_order', 3374, 14, 14, 28, 28)
+LEMMA ('W_wisdom_order', 8454, 4, 4, 7, 7)
+LEMMA ('W_wisdom_order', 6098, 10, 10, 79, 75)
+LEMMA ('W_wisdom_order', 8394, 19, 19, 23, 23)
+LEMMA ('W_wisdom_order', 1369, 1, 1, 60, 60)
+LEMMA ('C_conduct', 7451, 68, 64, 596, 559)
+LEMMA ('C_conduct', 1347, 2, 2, 47, 43)
+LEMMA ('C_conduct', 8419, 9, 9, 1, 1)
+LEMMA ('C_conduct', 571, 12, 11, 115, 114)
+LEMMA ('C_conduct', 7562, 5, 5, 25, 24)
+LEMMA ('C_conduct', 6666, 18, 17, 139, 133)
+LEMMA ('C_conduct', 3477, 25, 25, 94, 94)
+LEMMA ('C_conduct', 8537, 7, 7, 17, 17)
+LEMMA ('A_affect_lexical', 3374, 14, 14, 28, 28)
+LEMMA ('A_affect_lexical', 6343, 4, 4, 45, 44)
+LEMMA ('A_affect_lexical', 8057, 8, 8, 86, 81)
+LEMMA ('A_affect_lexical', 1523, 4, 4, 40, 40)
+LEMMA ('A_affect_lexical', 639, 16, 15, 260, 254)
+LEMMA ('A_affect_lexical', 2534, 9, 9, 115, 108)
+LEMMA ('A_affect_lexical', 8130, 26, 25, 120, 114)
+LEMMA ('A_affect_lexical', 157, 27, 23, 182, 172)
+LEMMA ('A_affect_lexical', 160, 5, 5, 35, 32)
+LEMMA ('A_affect_lexical', 3820, 93, 91, 502, 460)
+LEMMA ('A_affect_lexical', 5315, 56, 54, 698, 629)
+LEMMA ('A_affect_lexical', 7307, 21, 20, 357, 328)
+COOC W_wisdom_order C_conduct both 15 expected 22.4 obs/exp 0.67 fisher_p 0.0777736348025906
+COOC W_wisdom_order A_affect_lexical both 53 expected 42.23 obs/exp 1.255 fisher_p 0.0386876479790327
+SPLIT W_wisdom_order odd_density 32.267 even_density 33.972 ratio 0.95
+SPLIT C_conduct odd_density 16.998 even_density 25.261 ratio 0.673
+SPLIT A_affect_lexical odd_density 46.096 even_density 35.714 ratio 1.291
+FIDELITY corpus qere_per_1000_ketiv 4.183 verses_with_qere 1102 share 0.0475
+FIDELITY Proverbs qere_per_1000_ketiv 9.978 verses_with_qere 63 share 0.0689
+FIDELITY rest qere_per_1000_ketiv 4.049 verses_with_qere 1039 share 0.0466
+F2 verse-level qere/ketiv lemma overlap: same 897 different 168
