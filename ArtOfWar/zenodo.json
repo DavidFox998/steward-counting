@@ -1,0 +1,42 @@
+{
+  "title": "Steward Counting \u2014 The Art of War: Declared-Grain Pin Kernel over the Chinese Received Text and Giles's 1910 Translation",
+  "creators": [
+    {
+      "name": "Fox, David",
+      "affiliation": "Opera Numerorum / Entangled Technologies LLC",
+      "orcid": "0009-0008-1290-6105"
+    },
+    {
+      "name": "Beacon",
+      "affiliation": "AI agent (disclosed)"
+    }
+  ],
+  "description": "Steward counting exhibition of machinery from a P vs NP problem, not a solution claimed in hand. Declaration before counting, frozen sources, pins/counts two ways, Lean 4 kernels no axiom/no sorry, failures beside passes. See PAPER.md and LICENSE-CARVEOUTS.md in the deposit. We pin Sun Tzu's *Art of War* in two language strata that are never merged -- the Chinese received text in its original state (Chinese Wikisource transcription, CC BY-SA credited, frozen by SHA-256; ancient text public domain) under a declared-invented Unicode-codepoint table, and Lionel Giles's 1910 English translation (public domain) under a1z26 -- at five grains declared before counting. Chapter strata (n = 13 each) are unbanded record, reported as record and never as passes. The banded strata, counted two ways with exact agreement and recomputed from the packaged tables for this paper: Chinese paragraphs (primary, n = 74) 100.00% unique under pair pin *(L, T)* and Lite pin *(L, S mod 1,000,003)*; Chinese sentences (n = 292) 99.32% under both, with two identity collision classes named; English sections (primary, n = 383) pair 98.96%, Lite 100.00%, with four pair collisions named, each separating on Lite. Totals: 6,082 Chinese characters and 49,257 English letters, reproducing at every grain within each language. Bands (pair 80-100%, Lite 90-100% for n of 20 or more) were declared before counting; there is no band failure, and the near-misses are printed at full size. Editorial segmentation (Chinese paragraphing and sentence punctuation, Giles's section numbering) is declared; the Yinqueshan slip text is a named gap. Five Lean 4 Lite spot pins are proved by `decide` with no axioms and no `sorry`. No military or historical claim is made.",
+  "keywords": [
+    "steward counting",
+    "declared grain",
+    "Lean 4",
+    "pinning",
+    "Art of War",
+    "Sun Tzu",
+    "Giles 1910",
+    "public-domain editions",
+    "calibration"
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DavidFox998/steward-counting",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25201011",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; Chinese Wikisource transcription CC BY-SA component carved out in LICENSE-CARVEOUTS.md. Proposed GitHub tag art-of-war-v1.0.0."
+}

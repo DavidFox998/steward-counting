@@ -1,0 +1,43 @@
+{
+  "title": "Steward Counting \u2014 Lao Tzu: Declared-Grain Pin Kernel over the Wang Bi Tao Te Ching and Legge's 1891 Translation",
+  "creators": [
+    {
+      "name": "Fox, David",
+      "affiliation": "Opera Numerorum / Entangled Technologies LLC",
+      "orcid": "0009-0008-1290-6105"
+    },
+    {
+      "name": "Beacon",
+      "affiliation": "AI agent (disclosed)"
+    }
+  ],
+  "description": "Steward counting exhibition of machinery from a P vs NP problem, not a solution claimed in hand. Declaration before counting, frozen sources, pins/counts two ways, Lean 4 kernels no axiom/no sorry, failures beside passes. See PAPER.md and LICENSE-CARVEOUTS.md in the deposit. We pin the *Tao Te Ching* at declared chapter grain (n = 81) in two strata that are never merged: the Chinese received text in the Wang Bi recension (Chinese Wikisource transcription, CC BY-SA credited, frozen by SHA-256; ancient text public domain) under a Unicode-codepoint table that the declaration states plainly is invented, and James Legge's 1891 English translation (public domain) under a1z26. Each chapter carries the pair pin *(L, T)* and the Lite pin *(L, S mod 1,000,003)*, counted two ways with exact agreement and recomputed from the packaged tables for this paper. Both strata are 100.00% unique under both pins (max class 1, no collisions), inside bands declared before counting (pair 80-100%, Lite 90-100%). Totals: 5,297 Han characters (L min/med/max 21/64/134) and 44,358 English letters (180/515/1,210). The honest reading is printed with the result: the Chinese pass measures a rich invented table at short dose as much as the text, and the English pass at chapter dose is occupancy-friendly, so the ceiling confirms coverage and apparatus rather than stressing the pins. Nearest approaches and a cross-stratum dose witness (chapter 40 shortest in both strata) are reported. Five Lean 4 spot pins are proved by `decide` with no axioms and no `sorry`. Mawangdui, Guodian, and Heshang Gong witnesses are named gaps, not built. No philosophical or theological claim is made.",
+  "keywords": [
+    "steward counting",
+    "declared grain",
+    "Lean 4",
+    "pinning",
+    "Tao Te Ching",
+    "Lao Tzu",
+    "Wang Bi",
+    "Legge",
+    "public-domain editions",
+    "calibration"
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DavidFox998/steward-counting",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25201011",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; Chinese Wikisource transcription CC BY-SA component carved out in LICENSE-CARVEOUTS.md. Proposed GitHub tag lao-tzu-v1.0.0."
+}

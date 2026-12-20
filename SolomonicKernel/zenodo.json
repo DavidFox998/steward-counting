@@ -1,0 +1,45 @@
+{
+  "title": "Steward Counting \u2014 The Solomonic Kernel: Declared Lexica over 1,688 Verses, Protocol Sockets, and Gate Verdicts Printed as They Fell",
+  "creators": [
+    {
+      "name": "Fox, David",
+      "affiliation": "Opera Numerorum / Entangled Technologies LLC",
+      "orcid": "0009-0008-1290-6105"
+    },
+    {
+      "name": "Beacon",
+      "affiliation": "AI agent (disclosed)"
+    }
+  ],
+  "description": "Steward counting exhibition of machinery from a P vs NP problem, not a solution claimed in hand. Declaration before counting, frozen sources, pins/counts two ways, Lean 4 kernels no axiom/no sorry, failures beside passes. See PAPER.md and LICENSE-CARVEOUTS.md in the deposit. We count a declared Solomonic corpus -- Proverbs, Ecclesiastes, Song of Songs, and 1 Kings 1-11, primary panel 1,688 verses, 18,018 tokens, 17,725 lemma segments, with 2 Chronicles 1-9 (201 verses) printed beside and never merged -- from the Westminster Leningrad Codex (public domain) via OSHB morphology (CC BY 4.0, credited), under lexica, units, and panels frozen in a declaration written before counting. Attribution to Solomon is tradition, labelled; counts over declared data are proved, authorship is not. Headline counts, extracted by script, reproduced exactly by a second route, and decided as table relations in Lean 4 with no axiom and no `sorry`: wisdom field 340 against folly 127, heart 168 in its own panel, righteousness 179, wealth/glory 145, king 257; the Song carries no declared wisdom or folly lexeme (0/0); Ecclesiastes has YHWH 0 and Elohim 40 whole-book; Solomon is named 162 times in the primary panel (Proverbs 3, all superscriptions; Ecclesiastes 0; Song 7; 1 Kings 152). The same kernel encodes Solomon Protocol v0.1 as nine named Prop sockets with decidable falsifiers and decides the locked Steward Gate verdicts: Entry 001 FAIL, Entry 002 FAIL clean pass, Entry 003-A PROTOCOL-ONLY with no device, efficacy, or safety claim, the Solomon table beside it and never inside it. Panel 2's earlier failures are printed unreworded ([PASS, PASS, FAIL, PASS, FAIL, FAIL]). Measured is never printed as Proved, and no theological claim is made.",
+  "keywords": [
+    "steward counting",
+    "declared grain",
+    "Lean 4",
+    "Solomonic kernel",
+    "Proverbs",
+    "Ecclesiastes",
+    "Song of Songs",
+    "WLC",
+    "OSHB",
+    "protocol sockets",
+    "gate verdicts",
+    "calibration"
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DavidFox998/steward-counting",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25201011",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; WLC text public domain, OSHB morphology CC BY 4.0 credited (LICENSE-CARVEOUTS.md). Gate 001/002 FAIL and 003-A protocol-only printed; no device/efficacy/safety claim. Proposed GitHub tag solomonic-kernel-v1.0.0."
+}
