@@ -1,0 +1,151 @@
+RECOUNT {'verses': 23213, 'k_words': 305507, 'k_letters': 1197042, 'q_words': 1278, 'q_letters': 6029}
+CORPUS: verses/pins=23213 written_words=305507 distinct_pins=21522 singleton_pins=20113 max_pin_multiplicity=70
+  W: pins=1022 (4.40%)
+  C: pins=1078 (4.64%)
+  A: pins=2316 (9.98%)
+  Fidelity: pins=1102 (4.75%)
+  Faith: pins=0 (0.00%)
+  W hits=1221 density_per_1000=3.997
+  C hits=1180 density_per_1000=3.862
+  A hits=2751 density_per_1000=9.005
+  None: pins=18383 (79.19%)
+  overlap W&C=127
+  overlap W&A=196
+  overlap C&A=179
+  overlap W&Fidelity=45
+  overlap C&Fidelity=70
+  overlap A&Fidelity=113
+  W&C&A=22
+PROVERBS: verses/pins=915 written_words=6915 distinct_pins=899 singleton_pins=883 max_pin_multiplicity=2
+  W: pins=168 (18.36%)
+  C: pins=122 (13.33%)
+  A: pins=230 (25.14%)
+  Fidelity: pins=63 (6.89%)
+  Faith: pins=0 (0.00%)
+  W hits=229 density_per_1000=33.116
+  C hits=146 density_per_1000=21.114
+  A hits=283 density_per_1000=40.926
+  None: pins=451 (49.29%)
+  overlap W&C=15
+  overlap W&A=53
+  overlap C&A=26
+  overlap W&Fidelity=7
+  overlap C&Fidelity=11
+  overlap A&Fidelity=17
+  W&C&A=5
+ECCLESIASTES: verses/pins=222 written_words=2987 distinct_pins=222 singleton_pins=222 max_pin_multiplicity=1
+  W: pins=34 (15.32%)
+  C: pins=32 (14.41%)
+  A: pins=66 (29.73%)
+  Fidelity: pins=12 (5.41%)
+  Faith: pins=0 (0.00%)
+  W hits=46 density_per_1000=15.400
+  C hits=37 density_per_1000=12.387
+  A hits=89 density_per_1000=29.796
+  None: pins=109 (49.10%)
+  overlap W&C=8
+  overlap W&A=9
+  overlap C&A=12
+  overlap W&Fidelity=1
+  overlap C&Fidelity=2
+  overlap A&Fidelity=3
+  W&C&A=3
+REST_MINUS_PROV_ECCL: verses/pins=22076 written_words=295605 distinct_pins=20578 singleton_pins=19340 max_pin_multiplicity=70
+  W: pins=820 (3.71%)
+  C: pins=924 (4.19%)
+  A: pins=2020 (9.15%)
+  Fidelity: pins=1027 (4.65%)
+  Faith: pins=0 (0.00%)
+  W hits=946 density_per_1000=3.200
+  C hits=997 density_per_1000=3.373
+  A hits=2379 density_per_1000=8.048
+  None: pins=17823 (80.73%)
+  overlap W&C=104
+  overlap W&A=134
+  overlap C&A=141
+  overlap W&Fidelity=37
+  overlap C&Fidelity=57
+  overlap A&Fidelity=93
+  W&C&A=14
+REST_MINUS_PROV: verses/pins=22298 written_words=298592 distinct_pins=20775 singleton_pins=19515 max_pin_multiplicity=70
+  W: pins=854 (3.83%)
+  C: pins=956 (4.29%)
+  A: pins=2086 (9.36%)
+  Fidelity: pins=1039 (4.66%)
+  Faith: pins=0 (0.00%)
+  W hits=992 density_per_1000=3.322
+  C hits=1034 density_per_1000=3.463
+  A hits=2468 density_per_1000=8.265
+  None: pins=17932 (80.42%)
+  overlap W&C=112
+  overlap W&A=143
+  overlap C&A=153
+  overlap W&Fidelity=38
+  overlap C&Fidelity=59
+  overlap A&Fidelity=96
+  W&C&A=17
+REST_MINUS_ECCL: verses/pins=22991 written_words=302520 distinct_pins=21326 singleton_pins=19939 max_pin_multiplicity=70
+  W: pins=988 (4.30%)
+  C: pins=1046 (4.55%)
+  A: pins=2250 (9.79%)
+  Fidelity: pins=1090 (4.74%)
+  Faith: pins=0 (0.00%)
+  W hits=1175 density_per_1000=3.884
+  C hits=1143 density_per_1000=3.778
+  A hits=2662 density_per_1000=8.799
+  None: pins=18274 (79.48%)
+  overlap W&C=119
+  overlap W&A=187
+  overlap C&A=167
+  overlap W&Fidelity=44
+  overlap C&Fidelity=68
+  overlap A&Fidelity=110
+  W&C&A=19
+RATIO W Eccl/Prov=0.465 Eccl/RestMinusEccl=3.965 Prov/RestMinusProv=9.968
+RATIO C Eccl/Prov=0.587 Eccl/RestMinusEccl=3.278 Prov/RestMinusProv=6.097
+RATIO A Eccl/Prov=0.728 Eccl/RestMinusEccl=3.386 Prov/RestMinusProv=4.951
+PER-BOOK book verses distinct_pins W C A Fidelity Faith None Wdens Cdens Adens
+BOOK 1Chr 943 939 18 5 23 40 0 860 1.675 0.465 2.605
+BOOK 1Kgs 817 812 37 40 49 44 0 668 3.577 3.272 4.262
+BOOK 1Sam 811 810 11 35 75 63 0 648 0.829 2.790 6.861
+BOOK 2Chr 822 822 32 39 61 38 0 665 2.403 3.004 4.881
+BOOK 2Kgs 719 716 17 44 29 66 0 569 1.629 3.583 2.769
+BOOK 2Sam 695 694 15 24 53 78 0 544 1.631 2.265 6.160
+BOOK Amos 146 146 5 12 11 3 0 122 2.449 5.877 6.366
+BOOK Dan 357 356 16 12 11 80 0 246 3.548 2.196 2.027
+BOOK Deut 959 957 50 51 86 23 0 774 3.918 3.708 7.486
+BOOK Eccl 222 222 34 32 66 12 0 109 15.400 12.387 29.796
+BOOK Esth 167 167 1 7 28 11 0 124 0.328 2.299 10.837
+BOOK Exod 1213 1190 21 12 79 12 0 1106 1.616 0.778 5.505
+BOOK Ezek 1273 1235 51 55 145 98 0 966 3.150 3.257 10.571
+BOOK Ezra 280 280 5 2 8 29 0 236 1.332 0.533 2.397
+BOOK Gen 1533 1527 8 45 94 15 0 1378 0.388 2.280 5.191
+BOOK Hab 56 56 3 2 9 1 0 41 5.961 4.471 13.413
+BOOK Hag 38 38 0 0 3 1 0 34 0.000 0.000 8.333
+BOOK Hos 197 197 13 12 38 4 0 133 6.300 5.460 18.480
+BOOK Isa 1291 1288 105 75 169 49 0 957 7.678 4.961 12.107
+BOOK Jer 1364 1347 74 137 174 121 0 942 3.801 7.053 9.434
+BOOK Job 1070 1038 84 31 119 49 0 817 12.466 4.315 15.702
+BOOK Joel 73 73 0 3 6 1 0 65 0.000 3.135 6.270
+BOOK Jonah 48 48 0 8 9 0 0 33 0.000 13.081 14.535
+BOOK Josh 658 657 8 7 23 30 0 596 0.796 0.696 2.587
+BOOK Judg 618 616 7 24 43 19 0 531 0.708 2.630 5.058
+BOOK Lam 154 154 2 3 33 20 0 100 1.297 1.946 24.643
+BOOK Lev 859 827 15 7 53 5 0 781 1.590 0.669 5.439
+BOOK Mal 55 55 4 5 7 0 0 40 4.566 6.849 14.840
+BOOK Mic 105 105 8 16 10 4 0 75 6.447 12.178 8.596
+BOOK Nah 47 47 0 3 4 4 0 37 0.000 7.168 8.961
+BOOK Neh 405 405 10 17 19 22 0 346 1.883 3.389 3.765
+BOOK Num 1289 1191 20 11 78 9 0 1176 1.219 0.670 5.240
+BOOK Obad 21 21 2 1 1 1 0 16 6.873 3.436 6.873
+BOOK Prov 915 899 168 122 230 63 0 451 33.116 21.114 40.926
+BOOK Ps 2527 2429 167 165 420 65 0 1819 9.649 8.934 23.689
+BOOK Ruth 85 85 0 0 3 10 0 72 0.000 0.000 3.091
+BOOK Song 117 116 2 0 24 4 0 88 1.599 0.000 26.379
+BOOK Zech 211 208 3 12 18 6 0 177 0.959 4.795 7.673
+BOOK Zeph 53 53 6 2 5 2 0 41 9.126 2.608 10.430
+COLUMN W corpus_pins 1022 books_nonempty 34 / 39
+COLUMN C corpus_pins 1078 books_nonempty 36 / 39
+COLUMN A corpus_pins 2316 books_nonempty 39 / 39
+COLUMN Fidelity corpus_pins 1102 books_nonempty 37 / 39
+COLUMN Faith corpus_pins 0 books_nonempty 0 / 39

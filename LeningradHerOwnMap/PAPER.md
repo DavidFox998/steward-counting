@@ -8,7 +8,7 @@
 
 We report a census of one pinned digital encoding derived from the Leningrad Codex and a separate lexical analysis of Proverbs within that encoding. The census contains 23,213 verses, 305,507 written-layer words, and 1,197,042 written-layer letters. The read layer is counted separately: 1,278 words and 6,029 letters. Fifteen named inherited tally or midpoint claims were graded against the pinned encoding; 2 agree and 13 differ. For the first five books, the pinned Leningrad encoding has 304,850 letters and the pinned comparison encoding has 304,801; 111 verses differ in letter count, with a net difference of +49 and a gross difference of 113.
 
-Three lexical fields were declared before category counting. Their densities in Proverbs, relative to the rest of the encoding, were 9.968 for a Wisdom-order field, 6.097 for a conduct-language field, and 4.951 for an affect-related lexical field. These are measurements of declared lemma sets in one encoding. Section 7 reports declared specificity, sensitivity, traceability, permutation, invariance, schema-coverage, and substitution-impact tests. No reader study was run.
+Three lexical fields were declared before category counting. Their densities in Proverbs, relative to the rest of the encoding, were 9.968 for a Wisdom-order field, 6.097 for a conduct-language field, and 4.951 for an affect-related lexical field. These are measurements of declared lemma sets in one encoding. Section 6.5 reports where the verse pins fall by column: at corpus level the Faith column, declared unmeasured, is the only empty column. Section 7 reports declared specificity, sensitivity, traceability, permutation, invariance, schema-coverage, and substitution-impact tests. No reader study was run.
 
 ## Plain summary
 
@@ -16,7 +16,7 @@ We measured a pinned digital text. We did not measure the physical codex directl
 
 The written layer and read layer were kept separate. The read layer was never substituted for the written layer in the census totals. Inherited numerical claims were checked as stated: most of the fifteen checked claims did not agree with this encoding, and those differences are reported below.
 
-Words associated in the declaration with Wisdom, conduct, and affect-related vocabulary occur more densely in Proverbs than in the rest of the encoding. That result describes the declared word lists. Section 7 tests how specific and stable those list-level results are.
+Words associated in the declaration with Wisdom, conduct, and affect-related vocabulary occur more densely in Proverbs than in the rest of the encoding. That result describes the declared word lists. Section 6.5 shows where the pins fall: most pins are in none of the measured columns, and the Faith column is empty because faith is unmeasured in this study, not because it was measured at zero. Section 7 tests how specific and stable those list-level results are.
 
 ## 1. Scope and claim labels
 
@@ -128,6 +128,25 @@ Individual lemmas do not all follow the field-level pattern. Examples from the o
 
 At verse level, 897 verses with a read layer shared at least one lemma ID between the written and read layers under the analysis rule, and 168 did not. This is not a site-by-site pairing proof.
 
+### 6.5 Where the pins fall
+
+**Declared before running.** `analysis/DECLARATION-PINS.md` (SHA-256 `fcc0682f…616a`) fixed the pin and columns before `analysis/pin_columns.py` was run. Output: `analysis/PIN-COLUMNS-RESULTS.txt`. The recount again reproduced the census totals exactly.
+
+Each verse receives one written-layer pin (L, T): L is its written-layer letter count and T is the sum of the standard letter values (final forms at base value). A pin falls in the W, C, or A column when its verse contains at least one lemma from that declared field; in the Fidelity column when its verse contains at least one read-layer item; and in None when it falls in none of those four. A pin may fall in several columns, so column counts overlap and do not sum to the verse total. The Faith column has no lemma list, rule, or score in this study: faith is declared unmeasured, so no pin is assigned to it. An empty Faith column is therefore a statement about this instrument, not a measurement of zero faith in any verse, book, or person.
+
+**Measured.** Corpus-wide there are 23,213 pins and 21,522 distinct pin values; 20,113 distinct values occur once, and the largest multiplicity is 70 verses sharing one pin value.
+
+| Scope | Pins | Distinct pins | W | C | A | Fidelity | Faith | None |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Whole encoding | 23,213 | 21,522 | 1,022 (4.40%) | 1,078 (4.64%) | 2,316 (9.98%) | 1,102 (4.75%) | — | 18,383 (79.19%) |
+| Proverbs | 915 | 899 | 168 (18.36%) | 122 (13.33%) | 230 (25.14%) | 63 (6.89%) | — | 451 (49.29%) |
+| Ecclesiastes | 222 | 222 | 34 (15.32%) | 32 (14.41%) | 66 (29.73%) | 12 (5.41%) | — | 109 (49.10%) |
+| Rest (neither Proverbs nor Ecclesiastes) | 22,076 | 20,578 | 820 (3.71%) | 924 (4.19%) | 2,020 (9.15%) | 1,027 (4.65%) | — | 17,823 (80.73%) |
+
+At corpus level the Faith column is the only empty column: W, C, A, and Fidelity are all nonempty, and Faith is empty by design. Per book, the picture is printed as it falls in Appendix B: A is nonempty in all 39 books, Fidelity in 37, C in 36, and W in 34; Faith is empty in all 39 because it is unmeasured, not because it was measured at zero. Most pins fall in None: 79.19% corpus-wide, 49.29% in Proverbs, and 49.10% in Ecclesiastes. Overlaps corpus-wide are W and C 127 pins, W and A 196, C and A 179, and all three fields 22; Fidelity overlaps W, C, and A in 45, 70, and 113 pins respectively.
+
+**Ecclesiastes, Measured.** Ecclesiastes has 222 pins, all 222 distinct. Its field densities per 1,000 written-layer words are W 15.400 (46 hits), C 12.387 (37 hits), and A 29.796 (89 hits), against Proverbs W 33.116, C 21.114, and A 40.926, and rest-of-encoding (excluding Ecclesiastes) W 3.884, C 3.778, and A 8.799. Ecclesiastes therefore sits between Proverbs and the rest on all three declared fields: its densities are 0.465, 0.587, and 0.728 of Proverbs for W, C, and A, and 3.965, 3.278, and 3.386 times the rest of the encoding. These are densities of the declared lemma lists in one encoding; they do not measure Wisdom, conduct, emotion, or faith in Ecclesiastes or in any reader.
+
 ## 7. Declared tests of specificity, stability, traceability, and coverage
 
 **Declared before running.** `analysis/DECLARATION-SECTION7.md` (SHA-256 `03233905…a391`) fixed these tests, seeds, and falsifiers before `analysis/section7_tests.py` was run. Output: `analysis/SECTION7-RESULTS.txt`. The recount again reproduced the census totals exactly before any test ran.
@@ -170,13 +189,13 @@ So the Wisdom-order field is measurably more enriched in Proverbs than the affec
 
 ## 8. Reproduction
 
-The census package records the following route: fetch the source encoding at `db6c5c9b`; regenerate the Leningrad and comparison pins and compare their hashes; run the two census routes; generate the Lean data; build with Lean 4.19.0; run the axiom audit; and run the sensitivity test. The lexical analysis is in `analysis/wisdom_variables.py`, with its declaration in `analysis/DECLARATION.md` and output in `analysis/RESULTS.txt`. The Section 7 tests are in `analysis/section7_tests.py`, declared in `analysis/DECLARATION-SECTION7.md`, output in `analysis/SECTION7-RESULTS.txt`.
+The census package records the following route: fetch the source encoding at `db6c5c9b`; regenerate the Leningrad and comparison pins and compare their hashes; run the two census routes; generate the Lean data; build with Lean 4.19.0; run the axiom audit; and run the sensitivity test. The lexical analysis is in `analysis/wisdom_variables.py`, with its declaration in `analysis/DECLARATION.md` and output in `analysis/RESULTS.txt`. The Section 7 tests are in `analysis/section7_tests.py`, declared in `analysis/DECLARATION-SECTION7.md`, output in `analysis/SECTION7-RESULTS.txt`. The pin-column counts are in `analysis/pin_columns.py`, declared in `analysis/DECLARATION-PINS.md`, output in `analysis/PIN-COLUMNS-RESULTS.txt`.
 
 This revision audited theorem statements, CSV sums, recorded outputs, and lexical results. It did not rerun the full Lean build.
 
 ## 9. Ledger
 
-**Established here:** the pinned-encoding totals, first-five-books located difference, fifteen inherited-claim grades, declared lexical distributions, and the Section 7 test results stated above, subject to the labels and limits given.
+**Established here:** the pinned-encoding totals, first-five-books located difference, fifteen inherited-claim grades, declared lexical distributions, the pin-column counts of §6.5 and Appendix B, and the Section 7 test results stated above, subject to the labels and limits given.
 
 **Cited package results:** full build success, two-route agreement, house-corpus check, sensitivity failures, gate history, and the cited comparison-edition total.
 
@@ -200,6 +219,54 @@ The following claims appeared in earlier draft language or could reasonably be i
 - That printing failures by itself teaches an AI system honesty or prevents harmful use.
 
 Removing those claims does not change the census totals, inherited-claim grades, first-five-books difference, or lexical densities. It limits the paper to what its sources and measurements support.
+
+## Appendix B. Pins by book and column
+
+**Measured** by `analysis/pin_columns.py` under `analysis/DECLARATION-PINS.md`. Counts are pins (verses) falling in each column; columns overlap, so a row's column counts need not sum to its pin total. Faith is shown as — in every row: unmeasured by design, never assigned, not measured at zero.
+
+| Book | Pins (verses) | Distinct pins | W | C | A | Fidelity | Faith | None |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Genesis | 1,533 | 1,527 | 8 | 45 | 94 | 15 | — | 1,378 |
+| Exodus | 1,213 | 1,190 | 21 | 12 | 79 | 12 | — | 1,106 |
+| Leviticus | 859 | 827 | 15 | 7 | 53 | 5 | — | 781 |
+| Numbers | 1,289 | 1,191 | 20 | 11 | 78 | 9 | — | 1,176 |
+| Deuteronomy | 959 | 957 | 50 | 51 | 86 | 23 | — | 774 |
+| Joshua | 658 | 657 | 8 | 7 | 23 | 30 | — | 596 |
+| Judges | 618 | 616 | 7 | 24 | 43 | 19 | — | 531 |
+| Ruth | 85 | 85 | 0 | 0 | 3 | 10 | — | 72 |
+| 1 Samuel | 811 | 810 | 11 | 35 | 75 | 63 | — | 648 |
+| 2 Samuel | 695 | 694 | 15 | 24 | 53 | 78 | — | 544 |
+| 1 Kings | 817 | 812 | 37 | 40 | 49 | 44 | — | 668 |
+| 2 Kings | 719 | 716 | 17 | 44 | 29 | 66 | — | 569 |
+| Isaiah | 1,291 | 1,288 | 105 | 75 | 169 | 49 | — | 957 |
+| Jeremiah | 1,364 | 1,347 | 74 | 137 | 174 | 121 | — | 942 |
+| Ezekiel | 1,273 | 1,235 | 51 | 55 | 145 | 98 | — | 966 |
+| Hosea | 197 | 197 | 13 | 12 | 38 | 4 | — | 133 |
+| Joel | 73 | 73 | 0 | 3 | 6 | 1 | — | 65 |
+| Amos | 146 | 146 | 5 | 12 | 11 | 3 | — | 122 |
+| Obadiah | 21 | 21 | 2 | 1 | 1 | 1 | — | 16 |
+| Jonah | 48 | 48 | 0 | 8 | 9 | 0 | — | 33 |
+| Micah | 105 | 105 | 8 | 16 | 10 | 4 | — | 75 |
+| Nahum | 47 | 47 | 0 | 3 | 4 | 4 | — | 37 |
+| Habakkuk | 56 | 56 | 3 | 2 | 9 | 1 | — | 41 |
+| Zephaniah | 53 | 53 | 6 | 2 | 5 | 2 | — | 41 |
+| Haggai | 38 | 38 | 0 | 0 | 3 | 1 | — | 34 |
+| Zechariah | 211 | 208 | 3 | 12 | 18 | 6 | — | 177 |
+| Malachi | 55 | 55 | 4 | 5 | 7 | 0 | — | 40 |
+| Psalms | 2,527 | 2,429 | 167 | 165 | 420 | 65 | — | 1,819 |
+| Proverbs | 915 | 899 | 168 | 122 | 230 | 63 | — | 451 |
+| Job | 1,070 | 1,038 | 84 | 31 | 119 | 49 | — | 817 |
+| Song of Songs | 117 | 116 | 2 | 0 | 24 | 4 | — | 88 |
+| Lamentations | 154 | 154 | 2 | 3 | 33 | 20 | — | 100 |
+| Ecclesiastes | 222 | 222 | 34 | 32 | 66 | 12 | — | 109 |
+| Esther | 167 | 167 | 1 | 7 | 28 | 11 | — | 124 |
+| Daniel | 357 | 356 | 16 | 12 | 11 | 80 | — | 246 |
+| Ezra | 280 | 280 | 5 | 2 | 8 | 29 | — | 236 |
+| Nehemiah | 405 | 405 | 10 | 17 | 19 | 22 | — | 346 |
+| 1 Chronicles | 943 | 939 | 18 | 5 | 23 | 40 | — | 860 |
+| 2 Chronicles | 822 | 822 | 32 | 39 | 61 | 38 | — | 665 |
+
+Column audit: W nonempty in 34 of 39 books, C in 36, A in 39, Fidelity in 37, Faith in 0 of 39 by design. The books with an empty measured column are printed above as they fall; no count was repaired to make a column nonempty.
 
 ## Sources
 
