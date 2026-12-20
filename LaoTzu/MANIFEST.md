@@ -5,8 +5,8 @@ Source: github.com/DavidFox998/steward-counting main, head verified live
 Each series file below was verified two ways: live directory listing via the
 GitHub connector (path, bytes, git blob SHA) and local staging copy whose
 recomputed git blob SHA and byte count match the live listing exactly.
-Proposed tag/release: lao-tzu-v1.0.0 (not yet created - see RELEASE-NOTES.md).
-Paper and mint manifest pushed with the series 20 December 2026 on David's approval; tag, release, and Zenodo mint follow from this frozen package.
+GitHub tag/release: lao-tzu-v1.0.0 (see RELEASE-NOTES.md).
+Paper and mint manifest pushed with the series 20 December 2026 on David's approval; minted 2026-12-20, Zenodo DOI 10.5281/zenodo.25460261.
 
 | Repo path | Bytes | Git blob SHA |
 |---|---:|---|

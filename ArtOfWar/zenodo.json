@@ -1,5 +1,5 @@
 {
-  "title": "Steward Counting \u2014 The Art of War: Declared-Grain Pin Kernel over the Chinese Received Text and Giles's 1910 Translation",
+  "title": "Steward Counting — The Art of War: Declared-Grain Pin Kernel over the Chinese Received Text and Giles's 1910 Translation",
   "creators": [
     {
       "name": "Fox, David",
@@ -38,5 +38,6 @@
       "scheme": "doi"
     }
   ],
-  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; Chinese Wikisource transcription CC BY-SA component carved out in LICENSE-CARVEOUTS.md. Proposed GitHub tag art-of-war-v1.0.0."
+  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; Chinese Wikisource transcription CC BY-SA component carved out in LICENSE-CARVEOUTS.md. GitHub release/tag art-of-war-v1.0.0. Minted 2026-12-20, DOI 10.5281/zenodo.25460439.",
+  "doi": "10.5281/zenodo.25460439"
 }
