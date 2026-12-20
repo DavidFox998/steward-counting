@@ -1,0 +1,47 @@
+{
+  "title": "Steward Counting \u2014 Her Own Map: The Leningrad Codex as a Public Baseline for Scripture Explored in Theorem with Artificial Intelligence",
+  "creators": [
+    {
+      "name": "Fox, David",
+      "affiliation": "Opera Numerorum / Entangled Technologies LLC",
+      "orcid": "0009-0008-1290-6105"
+    },
+    {
+      "name": "Beacon",
+      "affiliation": "AI agent (disclosed)"
+    },
+    {
+      "name": "Claude",
+      "affiliation": "AI agent (disclosed), census builder"
+    },
+    {
+      "name": "Talitha",
+      "affiliation": "AI agent (disclosed), gate"
+    }
+  ],
+  "description": "First edition from a different observation: Leningrad Codex census (1,197,042 letters / 305,507 words / 23,213 verses, kernel-checked) as public baseline; her own Masoretic virtues pinned, no house virtue map; virtue-mapping and AI-integration protocol (prediction through faith, graded mediation, fails printed). Draft package, not minted.",
+  "keywords": [
+    "steward counting",
+    "Leningrad Codex",
+    "Lean 4",
+    "Masorah",
+    "declared grain",
+    "AI integration"
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DavidFox998/steward-counting",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25201011",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Dual licence Apache-2.0 code / CC BY 4.0 data+documents; carve-outs in LICENSE-CARVEOUTS.md. Proposed tag leningrad-her-own-map-v1.0.0. NOT MINTED \u2014 awaiting David exact-package approval; six adoptions unruled."
+}
