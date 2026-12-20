@@ -1,0 +1,5 @@
+name = "LeningradLean"
+defaultTargets = ["Leningrad"]
+
+[[lean_lib]]
+name = "Leningrad"

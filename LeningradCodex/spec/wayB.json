@@ -1,0 +1,286 @@
+{
+ "pin_commit": "db6c5c9b46b8f39346f10915ddb1a70dcd429901",
+ "letters": 1197042,
+ "words": 305507,
+ "verses": 23213,
+ "qere_letters": 6029,
+ "qere_words": 1278,
+ "torah_letters": 304850,
+ "torah_words": 79982,
+ "torah_verses": 5853,
+ "per_book": {
+  "Gen": {
+   "letters": 78069,
+   "words": 20612,
+   "verses": 1533,
+   "qere_letters": 74,
+   "qere_words": 17
+  },
+  "Exod": {
+   "letters": 63531,
+   "words": 16713,
+   "verses": 1213,
+   "qere_letters": 64,
+   "qere_words": 13
+  },
+  "Lev": {
+   "letters": 44795,
+   "words": 11950,
+   "verses": 859,
+   "qere_letters": 17,
+   "qere_words": 5
+  },
+  "Num": {
+   "letters": 63545,
+   "words": 16413,
+   "verses": 1289,
+   "qere_letters": 43,
+   "qere_words": 9
+  },
+  "Deut": {
+   "letters": 54910,
+   "words": 14294,
+   "verses": 959,
+   "qere_letters": 124,
+   "qere_words": 26
+  },
+  "Josh": {
+   "letters": 39807,
+   "words": 10051,
+   "verses": 658,
+   "qere_letters": 148,
+   "qere_words": 32
+  },
+  "Judg": {
+   "letters": 38944,
+   "words": 9885,
+   "verses": 618,
+   "qere_letters": 95,
+   "qere_words": 20
+  },
+  "1Sam": {
+   "letters": 51354,
+   "words": 13264,
+   "verses": 811,
+   "qere_letters": 353,
+   "qere_words": 71
+  },
+  "2Sam": {
+   "letters": 42178,
+   "words": 11039,
+   "verses": 695,
+   "qere_letters": 414,
+   "qere_words": 91
+  },
+  "1Kgs": {
+   "letters": 50623,
+   "words": 13140,
+   "verses": 817,
+   "qere_letters": 216,
+   "qere_words": 46
+  },
+  "2Kgs": {
+   "letters": 47837,
+   "words": 12281,
+   "verses": 719,
+   "qere_letters": 325,
+   "qere_words": 73
+  },
+  "Isa": {
+   "letters": 66888,
+   "words": 16932,
+   "verses": 1291,
+   "qere_letters": 232,
+   "qere_words": 56
+  },
+  "Jer": {
+   "letters": 84912,
+   "words": 21836,
+   "verses": 1364,
+   "qere_letters": 655,
+   "qere_words": 140
+  },
+  "Ezek": {
+   "letters": 74499,
+   "words": 18730,
+   "verses": 1273,
+   "qere_letters": 682,
+   "qere_words": 136
+  },
+  "Hos": {
+   "letters": 9385,
+   "words": 2381,
+   "verses": 197,
+   "qere_letters": 21,
+   "qere_words": 5
+  },
+  "Joel": {
+   "letters": 3872,
+   "words": 957,
+   "verses": 73,
+   "qere_letters": 4,
+   "qere_words": 1
+  },
+  "Amos": {
+   "letters": 8033,
+   "words": 2042,
+   "verses": 146,
+   "qere_letters": 17,
+   "qere_words": 3
+  },
+  "Obad": {
+   "letters": 1119,
+   "words": 291,
+   "verses": 21,
+   "qere_letters": 5,
+   "qere_words": 1
+  },
+  "Jonah": {
+   "letters": 2700,
+   "words": 688,
+   "verses": 48,
+   "qere_letters": 0,
+   "qere_words": 0
+  },
+  "Mic": {
+   "letters": 5570,
+   "words": 1396,
+   "verses": 105,
+   "qere_letters": 16,
+   "qere_words": 4
+  },
+  "Nah": {
+   "letters": 2252,
+   "words": 558,
+   "verses": 47,
+   "qere_letters": 20,
+   "qere_words": 4
+  },
+  "Hab": {
+   "letters": 2598,
+   "words": 671,
+   "verses": 56,
+   "qere_letters": 5,
+   "qere_words": 1
+  },
+  "Zeph": {
+   "letters": 2996,
+   "words": 767,
+   "verses": 53,
+   "qere_letters": 9,
+   "qere_words": 2
+  },
+  "Hag": {
+   "letters": 2336,
+   "words": 600,
+   "verses": 38,
+   "qere_letters": 6,
+   "qere_words": 1
+  },
+  "Zech": {
+   "letters": 12432,
+   "words": 3128,
+   "verses": 211,
+   "qere_letters": 32,
+   "qere_words": 6
+  },
+  "Mal": {
+   "letters": 3450,
+   "words": 876,
+   "verses": 55,
+   "qere_letters": 0,
+   "qere_words": 0
+  },
+  "1Chr": {
+   "letters": 44558,
+   "words": 10747,
+   "verses": 943,
+   "qere_letters": 211,
+   "qere_words": 43
+  },
+  "2Chr": {
+   "letters": 54920,
+   "words": 13316,
+   "verses": 822,
+   "qere_letters": 206,
+   "qere_words": 38
+  },
+  "Ps": {
+   "letters": 78833,
+   "words": 19587,
+   "verses": 2527,
+   "qere_letters": 323,
+   "qere_words": 70
+  },
+  "Job": {
+   "letters": 31862,
+   "words": 8343,
+   "verses": 1070,
+   "qere_letters": 262,
+   "qere_words": 56
+  },
+  "Prov": {
+   "letters": 26507,
+   "words": 6915,
+   "verses": 915,
+   "qere_letters": 312,
+   "qere_words": 69
+  },
+  "Ruth": {
+   "letters": 4947,
+   "words": 1294,
+   "verses": 85,
+   "qere_letters": 55,
+   "qere_words": 12
+  },
+  "Song": {
+   "letters": 5151,
+   "words": 1251,
+   "verses": 117,
+   "qere_letters": 17,
+   "qere_words": 4
+  },
+  "Eccl": {
+   "letters": 10969,
+   "words": 2987,
+   "verses": 222,
+   "qere_letters": 49,
+   "qere_words": 12
+  },
+  "Lam": {
+   "letters": 5980,
+   "words": 1542,
+   "verses": 154,
+   "qere_letters": 104,
+   "qere_words": 22
+  },
+  "Esth": {
+   "letters": 12112,
+   "words": 3045,
+   "verses": 167,
+   "qere_letters": 77,
+   "qere_words": 12
+  },
+  "Dan": {
+   "letters": 24291,
+   "words": 5919,
+   "verses": 357,
+   "qere_letters": 528,
+   "qere_words": 116
+  },
+  "Ezra": {
+   "letters": 15764,
+   "words": 3754,
+   "verses": 280,
+   "qere_letters": 188,
+   "qere_words": 37
+  },
+  "Neh": {
+   "letters": 22513,
+   "words": 5312,
+   "verses": 405,
+   "qere_letters": 120,
+   "qere_words": 24
+  }
+ }
+}

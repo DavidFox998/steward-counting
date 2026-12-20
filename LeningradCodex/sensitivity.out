@@ -1,0 +1,28 @@
+A. ketiv: delete first letter (mem) of Ps 23:1 word 1
+  edited Ps.23.1
+   before: Ps.23.1	מִזְמ֥וֹר לְ/דָוִ֑ד יְהוָ֥ה רֹ֝עִ֗/י לֹ֣א אֶחְסָֽר	
+   after:  Ps.23.1	זְמ֥וֹר לְ/דָוִ֑ד יְהוָ֥ה רֹ֝עִ֗/י לֹ֣א אֶחְסָֽר	
+  scratch pin sha256: de2c90973903126dbe1dc090b43071ee6c825f18438780a9ba1540909f2180ba
+  lake build Leningrad.Books.Ps.P01 -> exit 1
+    error: ././././Leningrad/Books/Ps/P01.lean:841:55: tactic 'decide' proved that the proposition
+B. ketiv: substitute mem -> nun in Ps 23:1 word 1 (counts unchanged; checksum must catch it)
+  edited Ps.23.1
+   before: Ps.23.1	מִזְמ֥וֹר לְ/דָוִ֑ד יְהוָ֥ה רֹ֝עִ֗/י לֹ֣א אֶחְסָֽר	
+   after:  Ps.23.1	נִזְמ֥וֹר לְ/דָוִ֑ד יְהוָ֥ה רֹ֝עִ֗/י לֹ֣א אֶחְסָֽר	
+  scratch pin sha256: 39ae4aa55a25aa9aaa90d14bed2875dfa9cdc4869609ad4baaf57243a4336b27
+  lake build Leningrad.Books.Ps.P01 -> exit 1
+    error: ././././Leningrad/Books/Ps/P01.lean:841:55: tactic 'decide' proved that the proposition
+C. qere: delete one letter of the qere word at Gen 8:17
+  edited Gen.8.17
+   before: Gen.8.17	כָּל הַ/חַיָּ֨ה אֲשֶֽׁר אִתְּ/ךָ֜ מִ/כָּל בָּשָׂ֗ר בָּ/ע֧וֹף וּ/בַ/בְּהֵמָ֛ה וּ/בְ/כָל הָ/רֶ֛מֶשׂ הָ/רֹמֵ֥שׂ עַל הָ/אָ֖רֶץ הוצא אִתָּ֑/ךְ וְ/שָֽׁרְצ֣וּ בָ/אָ֔רֶץ וּ/פָר֥וּ וְ/רָב֖וּ עַל הָ/אָֽרֶץ	הַיְצֵ֣א
+   after:  Gen.8.17	כָּל הַ/חַיָּ֨ה אֲשֶֽׁר אִתְּ/ךָ֜ מִ/כָּל בָּשָׂ֗ר בָּ/ע֧וֹף וּ/בַ/בְּהֵמָ֛ה וּ/בְ/כָל הָ/רֶ֛מֶשׂ הָ/רֹמֵ֥שׂ עַל הָ/אָ֖רֶץ הוצא אִתָּ֑/ךְ וְ/שָֽׁרְצ֣וּ בָ/אָ֔רֶץ וּ/פָר֥וּ וְ/רָב֖וּ עַל הָ/אָֽרֶץ	הְַצֵ֣א
+  scratch pin sha256: 03282847e8f175a9b8804645d4d81b8bcdcdda86c9bc7bda670af50608c5bb44
+  lake build Leningrad.Books.Gen.P01 -> exit 1
+    error: ././././Leningrad/Books/Gen/P01.lean:488:52: [Error pretty printing: maximum recursion depth has been reached
+D. second witness (MAM): substitute one letter in Lev 11:42 (counts unchanged; checksum must catch it)
+  edited Lev.11.42
+   before: Lev.11.42	כֹּל֩ הוֹלֵ֨ךְ עַל־גָּח֜וֹן וְכֹ֣ל ׀ הוֹלֵ֣ךְ עַל־אַרְבַּ֗ע עַ֚ד כׇּל־מַרְבֵּ֣ה רַגְלַ֔יִם לְכׇל־הַשֶּׁ֖רֶץ הַשֹּׁרֵ֣ץ עַל־הָאָ֑רֶץ לֹ֥א תֹאכְל֖וּם כִּי־שֶׁ֥קֶץ הֵֽם׃
+   after:  Lev.11.42	כֹּל֩ הוֹלֵ֨ךְ עַל־גָּה֜וֹן וְכֹ֣ל ׀ הוֹלֵ֣ךְ עַל־אַרְבַּ֗ע עַ֚ד כׇּל־מַרְבֵּ֣ה רַגְלַ֔יִם לְכׇל־הַשֶּׁ֖רֶץ הַשֹּׁרֵ֣ץ עַל־הָאָ֑רֶץ לֹ֥א תֹאכְל֖וּם כִּי־שֶׁ֥קֶץ הֵֽם׃
+  scratch pin sha256: 22336dd171ac41d45240c9fd46dff760e4764cb709448986128c8fe489bb597b
+  lake build Leningrad.Witness.MAM.Lev -> exit 1
+    error: ././././Leningrad/Witness/MAM/Lev/P01.lean:690:56: [Error pretty printing: maximum recursion depth has been reached
