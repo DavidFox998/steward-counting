@@ -13,3 +13,7 @@ srcDir = "."
 name = "steward-receipt"
 root = "ReceiptCLI"
 srcDir = "tools"
+[[lean_exe]]
+name = "ucum-compound"
+root = "UCUMCompound"
+srcDir = "examples"

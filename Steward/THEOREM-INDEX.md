@@ -174,3 +174,10 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - Grain maps unified: `grain_maps_unified`.
 - Pure canonical: `canonical_pure_no_clinical_repairs`;
   renderer `render_dimvec_examples`.
+- Compound measurement (2026-12-21): `examples/UCUMCompound.lean`
+  generated universe 272,382 expressions, parse 196,898
+  (72.28% of generated, nonsense combinations included by
+  declaration), canonical/roundtrip/idempotent 196,898/196,898
+  parsed, convert exact-1 125,180/125,180 converted, pair
+  failures fully classified (residual other=0). Measured, not
+  proved; study `paper/UCUM-COMPOUND-STUDY-2026-12-21.md`.
