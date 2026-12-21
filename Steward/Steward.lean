@@ -16,3 +16,8 @@ import Steward.Corpus.TEI
 import Steward.LordsPrayer
 import Steward.Leningrad
 import Steward.Psalter.Census
+import Steward.KSeries
+import Steward.Saints
+import Steward.Solomon
+import Steward.AddressGraph
+import Steward.Benchmark

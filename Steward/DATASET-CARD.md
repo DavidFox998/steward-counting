@@ -48,3 +48,11 @@
   tunes 109 KLCCL CC0 + 41 Goudimel CC BY-NC-SA carve-out at
   Talitha's gate, not relicensed.
 - Cite: DOI 10.5281/zenodo.25201011.
+
+## K-series / Saints / Solomon registries
+- K-series: registry only, no held text. Minted K1-K6, K9-K11;
+  held K7/K8/K12/K13/K14 license/provenance gates preserved.
+- Saints: DOI 10.5281/zenodo.25458984, 14 folders/112 files,
+  pre-1931 PD editions, failures printed.
+- Solomon: DOI 10.5281/zenodo.25460530, primary 1,688 verses /
+  18,018 tokens, secondary separate, gate ledger printed.

@@ -8,3 +8,8 @@ defaultTargets = ["Steward"]
 
 [[lean_lib]]
 name = "Steward"
+
+[[lean_exe]]
+name = "steward-receipt"
+root = "ReceiptCLI"
+srcDir = "tools"

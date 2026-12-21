@@ -34,3 +34,10 @@ import Steward
 #print axioms Steward.PsalterCensus.divine_name_total
 #print axioms Steward.PsalterCensus.tune_census
 #print axioms Steward.PsalterCensus.package_publishable
+
+#print axioms Steward.KSeries.held_not_publishable
+#print axioms Steward.Saints.receipt_valid
+#print axioms Steward.Solomon.primary_census
+#print axioms Steward.AddressGraph.wellFormed_edges_declared
+#print axioms Steward.AddressGraph.reachable_trans
+#print axioms Steward.Benchmark.automatic_fail_zero

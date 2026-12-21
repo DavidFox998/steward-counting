@@ -60,6 +60,15 @@ Attribution form required on redistribution: root `NOTICE`.
   to the contrafactum kernel theorems (20/44/106/126).
   DOI 10.5281/zenodo.25201011.
 
+- `Steward.KSeries` / `Steward.Saints` / `Steward.Solomon` —
+  registry data packages; held kernels not publishable in-kernel.
+- `Steward.AddressGraph` — declared correspondence graph;
+  nomination is not identity.
+- `Steward.Benchmark` + `steward-receipt` CLI — 8-task AI-eval
+  ledger and receipt validation (`lake build steward-receipt`
+  from inside `Steward/`).
+- `docs/FOUNDATION-PAPER-DRAFT.md` — draft, not minted/submitted.
+
 ## Build and audit
 
 Toolchain pinned: `leanprover/lean4:v4.12.0`. No dependencies.

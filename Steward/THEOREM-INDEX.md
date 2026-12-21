@@ -62,3 +62,15 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - `divine_name_total` (1,269), `yhwh_absent_count`, `elohistic_inversion`.
 - `tune_census`, `tune_census_completeness` (126 distinct, kernel-tied).
 - `package_publishable`, `census_receipt_valid`.
+
+## Operation No Quarter next
+- `Steward.KSeries` — 14 kernels, 9 minted, 5 held
+  (K7/K8/K12/K13/K14), held not publishable, no DOI.
+- `Steward.Saints` — 14 folders/112 files, DOI 25458984,
+  headline failures, receipt valid.
+- `Steward.Solomon` — primary 1,688/18,018, secondary separate,
+  gate ledger, receipt valid, DOI 25460530.
+- `Steward.AddressGraph` — declared edges, well-formedness,
+  reachability transitivity, nomination ≠ identity.
+- `Steward.Benchmark` — 8 AI-eval tasks, automatic-fail zero.
+- `steward-receipt` CLI — validate/relabel/benchmark.

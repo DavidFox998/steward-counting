@@ -28,3 +28,10 @@ open StewardPsalter
 #check Steward.PsalterCensus.five_book_partition
 #check Steward.PsalterCensus.tune_census_completeness
 #eval Steward.PsalterCensus.textCensus
+
+-- Operation No Quarter next:
+#check Steward.KSeries.held_not_publishable
+#check Steward.Saints.receipt_valid
+#check Steward.Solomon.primary_census
+#check Steward.AddressGraph.reachable_trans
+#eval Steward.Benchmark.tasks.length
