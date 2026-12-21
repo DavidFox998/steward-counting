@@ -211,3 +211,6 @@ import Steward
 #print axioms Steward.Batch.batch_geo_shift_no_declarer_refused
 #print axioms Steward.Batch.batch_geo_shift_wrong_offset_refused
 #print axioms Steward.Pipeline.datum_shift_socket_requires_declarer
+
+#print axioms Steward.UCUM.valid_annotation_text_is_not_grammar
+#print axioms Steward.UCUMCanonical.canonical_pure_annotation_join_idempotent

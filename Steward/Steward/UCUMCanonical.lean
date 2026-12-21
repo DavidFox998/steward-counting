@@ -29,6 +29,26 @@
     `canonical_idempotent_suite`), not proved for every string
     in the subset. A general parser round-trip proof is future
     work; the suite is the receipt until then.
+  * Pure idempotence target, subclass locked 2026-12-21:
+    every expression admitted by canonicalFormPure whose parsed
+    unit is fenced (any non-linear kind: canonical form is the
+    original string, which re-validates and re-parses to itself),
+    or linear with positive factor numerator and denominator.
+    Non-positive linear factor is outside the subclass:
+    coeffSegment would drop it silently, so it is excluded by
+    statement, not absorbed. Reachability of a non-positive
+    parsed factor is a separate finite check over the unit and
+    prefix tables plus coefficient grammar.
+  * Semantic round-trip subclass is narrower: the above, plus
+    at most one annotation segment. Multiple annotations
+    concatenate without separator in Measure.stripAnnotations
+    (m{x}.s{y} carries annotation "xy"), so grain identity
+    across multiple annotations is not preserved and is not
+    claimed. String idempotence is unaffected.
+  * Until the render-parse inverse for the linear case is
+    proved, both are targets, not theorems. The 228,186 count
+    remains Measured, and it measures parseUnit re-parse, not
+    canonicalFormPure re-validation.
   * Amount (mol) is an SI base here (Measure.Dimension); the
     UCUM-base DimVec bridge in Steward.UCUM drops it, printed
     there. Canonical form is stated in Measure's SI base.
@@ -141,6 +161,31 @@ def canonicalFormPure (expr : String) : Option String :=
   if Steward.UCUM.validExpr expr then
     (Steward.Measure.parseUnit expr).bind canonicalOfParsed
   else none
+
+/-- Locked subclass for the pure idempotence proof: admitted,
+    and linear only with positive factor. Fenced kinds are
+    included without condition. Target theorem (proof pending
+    the linear render-parse inverse; not claimed yet):
+    `canonicalFormPure_idempotent_subclass {expr c} :
+    PureCanonicalSubclass expr → canonicalFormPure expr = some c
+    → canonicalFormPure c = some c`. -/
+def PureCanonicalSubclass (expr : String) : Prop :=
+  ∃ u c, Steward.UCUM.validExpr expr = true
+    ∧ Steward.Measure.parseUnit expr = some u
+    ∧ canonicalOfParsed u = some c
+    ∧ (u.kind ≠ .linear
+       ∨ (0 < u.factor.num ∧ 0 < u.factor.den))
+
+/-- Regression (2026-12-21): the annotation-join counterexample.
+    Before the annotation-aware `validExpr` fix,
+    `canonicalFormPure "m{a..b}.s"` was `none` — the canonical
+    form of an admitted expression failed re-validation. -/
+theorem canonical_pure_annotation_join_idempotent :
+    canonicalFormPure "m{a.}.s{.b}" = some "m{a..b}.s" ∧
+    canonicalFormPure "m{a..b}.s" = some "m{a..b}.s" ∧
+    canonicalFormPure "m{(}.s{)}" = some "m{()}.s" ∧
+    canonicalFormPure "m{()}.s" = some "m{()}.s" := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
 
 theorem canonical_pure_no_clinical_repairs :
     canonicalFormPure "/min" = some "1/60.s-1" ∧

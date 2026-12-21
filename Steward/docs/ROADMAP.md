@@ -11,7 +11,7 @@ builds clean, and is audited. Failures print beside passes at every step.
   DOI 10.5281/zenodo.25501446. DOI follow-up commit `117163e1`.
 - 30/30 modules, Lean v4.12.0, zero dependencies, 98 audited theorems,
   no custom axioms. StewardBench 54 tasks / max 216 (adapters + pipeline + geo
-  categories added 2026-12-21). Audit set 197 theorems.
+  categories added 2026-12-21). Audit set 199 theorems.
 - Already built: Core, Corpus, Census, Receipt, ReceiptJson (strict schema,
   canonical `sha256:<64 hex>` pins), pure-Lean SHA-256, Measure (exact
   rationals, UCUM subset parser), UCUM (grain-indexed `UnitExpr γ`,

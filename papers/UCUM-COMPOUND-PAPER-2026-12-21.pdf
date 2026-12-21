@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 8 >>
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R] /Count 9 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
@@ -444,7 +444,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 19 0 R >>
 endobj
 21 0 obj
-<< /Length 3939 >>
+<< /Length 5244 >>
 stream
 BT /F1 10.5 Tf 84.0 720.0 Td (   hex\) of the exact source bytes defining the function, and the domain you claim, in words.) Tj ET
 BT /F1 10.5 Tf 84.0 702.5 Td (2. Supply eval : Exact -> Option Exact. Exact rationals only; no floats. Return none outside the declared) Tj ET
@@ -476,39 +476,65 @@ BT /F1 10.5 Tf 72.0 302.5 Td (general canonical round-trip proof \(still a Measu
 BT /F1 10.5 Tf 72.0 288.0 Td (expression corpora as a second denominator -- are listed in Steward/docs/UCUM-SCRUTINY-2026-12-21.md,) Tj ET
 BT /F1 10.5 Tf 72.0 273.5 Td (the scrutiny note for Beacon and Talitha. Measured, not Proved; the hold on public framing stands until David) Tj ET
 BT /F1 10.5 Tf 72.0 259.0 Td (rules.) Tj ET
+BT /F2 12.5 Tf 72.0 229.5 Td (13. Pure-path recount and the annotation-join counterexample) Tj ET
+BT /F1 10.5 Tf 72.0 210.5 Td (Added 2026-12-21 \(Muse 1.1 review\). The counts above measure parseUnit re-parse of the canonical form;) Tj ET
+BT /F1 10.5 Tf 72.0 196.0 Td (they never re-validated it with validExpr, so they do not measure canonicalFormPure idempotence. That gap) Tj ET
+BT /F1 10.5 Tf 72.0 181.5 Td (was real: canonicalFormPure "m{a.}.s{.b}" was some "m{a..b}.s" while canonicalFormPure "m{a..b}.s" was) Tj ET
+BT /F1 10.5 Tf 72.0 167.0 Td (none, because validExpr scanned annotation text as grammar and .. inside braces tripped its bad-pair check.) Tj ET
+BT /F1 10.5 Tf 72.0 152.5 Td (The defect was in validExpr, not canonicalization: grammar checks now run on grammar characters only, with) Tj ET
+BT /F1 10.5 Tf 72.0 138.0 Td (each {annotation} and [...] segment collapsed to a placeholder. Regression theorems) Tj ET
+BT /F1 10.5 Tf 72.0 123.5 Td (valid_annotation_text_is_not_grammar and canonical_pure_annotation_join_idempotent are kernel-decided) Tj ET
+BT /F1 10.5 Tf 72.0 109.0 Td (and in the axiom audit \(199 theorems, no sorryAx\).) Tj ET
+BT /F1 10.5 Tf 72.0 87.5 Td (Recount, same declared 272,382 universe, harness now also measuring the pure path: parse 228,186 \(83.77%,) Tj ET
 BT /F1 9 Tf 298.5 44 Td (- 8 -) Tj ET
 endstream
 endobj
 22 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 21 0 R >>
 endobj
+23 0 obj
+<< /Length 721 >>
+stream
+BT /F1 10.5 Tf 72.0 720.0 Td (unchanged\), canonical/round-trip/idempotent 228,186/228,186, and pure admission 228,186 with pure) Tj ET
+BT /F1 10.5 Tf 72.0 705.5 Td (idempotence \(canonicalFormPure canon = some canon\) 228,186/228,186. Pair-failure residual other = 0,) Tj ET
+BT /F1 10.5 Tf 72.0 691.0 Td (unchanged. The general pure idempotence theorem remains a target, stated against the locked) Tj ET
+BT /F1 10.5 Tf 72.0 676.5 Td (PureCanonicalSubclass socket in Steward.UCUMCanonical \(fenced kinds unconditional; linear only with) Tj ET
+BT /F1 10.5 Tf 72.0 662.0 Td (positive factor; semantic round-trip narrower, at most one annotation segment\). Measured, not Proved.) Tj ET
+BT /F1 9 Tf 298.5 44 Td (- 9 -) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 23 0 R >>
+endobj
 xref
-0 23
+0 25
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000164 00000 n 
-0000000263 00000 n 
-0000000361 00000 n 
-0000000461 00000 n 
-0000000556 00000 n 
-0000005193 00000 n 
-0000005349 00000 n 
-0000010493 00000 n 
-0000010650 00000 n 
-0000016225 00000 n 
-0000016383 00000 n 
-0000022112 00000 n 
-0000022270 00000 n 
-0000029796 00000 n 
-0000029954 00000 n 
-0000034739 00000 n 
-0000034897 00000 n 
-0000039875 00000 n 
-0000040033 00000 n 
-0000044024 00000 n 
+0000000171 00000 n 
+0000000270 00000 n 
+0000000368 00000 n 
+0000000468 00000 n 
+0000000563 00000 n 
+0000005200 00000 n 
+0000005356 00000 n 
+0000010500 00000 n 
+0000010657 00000 n 
+0000016232 00000 n 
+0000016390 00000 n 
+0000022119 00000 n 
+0000022277 00000 n 
+0000029803 00000 n 
+0000029961 00000 n 
+0000034746 00000 n 
+0000034904 00000 n 
+0000039882 00000 n 
+0000040040 00000 n 
+0000045336 00000 n 
+0000045494 00000 n 
+0000046266 00000 n 
 trailer
-<< /Size 23 /Root 1 0 R >>
+<< /Size 25 /Root 1 0 R >>
 startxref
-44182
+46424
 %%EOF

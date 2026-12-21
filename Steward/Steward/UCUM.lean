@@ -271,12 +271,42 @@ Measure.parseUnit silently accepts unbalanced braces and empty
 factors; this layer rejects them before parsing, and promotes
 the annotation to the grain. -/
 
-private def balancedBraces : List Char → Nat → Bool
-  | [], depth => depth = 0
-  | '{' :: rest, depth => balancedBraces rest (depth + 1)
-  | '}' :: _rest, 0 => false
-  | '}' :: rest, depth + 1 => balancedBraces rest depth
-  | _ :: rest, depth => balancedBraces rest depth
+/-- Reduce an expression to its grammar characters: each
+    `{annotation}` segment and each `[...]` bracketed atom
+    segment collapses to a single placeholder `x`, so grammar
+    checks never scan annotation text or atom spelling.
+    Refuses, as `none`: unbalanced or nested annotation braces,
+    empty annotation, unbalanced or nested square brackets,
+    a stray `}` or `]`. Braces inside brackets are atom
+    spelling; brackets inside an annotation are annotation
+    text. Arguments: chars, in-annotation, in-brackets,
+    annotation-has-text, grammar chars so far (reversed). -/
+private def grammarChars :
+    List Char → Bool → Bool → Bool → List Char →
+    Option (List Char)
+  | [], false, false, _, acc => some acc.reverse
+  | [], _, _, _, _ => none
+  | _ :: _, true, true, _, _ => none
+  | c :: rest, true, false, hasText, acc =>
+      if c = '}' then
+        if hasText then
+          grammarChars rest false false false ('x' :: acc)
+        else none
+      else if c = '{' then none
+      else grammarChars rest true false true acc
+  | c :: rest, false, true, _, acc =>
+      if c = ']' then
+        grammarChars rest false false false acc
+      else if c = '[' then none
+      else grammarChars rest false true false acc
+  | c :: rest, false, false, _, acc =>
+      if c = '{' then
+        grammarChars rest true false false acc
+      else if c = '}' then none
+      else if c = '[' then
+        grammarChars rest false true false ('x' :: acc)
+      else if c = ']' then none
+      else grammarChars rest false false false (c :: acc)
 
 private def badPair : Char → Char → Bool
   | '.', '.' => true
@@ -306,23 +336,42 @@ private def noBadPairs : List Char → Bool
   | [_] => true
   | a :: b :: rest => !badPair a b && noBadPairs (b :: rest)
 
-/-- Expression validation Measure.parseUnit lacked: nonempty,
-    no spaces, balanced nonempty annotations, no empty factors
-    (leading/trailing/doubled `.` or `/`). -/
 private def okBoundary : Option Char → Bool
   | some '.' => false
   | some '/' => false
   | _ => true
 
+/-- Expression validation Measure.parseUnit lacked: nonempty,
+    no spaces, balanced nonempty annotations, balanced
+    brackets, no empty factors (leading/trailing/doubled
+    `.` or `/`). Grammar checks scan grammar characters
+    only (`grammarChars`): annotation text such as `{a..b}`
+    or `{()}` is not grammar and does not trip `badPair`.
+    Fixed 2026-12-21: the previous version scanned inside
+    braces, so the canonical form `m{a..b}.s` of the admitted
+    `m{a.}.s{.b}` failed validation and pure canonical form
+    was not idempotent. -/
 def validExpr (expr : String) : Bool :=
   let cs := expr.toList
   !cs.isEmpty
     && cs.all (fun c => c ≠ ' ')
-    && balancedBraces cs 0
-    && balancedParens cs 0
-    && noBadPairs cs
-    && (match cs.head? with | some '.' => false | _ => true)
-    && okBoundary cs.getLast?
+    && match grammarChars cs false false false [] with
+       | none => false
+       | some gs =>
+         balancedParens gs 0
+           && noBadPairs gs
+           && (match gs.head? with | some '.' => false | _ => true)
+           && okBoundary gs.getLast?
+
+/-- Regression (2026-12-21): annotation text is not grammar.
+    `{a..b}` and `{()}` validate; empty and nested annotations
+    still refuse. -/
+theorem valid_annotation_text_is_not_grammar :
+    validExpr "m{a..b}.s" = true ∧
+    validExpr "m{()}.s" = true ∧
+    validExpr "mg{}" = false ∧
+    validExpr "m{{x}}" = false := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
 
 def scaleOfParsed (u : ParsedUnit) : ScaleKind :=
   match u.kind with

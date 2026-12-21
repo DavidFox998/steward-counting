@@ -562,3 +562,32 @@ a second denominator — are listed in
 `Steward/docs/UCUM-SCRUTINY-2026-12-21.md`, the scrutiny note
 for Beacon and Talitha. Measured, not Proved; the hold on
 public framing stands until David rules.
+
+## 13. Pure-path recount and the annotation-join counterexample
+
+Added 2026-12-21 (Muse 1.1 review). The counts above measure
+`parseUnit` re-parse of the canonical form; they never
+re-validated it with `validExpr`, so they do not measure
+`canonicalFormPure` idempotence. That gap was real:
+`canonicalFormPure "m{a.}.s{.b}"` was `some "m{a..b}.s"` while
+`canonicalFormPure "m{a..b}.s"` was `none`, because `validExpr`
+scanned annotation text as grammar and `..` inside braces
+tripped its bad-pair check. The defect was in `validExpr`, not
+canonicalization: grammar checks now run on grammar characters
+only, with each `{annotation}` and `[...]` segment collapsed
+to a placeholder. Regression theorems
+`valid_annotation_text_is_not_grammar` and
+`canonical_pure_annotation_join_idempotent` are kernel-decided
+and in the axiom audit (199 theorems, no sorryAx).
+
+Recount, same declared 272,382 universe, harness now also
+measuring the pure path: parse 228,186 (83.77%, unchanged),
+canonical/round-trip/idempotent 228,186/228,186, and pure
+admission 228,186 with pure idempotence
+(`canonicalFormPure canon = some canon`) 228,186/228,186.
+Pair-failure residual other = 0, unchanged. The general pure
+idempotence theorem remains a target, stated against the
+locked `PureCanonicalSubclass` socket in
+`Steward.UCUMCanonical` (fenced kinds unconditional; linear
+only with positive factor; semantic round-trip narrower, at
+most one annotation segment). Measured, not Proved.

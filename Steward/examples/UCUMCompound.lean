@@ -36,6 +36,14 @@
     convertSelf  convert 1·u to u succeeds (fenced kinds
                  refuse by design; that refusal is counted,
                  not hidden)
+    pure         canonicalFormPure succeeds (validExpr +
+                 parseUnit + canonicalOfParsed) — added
+                 2026-12-21: the earlier counts measure
+                 parseUnit re-parse only, never validExpr
+                 re-validation of the canonical form
+    pureIdem     canonicalFormPure canon = some canon, the
+                 pure idempotence property itself, counted
+                 over the same declared universe
 
   Conversion strata (from → to, value must be exactly 1):
     commuteProduct   a.b → b.a        atoms × atoms
@@ -60,7 +68,7 @@
 import Steward
 
 open Steward.Measure
-open Steward.UCUMCanonical (canonicalOfParsed crossEqBool)
+open Steward.UCUMCanonical (canonicalOfParsed canonicalFormPure crossEqBool)
 
 namespace UCUMCompound
 
@@ -85,12 +93,20 @@ structure Counts where
   roundtrip : Nat := 0
   idempotent : Nat := 0
   convertSelf : Nat := 0
+  pure : Nat := 0
+  pureIdem : Nat := 0
 deriving Repr
 
 def bump (b : Bool) (n : Nat) : Nat := if b then n + 1 else n
 
 def measureOne (c : Counts) (expr : String) : Counts :=
   let c := { c with total := c.total + 1 }
+  let c := match canonicalFormPure expr with
+    | some canon =>
+      { c with pure := c.pure + 1,
+               pureIdem := bump (canonicalFormPure canon = some canon)
+                 c.pureIdem }
+    | none => c
   match parseUnit expr with
   | none => c
   | some u =>
@@ -123,7 +139,8 @@ def pct (n d : Nat) : String :=
 def line (name : String) (c : Counts) : String :=
   s!"{name}: total={c.total} parse={c.parsed} ({pct c.parsed c.total}) "
   ++ s!"canonical={c.canonical} roundtrip={c.roundtrip} "
-  ++ s!"idempotent={c.idempotent} convertSelf={c.convertSelf}"
+  ++ s!"idempotent={c.idempotent} convertSelf={c.convertSelf} "
+  ++ s!"pure={c.pure} pureIdem={c.pureIdem}"
 
 /-! ## Generated strata -/
 
@@ -279,7 +296,9 @@ def report : String :=
         canonical := acc.canonical + c.canonical,
         roundtrip := acc.roundtrip + c.roundtrip,
         idempotent := acc.idempotent + c.idempotent,
-        convertSelf := acc.convertSelf + c.convertSelf })
+        convertSelf := acc.convertSelf + c.convertSelf,
+        pure := acc.pure + c.pure,
+        pureIdem := acc.pureIdem + c.pureIdem })
     ({} : Counts)
   String.intercalate "\n" (
     [s!"atoms={atoms.length} core={core.length} "

@@ -107,8 +107,13 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `compose_preserves_locks`, `windowFold_requires_uniform_lock`,
   `pipeline_claim_monotone`, `westport_tide_pipeline_check`,
   `beats_lock_grain_is_beats`; steward-pipeline-v1 hash chain
-  verified in Batch (Measured by evaluation). Audit set 197
+  verified in Batch (Measured by evaluation). Audit set 199
   theorems, no sorryAx.
+- `Steward.UCUM` / `Steward.UCUMCanonical` —
+  `valid_annotation_text_is_not_grammar`,
+  `canonical_pure_annotation_join_idempotent` (2026-12-21
+  annotation-join counterexample regression; pure-path
+  recount 228,186/228,186, Measured).
 
 ## Steward.Measure / FHIR / Arabic (foundation)
 - Measure: `convert_dim_mismatch`, `convert_logarithmic_fenced`,
