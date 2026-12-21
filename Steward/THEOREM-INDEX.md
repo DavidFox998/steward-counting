@@ -81,3 +81,16 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `verifySource_of_pin` proved (propext).
 - `steward-receipt` CLI — validate/validate-json/verify-source/
   sha256/schema/relabel/benchmark.
+
+## Steward.Measure / FHIR / Arabic (foundation)
+- Measure: `convert_dim_mismatch`, `convert_logarithmic_fenced`,
+  `convert_same`, `glucose_convert` (95 mg/dL = 0.95 g/L exact),
+  `temperature_affine`, `annotation_preserved`,
+  `fenced_units_do_not_convert`, `mismatch_is_none`.
+- FHIR: `quantity_wrong_system`, `countValid_append`,
+  `glucose_valid`, `glucose_converts`, `bad_unit_invalid`,
+  `empty_obs_issues`, `provider_socket_bites`, `bundle_count`.
+- Arabic: `normalize_raw_chars`, `normalize_length_le`,
+  `abjad_muhammad`, `numeral_arabic_indic`, `dediacritize_example`,
+  `tokenize_example`, `hijri_epoch`, `hijri_roundtrip`,
+  `gregorian_roundtrip`.

@@ -77,6 +77,23 @@ Attribution form required on redistribution: root `NOTICE`.
   `relabel`, `benchmark`).
 - `docs/FOUNDATION-PAPER-DRAFT.md` — draft, not minted/submitted.
 
+- `Steward.Measure` — verified measurement: exact rational
+  magnitudes (no floats), UCUM unit-expression parser (declared
+  subset), dimension vectors, affine temperature, logarithmic /
+  arbitrary units fenced (never converted), annotations preserved
+  in receipts, uncertainty intervals. UCUM terms fence in module.
+- `Steward.FHIR` — FHIR R4 Quantity/Observation validation kernel
+  on Measure: UCUM-coded quantities convert exactly, required
+  fields/cardinality validated with issues printed, Bundle
+  traversal, terminology as caller-supplied provider socket
+  (SNOMED/LOINC/ICD/CPT/RxNorm not bundled — own licenses).
+  Verification kernel, not a clinical product.
+- `Steward.Arabic` — Arabic text kernel + tabular Hijri calendar:
+  declared normalization options (nothing folds silently),
+  dediacritization, Arabic-Indic numerals, abjad values, token
+  addresses, root/pattern declared socket, Hijri↔Gregorian via
+  JDN. No corpus text bundled; observational dates fenced.
+
 ## Build and audit
 
 Toolchain pinned: `leanprover/lean4:v4.12.0`. No dependencies.

@@ -63,3 +63,20 @@
   `benchmark/` (source is the three bytes `abc`).
 - StewardBench: 24 tasks, max 96, automatic fail zeroes the run.
   No held text is included in either.
+
+## Measure / FHIR / Arabic foundation (`Steward.Measure`, `Steward.FHIR`, `Steward.Arabic`)
+
+- Content: code only, no bundled datasets or corpus text.
+- UCUM: independent implementation of a declared grammar subset;
+  UCUM table/specification text not reproduced; not a competing
+  units standard; UCUM terms travel with full-system use.
+- FHIR: R4 subset datatypes/validation; specification CC0 (HL7);
+  SNOMED CT / LOINC / ICD / CPT / RxNorm-UMLS terminologies NOT
+  bundled (own licenses) — caller-supplied provider socket.
+  Verification kernel, not a clinical product; no diagnosis,
+  dosing, or interaction claim.
+- Arabic: text machinery + tabular Hijri arithmetic; no corpus
+  text; observational/religious dates fenced to authorities.
+- Failures printed: fenced log/arbitrary units, dimension
+  mismatch and unknown codes are `none`; validation issues list
+  beside every verdict.

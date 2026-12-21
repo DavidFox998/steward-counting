@@ -47,3 +47,17 @@ import Steward
 #print axioms Steward.Benchmark.task_ids_unique
 #print axioms Steward.Benchmark.max_score
 #print axioms Steward.Benchmark.run_automatic_fail_zero
+
+#print axioms Steward.Measure.convert_dim_mismatch
+#print axioms Steward.Measure.convert_logarithmic_fenced
+#print axioms Steward.Measure.glucose_convert
+#print axioms Steward.Measure.temperature_affine
+#print axioms Steward.Measure.fenced_units_do_not_convert
+#print axioms Steward.FHIR.quantity_wrong_system
+#print axioms Steward.FHIR.countValid_append
+#print axioms Steward.FHIR.glucose_valid
+#print axioms Steward.FHIR.bad_unit_invalid
+#print axioms Steward.Arabic.normalize_raw_chars
+#print axioms Steward.Arabic.normalize_length_le
+#print axioms Steward.Arabic.hijri_roundtrip
+#print axioms Steward.Arabic.gregorian_roundtrip

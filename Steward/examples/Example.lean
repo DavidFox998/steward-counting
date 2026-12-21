@@ -43,3 +43,13 @@ open StewardPsalter
 #eval Steward.Sha256.sourcePin "abc".toUTF8
 #eval Steward.Benchmark.tasks.length
 #eval Steward.Benchmark.maxScore
+
+-- Measure / FHIR / Arabic foundation:
+#check Steward.Measure.parseUnit
+#check Steward.Measure.glucose_convert
+#eval (Steward.Measure.parseUnit "mg/dL").map Steward.Measure.ParsedUnit.canonical
+#check Steward.FHIR.glucose_valid
+#eval Steward.FHIR.validateObservation Steward.FHIR.structuralOnly Steward.FHIR.badUnitObs
+#check Steward.Arabic.hijri_roundtrip
+#eval Steward.Arabic.hijriToGregorian ⟨1447, 1, 1⟩
+#eval Steward.Arabic.normalize Steward.Arabic.searchOptions "بِسْمِ"
