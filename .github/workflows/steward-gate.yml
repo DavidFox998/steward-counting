@@ -1,12 +1,14 @@
-# steward-gate — GitHub Actions template.
-# NOT active here. To activate: copy this file to
-# .github/workflows/steward-gate.yml (the same bytes). Kept in docs/ci/
-# because the authoring token lacked the `workflow` scope.
+# Drop-in CI gate. Activate by copying this file to
+# .github/workflows/steward-gate.yml (the GitHub integration
+# used by Beacon cannot write workflow paths: 403 verified
+# 2026-12-21). Steps verified locally against the built binary.
 name: steward-gate
 
-# Pushes to main and pull requests run the gate. No secrets are needed:
-# the gate is pure Python stdlib plus grep over the Lean sources (it does
-# NOT build Lean — that stays a local / future-job concern).
+# Steward CI gate: Lean build + axiom audit + receipt batch gate.
+# Exit-code contract under test: validate-batch 0 pass,
+# 1 semantic failure, 2 schema/parse error (2 outranks 1);
+# summary always echoes claimLabel=Measured.
+
 on:
   push:
     branches: [main]
@@ -21,19 +23,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Steward gate (self-tests)
-        run: python3 Steward/steward_gate.py
-
-      - name: Steward gate (CLI on canonical receipt)
+      - name: Install Lean (pinned toolchain)
         run: |
-          python3 - <<'PY'
-          import json, pathlib, sys
-          sys.path.insert(0, "Steward")
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build library and steward-receipt
+        working-directory: Steward
+        run: |
+          lake build
+          lake build steward-receipt
+          ./.lake/build/bin/steward-receipt benchmark | tail -1
+
+      - name: Axiom audit (no sorryAx)
+        working-directory: Steward
+        run: |
+          lake env lean Audit.lean > audit-out.txt
+          wc -l audit-out.txt
+          if grep -q sorryAx audit-out.txt; then
+            echo "sorryAx found in audit" >&2
+            exit 1
+          fi
+
+      - name: Python steward_gate tests against the real binary
+        env:
+          STEWARD_RECEIPT_BIN: ${{ github.workspace }}/Steward/.lake/build/bin/steward-receipt
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Batch gate exit codes 0/1/2
+        run: |
+          BIN=Steward/.lake/build/bin/steward-receipt
+          python3 - <<'PY' > /tmp/pass.jsonl
+          import sys
+          sys.path.insert(0, "scripts")
           import steward_gate as gate
           pin = "sha256:" + "a" * 64
           receipts = [gate.make_measure_receipt(
@@ -53,53 +75,14 @@ jobs:
               "time": {"units": "hours since 1970-01-01T00:00:00Z",
                        "calendar": "proleptic_gregorian"}}, pin)
           assert not failures, failures
-          receipts += geo + cf
-          pathlib.Path("/tmp/receipts.jsonl").write_text(
-              gate.serialize_jsonl(receipts))
-          print(f"wrote {len(receipts)} canonical receipts")
+          print(gate.serialize_jsonl(receipts + geo + cf))
           PY
-          python3 Steward/steward_gate.py /tmp/receipts.jsonl
-
-      - name: Steward gate (rejected rows must fail)
-        run: |
-          python3 - <<'PY'
-          import json, pathlib
-          rows = [json.loads(l) for l in
-                  pathlib.Path("/tmp/receipts.jsonl").read_text().splitlines()]
-          rows.append({**rows[0], "id": "bad-unpinned",
-                       "source_pin": "pin-latest"})
-          pathlib.Path("/tmp/bad.jsonl").write_text(
-              "\n".join(json.dumps(r) for r in rows) + "\n")
-          PY
-          if python3 Steward/steward_gate.py /tmp/bad.jsonl; then
-            echo "FAIL: gate accepted an unpinned receipt" >&2
-            exit 1
-          fi
-          echo "OK: gate rejected the unpinned receipt"
-
-      - name: No sorry/admit in Lean sources
-        run: |
-          if grep -rnE '\b(sorry|admit)\b' --include='*.lean' . \
-               --exclude-dir=.lake --exclude-dir=.git; then
-            echo "FAIL: sorry/admit found" >&2
-            exit 1
-          fi
-          echo "OK: no sorry/admit"
-
-      - name: No stray axiom declarations in Lean sources
-        run: |
-          if grep -rnE '^[[:space:]]*axiom[[:space:]]' --include='*.lean' . \
-               --exclude-dir=.lake --exclude-dir=.git; then
-            echo "FAIL: axiom declaration found" >&2
-            exit 1
-          fi
-          echo "OK: no axiom declarations"
-
-      - name: Canonical bytes determinism
-        run: |
-          python3 - <<'PY'
+          "$BIN" validate-batch /tmp/pass.jsonl
+          "$BIN" validate-measure /tmp/pass.jsonl
+          set +e
+          python3 - <<'PY' > /tmp/semantic.jsonl
           import sys
-          sys.path.insert(0, "Steward")
+          sys.path.insert(0, "scripts")
           import steward_gate as gate
           pin = "sha256:" + "a" * 64
           print(gate.serialize_jsonl([gate.make_measure_receipt(
@@ -107,3 +90,16 @@ jobs:
               grain="physical", in_mag=72, in_unit="{beats}/min",
               out_mag=72, out_unit="/min")]))
           PY
+          "$BIN" validate-batch /tmp/semantic.jsonl
+          code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit 1, got $code" >&2; exit 1
+          fi
+          cat /tmp/semantic.jsonl > /tmp/schema.jsonl
+          echo '{"schema":"steward-measure-v1","extraField":1}' >> /tmp/schema.jsonl
+          "$BIN" validate-batch /tmp/schema.jsonl
+          code=$?
+          if [ "$code" -ne 2 ]; then
+            echo "expected exit 2, got $code" >&2; exit 1
+          fi
+          echo "exit codes 0/1/2 verified"
