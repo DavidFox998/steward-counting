@@ -90,6 +90,33 @@ recomputed to Pym. Gate: pair theorems counted two ways at exactly
   SHA 9f3463f7…) verified hash-identical in both this repo and the
   p-vs-np mirror tree on `main`.
 
+## Study collections
+
+- `LeningradCodex/` — a complete census of a pinned digital encoding
+  derived from the Leningrad Codex: 23,213 verses, 305,507 words,
+  1,197,042 letters (ketiv), the qere counted separately throughout,
+  every total a kernel-checked Lean theorem at the encoding's pin.
+- `LeningradHerOwnMap/` — the paper of that census, *A Census of a
+  Pinned Digital Encoding of the Leningrad Codex, with Declared Lexical
+  Distributions in Proverbs*, with its declared analysis layer
+  (declarations, scripts, results). Draft for deposit, not yet minted.
+- `SamarraStudy/` — the Samarra studies of December 2026: the carved
+  stucco census across the Met, V&A and British Museum shelves, and the
+  Herzfeld documents catalogue, including the entry (n. 6) recovered
+  from the author's corrected page proofs.
+- `Liturgy/` — the Psalter census series: divine names, genre,
+  vocabulary, verb stems, word fields, parallelism, refrains, seams,
+  assignments and more, each under a declaration fixed before counting,
+  with an independent audit of the whole series.
+- `Acrostics/`, `Parallels/`, `Superscriptions/` — acrostic structure
+  in and beyond the Psalms; the Samuel/Chronicles parallel passages;
+  the psalm superscriptions cross-tabulated against the tune census.
+- `PsalterKernel/` — the Genevan Psalter kernel: all 150 tunes
+  declared in Lean, and the contrafactum census proved complete.
+- The language folders (Aramaic, Coptic, Ge'ez, Sanskrit, and the
+  rest) hold the steward counting pipe's per-language censuses; the
+  minted kernels are tabled under Kernels above.
+
 ## How to verify
 
 1. Read the README in the folder you are in. Every folder has one.
