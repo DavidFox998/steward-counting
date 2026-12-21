@@ -33,6 +33,49 @@ class TestExact(unittest.TestCase):
         self.assertEqual(gate.exact_str("12.45"), "249/20")
 
 
+class TestGeoKernelHelpers(unittest.TestCase):
+    def test_dms_exact_roundtrip(self):
+        v = gate.dms_to_decimal(46, 54, Fraction(1692, 100), "N")
+        self.assertEqual(v, Fraction(469047, 10000))
+        self.assertEqual(
+            gate.decimal_to_dms(Fraction(-1241052, 10000), "W"),
+            (124, 6, Fraction(1872, 100)))
+
+    def test_dms_refusals(self):
+        with self.assertRaises(ValueError):
+            gate.dms_to_decimal(46, 60, 0, "N")
+        with self.assertRaises(ValueError):
+            gate.decimal_to_dms(Fraction(-46), "N")
+        with self.assertRaises(TypeError):
+            gate.dms_to_decimal(46, 54, 16.92, "N")
+
+    def test_wrap_longitude_explicit(self):
+        self.assertEqual(gate.wrap_longitude(181), Fraction(-179))
+        self.assertEqual(gate.wrap_longitude(-181), Fraction(179))
+        self.assertEqual(gate.wrap_longitude(540), Fraction(-180))
+
+    def test_geo_shift_receipt_requires_declarer(self):
+        with self.assertRaises(ValueError):
+            gate.make_geo_shift_receipt(
+                source_pin=PIN, transform_pin=PIN, declarer="",
+                applicability="synthetic", offset_meters=0,
+                in_elev=1, in_unit="m", in_vertical_datum="MLLW",
+                out_elev=1, out_unit="m", out_vertical_datum="NAVD88")
+
+    def test_geo_shift_receipt_shape(self):
+        r = gate.make_geo_shift_receipt(
+            source_pin=PIN, transform_pin="sha256:" + "d" * 64,
+            declarer="synthetic fixture",
+            applicability="synthetic fixture; not a real station",
+            offset_meters=Fraction(-118262, 100000),
+            in_elev=Fraction(1245, 100), in_unit="[ft_i]",
+            in_vertical_datum="MLLW",
+            out_elev=Fraction(130607, 50000), out_unit="m",
+            out_vertical_datum="NAVD88")
+        self.assertEqual(r["schema"], "steward-geo-shift-v1")
+        self.assertEqual(r["claimLabel"], "Measured")
+
+
 class TestGeoJsonExtractor(unittest.TestCase):
     def test_mllw_gauge(self):
         receipts, failures = gate.extract_geojson_receipts({

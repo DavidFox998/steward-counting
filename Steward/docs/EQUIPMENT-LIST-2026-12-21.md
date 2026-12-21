@@ -65,11 +65,16 @@ public UCUM framing held until the accuracy gate clears.
 
 ## B. Roadmap domains still to build
 
-10. **Step 2 — Steward.Geo / Datum (full).** Horizontal CRS
-    grain tags, DMS ↔ decimal exact, datum shift only via
-    pinned transform socket, survey-foot vs international-foot
-    non-conversion theorem. (GeoJSON adapter is the receipt
-    surface; the domain kernel is not built yet.)
+10. **Step 2 — Steward.Geo / Datum (full). LANDED
+    2026-12-21** on David's B pick: CRS/datum grain tags, axis
+    order declared, DMS <-> decimal exact, datum shift only
+    via declared pinned socket, survey-foot vs
+    international-foot distinct with exact ratio, geoid and
+    CRS-transform sockets, realization/epoch locks; adapter,
+    Pipeline, Batch (`steward-geo-shift-v1`), Python gate and
+    Bench geo category integrated. Remaining depth is item
+    17 (GeoJSON geometry) and real transform-socket
+    demonstrators with caller-pinned grids.
 11. **Step 3 — Steward.Info.** IEC binary prefixes beside SI,
     {tokens}/{FLOPs}/{hashes}/{cycles} grains, {tokens}/s
     never erases to /s; 1 MiB ≠ 1 MB exact.

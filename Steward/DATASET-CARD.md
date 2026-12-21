@@ -61,12 +61,14 @@
 - Receipt schema v1: strict JSON, exact keys, canonical
   `sha256:<64 lowercase hex>` pins; example receipt/source in
   `benchmark/` (source is the three bytes `abc`).
-- StewardBench: 48 tasks, max 192, automatic fail zeroes the run.
+- StewardBench: 54 tasks, max 216, automatic fail zeroes the run.
   Expansion categories: measurement (UCUM grains/fences), fhir
   (cardinality, terminology socket, grain bridge, range socket),
   arabic (declared normalization, tabular-Hijri fence, root socket),
   adapters (GeoJSON/CF/batch/special sockets), pipeline
-  (ContextLock, hash chain, derived factor, v1 refusals).
+  (ContextLock, hash chain, derived factor, v1 refusals), geo
+  (datum socket, which foot, axis order, geoid fence,
+  realization/epoch).
   No held text is included in either.
 
 ## Measure / FHIR / Arabic / UCUM foundation (`Steward.Measure`, `Steward.FHIR`, `Steward.Arabic`, `Steward.UCUM`)

@@ -7,7 +7,7 @@
     steward-receipt sha256 <file>
     steward-receipt schema
     steward-receipt relabel measured proved   (prints false)
-    steward-receipt benchmark                 (StewardBench 48)
+    steward-receipt benchmark                 (StewardBench 54)
     steward-receipt validate-measure <file.json | ->
     steward-receipt validate-batch <bundle.jsonl | ->
   Exit 0 valid/verified, 1 semantic failure, 2 schema/usage/IO

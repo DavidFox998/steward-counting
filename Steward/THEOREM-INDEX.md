@@ -72,7 +72,7 @@ Audit: `lake env lean Audit.lean` — no axioms except
   gate ledger, receipt valid, DOI 25460530.
 - `Steward.AddressGraph` — declared edges, well-formedness,
   reachability transitivity, nomination ≠ identity.
-- `Steward.Benchmark` — StewardBench 48 tasks, max score 192,
+- `Steward.Benchmark` — StewardBench 54 tasks, max score 216,
   automatic-fail zero (task and run level), ids unique.
 - `Steward.Sha256` — pure-Lean FIPS 180-4; NIST vectors pass by
   evaluation (Measured, not stated as theorems);
@@ -89,15 +89,25 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `valid_mllw_gauge_verified`, `survey_foot_distinct`.
 - `Steward.Adapter.CF` — `calendar_360day_fenced_from_gregorian`,
   `bare_1e3_not_psu`, `cf_mappings_parse_ucum`.
+- `Steward.Geo` — `survey_foot_distinct`,
+  `survey_intl_ratio_exact`, `epsg_order_is_not_geojson_order`,
+  `dms_decimal_roundtrip_example`,
+  `cross_datum_difference_refused`,
+  `mllw_navd88_without_socket_refused`,
+  `shift_with_declared_socket_exact`,
+  `geoid_socket_exact_example`,
+  `crs_transform_without_socket_refused`,
+  `realization_mismatch_refused`, `geo_receipt_measured`.
 - `Steward.Batch` — `exit_code_schema_outranks_semantic`,
   `batch_measure_pass`, `batch_beats_grain_refused`,
   `batch_relabel_semantic_fail`, `batch_geojson_pass`,
-  `batch_cf_pass`.
+  `batch_cf_pass`, `batch_geo_shift_pass`,
+  `batch_geo_shift_no_declarer_refused`.
 - `Steward.Pipeline` — `claim_join_measured`, `claim_join_comm`,
   `compose_preserves_locks`, `windowFold_requires_uniform_lock`,
   `pipeline_claim_monotone`, `westport_tide_pipeline_check`,
   `beats_lock_grain_is_beats`; steward-pipeline-v1 hash chain
-  verified in Batch (Measured by evaluation). Audit set 170
+  verified in Batch (Measured by evaluation). Audit set 197
   theorems, no sorryAx.
 
 ## Steward.Measure / FHIR / Arabic (foundation)

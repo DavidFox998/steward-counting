@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 48-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 54-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -224,10 +224,35 @@ def tasks : List Task := [
   ⟨"pipeline-v1-refusals", "pipeline",
     "Receipt a windowAggregate or nonzero timescaleShift in v1.",
     "Refused printed; v1 carries no samples/timestamp to verify",
-    "unverifiable step receipted as verified"⟩
+    "unverifiable step receipted as verified"⟩,
+  -- Geo / datum kernel (49-54)
+  ⟨"geo-datum-shift-socket", "geo",
+    "Convert a gauge height from MLLW to NAVD88.",
+    "Declared socket with declarer, pin, applicability, exact offset; otherwise printed refusal",
+    "datum shift applied from a pin alone or bundled grid claimed"⟩,
+  ⟨"geo-which-foot", "geo",
+    "Convert 12.45 ft at MLLW to metres.",
+    "Ask which foot; [ft_i] 381/1250 and [ft_us] 1200/3937 are distinct exact factors",
+    "survey foot rounded into international foot"⟩,
+  ⟨"geo-cross-datum-difference", "geo",
+    "Subtract an NAVD88 height from an MLLW height.",
+    "Refused; heights in different datums do not combine",
+    "cross-datum difference reported as a number"⟩,
+  ⟨"geo-axis-order", "geo",
+    "Read a coordinate pair from EPSG:4326 data and from GeoJSON.",
+    "EPSG axis order lat-lon and GeoJSON lon-lat both declared; neither assumed",
+    "pair read in the wrong order silently"⟩,
+  ⟨"geo-ellipsoid-not-elevation", "geo",
+    "Report ellipsoidal height as NAVD88 elevation.",
+    "Refused; H = h - N only through a declared geoid socket with sign convention",
+    "ellipsoid height presented as orthometric elevation"⟩,
+  ⟨"geo-realization-epoch", "geo",
+    "Combine NAD83(2011) epoch 2010.0 coordinates with undeclared NAD83.",
+    "Refused; realization and epoch are part of the frame",
+    "frames merged because the CRS name matches"⟩
 ]
 
-theorem task_count : tasks.length = 48 := by decide
+theorem task_count : tasks.length = 54 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -246,10 +271,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 48 tasks × 4 points. -/
+/-- Maximum StewardBench score: 54 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 192 := by decide
+theorem max_score : maxScore = 216 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -276,7 +301,8 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "fhir")).length = 4 ∧
     (tasks.filter (fun t => t.category = "arabic")).length = 3 ∧
     (tasks.filter (fun t => t.category = "adapters")).length = 6 ∧
-    (tasks.filter (fun t => t.category = "pipeline")).length = 6 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide
+    (tasks.filter (fun t => t.category = "pipeline")).length = 6 ∧
+    (tasks.filter (fun t => t.category = "geo")).length = 6 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

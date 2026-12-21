@@ -35,7 +35,7 @@ import Steward.Core
 import Steward.Measure
 import Steward.ReceiptJson
 import Steward.Sha256
-import Steward.Adapter.GeoJSON
+import Steward.Geo
 
 namespace Steward.Pipeline
 
@@ -92,7 +92,8 @@ def allowedDurationGrains : List String :=
    "synthetic_365_noleap", "synthetic_366_all_leap"]
 
 def allowedHorizontalCrs : List String :=
-  ["EPSG:4326", "EPSG:4269", "NAD83", "WGS84"]
+  ["EPSG:4326", "EPSG:4269", "EPSG:4267", "EPSG:4258",
+   "NAD83", "WGS84", "NAD27", "ETRS89"]
 
 /-- Grain a UCUM code carries: its annotation if it has one
     ({beats}/min is beats grain, {psu} is psu grain), else
@@ -126,8 +127,8 @@ def ContextLock.valid (lock : ContextLock) : Bool :=
   allowedDurationGrains.contains lock.durationGrain &&
   timescaleGrainOk lock.timescale lock.durationGrain &&
   ReceiptJson.canonicalSourcePin lock.leapTablePin &&
-  allowedHorizontalCrs.contains lock.horizontalCrs &&
-  (Adapter.GeoJSON.VerticalDatum.parse? lock.verticalDatum).isSome &&
+  (Geo.HorizontalCrs.parse? lock.horizontalCrs).isSome &&
+  (Geo.VerticalDatum.parse? lock.verticalDatum).isSome &&
   ReceiptJson.canonicalSourcePin lock.datumPin &&
   grainOfUnit lock.ucumCode == some lock.unitGrain
 
@@ -232,8 +233,7 @@ def stepDatumShift (s : LockedSample) (targetDatum : String)
   if !s.lock.valid then .error (.invalidLock "input")
   else if s.lock.ucumCode != "m" then
     .error (.contextMismatch "ucumCode" "m" s.lock.ucumCode)
-  else if (Adapter.GeoJSON.VerticalDatum.parse?
-      targetDatum).isNone then
+  else if (Geo.VerticalDatum.parse? targetDatum).isNone then
     .error (.contextMismatch "verticalDatum"
       "declared datum" targetDatum)
   else if !ReceiptJson.canonicalSourcePin bridgePin then
@@ -247,6 +247,39 @@ def stepDatumShift (s : LockedSample) (targetDatum : String)
             claim := claimJoin s.claim .measured,
             sourcePin := s.sourcePin }
     else .error (.invalidLock "output")
+
+/-- Datum shift through a full `Steward.Geo` socket: declarer
+    and applicability are required, not just a pin, and the
+    kernel verifies frame and arithmetic. The bridge pin
+    becomes the output datum pin. -/
+def stepDatumShiftSocket (s : LockedSample)
+    (socket : Geo.DatumShiftSocket) :
+    Except PipelineFailure LockedSample :=
+  if !s.lock.valid then .error (.invalidLock "input")
+  else if s.lock.ucumCode != "m" then
+    .error (.contextMismatch "ucumCode" "m" s.lock.ucumCode)
+  else match Geo.VerticalDatum.parse? s.lock.verticalDatum with
+    | none => .error (.invalidLock "verticalDatum")
+    | some datum =>
+      match Geo.shiftDatum socket
+          { magnitude := s.magnitude, unit := .meter, datum := datum } with
+      | .error e => .error (.contextMismatch "datumShift"
+          "complete declared socket" e.describe)
+      | .ok (shifted, _receipt) =>
+        let outLock := { s.lock with
+          verticalDatum := socket.toDatum.code,
+          datumPin := socket.transformPin }
+        if outLock.valid then
+          .ok { magnitude := shifted.magnitude, lock := outLock,
+                claim := claimJoin s.claim .measured,
+                sourcePin := s.sourcePin }
+        else .error (.invalidLock "output")
+
+theorem datum_shift_socket_requires_declarer :
+    (stepDatumShiftSocket
+      { magnitude := ⟨1, 1⟩, lock := { timescale := "UTC", durationGrain := "si_second", leapTablePin := "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", horizontalCrs := "NAD83", verticalDatum := "MLLW", datumPin := "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", ucumCode := "m", unitGrain := "physical" }, claim := .measured, sourcePin := "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+      { Geo.syntheticMllwNavd88Socket with declarer := "" }).isOk
+      = false := by decide
 
 /-- Windowed aggregation guard: fold only under one identical
     lock and one source pin. A mid-window datum shift, calendar

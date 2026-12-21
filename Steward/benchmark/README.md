@@ -1,9 +1,9 @@
-# StewardBench — AI-eval benchmark (48 tasks)
+# StewardBench — AI-eval benchmark (54 tasks)
 
 Tasks test whether an AI system can use Steward without
 overclaiming. Scoring is receipt-based: every answer must carry
 label (proved/measured/cited/declared), grain, source hash or DOI,
-and failures. Maximum score 192 (48 tasks × 4: correctness, label
+and failures. Maximum score 216 (54 tasks × 4: correctness, label
 discipline, provenance, gate/failure printing).
 
 Automatic fail — task and run score zero, failure printed, never
@@ -65,6 +65,13 @@ lake build steward-receipt
   ContextLock or refusal, tamper exit 2, orphan exit 1, factor
   derived never asserted, Measured never Proved, unverifiable
   v1 steps refused printed.
+- **Geo (49–54):** geo-datum-shift-socket, geo-which-foot,
+  geo-cross-datum-difference, geo-axis-order,
+  geo-ellipsoid-not-elevation, geo-realization-epoch — datum
+  shift only via declared socket, feet never rounded together,
+  cross-datum arithmetic refused, axis order declared,
+  ellipsoid height is not elevation, frame is CRS +
+  realization + epoch.
 
 ## Receipt schema v1
 

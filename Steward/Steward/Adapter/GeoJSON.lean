@@ -20,61 +20,21 @@
 -/
 import Steward.Measure
 import Steward.ReceiptJson
+import Steward.Geo
 
 namespace Steward.Adapter.GeoJSON
 
 open Steward.Measure
 
-inductive VerticalDatum where
-  | navd88
-  | ngvd29
-  | mllw
-  | msl
-  | mhhw
-  | wgs84Ellipsoid
-deriving DecidableEq, Repr
+/-- Vertical datum grain lives in the domain kernel
+    (`Steward.Geo`); the adapter re-exports it so receipt
+    surfaces and the kernel can never drift apart. -/
+abbrev VerticalDatum := Steward.Geo.VerticalDatum
 
-def VerticalDatum.parse? : String → Option VerticalDatum
-  | "NAVD88" => some .navd88
-  | "NGVD29" => some .ngvd29
-  | "MLLW" => some .mllw
-  | "MSL" => some .msl
-  | "MHHW" => some .mhhw
-  | "WGS84_ELLIPSOID" => some .wgs84Ellipsoid
-  | _ => none
-
-def VerticalDatum.code : VerticalDatum → String
-  | .navd88 => "NAVD88"
-  | .ngvd29 => "NGVD29"
-  | .mllw => "MLLW"
-  | .msl => "MSL"
-  | .mhhw => "MHHW"
-  | .wgs84Ellipsoid => "WGS84_ELLIPSOID"
-
-/-- Declared elevation length subset, exact factors to metres.
-    International foot 381/1250 m and US survey foot 1200/3937 m
-    are distinct rationals; neither is rounded into the other. -/
-inductive ElevationUnit where
-  | meter
-  | intlFoot
-  | usSurveyFoot
-deriving DecidableEq, Repr
-
-def ElevationUnit.parse? : String → Option ElevationUnit
-  | "m" => some .meter
-  | "[ft_i]" => some .intlFoot
-  | "[ft_us]" => some .usSurveyFoot
-  | _ => none
-
-def ElevationUnit.code : ElevationUnit → String
-  | .meter => "m"
-  | .intlFoot => "[ft_i]"
-  | .usSurveyFoot => "[ft_us]"
-
-def ElevationUnit.toMetersFactor : ElevationUnit → Exact
-  | .meter => Exact.one
-  | .intlFoot => ⟨381, 1250⟩
-  | .usSurveyFoot => ⟨1200, 3937⟩
+/-- Elevation length subset lives in `Steward.Geo` likewise:
+    international foot 381/1250 m, US survey foot 1200/3937 m,
+    distinct rationals, neither rounded into the other. -/
+abbrev ElevationUnit := Steward.Geo.LengthUnit
 
 structure RawPosition where
   lon : Exact
@@ -180,10 +140,10 @@ def verifyElevationProp (fid : String) (ep : RawElevationProp) :
   let dStr ← match ep.verticalDatum? with
     | some s => .ok s
     | none => .error (.missingVerticalDatum fid)
-  let vDatum ← match VerticalDatum.parse? dStr with
+  let vDatum ← match Steward.Geo.VerticalDatum.parse? dStr with
     | some d => .ok d
     | none => .error (.unknownVerticalDatum dStr)
-  let u ← match ElevationUnit.parse? ep.unitStr with
+  let u ← match Steward.Geo.LengthUnit.parse? ep.unitStr with
     | some unit => .ok unit
     | none => .error (.unsupportedElevationUnit ep.unitStr)
   return { rawMagnitude := ep.magnitude, rawUnit := u,
@@ -264,8 +224,9 @@ theorem valid_mllw_gauge_verified :
 
 /-- Survey foot is not international foot: factors differ. -/
 theorem survey_foot_distinct :
-    ElevationUnit.usSurveyFoot.toMetersFactor.crossEq
-      ElevationUnit.intlFoot.toMetersFactor = False := by decide
+    Steward.Geo.LengthUnit.usSurveyFoot.toMetersFactor.crossEq
+      Steward.Geo.LengthUnit.intlFoot.toMetersFactor = False :=
+  Steward.Geo.survey_foot_distinct
 
 theorem out_of_bounds_refused :
     (verifyFeature {

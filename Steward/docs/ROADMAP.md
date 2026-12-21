@@ -10,8 +10,8 @@ builds clean, and is audited. Failures print beside passes at every step.
   DOI 10.5281/zenodo.25501297 (concept 25467837); foundation paper
   DOI 10.5281/zenodo.25501446. DOI follow-up commit `117163e1`.
 - 30/30 modules, Lean v4.12.0, zero dependencies, 98 audited theorems,
-  no custom axioms. StewardBench 48 tasks / max 192 (adapters + pipeline categories
-  added 2026-12-21).
+  no custom axioms. StewardBench 54 tasks / max 216 (adapters + pipeline + geo
+  categories added 2026-12-21). Audit set 197 theorems.
 - Already built: Core, Corpus, Census, Receipt, ReceiptJson (strict schema,
   canonical `sha256:<64 hex>` pins), pure-Lean SHA-256, Measure (exact
   rationals, UCUM subset parser), UCUM (grain-indexed `UnitExpr γ`,
@@ -63,6 +63,15 @@ regression coverage as it lands.
   exact; UTC conversion with pinned table vs refusal without.
 
 ### Step 2 — Steward.Geo / Steward.Datum (geodesy & vertical datums)
+- Status 2026-12-21: landed — `Steward.Geo` kernel (CRS/datum
+  grain tags, EPSG vs GeoJSON axis order, datum kinds, exact
+  feet, DMS <-> decimal, same-datum elevation arithmetic,
+  datum-shift/geoid/CRS-transform sockets, realization/epoch
+  locks); GeoJSON adapter and Pipeline now share the kernel
+  types; `steward-geo-shift-v1` in validate-batch +
+  `make_geo_shift_receipt`/DMS helpers in steward_gate.py;
+  Bench geo category 49-54. Post-v0.2.0, unminted; no grids,
+  geoid models, or transform parameters bundled.
 - Why: datum collisions are the spatial twin of unit erasure; direct
   utility for NOAA/USGS telemetry and David's coastal work.
 - Build: horizontal CRS grain tags (WGS84/EPSG:4326, NAD83/EPSG:4269);

@@ -2,7 +2,8 @@
 """steward_gate.py — zero-dependency Python bridge for Steward.
 
 Emits strict JSONL receipts (steward-measure-v1, steward-time-v1,
-steward-geo-v1, steward-geojson-v1, steward-cf-v1,
+steward-geo-v1, steward-geo-shift-v1, steward-geojson-v1,
+ steward-cf-v1,
 steward-cf-time-v1, steward-pipeline-v1 hash chains) and validates
 them through `steward-receipt validate-batch -` with deterministic
 exit codes: 0 pass, 1 semantic failure, 2 schema/parse error.
@@ -43,7 +44,9 @@ ALLOWED_DURATION_GRAINS = {
     "synthetic_365_noleap", "synthetic_366_all_leap"}
 ALLOWED_VERTICAL_DATUMS = {
     "NAVD88", "NGVD29", "MLLW", "MSL", "MHHW", "WGS84_ELLIPSOID"}
-ALLOWED_HORIZONTAL_CRS = {"EPSG:4326", "EPSG:4269", "NAD83", "WGS84"}
+ALLOWED_HORIZONTAL_CRS = {
+    "EPSG:4326", "EPSG:4269", "EPSG:4267", "EPSG:4258",
+    "WGS84", "NAD83", "NAD27", "ETRS89"}
 ELEVATION_FACTORS = {
     "m": Fraction(1),
     "[ft_i]": Fraction(381, 1250),
@@ -162,6 +165,85 @@ def make_geo_elevation_receipt(*, source_pin, datum_transform_pin,
         "output": {"magnitude": exact_str(out_elev), "unit": out_unit,
                    "verticalDatum": out_vertical_datum},
     }
+
+
+def make_geo_shift_receipt(*, source_pin, transform_pin, declarer,
+                           applicability, offset_meters,
+                           in_elev, in_unit, in_vertical_datum,
+                           out_elev, out_unit, out_vertical_datum):
+    """steward-geo-shift-v1: datum shift through a declared
+    socket. Declarer and applicability are mandatory; a pin
+    alone does not name who trusted which transform where."""
+    if not declarer or not applicability:
+        raise ValueError(
+            "datum shift socket requires declarer and applicability")
+    if in_vertical_datum == out_vertical_datum:
+        raise ValueError("datum shift within one datum is not a shift")
+    for d in (in_vertical_datum, out_vertical_datum):
+        if d not in ALLOWED_VERTICAL_DATUMS:
+            raise ValueError(f"Undeclared vertical datum {d!r}")
+    for u in (in_unit, out_unit):
+        if u not in ELEVATION_FACTORS:
+            raise ValueError(f"Undeclared elevation unit {u!r}")
+    return {
+        "schema": "steward-geo-shift-v1",
+        "claimLabel": "Measured",
+        "sourcePin": validate_pin_format(source_pin),
+        "transformPin": validate_pin_format(transform_pin),
+        "declarer": declarer,
+        "applicability": applicability,
+        "offsetMeters": exact_str(offset_meters),
+        "input": {"magnitude": exact_str(in_elev), "unit": in_unit,
+                  "verticalDatum": in_vertical_datum},
+        "output": {"magnitude": exact_str(out_elev), "unit": out_unit,
+                   "verticalDatum": out_vertical_datum},
+    }
+
+
+def dms_to_decimal(degrees, minutes, seconds, hemisphere):
+    """Exact DMS -> decimal degrees (Fraction). Hemisphere in
+    N/S/E/W; minutes and seconds must be < 60."""
+    if hemisphere not in {"N", "S", "E", "W"}:
+        raise ValueError(f"hemisphere must be N/S/E/W: {hemisphere!r}")
+    if isinstance(seconds, (float, bool)):
+        raise TypeError("floats forbidden; pass int, str, or Fraction")
+    sec = Fraction(seconds)
+    if not (0 <= minutes < 60) or not (0 <= sec < 60):
+        raise ValueError("DMS minutes and seconds must be < 60")
+    limit = 90 if hemisphere in {"N", "S"} else 180
+    if not (0 <= degrees <= limit):
+        raise ValueError(f"DMS degrees out of range for {hemisphere}")
+    magnitude = Fraction(degrees) + Fraction(minutes, 60) + sec / 3600
+    return -magnitude if hemisphere in {"S", "W"} else magnitude
+
+
+def decimal_to_dms(value, hemisphere):
+    """Exact decimal degrees -> (degrees, minutes, seconds).
+    Sign must agree with the declared hemisphere."""
+    if hemisphere not in {"N", "S", "E", "W"}:
+        raise ValueError(f"hemisphere must be N/S/E/W: {hemisphere!r}")
+    if isinstance(value, (float, bool)):
+        raise TypeError("floats forbidden; pass int, str, or Fraction")
+    x = Fraction(value)
+    if (hemisphere in {"S", "W"} and x > 0) or \
+            (hemisphere in {"N", "E"} and x < 0):
+        raise ValueError("decimal sign disagrees with hemisphere")
+    a = abs(x)
+    deg = a.numerator // a.denominator
+    rem_minutes = (a - deg) * 60
+    minutes = rem_minutes.numerator // rem_minutes.denominator
+    seconds = (rem_minutes - minutes) * 60
+    return deg, minutes, seconds
+
+
+def wrap_longitude(value):
+    """Explicit wrap into [-180, 180). Named operation; the
+    gate itself refuses unwrapped longitudes."""
+    if isinstance(value, (float, bool)):
+        raise TypeError("floats forbidden; pass int, str, or Fraction")
+    x = Fraction(value)
+    turns = (x + 180) // 360
+    return x - 360 * turns
 
 
 # ------------------------------------------------------------------

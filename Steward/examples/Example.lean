@@ -75,3 +75,14 @@ open StewardPsalter
 #eval Steward.UCUMCanonical.canonicalForm "mg/dL"
 #eval Steward.UCUMCanonical.canonicalForm "1{beats}/min"
 #check Steward.UCUMCanonical.canonical_roundtrip_suite
+
+-- Geo / datum kernel (roadmap Step 2): which foot, which datum,
+-- which axis order — declared or refused.
+#check Steward.Geo.survey_foot_distinct
+#check Steward.Geo.survey_intl_ratio_exact
+#check Steward.Geo.mllw_navd88_without_socket_refused
+#check Steward.Geo.shift_with_declared_socket_exact
+#check Steward.Geo.dms_decimal_roundtrip_example
+#check Steward.Batch.batch_geo_shift_pass
+#eval Steward.Benchmark.tasks.length
+#eval Steward.Benchmark.maxScore

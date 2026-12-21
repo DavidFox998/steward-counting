@@ -34,6 +34,7 @@ import Steward.DosingMath
 import Steward.UCUMCanonical
 import Steward.Time
 import Steward.SpecialSocket
+import Steward.Geo
 import Steward.Adapter.GeoJSON
 import Steward.Adapter.CF
 import Steward.Pipeline

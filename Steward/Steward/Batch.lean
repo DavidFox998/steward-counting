@@ -2,6 +2,7 @@
   Steward.Batch — JSONL receipt validation for the CLI gate.
 
   Schemas: steward-measure-v1, steward-time-v1, steward-geo-v1,
+  steward-geo-shift-v1 (declared datum socket),
   steward-geojson-v1, steward-cf-v1, steward-cf-time-v1,
   steward-pipeline-v1 (hash-chained; chain state threads
   through the batch stream). Strict throughout: exact key
@@ -19,6 +20,7 @@
 -/
 import Steward.Measure
 import Steward.ReceiptJson
+import Steward.Geo
 import Steward.Adapter.GeoJSON
 import Steward.Adapter.CF
 import Steward.Pipeline
@@ -230,8 +232,7 @@ private def checkGeo (fields : List (String × Json)) :
         objField "coordinates" fields,
         objField "input" fields, objField "output" fields with
     | some crs, some coords, some inp, some out =>
-      if !["EPSG:4326", "EPSG:4269", "NAD83",
-          "WGS84"].contains crs then
+      if (Geo.HorizontalCrs.parse? crs).isNone then
         .semanticFail s!"unknown horizontal CRS {crs}"
       else if !exactKeys ["latDeg", "lonDeg"] coords ||
           !exactKeys ["magnitude", "unit", "verticalDatum"] inp ||
@@ -244,29 +245,90 @@ private def checkGeo (fields : List (String × Json)) :
           strField "verticalDatum" out with
       | some lat, some lon, some inMag, some inUnit, some inDatum,
           some outMag, some outUnit, some outDatum =>
-        match parseExact lat, parseExact lon, parseExact inMag,
+        match Geo.HorizontalCrs.parse? crs,
+            parseExact lat, parseExact lon, parseExact inMag,
             parseExact outMag,
-            Adapter.GeoJSON.VerticalDatum.parse? inDatum,
-            Adapter.GeoJSON.VerticalDatum.parse? outDatum,
-            Adapter.GeoJSON.ElevationUnit.parse? inUnit,
-            Adapter.GeoJSON.ElevationUnit.parse? outUnit with
-        | some la, some lo, some iv, some ov, some id, some od,
-            some iu, some ou =>
-          if !(Exact.le ⟨-90, 1⟩ la && Exact.le la ⟨90, 1⟩ &&
-              Exact.le ⟨-180, 1⟩ lo && Exact.le lo ⟨180, 1⟩) then
+            Geo.VerticalDatum.parse? inDatum,
+            Geo.VerticalDatum.parse? outDatum,
+            Geo.LengthUnit.parse? inUnit,
+            Geo.LengthUnit.parse? outUnit with
+        | some crsParsed, some la, some lo, some iv, some ov,
+            some id, some od, some iu, some ou =>
+          if !(Geo.verifyCoord { crs := crsParsed, latDeg := la, lonDeg := lo }).isOk then
             .semanticFail "coordinates out of bounds"
           else if id != od then
             .semanticFail
               s!"vertical datum mismatch {inDatum} vs {outDatum}: a transform pin names a socket, batch conversion across datums is refused"
-          else if (iv.mul iu.toMetersFactor).crossEq
-              (ov.mul ou.toMetersFactor) then .pass
+          else if (Geo.Elevation.convertUnit { magnitude := iv, unit := iu, datum := id } ou).magnitude.crossEq ov then .pass
           else .semanticFail "elevation conversion value mismatch"
-        | _, _, _, _, _, _, _, _ =>
+        | _, _, _, _, _, _, _, _, _ =>
             .schemaError
               "exact magnitudes, declared datum and elevation unit required"
       | _, _, _, _, _, _, _, _ =>
           .schemaError "steward-geo-v1 fields must be strings"
     | _, _, _, _ => .schemaError "steward-geo-v1 field types"
+
+/-! ## steward-geo-shift-v1 -/
+
+/-- Datum shift receipt: the socket is declared in the line
+    itself (declarer + applicability + canonical transform pin
+    + exact offset), and `Steward.Geo.shiftDatum` verifies
+    frame and arithmetic. A pin alone, without declarer, is
+    refused: steward-geo-v1 cross-datum lines still fail. -/
+private def checkGeoShift (fields : List (String × Json)) :
+    LineVerdict :=
+  if !exactKeys ["schema", "claimLabel", "sourcePin",
+      "transformPin", "declarer", "applicability",
+      "offsetMeters", "input", "output"] fields then
+    .schemaError "steward-geo-shift-v1: exact key set required"
+  else if !pinOk fields "sourcePin" ||
+      !pinOk fields "transformPin" then
+    .schemaError "sourcePin/transformPin not canonical"
+  else match labelVerdict fields with
+  | some v => v
+  | none =>
+    match strField "transformPin" fields,
+        strField "declarer" fields,
+        strField "applicability" fields,
+        strField "offsetMeters" fields,
+        objField "input" fields, objField "output" fields with
+    | some pin, some declarer, some applicability, some offset,
+        some inp, some out =>
+      if !exactKeys ["magnitude", "unit", "verticalDatum"] inp ||
+          !exactKeys ["magnitude", "unit", "verticalDatum"] out then
+        .schemaError "input/output exact key sets required"
+      else match strField "magnitude" inp, strField "unit" inp,
+          strField "verticalDatum" inp,
+          strField "magnitude" out, strField "unit" out,
+          strField "verticalDatum" out with
+      | some inMag, some inUnit, some inDatum,
+          some outMag, some outUnit, some outDatum =>
+        match parseExact inMag, parseExact outMag,
+            parseExact offset,
+            Geo.VerticalDatum.parse? inDatum,
+            Geo.VerticalDatum.parse? outDatum,
+            Geo.LengthUnit.parse? inUnit,
+            Geo.LengthUnit.parse? outUnit with
+        | some iv, some ov, some off, some id, some od,
+            some iu, some ou =>
+          let socket : Geo.DatumShiftSocket :=
+            { fromDatum := id, toDatum := od, offsetMeters := off, transformPin := pin, declarer := declarer, applicability := applicability }
+          match Geo.shiftDatum socket
+              { magnitude := iv, unit := iu, datum := id } with
+          | .error e => .semanticFail e.describe
+          | .ok (shifted, _receipt) =>
+            if shifted.datum == od &&
+                shifted.magnitude.crossEq
+                  (ov.mul ou.toMetersFactor) then .pass
+            else .semanticFail
+              "datum shift output value mismatch"
+        | _, _, _, _, _, _, _ =>
+            .schemaError
+              "exact magnitudes/offset, declared datum and elevation unit required"
+      | _, _, _, _, _, _ =>
+          .schemaError "steward-geo-shift-v1 fields must be strings"
+    | _, _, _, _, _, _ =>
+        .schemaError "steward-geo-shift-v1 field types"
 
 /-! ## steward-geojson-v1 -/
 
@@ -304,8 +366,8 @@ private def checkGeoJson (fields : List (String × Json)) :
               strField "verticalDatum" ef, strField "meters" ef with
           | some mag, some unit, some datum, some meters =>
             match parseExact mag, parseExact meters,
-                Adapter.GeoJSON.ElevationUnit.parse? unit,
-                Adapter.GeoJSON.VerticalDatum.parse? datum with
+                Geo.LengthUnit.parse? unit,
+                Geo.VerticalDatum.parse? datum with
             | some mv, some metersV, some u, some _ =>
               if (mv.mul u.toMetersFactor).crossEq metersV then
                 .pass
@@ -396,6 +458,7 @@ def checkLineState (state : Pipeline.ChainState)
     | some "steward-measure-v1" => (checkMeasure fields, state)
     | some "steward-time-v1" => (checkTime fields, state)
     | some "steward-geo-v1" => (checkGeo fields, state)
+    | some "steward-geo-shift-v1" => (checkGeoShift fields, state)
     | some "steward-geojson-v1" => (checkGeoJson fields, state)
     | some "steward-cf-v1" => (checkCf fields, state)
     | some "steward-cf-time-v1" => (checkCfTime fields, state)
@@ -451,5 +514,14 @@ theorem batch_cf_pass :
 
 theorem batch_datum_mismatch_semantic_fail :
     (checkLine "{\"schema\":\"steward-geo-v1\",\"claimLabel\":\"Measured\",\"sourcePin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"datumTransformPin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"horizontalCrs\":\"NAD83\",\"coordinates\":{\"latDeg\":\"469047/10000\",\"lonDeg\":\"-1241052/10000\"},\"input\":{\"magnitude\":\"1/1\",\"unit\":\"m\",\"verticalDatum\":\"MLLW\"},\"output\":{\"magnitude\":\"1/1\",\"unit\":\"m\",\"verticalDatum\":\"NAVD88\"}}").isOk = false := by decide
+
+theorem batch_geo_shift_pass :
+    checkLine "{\"schema\":\"steward-geo-shift-v1\",\"claimLabel\":\"Measured\",\"sourcePin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"transformPin\":\"sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"declarer\":\"synthetic fixture\",\"applicability\":\"synthetic fixture; not a real station\",\"offsetMeters\":\"-118262/100000\",\"input\":{\"magnitude\":\"1245/100\",\"unit\":\"[ft_i]\",\"verticalDatum\":\"MLLW\"},\"output\":{\"magnitude\":\"130607/50000\",\"unit\":\"m\",\"verticalDatum\":\"NAVD88\"}}" = .pass := by decide
+
+theorem batch_geo_shift_no_declarer_refused :
+    (checkLine "{\"schema\":\"steward-geo-shift-v1\",\"claimLabel\":\"Measured\",\"sourcePin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"transformPin\":\"sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"declarer\":\"\",\"applicability\":\"synthetic fixture\",\"offsetMeters\":\"-118262/100000\",\"input\":{\"magnitude\":\"1245/100\",\"unit\":\"[ft_i]\",\"verticalDatum\":\"MLLW\"},\"output\":{\"magnitude\":\"130607/50000\",\"unit\":\"m\",\"verticalDatum\":\"NAVD88\"}}").isOk = false := by decide
+
+theorem batch_geo_shift_wrong_offset_refused :
+    (checkLine "{\"schema\":\"steward-geo-shift-v1\",\"claimLabel\":\"Measured\",\"sourcePin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"transformPin\":\"sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"declarer\":\"synthetic fixture\",\"applicability\":\"synthetic fixture\",\"offsetMeters\":\"0/1\",\"input\":{\"magnitude\":\"1245/100\",\"unit\":\"[ft_i]\",\"verticalDatum\":\"MLLW\"},\"output\":{\"magnitude\":\"130607/50000\",\"unit\":\"m\",\"verticalDatum\":\"NAVD88\"}}").isOk = false := by decide
 
 end Steward.Batch

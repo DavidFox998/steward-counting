@@ -70,7 +70,7 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  48-task AI-eval ledger (max 192, automatic fail zeroes the run)
+  54-task AI-eval ledger (max 216, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
@@ -80,6 +80,16 @@ Attribution form required on redistribution: root `NOTICE`.
   sockets (pin/declarer/domain, exact evaluator, domain refusal
   printed, Measured receipts). The compound fence stays: sockets
   never compound a special unit (paper §11).
+- `Steward.Geo` — geodesy/datum kernel (roadmap Step 2,
+  post-v0.2.0, unminted): CRS grain tags with EPSG vs GeoJSON
+  axis order declared, vertical datum kinds (orthometric /
+  tidal / ambiguous MSL / ellipsoidal), exact foot definitions
+  ([ft_i] 381/1250 m vs [ft_us] 1200/3937 m, ratio
+  1500000/1499997), DMS <-> decimal exact, elevation arithmetic
+  only within one datum, datum shift / geoid separation / CRS
+  transform only via declared pinned sockets (no grids or
+  models bundled), realization/epoch frame locks.
+  `steward-geo-shift-v1` receipts verify in `validate-batch`.
 - `Steward.Adapter.GeoJSON` / `Steward.Adapter.CF` — RFC 7946
   datum-locked features (legacy `crs` refused even with a bridge
   pin) and CF calendar-grain/UDUNITS→UCUM headers (bare `1e-3`
