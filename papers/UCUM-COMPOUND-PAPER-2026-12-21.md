@@ -426,3 +426,69 @@ only.
    `paper/UCUM-COVERAGE-STUDY-2026-12-21.md`: the study
    records for the compound universe and for atom coverage
    against the pinned essence.
+
+## 10. Rules audit: fourth pass against the official sections
+
+A rule-by-rule audit against UCUM specification v2.3
+(2026-12-08), sections 3-15 (grammar), 21-26 (special and
+arbitrary units), 27/49 (prefixes) and the normative metric
+column of the terminal tables, found inaccuracies the
+generated universe had not generated. Each is fixed, with
+the kernel receipt `ucum_rules_audit` (audit set now 144
+theorems, no sorryAx):
+
+- Leading solidus (§7.3) was refused; `/min` now parses and
+  `/m.s` is `(1/m).s`. The FHIR bridge's leading-slash
+  "repair" is retired — it was never a repair, it was UCUM.
+  `/Cel` remains refused by the section-22 fence.
+- Annotation alone (§6.4, §50) was refused; `{beats}`,
+  `{beats}/min` and `g.m/{H.B.}` now parse as unity carrying
+  the annotation. Conversely, misplaced, doubled, empty,
+  nested and unbalanced annotations were admitted
+  (`m{x}{y}`, `{x}m`, `m{x}2`, `m{x`, `m{}`) and are now
+  refused; one annotation per component, after the
+  annotatable unit or standing alone. A bare numeric factor
+  takes no annotation except the unity (`1{x}` yes, `2{x}`
+  no). Braces inside square brackets are atom spelling.
+- Exponent syntax (§9): `m+2` was refused and `m^2` admitted;
+  exactly backwards. The caret is atom spelling (`10^`),
+  never an operator. Canonical forms now render UCUM suffix
+  exponents (`kg.m.s-2`, not `kg.m.s^-2`) and carry the
+  annotation on a base factor, not on a numeric coefficient,
+  so canonical strings are UCUM terms that re-parse.
+- Character set (§3): non-ASCII and white space were admitted
+  inside annotations (`m{µ}`, `m{ }`); now refused everywhere.
+- Coefficients (§8): `2.5m` was admitted by laundering a
+  decimal through the attached-coefficient extension, and
+  `2*3m`, `2^3`, `2-1` were admitted though `*` is atom
+  spelling and a bare factor takes no exponent. All refused;
+  `10*n` and the declared attached-coefficient extension
+  (`2m`, `2Cel`) remain, printed as extension.
+- Prefixes (§11, §27, §49): binary prefixes combined with
+  any metric atom (`Kim` parsed); they now combine only
+  with the information units (`KiBy` yes, `Kim` no). The
+  declared metric set was corrected against the normative
+  metric column: `[IU]`, `[iU]` and `[UA]` are metric, so
+  `k[IU]` parses — the earlier claim that it is refused was
+  an error, corrected here rather than edited away — and
+  barn `b` is non-metric, so `kb` is refused. Metric atoms
+  previously missing from the set (natural constants, calorie
+  variants, `g%`, `D`, `st`, `u`, `[ly]`) were added by
+  category; `ha` left the set, being `h`+`ar`, not an atom
+  that takes a further prefix.
+
+Recount on the same 272,382 universe, with the exponent
+strata regenerated in UCUM syntax (`a2 a-1 a+2 a+1`,
+`a2/b`, `a/b2`, quotient-exponent `a.b-1`; denominators
+unchanged): parse 228,186 (83.77%), canonical, round-trip
+and idempotent 228,186 of 228,186 parsed, convert-to-self
+169,378, commutation exact-1 in 68,722 of 68,722 and
+quotient-exponent exact-1 in 68,418 of 68,418. Pair failures
+are unchanged and still residual zero: every pair failure is
+a special unit in a compound, which section 22 refuses.
+The admission fall from 84.14% is mostly binary prefixes on
+non-information atoms in the prefixed-quotient stratum
+(9,548 to 8,404), partly offset by metric-set corrections
+in the prefixed-atom stratum (1,932 to 2,045). A lower
+number with the rules followed exactly is the finding,
+again: accuracy first, in that order.

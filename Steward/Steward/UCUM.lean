@@ -321,7 +321,7 @@ def validExpr (expr : String) : Bool :=
     && balancedBraces cs 0
     && balancedParens cs 0
     && noBadPairs cs
-    && okBoundary cs.head?
+    && (match cs.head? with | some '.' => false | _ => true)
     && okBoundary cs.getLast?
 
 def scaleOfParsed (u : ParsedUnit) : ScaleKind :=
@@ -397,12 +397,12 @@ private def defaultUnit : UnitExpr MeasureGrain :=
     scale := .linear Exact.one }
 
 def mgPerDL : UnitExpr MeasureGrain :=
-  { rawCode := "mg/dL", canonical := "dL^-1.mg", annotation := "",
+  { rawCode := "mg/dL", canonical := "dL-1.mg", annotation := "",
     grain := .physical, dim := { m := -3, g := 1 },
     scale := .linear ⟨1, 100⟩ }
 
 def gPerM3 : UnitExpr MeasureGrain :=
-  { rawCode := "g/m3", canonical := "g.m^-3", annotation := "",
+  { rawCode := "g/m3", canonical := "g.m-3", annotation := "",
     grain := .physical, dim := { m := -3, g := 1 },
     scale := .linear ⟨1, 1000⟩ }
 

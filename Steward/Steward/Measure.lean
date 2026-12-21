@@ -620,13 +620,17 @@ def metricCodes : List String := [
   "Hz", "N", "Pa", "J", "W", "V", "Ohm", "F", "S", "Wb", "T",
   "H", "lm", "lx", "Bq", "Gy", "Sv", "kat", "sr",
   -- SI-accepted / standard metric use
-  "L", "l", "t", "ha", "ar", "bar", "eV", "pc", "b", "cal",
+  "L", "l", "t", "ar", "bar", "eV", "pc", "cal", "u",
+  "[c]", "[h]", "[k]", "[eps_0]", "[mu_0]", "[e]", "[m_e]",
+  "[m_p]", "[G]", "[g]", "[ly]", "cal_[15]", "cal_[20]",
+  "cal_m", "cal_IT", "cal_th", "g%", "D", "st",
   -- cgs and metric-legacy family
   "dyn", "erg", "Gal", "P", "St", "Mx", "G", "Oe", "Ky", "Bi",
   "Gb", "sb", "Lmb", "ph", "Ci", "R", "RAD", "REM", "gf",
   "mho", "[Torr]", "tex",
   -- clinical metric units
   "U", "eq", "Eq", "osm", "osmol", "m[H2O]", "m[Hg]",
+  "[IU]", "[iU]", "[UA]",
   -- information units
   "bit", "By", "Bd"
 ]
@@ -657,8 +661,12 @@ def lookupUnitChars (chars : List Char) : Option UnitDef :=
       if hasPrefixChars p chars then
         match lookupExact (String.mk (chars.drop p.length)) with
         | some u =>
-          if metricCodes.contains u.code
-              || specialScalingCodes.contains u.code then
+          if (metricCodes.contains u.code
+              || specialScalingCodes.contains u.code)
+              && (!(p = ['K','i'] || p = ['M','i']
+                    || p = ['G','i'] || p = ['T','i'])
+                  || u.code = "bit" || u.code = "By"
+                  || u.code = "Bd") then
             some ⟨String.mk chars, u.dim, f.mul u.factor,
               u.offset, u.kind, u.family⟩
           else none
@@ -708,16 +716,84 @@ private def takeCodeIn : Nat → List Char → List Char × List Char
 private def takeCode (chars : List Char) : List Char × List Char :=
   takeCodeIn 0 chars
 
-/-- Strip `{annotation}` segments, collecting their text. The
-    annotation is preserved for the receipt and discarded
-    semantically, as UCUM requires. -/
+/-- Validate and strip `{annotation}` segments (UCUM §6/§12),
+    collecting their text. The annotation is preserved for the
+    receipt and discarded semantically, as UCUM requires.
+    Rules enforced, each refusal printed as `none`:
+    * annotation text is nonempty printable ASCII without
+      braces; braces never nest and must balance;
+    * at most one annotation per component, placed after an
+      annotatable unit (exponent included) or standing alone
+      as a component, where it implies the unity `1`
+      (`{beats}/min`, `g.m/{H.B.}` — §6.4, §50);
+    * an annotation ends its component: `m{x}2`, `{x}m` and
+      `m{x}{y}` are refused; a bare numeric factor takes no
+      annotation except the unity (`1{x}` admitted, `2{x}`
+      refused);
+    * braces inside square brackets are atom spelling, not
+      annotation; square brackets never nest (§5.4) and must
+      balance. -/
 private def stripAnnotations :
-    List Char → Bool → List Char → List Char → List Char × List Char
-  | [], _, acc, ann => (acc.reverse, ann.reverse)
-  | '{' :: rest, false, acc, ann => stripAnnotations rest true acc ann
-  | '}' :: rest, true, acc, ann => stripAnnotations rest false acc ann
-  | c :: rest, true, acc, ann => stripAnnotations rest true acc (c :: ann)
-  | c :: rest, false, acc, ann => stripAnnotations rest false (c :: acc) ann
+    List Char → Nat → Bool → List Char → List Char → List Char →
+    List Char → Bool → Bool → Option (List Char × List Char)
+  | [], depth, inAnn, _, acc, ann, _, _, _ =>
+      if inAnn || depth ≠ 0 then none
+      else some (acc.reverse, ann)
+  | c :: rest, depth, true, annCur, acc, ann, cur, compAnn, _ =>
+      if c = '}' then
+        if annCur.isEmpty then none
+        else stripAnnotations rest depth false [] acc
+          (ann ++ annCur.reverse) cur true true
+      else if c = '{' then none
+      else stripAnnotations rest depth true (c :: annCur) acc ann
+        cur compAnn false
+  | c :: rest, depth, false, annCur, acc, ann, cur, compAnn,
+      prevClose =>
+      if prevClose && !(c = '.' || c = '/' || c = ')') then none
+      else if c = '{' && depth = 0 then
+        if compAnn then none
+        else if cur.isEmpty then
+          -- Annotation alone as a component implies unity (§6.4).
+          stripAnnotations rest depth true [] ('1' :: acc) ann
+            ['1'] compAnn false
+        else if cur.all isDigitC && cur.reverse ≠ ['1'] then none
+        else stripAnnotations rest depth true [] acc ann cur
+          compAnn false
+      else if c = '}' && depth = 0 then none
+      else if c = '[' && depth > 0 then none
+      else if c = ']' && depth = 0 then none
+      else
+        let depth' := if c = '[' then depth + 1
+          else if c = ']' then depth - 1 else depth
+        let isOp := depth = 0
+          && (c = '.' || c = '/' || c = '(' || c = ')')
+        stripAnnotations rest depth' false annCur (c :: acc) ann
+          (if isOp then [] else c :: cur)
+          (if isOp then false else compAnn) false
+
+/-- Decimal-coefficient ambiguity fence: `2.5m` is not a UCUM
+    term (no decimal factors, §8); the attached-coefficient
+    extension must not launder it into `2 · 5m`. A digit, `.`,
+    digits, then a code character outside brackets is refused.
+    `2.5` (factor product) and `2.5.m` remain admitted. -/
+private def hasDecimalCoeff : List Char → Nat → Bool
+  | [], _ => false
+  | '[' :: rest, depth => hasDecimalCoeff rest (depth + 1)
+  | ']' :: rest, depth =>
+      hasDecimalCoeff rest (if depth > 0 then depth - 1 else 0)
+  | a :: '.' :: rest, 0 =>
+      if isDigitC a then
+        match rest with
+        | b :: _ =>
+          if isDigitC b then
+            let (_, r) := takeDigits rest
+            match r with
+            | c :: _ => isCodeChar c || hasDecimalCoeff rest 0
+            | [] => false
+          else hasDecimalCoeff rest 0
+        | [] => false
+      else hasDecimalCoeff ('.' :: rest) 0
+  | _ :: rest, depth => hasDecimalCoeff rest depth
 
 /-- Split into signed factors at `.` and `/`, honouring
     parenthesised terms: a group after `/` negates every factor
@@ -765,13 +841,12 @@ private def splitFactorsP :
           else if c = ']' && depth > 0 then depth - 1 else depth
         splitFactorsP rest sign stack (c :: cur) false depth' acc
 
+/-- Exponent suffix (UCUM §9): digits, optionally signed.
+    `m2`, `m-1`, `m+2` are UCUM; `m^2` is not — the caret is
+    atom spelling (`10^`, bracketed atoms), never an operator. -/
 private def parseExponent : List Char → Option Int
   | [] => some 1
-  | '^' :: '-' :: ds =>
-      if ds.all isDigitC && !ds.isEmpty then
-        some (-(parseNatChars ds : Int))
-      else none
-  | '^' :: ds =>
+  | '+' :: ds =>
       if ds.all isDigitC && !ds.isEmpty then
         some (parseNatChars ds : Int)
       else none
@@ -816,7 +891,7 @@ private def parseFactor (sign : Int) (chars : List Char) :
       if e = 0 then none
       else some ⟨Dimension.zero, (⟨10, 1⟩ : Exact).powInt e,
         Exact.zero, .linear, "",
-        "10*" ++ (if e = 1 then "" else "^" ++ toString e)⟩
+        "10*" ++ (if e = 1 then "" else toString e)⟩
     | none =>
       -- Not a bare ten-atom factor; fall through to the
       -- coefficient reading (`10*3uL` and kin).
@@ -832,9 +907,13 @@ where
           let (ds, r) := takeDigits chars
           match r with
           | '*' :: r2 =>
+            -- `*` is atom spelling (`10*`), not an operator:
+            -- only the number-ten coefficient `10*n` is admitted;
+            -- `2*3m` is refused, printed.
             let (es, r3) := takeDigits r2
-            if es.isEmpty then (Exact.ofNat (parseNatChars ds), r)
-            else (Exact.ofNat ((parseNatChars ds) ^ (parseNatChars es)), r3)
+            if ds = ['1', '0'] && !es.isEmpty then
+              (Exact.ofNat (10 ^ (parseNatChars es)), r3)
+            else (Exact.zero, r)
           | _ => (Exact.ofNat (parseNatChars ds), r)
         else (Exact.one, chars)
       | [] => (Exact.one, chars)
@@ -844,6 +923,7 @@ where
     | some exp =>
       let e := sign * exp
       if coeff.isZero then none
+      else if codeChars.isEmpty && !expChars.isEmpty then none
       else if codeChars.isEmpty then
         some ⟨Dimension.zero, coeff.powInt sign, Exact.zero,
           .linear, "", "1"⟩
@@ -875,7 +955,7 @@ where
                 u.family ++ "^" ++ toString e
               else u.family,
               (String.mk codeChars) ++
-                (if e = 1 then "" else "^" ++ toString e)⟩
+                (if e = 1 then "" else toString e)⟩
 
 structure ParsedUnit where
   original : String
@@ -911,15 +991,27 @@ private def sortStrings : List String → List String
     (`deg*rad`) so conversion stays inside the exact composite
     kind. Anything else is `none`, printed as failure. -/
 def parseUnit (expr : String) : Option ParsedUnit :=
-  let (clean, ann) := stripAnnotations expr.toList false [] []
-  if clean.isEmpty then none
+  -- UCUM §3: 7-bit ASCII printable only, no white space.
+  if !(expr.toList.all
+      (fun c => 33 ≤ c.toNat && c.toNat ≤ 126)) then none
+  else match stripAnnotations expr.toList 0 false [] [] [] []
+      false false with
+  | none => none
+  | some (clean, ann) =>
+  if clean.isEmpty || hasDecimalCoeff clean 0 then none
   else if let some u := lookupExact (String.mk clean) then
     -- Whole-expression exact atom first, so a declared atom
     -- spelling wins over any compound reading of it.
     some ⟨expr, String.mk clean, String.mk ann, u.dim, u.factor,
       u.offset, u.kind, u.family⟩
   else
-    match splitFactorsP clean 1 [] [] false 0 [] with
+    -- Leading solidus (§7.3): inverts the component that
+    -- directly follows it; `/m.s` is `(1/m).s`, `/min` is
+    -- per-minute. A special unit there is still refused by
+    -- the §22 fence below (`/Cel` is `none`).
+    match (match clean with
+      | '/' :: rest => splitFactorsP rest (-1) [] [] false 0 []
+      | _ => splitFactorsP clean 1 [] [] false 0 []) with
     | none => none
     | some factors =>
       match factors.mapM (fun (sign, cs) => parseFactor sign cs) with
@@ -1319,7 +1411,7 @@ theorem metric_prefix_fence :
     (parseUnit "kmin").isNone = true ∧
     (parseUnit "kh").isNone = true ∧
     (parseUnit "k[in_i]").isNone = true ∧
-    (parseUnit "k[IU]").isNone = true ∧
+    (parseUnit "k[IU]").isSome = true ∧
     (parseUnit "km").isSome = true ∧
     ((parseUnit "cd").map ParsedUnit.dim) =
       some ⟨0, 0, 0, 0, 0, 0, 1⟩ ∧
@@ -1327,6 +1419,46 @@ theorem metric_prefix_fence :
       ((convertValue ⟨1000, 1⟩ "mEq/L" "eq/L").getD Exact.zero)
       ⟨1, 1⟩ := by
   refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide⟩
+
+/-- Rules audit 2026-12-21 against UCUM §§3-15, 21-26:
+    leading solidus inverts the next component (§7.3);
+    annotation alone implies unity (§6.4); annotation placement,
+    balance and nonemptiness are enforced (§6); `+` exponents
+    admitted, `^` exponents refused (§9); ASCII only (§3);
+    decimal coefficients and non-ten `*` refused (§8);
+    binary prefixes only on information units (§49);
+    `[IU]` is metric, so `k[IU]` parses (§45 table), while
+    barn `b` is non-metric, so `kb` is refused (§47 table). -/
+theorem ucum_rules_audit :
+    (parseUnit "/min").isSome = true ∧
+    ((parseUnit "/m.s").map ParsedUnit.dim) =
+      some ⟨-1, 0, 1, 0, 0, 0, 0⟩ ∧
+    (parseUnit "/Cel").isNone = true ∧
+    ((parseUnit "{beats}").map ParsedUnit.annotation) =
+      some "beats" ∧
+    (parseUnit "{beats}/min").isSome = true ∧
+    (parseUnit "g.m/{H.B.}").isSome = true ∧
+    (parseUnit "m{x}{y}").isNone = true ∧
+    (parseUnit "{x}m").isNone = true ∧
+    (parseUnit "m{x}2").isNone = true ∧
+    (parseUnit "m{x").isNone = true ∧
+    (parseUnit "m{}").isNone = true ∧
+    (parseUnit "2{x}").isNone = true ∧
+    (parseUnit "1{x}").isSome = true ∧
+    (parseUnit "m+2").isSome = true ∧
+    (parseUnit "m^2").isNone = true ∧
+    (parseUnit "2.5m").isNone = true ∧
+    (parseUnit "2*3m").isNone = true ∧
+    (parseUnit "2^3").isNone = true ∧
+    (parseUnit "Kim").isNone = true ∧
+    (parseUnit "KiBy").isSome = true ∧
+    (parseUnit "kb").isNone = true ∧
+    (parseUnit "k[UA]").isSome = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, by decide, by decide,
     by decide, by decide⟩
 
 /-- Prefix scaling of special units: `mCel` and `kCel` scale the

@@ -275,3 +275,26 @@ section 22, not a coverage gap. Kernel receipts:
 `coefficient_special_scaling`, `degR_ratio_not_affine`,
 `special_units_fenced`. No mint, no public framing change;
 the hold stands.
+
+## Rules audit pass (fourth count)
+
+Rule-by-rule against UCUM v2.3 §§3-15, 21-26, 27/49 and the
+normative metric column. Fixed: leading solidus `/min`,
+`/m.s` (§7.3, FHIR repair retired); annotation alone
+`{beats}`, `{beats}/min`, `g.m/{H.B.}` (§6.4) admitted,
+misplaced/doubled/empty/nested/unbalanced annotations
+refused; `m+2` admitted, `m^2` refused (§9), canonical
+exponents now UCUM suffixes; ASCII-only (§3); `2.5m`,
+`2*3m`, `2^3` refused (§8); binary prefixes only on
+information units (`Kim` refused, `KiBy` admitted, §49);
+metric set corrected — `k[IU]` parses (`[IU]` is metric,
+earlier refusal claim was an error), `kb` refused (barn
+non-metric). Receipt: `ucum_rules_audit`, audit 144, no
+sorryAx, build clean 31/31, smoke 50/7/6.
+
+Recount, same 272,382 universe (exponent strata regenerated
+in UCUM syntax, denominators unchanged): parse **228,186
+(83.77%)**; canonical/round-trip/idempotent 228,186/228,186
+parsed; convert-to-self 169,378; commute exact-1
+68,722/68,722; quotient-exponent exact-1 68,418/68,418;
+pair failures residual 0 (special units in compounds only).

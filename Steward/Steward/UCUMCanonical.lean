@@ -14,8 +14,8 @@
   normalized by gcd, and the base factors are the SI base units
   (A, K, cd, kg, m, mol, s — sorted) at minimal nonzero
   exponents. Equivalent linear units share one canonical string:
-  N and kg.m/s2 both canonicalize to "kg.m.s^-2"; mg/dL and
-  cg/L both to "1/100.kg.m^-3". The {annotation} is carried, so
+  N and kg.m/s2 both canonicalize to "kg.m.s-2"; mg/dL and
+  cg/L both to "1/100.kg.m-3". The {annotation} is carried, so
   1{beats}/min and /min never share a canonical form — grain is
   part of identity here, as everywhere in Steward.
 
@@ -75,7 +75,7 @@ def crossEqBool (a b : Exact) : Bool :=
 private def baseFactor (code : String) (e : Int) : Option String :=
   if e = 0 then none
   else if e = 1 then some code
-  else some (code ++ "^" ++ toString e)
+  else some (code ++ toString e)
 
 /-- Sorted SI base factors for a dimension: A, K, cd, kg, m,
     mol, s (lexicographic by code). -/
@@ -87,19 +87,17 @@ def baseFactors (d : Dimension) : List String :=
 
 /-- Coefficient segment: normalized p/q, omitted when 1 and base
     factors follow; "1" alone for the dimensionless unit. The
-    annotation rides on the coefficient (or on "1"), so grain
-    survives canonicalization. -/
-private def coeffSegment (f : Exact) (ann : String)
-    (hasBase : Bool) : Option String :=
+    annotation does not ride on the coefficient — a numeric
+    factor takes no annotation in UCUM grammar; it rides on
+    the first base factor instead (see `canonicalOfParsed`). -/
+private def coeffSegment (f : Exact) (hasBase : Bool) :
+    Option String :=
   let n := normalizeExact f
   if n.num ≤ 0 then none
-  else
-    let annSeg := if ann.isEmpty then "" else "{" ++ ann ++ "}"
-    if n.num = 1 && n.den = 1 then
-      if hasBase && ann.isEmpty then none
-      else some ("1" ++ annSeg)
-    else if n.den = 1 then some (toString n.num ++ annSeg)
-    else some (toString n.num ++ "/" ++ toString n.den ++ annSeg)
+  else if n.num = 1 && n.den = 1 then
+    if hasBase then none else some "1"
+  else if n.den = 1 then some (toString n.num)
+  else some (toString n.num ++ "/" ++ toString n.den)
 
 /-- Semantic canonical form of a parsed unit. Linear units
     expand to coefficient × SI base factors; fenced kinds
@@ -107,10 +105,19 @@ private def coeffSegment (f : Exact) (ann : String)
 def canonicalOfParsed (u : ParsedUnit) : Option String :=
   match u.kind with
   | .linear =>
-    let bases := baseFactors u.dim
-    match coeffSegment u.factor u.annotation (!bases.isEmpty) with
+    let annSeg :=
+      if u.annotation.isEmpty then ""
+      else "{" ++ u.annotation ++ "}"
+    let bases := match baseFactors u.dim with
+      | [] => []
+      | b :: rest => (b ++ annSeg) :: rest
+    match coeffSegment u.factor (!bases.isEmpty) with
     | some coeff =>
-      some (String.intercalate "." (coeff :: bases))
+      if bases.isEmpty then
+        some (if annSeg.isEmpty then coeff
+          else if coeff = "1" then "1" ++ annSeg
+          else coeff ++ ".1" ++ annSeg)
+      else some (String.intercalate "." (coeff :: bases))
     | none =>
       if bases.isEmpty then some "1"
       else some (String.intercalate "." bases)
@@ -125,8 +132,9 @@ def canonicalForm (expr : String) : Option String :=
     canonicalOfParsed
 
 /-- Pure-UCUM canonical form: no FHIR spelling repairs.
-    `/min` and the BSA decimal spelling are `none` here; they
-    canonicalize only through the declared clinical bridge.
+    `/min` is UCUM (§7.3 leading solidus) and canonicalizes
+    here; the BSA decimal spelling is `none` here and
+    canonicalizes only through the declared clinical bridge.
     Added 2026-12-21 so non-FHIR consumers never inherit
     clinical repairs silently. -/
 def canonicalFormPure (expr : String) : Option String :=
@@ -135,40 +143,40 @@ def canonicalFormPure (expr : String) : Option String :=
   else none
 
 theorem canonical_pure_no_clinical_repairs :
-    (canonicalFormPure "/min").isNone = true ∧
+    canonicalFormPure "/min" = some "1/60.s-1" ∧
     (canonicalFormPure "mL/(min.1.73_m2)").isNone = true ∧
-    canonicalFormPure "mg/dL" = some "1/100.kg.m^-3" ∧
+    canonicalFormPure "mg/dL" = some "1/100.kg.m-3" ∧
     canonicalFormPure "1{beats}/min" =
-      some "1/60{beats}.s^-1" := by
+      some "1/60.s-1{beats}" := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
 /-! ## Deduplication examples (kernel-decided) -/
 
 /-- N and kg.m/s2 are the same unit, one canonical string. -/
 theorem canonical_newton :
-    canonicalForm "N" = some "kg.m.s^-2" ∧
-    canonicalForm "kg.m/s2" = some "kg.m.s^-2" := by
+    canonicalForm "N" = some "kg.m.s-2" ∧
+    canonicalForm "kg.m/s2" = some "kg.m.s-2" := by
   constructor <;> decide
 
 /-- mg/dL and cg/L deduplicate; g/L is a different unit and
     does not join them. -/
 theorem canonical_concentration_dedupe :
-    canonicalForm "mg/dL" = some "1/100.kg.m^-3" ∧
-    canonicalForm "cg/L" = some "1/100.kg.m^-3" ∧
-    canonicalForm "g/L" = some "kg.m^-3" := by
+    canonicalForm "mg/dL" = some "1/100.kg.m-3" ∧
+    canonicalForm "cg/L" = some "1/100.kg.m-3" ∧
+    canonicalForm "g/L" = some "kg.m-3" := by
   constructor <;> decide
 
 /-- The coefficient the syntactic canonical drops is kept:
     10*3{cells}/uL carries its 10^12 factor and its grain. -/
 theorem canonical_cell_count :
     canonicalForm "10*3{cells}/uL" =
-      some "1000000000000{cells}.m^-3" := by decide
+      some "1000000000000.m-3{cells}" := by decide
 
 /-- Grain is identity: {beats}/min and /min canonicalize
     differently, forever. -/
 theorem canonical_beats_not_plain :
-    canonicalForm "1{beats}/min" = some "1/60{beats}.s^-1" ∧
-    canonicalForm "/min" = some "1/60.s^-1" ∧
+    canonicalForm "1{beats}/min" = some "1/60.s-1{beats}" ∧
+    canonicalForm "/min" = some "1/60.s-1" ∧
     canonicalForm "1{beats}/min" ≠ canonicalForm "/min" := by
   refine ⟨by decide, by decide, by decide⟩
 
@@ -192,7 +200,7 @@ theorem canonical_dimensionless :
     normalized: 133322387415/10^9 = 26664477483/2·10^8. -/
 theorem canonical_mmHg :
     canonicalForm "mm[Hg]" =
-      some "26664477483/200000000.kg.m^-1.s^-2" := by decide
+      some "26664477483/200000000.kg.m-1.s-2" := by decide
 
 /-- Outside the subset is `none`, printed: malformed grouping
     and unknown codes do not canonicalize. The BSA spelling
@@ -202,7 +210,7 @@ theorem canonical_outside_subset :
     (canonicalForm "ug/(kg.min").isNone = true ∧
     (canonicalForm "furlong").isNone = true ∧
     canonicalForm "mL/(min.1.73_m2)" =
-      some "1/60000000{1.73_m2}.m^3.s^-1" ∧
+      some "1/60000000.m3{1.73_m2}.s-1" ∧
     canonicalForm "mL/(min.1.73_m2)" ≠ canonicalForm "mL/min" := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 

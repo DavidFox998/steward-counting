@@ -21,8 +21,8 @@
     tripleParen        a/(b.c)        core × core × core
     prefixedAtom       p·a            prefixes × atoms
     prefixedQuotient   p·a/b          prefixes × core × core
-    exponentAtom       a^2 a^-1 a2 a-1  4 × atoms
-    exponentPair       a^2/b, a/b^2   2 × core × core
+    exponentAtom       a2 a-1 a+2 a+1  4 × atoms (UCUM §9; `^` is not an operator)
+    exponentPair       a2/b, a/b2     2 × core × core
     annotation         a{x}, a{x}/b, a/b{x}
     coefficient        10*3a, 2a, 10*3a/b
 
@@ -39,7 +39,7 @@
 
   Conversion strata (from → to, value must be exactly 1):
     commuteProduct   a.b → b.a        atoms × atoms
-    quotientExponent a/b → a.b^-1     atoms × atoms
+    quotientExponent a/b → a.b-1     atoms × atoms
 
   Parse failures in the pair strata are classified by declared
   priority: affine in compound, logarithmic in compound,
@@ -150,11 +150,11 @@ def prefixedQuotient : List String :=
 
 def exponentAtom : List String :=
   (codes.map fun a =>
-    [a ++ "^2", a ++ "^-1", a ++ "2", a ++ "-1"]).join
+    [a ++ "2", a ++ "-1", a ++ "+2", a ++ "+1"]).join
 
 def exponentPair : List String :=
-  ((core.map fun a => core.map fun b => a ++ "^2/" ++ b)
-   ++ (core.map fun a => core.map fun b => a ++ "/" ++ b ++ "^2")).join
+  ((core.map fun a => core.map fun b => a ++ "2/" ++ b)
+   ++ (core.map fun a => core.map fun b => a ++ "/" ++ b ++ "2")).join
 
 def annotation : List String :=
   (codes.map fun a => a ++ "{x}")
@@ -194,7 +194,7 @@ def commuteProduct : List (String × String) :=
 
 def quotientExponent : List (String × String) :=
   (codes.map fun a => codes.map fun b =>
-    (a ++ "/" ++ b, a ++ "." ++ b ++ "^-1")).join
+    (a ++ "/" ++ b, a ++ "." ++ b ++ "-1")).join
 
 def convLine (name : String) (c : ConvCounts) : String :=
   s!"{name}: total={c.total} bothParse={c.bothParse} "

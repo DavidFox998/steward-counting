@@ -69,27 +69,23 @@ def ClinicalGrain.toGrain : ClinicalGrain → Steward.Grain
   | .counted a => ⟨a, "counted " ++ a ++ " at declared grain",
       "every other grain"⟩
 
-/-- FHIR writes plain rates with a leading slash (`/min`);
-    UCUM expression validation rejects empty factors. The bridge
-    declares the repair: a leading `/` is read as `1/`, printed
-    here and nowhere hidden. -/
-def normalizeLeadingSlash (expr : String) : String :=
-  match expr.toList with
-  | '/' :: _ => "1" ++ expr
-  | _ => expr
+/-- Leading slash (`/min`) is UCUM §7.3, parsed natively since
+    the 2026-12-21 rules audit; no repair is needed or applied.
+    Kept as a named no-op record of the retired repair. -/
+def normalizeLeadingSlash (expr : String) : String := expr
 
 /-- eGFR-style BSA normalisation: `mL/(min.1.73_m2)` writes the
     1.73 m² body-surface normalisation as a decimal denominator.
     It is not a unit factor (Measure refuses it, printed); the
     UCUM spelling carries it as an annotation. The bridge
-    declares this exact repair, like the leading slash, and
+    declares this exact repair, and
     nowhere else: any other decimal denominator still fails. -/
 def normalizeBSA (expr : String) : String :=
   if expr.toList = "mL/(min.1.73_m2)".toList
   then "mL/min{1.73_m2}" else expr
 
-/-- Declared clinical-code repairs, both printed here: leading
-    slash and the BSA annotation repair. -/
+/-- Declared clinical-code repair, printed here: the BSA
+    annotation repair only. Leading slash is UCUM, not a repair. -/
 def normalizeClinicalCode (expr : String) : String :=
   normalizeBSA (normalizeLeadingSlash expr)
 

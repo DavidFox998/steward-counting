@@ -124,8 +124,12 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `grammar_atoms_compound` (bracket-literal spellings, `10*`/`10^`
   factors), `special_compound_refused` (affine/log stand alone).
 - UCUM prefix/special accuracy pass (2026-12-21): 
-  `metric_prefix_fence` (declared metric set only; `kmin`,
-  `k[IU]` refused), `special_prefix_scaling` (`mCel`/`kCel`
+  `metric_prefix_fence` (declared metric set only; `kmin`
+  refused, `k[IU]` admitted — `[IU]` is metric),
+  `ucum_rules_audit` (leading solidus, annotation-alone
+  unity, annotation placement, `+` exponent/no caret,
+  ASCII-only, decimal/`*` coefficient fences, binary
+  prefixes information-only, `kb` refused), `special_prefix_scaling` (`mCel`/`kCel`
   scale value not origin, `dB`/`dB[SPL]` fenced, `d[pH]`
   refused), `coefficient_special_scaling` (`2Cel`, `2.Cel`,
   `Cel/2`, `20.dB`; zero coefficient refused),

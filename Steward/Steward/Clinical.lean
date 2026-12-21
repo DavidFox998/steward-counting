@@ -127,7 +127,7 @@ private def typedMgPerDL (v : Exact) : TypedQuantity :=
   match Steward.FHIRUCUM.parseClinical "mg/dL" with
   | some u => ⟨u, ⟨v⟩⟩
   | none =>
-    ⟨{ rawCode := "mg/dL", canonical := "dL^-1.mg", annotation := "",
+    ⟨{ rawCode := "mg/dL", canonical := "dL-1.mg", annotation := "",
        grain := .physical, dim := { m := -3, g := 1 },
        scale := .linear ⟨1, 100⟩ }, ⟨v⟩⟩
 
