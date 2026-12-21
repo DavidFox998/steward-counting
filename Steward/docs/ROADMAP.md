@@ -107,8 +107,10 @@ regression coverage as it lands.
 ### Step 6 — CLI batch gate + Python wrapper + CI
 - Status 2026-12-21: validate-measure/validate-batch, steward_gate.py
   (measure/time/geo/geojson/cf extractors), unittest suite and CI
-  gate (.github/workflows/steward-gate.yml: build, audit, Python
-  tests, exit 0/1/2) landed; prebuilt binaries still open.
+  gate template (docs/ci/steward-gate.yml: build, audit, Python
+  tests, exit 0/1/2; steps verified locally) landed — activation
+  needs copy to .github/workflows/ (integration 403 on workflow
+  paths); prebuilt binaries still open.
 - Build: `steward-receipt validate-measure <file.json>` and
   `validate-batch <bundle.jsonl | ->` streaming JSONL in constant memory;
   deterministic exit codes 0 pass / 1 semantic failure (grain, datum,

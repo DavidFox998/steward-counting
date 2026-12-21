@@ -1,0 +1,105 @@
+# Drop-in CI gate. Activate by copying this file to
+# .github/workflows/steward-gate.yml (the GitHub integration
+# used by Beacon cannot write workflow paths: 403 verified
+# 2026-12-21). Steps verified locally against the built binary.
+name: steward-gate
+
+# Steward CI gate: Lean build + axiom audit + receipt batch gate.
+# Exit-code contract under test: validate-batch 0 pass,
+# 1 semantic failure, 2 schema/parse error (2 outranks 1);
+# summary always echoes claimLabel=Measured.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  steward-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean (pinned toolchain)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build library and steward-receipt
+        working-directory: Steward
+        run: |
+          lake build
+          lake build steward-receipt
+          ./.lake/build/bin/steward-receipt benchmark | tail -1
+
+      - name: Axiom audit (no sorryAx)
+        working-directory: Steward
+        run: |
+          lake env lean Audit.lean > audit-out.txt
+          wc -l audit-out.txt
+          if grep -q sorryAx audit-out.txt; then
+            echo "sorryAx found in audit" >&2
+            exit 1
+          fi
+
+      - name: Python steward_gate tests against the real binary
+        env:
+          STEWARD_RECEIPT_BIN: ${{ github.workspace }}/Steward/.lake/build/bin/steward-receipt
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Batch gate exit codes 0/1/2
+        run: |
+          BIN=Steward/.lake/build/bin/steward-receipt
+          python3 - <<'PY' > /tmp/pass.jsonl
+          import sys
+          sys.path.insert(0, "scripts")
+          import steward_gate as gate
+          pin = "sha256:" + "a" * 64
+          receipts = [gate.make_measure_receipt(
+              source_pin=pin, spec_version="UCUM-2.3-subset",
+              grain="physical", in_mag=95, in_unit="mg/dL",
+              out_mag="19/20", out_unit="g/L")]
+          geo, failures = gate.extract_geojson_receipts({
+              "type": "Feature", "id": "gauge-1",
+              "geometry": {"type": "Point",
+                           "coordinates": [-124.1052, 46.9047]},
+              "properties": {"elevation": 12.45,
+                             "elevationUnit": "[ft_i]",
+                             "verticalDatum": "MLLW"}}, pin)
+          assert not failures, failures
+          cf, failures = gate.extract_cf_receipts({
+              "sea_water_salinity": {"units": "psu"},
+              "time": {"units": "hours since 1970-01-01T00:00:00Z",
+                       "calendar": "proleptic_gregorian"}}, pin)
+          assert not failures, failures
+          print(gate.serialize_jsonl(receipts + geo + cf))
+          PY
+          "$BIN" validate-batch /tmp/pass.jsonl
+          "$BIN" validate-measure /tmp/pass.jsonl
+          set +e
+          python3 - <<'PY' > /tmp/semantic.jsonl
+          import sys
+          sys.path.insert(0, "scripts")
+          import steward_gate as gate
+          pin = "sha256:" + "a" * 64
+          print(gate.serialize_jsonl([gate.make_measure_receipt(
+              source_pin=pin, spec_version="UCUM-2.3-subset",
+              grain="physical", in_mag=72, in_unit="{beats}/min",
+              out_mag=72, out_unit="/min")]))
+          PY
+          "$BIN" validate-batch /tmp/semantic.jsonl
+          code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit 1, got $code" >&2; exit 1
+          fi
+          cat /tmp/semantic.jsonl > /tmp/schema.jsonl
+          echo '{"schema":"steward-measure-v1","extraField":1}' >> /tmp/schema.jsonl
+          "$BIN" validate-batch /tmp/schema.jsonl
+          code=$?
+          if [ "$code" -ne 2 ]; then
+            echo "expected exit 2, got $code" >&2; exit 1
+          fi
+          echo "exit codes 0/1/2 verified"
