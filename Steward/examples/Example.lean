@@ -68,6 +68,9 @@ open StewardPsalter
 -- Medical UCUM: dimensional cancellation + canonical form
 -- (non-clinical unit arithmetic; see examples/UCUMSmoke.lean):
 #check Steward.DosingMath.cancel_mass_example
+#check Steward.DosingMath.parenthesised_rate_cancels
+#check Steward.Measure.meq_not_mmol
+#check Steward.FHIRUCUM.bsa_repair_declared
 #check Steward.DosingMath.beats_do_not_cancel_plain
 #eval Steward.UCUMCanonical.canonicalForm "mg/dL"
 #eval Steward.UCUMCanonical.canonicalForm "1{beats}/min"

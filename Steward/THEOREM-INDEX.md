@@ -111,12 +111,21 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - DosingMath (non-clinical cancellation): `cancel_mass_example`
   (5 ug.kg-1.min-1 × 70 kg = 21 mg/h), `concentration_rate_example`,
   `beats_do_not_cancel_plain`, `affine_does_not_combine`,
-  `parenthesised_outside_subset`, `divide_returns_rate`.
+  `parenthesised_rate_cancels`, `divide_returns_rate`.
+- UCUM subset expansion (2026-12-21): `enzyme_unit_convert`
+  (U = umol/min), `meq_within_family` + `meq_not_mmol`,
+  `osmol_family_fence`, `femtoliter_convert`,
+  `parenthesised_denominator`, `malformed_parentheses_none`,
+  `iu_compound_fenced`, `bsa_decimal_not_a_unit` (Measure) with
+  `bsa_repair_declared` (FHIRUCUM bridge).
 - UCUMCanonical: `canonical_newton`, `canonical_concentration_dedupe`
   (mg/dL = cg/L), `canonical_beats_not_plain`, `canonical_fenced_self`,
-  `canonical_mmHg`, `canonical_roundtrip_suite` +
-  `canonical_idempotent_suite` (31 codes, kernel-decided).
-- UCUMSmoke (examples/): 50 clinical codes, `smoke_count`,
-  per-category `smoke_*`, `smoke_failures_printed` (7 outside subset).
+  `canonical_equivalent_fenced`, `canonical_mmHg`,
+  `canonical_roundtrip_suite` + `canonical_idempotent_suite`
+  (38 codes, kernel-decided).
+- UCUMSmoke (examples/): 50 clinical codes + 7 expanded,
+  `smoke_count`, `smoke_expanded`, `smoke_expansion_fences`,
+  per-category `smoke_*`, `smoke_failures_printed` (6 malformed/
+  outside spellings still `none`).
 - Benchmark expansion: `category_counts` (measurement 5, fhir 4,
   arabic 3 beside the original 24).

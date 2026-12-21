@@ -115,13 +115,18 @@ Attribution form required on redistribution: root `NOTICE`.
 - `Steward.UCUMCanonical` — semantic canonical form: exact
   normalized coefficient × sorted SI base factors, annotation
   carried, so equivalent units deduplicate (N = kg.m/s2,
-  mg/dL = cg/L) while {beats}/min never joins /min. Round-trip
-  and idempotence kernel-decided over a declared 31-code suite.
+  mg/dL = cg/L) while {beats}/min never joins /min and mEq/L
+  never joins mmol/L. Round-trip and idempotence kernel-decided
+  over a declared 38-code suite.
 - `examples/UCUMSmoke.lean` — 50 common clinical lab/vital
   UCUM expressions kernel-checked (parse, grain, canonical
-  round-trip), with 7 real spellings outside the declared
-  subset printed as failures (U/L, mEq/L, fL, parenthesised
-  terms, [IU]/L).
+  round-trip), plus the 7 formerly-failing spellings inspected
+  and expanded under declared fences (U/L and fL linear;
+  mEq/L, osmol/kg quantity-kind fenced, never to mol;
+  ug/(kg.min) grouping; [IU]/L compounded arbitrary, never
+  converts; mL/(min.1.73_m2) via the declared BSA annotation
+  repair), with malformed/outside spellings still printed as
+  failures.
 - `Steward.LocusAdapter` — neutral external-locus adapter
   (tradition, unit path, uid) to UnitRef through a caller-declared
   mapping socket; no Lean_Scripture code/data bundled, adapted

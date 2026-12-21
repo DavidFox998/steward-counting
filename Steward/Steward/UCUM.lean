@@ -201,7 +201,22 @@ private def badPair : Char → Char → Bool
   | '/', '.' => true
   | '/', '/' => true
   | '{', '}' => true
+  | '(', '.' => true
+  | '(', '/' => true
+  | '(', ')' => true
+  | '.', ')' => true
+  | '/', ')' => true
+  | ')', '(' => true
   | _, _ => false
+
+/-- Parentheses balance (grouping itself is Measure's parser;
+    this layer rejects the obviously malformed before it). -/
+private def balancedParens : List Char → Nat → Bool
+  | [], depth => depth = 0
+  | '(' :: rest, depth => balancedParens rest (depth + 1)
+  | ')' :: _rest, 0 => false
+  | ')' :: rest, depth + 1 => balancedParens rest depth
+  | _ :: rest, depth => balancedParens rest depth
 
 private def noBadPairs : List Char → Bool
   | [] => true
@@ -221,6 +236,7 @@ def validExpr (expr : String) : Bool :=
   !cs.isEmpty
     && cs.all (fun c => c ≠ ' ')
     && balancedBraces cs 0
+    && balancedParens cs 0
     && noBadPairs cs
     && okBoundary cs.head?
     && okBoundary cs.getLast?
@@ -231,6 +247,11 @@ def scaleOfParsed (u : ParsedUnit) : ScaleKind :=
   | .affine => .special u.original
   | .logarithmic => .logarithmic u.original
   | .arbitrary => .arbitrary u.original
+  -- Equivalent units (eq/osm) are fenced at the typed layer:
+  -- Measure converts them within family; Commensurate does not
+  -- carry quantity-kind families, so it refuses rather than
+  -- risk an eq-to-mol conversion. Printed, not hidden.
+  | .equivalent => .arbitrary u.original
 
 def fromParsed {γ : Type u} (grain : γ) (u : ParsedUnit) : UnitExpr γ :=
   { rawCode := u.original, canonical := u.canonical,
@@ -253,6 +274,10 @@ theorem empty_factor_is_none : (parseUnitExpr "mg//dL").isNone = true := by deci
 theorem empty_annotation_is_none :
     (parseUnitExpr "mg{}/dL").isNone = true := by decide
 theorem space_is_none : (parseUnitExpr "mg /dL").isNone = true := by decide
+theorem unbalanced_paren_is_none :
+    (parseUnitExpr "ug/(kg.min").isNone = true := by decide
+theorem empty_group_is_none :
+    (parseUnitExpr "ug/()").isNone = true := by decide
 
 theorem annotation_promoted_to_grain :
     (parseUnitExpr "1{verses}").map UnitExpr.grain =

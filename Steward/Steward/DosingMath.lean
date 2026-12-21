@@ -18,9 +18,9 @@
     mass-concentration × volume-rate case (mg/mL × mL/h).
   * Every failure is `none`, printed: grain mismatch, fenced
     kind, dimension mismatch against the target, unparseable
-    code. Parenthesised UCUM (ug/(kg.min)) is outside the
-    declared subset and fails; the exponent form
-    ug.kg-1.min-1 is the declared spelling.
+    code. Parenthesised UCUM (ug/(kg.min)) groups as UCUM
+    requires and cancels identically to the exponent form
+    ug.kg-1.min-1 (subset expansion 2026-12-21).
 
   Fence, stated plainly: this verifies that units cancel. It
   does not recommend, check, or bound any dose; it carries no
@@ -176,12 +176,13 @@ theorem logarithmic_does_not_combine :
       (fun t => (typedOf ⟨1, 1⟩ "1").bind
         (fun one => mulTyped t one))).isNone = true := by decide
 
-/-- Parenthesised UCUM is outside the declared subset and
-    fails printed; ug.kg-1.min-1 is the declared spelling. -/
-theorem parenthesised_outside_subset :
-    (typedOf ⟨5, 1⟩ "ug/(kg.min)").isNone = true ∧
-    (typedOf ⟨5, 1⟩ "ug.kg-1.min-1").isSome = true := by
-  constructor <;> decide
+/-- Parenthesised rate spelling cancels identically:
+    5 ug/(kg.min) against 70 kg is the same 21 mg/h. -/
+theorem parenthesised_rate_cancels :
+    (resultValue ((typedOf ⟨5, 1⟩ "ug/(kg.min)").bind
+      (fun rate => (typedOf ⟨70, 1⟩ "kg").bind
+        (fun mass => cancelMass rate mass "mg/h")))).crossEq
+      ⟨21, 1⟩ := by decide
 
 /-- Division is the inverse road: 21 mg/h divided by 70 kg
     returns to a per-mass rate, 5 ug.kg-1.min-1 exactly. -/

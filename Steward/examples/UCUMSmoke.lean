@@ -9,8 +9,10 @@
 
   The failure list at the end is part of the suite: codes
   outside the declared subset must fail printed (`none`),
-  never parse by guess. Adding a code to the subset means
-  moving it from the failure list to the fifty, in the open.
+  never parse by guess. The seven spellings printed as failures
+  on 2026-12-21 were inspected and moved, in the open, into
+  `expandedCodes` below under declared rules and fences; the
+  failure list now holds malformed/outside spellings instead.
 
   No terminology bundled; codes are unit expressions only.
   Verification, not clinical guidance. No axiom, no sorry.
@@ -111,34 +113,62 @@ theorem smoke_cel_to_degf :
         Steward.Measure.Exact.zero
       |>.crossEq ⟨493, 5⟩ := by decide
 
-/-! ## Printed failures: outside the declared subset
+/-! ## Subset expansion (2026-12-21): the seven, inspected
 
-Each of these is a real clinical spelling the subset does not
-yet carry. They fail as `none` — the honest state — until a
-declared table/prefix/grammar extension moves them, in the
-open, into the fifty. -/
+Each spelling that used to print as a failure, now under a
+declared rule: U and fL linear; mEq/L and osmol/kg quantity-
+kind fenced (convert only within family, never to mol);
+ug/(kg.min) parenthesised grouping; [IU]/L compounded
+arbitrary (parses, never converts); mL/(min.1.73_m2) through
+the bridge's declared BSA annotation repair. -/
+
+def expandedCodes : List (String × ClinicalGrain) := [
+  ("U/L", .physical), ("mEq/L", .physical),
+  ("osmol/kg", .physical), ("fL", .physical),
+  ("ug/(kg.min)", .physical), ("[IU]/L", .physical),
+  ("mL/(min.1.73_m2)", .physical)
+]
+
+theorem smoke_expanded_count : expandedCodes.length = 7 := by decide
+theorem smoke_expanded : expandedCodes.all smokeCheck = true := by
+  decide
+
+/-- The fences travel with the expansion: equivalents do not
+    become plain amount, arbitrary compounds do not convert. -/
+theorem smoke_expansion_fences :
+    Steward.Measure.convertValue ⟨1, 1⟩ "mEq/L" "mmol/L" = none ∧
+    Steward.Measure.convertValue ⟨1, 1⟩ "osmol/kg" "mol/kg" = none ∧
+    Steward.Measure.convertValue ⟨1, 1⟩ "[IU]/L" "[IU]/mL" = none := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-! ## Printed failures: still outside, still `none`
+
+Malformed grouping, affine/logarithmic compounds, doubled
+arbitrary units, and unknown codes fail printed — the honest
+boundary after the expansion. -/
 
 def failureCodes : List String := [
-  "U/L",              -- enzyme unit U not in declared table
-  "mEq/L",            -- Eq not in declared table
-  "osmol/kg",         -- osm not in declared table
-  "fL",               -- femto prefix f not in declared prefixes
-  "mL/(min.1.73_m2)", -- parenthesised term outside grammar
-  "ug/(kg.min)",      -- parenthesised term; use ug.kg-1.min-1
-  "[IU]/L"            -- arbitrary unit fenced: stands alone only
+  "furlong",          -- unknown code, not in declared table
+  "ug/(kg.min",       -- unbalanced parenthesis
+  "ug/()",            -- empty group
+  "Cel/min",          -- affine units stand alone only
+  "[pH]/L",           -- logarithmic units stand alone only
+  "[IU]/[IU]"         -- at most one arbitrary factor
 ]
 
 theorem smoke_failures_printed :
     failureCodes.all (fun c => (parseClinical c).isNone) = true := by
   decide
 
-/-- [IU] standing alone does parse — fenced, receipted, never
-    converted. The fence is on combination, not existence. -/
+/-- [IU] standing alone parses, and now compounds too — fenced
+    either way, receipted, never converted. -/
 theorem smoke_iu_stands_alone :
     (parseClinical "[IU]").isSome = true ∧
-    (canonicalForm "[IU]") = some "[IU]" := by
-  constructor <;> decide
+    (canonicalForm "[IU]") = some "[IU]" ∧
+    (parseClinical "[IU]/L").isSome = true := by
+  refine ⟨by decide, by decide, by decide⟩
 
 #eval smokeCodes.length
+#eval expandedCodes.length
 #eval failureCodes.length
-#eval canonicalForm "mL/min{1.73_m2}"
+#eval canonicalForm "mL/(min.1.73_m2)"

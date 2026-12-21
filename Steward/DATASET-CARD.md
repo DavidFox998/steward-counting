@@ -82,7 +82,11 @@
   text; observational/religious dates fenced to authorities.
 - Failures printed: fenced log/arbitrary units, dimension
   mismatch and unknown codes are `none`; validation issues list
-  beside every verdict.
+  beside every verdict. Subset expansion 2026-12-21: U, femto,
+  parenthesised terms linear/grouping; eq/osm quantity-kind
+  fenced (within-family conversion only, never to mol);
+  [IU] compounds parse, never convert; BSA decimal denominator
+  repaired to annotation only at the FHIR bridge, declared.
 - FHIRUCUM bridge (`Steward.FHIRUCUM`): grain-indexed typed FHIR
   quantities; {beats}/{cells} annotations bind to grains, never
   erased. Same terminology/UCUM fences as above.

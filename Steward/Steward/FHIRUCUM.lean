@@ -73,9 +73,24 @@ def normalizeLeadingSlash (expr : String) : String :=
   | '/' :: _ => "1" ++ expr
   | _ => expr
 
+/-- eGFR-style BSA normalisation: `mL/(min.1.73_m2)` writes the
+    1.73 m² body-surface normalisation as a decimal denominator.
+    It is not a unit factor (Measure refuses it, printed); the
+    UCUM spelling carries it as an annotation. The bridge
+    declares this exact repair, like the leading slash, and
+    nowhere else: any other decimal denominator still fails. -/
+def normalizeBSA (expr : String) : String :=
+  if expr.toList = "mL/(min.1.73_m2)".toList
+  then "mL/min{1.73_m2}" else expr
+
+/-- Declared clinical-code repairs, both printed here: leading
+    slash and the BSA annotation repair. -/
+def normalizeClinicalCode (expr : String) : String :=
+  normalizeBSA (normalizeLeadingSlash expr)
+
 def parseClinicalWith (grainOf : String → ClinicalGrain)
     (expr : String) : Option (Steward.UCUM.UnitExpr ClinicalGrain) :=
-  Steward.UCUM.parseUnitExprWith grainOf (normalizeLeadingSlash expr)
+  Steward.UCUM.parseUnitExprWith grainOf (normalizeClinicalCode expr)
 
 def parseClinical (expr : String) :
     Option (Steward.UCUM.UnitExpr ClinicalGrain) :=
@@ -92,6 +107,17 @@ theorem cells_annotation_is_grain :
 theorem plain_rate_is_physical :
     (parseClinical "/min").map Steward.UCUM.UnitExpr.grain =
       some ClinicalGrain.physical := by decide
+
+/-- The BSA repair: the decimal-denominator spelling bridges to
+    the annotation spelling, annotation carried on the receipt
+    side, grain physical. Measure alone still refuses it
+    (`Steward.Measure.bsa_decimal_not_a_unit`). -/
+theorem bsa_repair_declared :
+    (parseClinical "mL/(min.1.73_m2)").map
+        Steward.UCUM.UnitExpr.annotation = some "1.73_m2" ∧
+    (parseClinical "mL/(min.1.73_m2)").map
+        Steward.UCUM.UnitExpr.grain = some ClinicalGrain.physical := by
+  constructor <;> decide
 
 /-! ## Typed FHIR quantities -/
 

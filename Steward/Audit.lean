@@ -88,7 +88,7 @@ import Steward
 #print axioms Steward.DosingMath.concentration_rate_example
 #print axioms Steward.DosingMath.beats_do_not_cancel_plain
 #print axioms Steward.DosingMath.affine_does_not_combine
-#print axioms Steward.DosingMath.parenthesised_outside_subset
+#print axioms Steward.DosingMath.parenthesised_rate_cancels
 #print axioms Steward.DosingMath.divide_returns_rate
 #print axioms Steward.UCUMCanonical.canonical_newton
 #print axioms Steward.UCUMCanonical.canonical_concentration_dedupe
@@ -96,3 +96,12 @@ import Steward
 #print axioms Steward.UCUMCanonical.canonical_fenced_self
 #print axioms Steward.UCUMCanonical.canonical_roundtrip_suite
 #print axioms Steward.UCUMCanonical.canonical_idempotent_suite
+#print axioms Steward.Measure.enzyme_unit_convert
+#print axioms Steward.Measure.meq_not_mmol
+#print axioms Steward.Measure.osmol_family_fence
+#print axioms Steward.Measure.femtoliter_convert
+#print axioms Steward.Measure.parenthesised_denominator
+#print axioms Steward.Measure.iu_compound_fenced
+#print axioms Steward.Measure.bsa_decimal_not_a_unit
+#print axioms Steward.FHIRUCUM.bsa_repair_declared
+#print axioms Steward.UCUMCanonical.canonical_equivalent_fenced

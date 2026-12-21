@@ -20,9 +20,10 @@
   part of identity here, as everywhere in Steward.
 
   Declared limits, printed rather than hidden:
-  * Affine, logarithmic, and arbitrary units are fenced: their
-    canonical form is the code itself (Cel, [pH], [IU]), never
-    expanded into base units.
+  * Affine, logarithmic, arbitrary, and equivalent units are
+    fenced: their canonical form is the code itself (Cel, [pH],
+    [IU]/L, mEq/L), never expanded into base units — so mEq/L
+    can never deduplicate into mmol/L.
   * The round-trip property is kernel-decided over a declared
     suite (`canonical_roundtrip_suite`,
     `canonical_idempotent_suite`), not proved for every string
@@ -120,7 +121,7 @@ def canonicalOfParsed (u : ParsedUnit) : Option String :=
     declared in Steward.FHIRUCUM). `none` outside the subset. -/
 def canonicalForm (expr : String) : Option String :=
   (Steward.Measure.parseUnit
-    (Steward.FHIRUCUM.normalizeLeadingSlash expr)).bind
+    (Steward.FHIRUCUM.normalizeClinicalCode expr)).bind
     canonicalOfParsed
 
 /-! ## Deduplication examples (kernel-decided) -/
@@ -175,12 +176,25 @@ theorem canonical_mmHg :
     canonicalForm "mm[Hg]" =
       some "26664477483/200000000.kg.m^-1.s^-2" := by decide
 
-/-- Outside the subset is `none`, printed: parenthesised terms
-    and unknown codes do not canonicalize. -/
+/-- Outside the subset is `none`, printed: malformed grouping
+    and unknown codes do not canonicalize. The BSA spelling
+    canonicalizes through the declared bridge repair, annotation
+    carried — it does not become a plain mL/min. -/
 theorem canonical_outside_subset :
-    (canonicalForm "mL/(min.1.73_m2)").isNone = true ∧
-    (canonicalForm "furlong").isNone = true := by
-  constructor <;> decide
+    (canonicalForm "ug/(kg.min").isNone = true ∧
+    (canonicalForm "furlong").isNone = true ∧
+    canonicalForm "mL/(min.1.73_m2)" =
+      some "1/60000000{1.73_m2}.m^3.s^-1" ∧
+    canonicalForm "mL/(min.1.73_m2)" ≠ canonicalForm "mL/min" := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Equivalent units canonicalize to themselves: mEq/L and
+    mmol/L never share a canonical form. -/
+theorem canonical_equivalent_fenced :
+    canonicalForm "mEq/L" = some "mEq/L" ∧
+    canonicalForm "mEq/L" ≠ canonicalForm "mmol/L" ∧
+    canonicalForm "[IU]/L" = some "[IU]/L" := by
+  refine ⟨by decide, by decide, by decide⟩
 
 /-! ## Round-trip suite
 
@@ -195,7 +209,10 @@ def roundtripSuite : List String := [
   "1{beats}/min", "/min", "10*3{cells}/uL", "Cel", "[pH]",
   "[IU]", "%", "1", "1{verses}", "kg/m2", "mL/min", "mg/kg",
   "ug.kg-1.min-1", "g/dL", "10*9/L", "Hz", "kPa", "cm",
-  "[lb_av]", "mol/L", "cd/m2", "A", "V", "Ohm"
+  "[lb_av]", "mol/L", "cd/m2", "A", "V", "Ohm",
+  -- 2026-12-21 subset expansion:
+  "U/L", "mEq/L", "osmol/kg", "fL", "ug/(kg.min)", "[IU]/L",
+  "mL/(min.1.73_m2)"
 ]
 
 /-- One round-trip check: canonical form re-parses to same
@@ -227,6 +244,6 @@ def idempotentCheck (expr : String) : Bool :=
 theorem canonical_idempotent_suite :
     roundtripSuite.all idempotentCheck = true := by decide
 
-theorem roundtrip_suite_count : roundtripSuite.length = 31 := by decide
+theorem roundtrip_suite_count : roundtripSuite.length = 38 := by decide
 
 end Steward.UCUMCanonical

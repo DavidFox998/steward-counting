@@ -8,10 +8,28 @@
   preserved in receipts, uncertainty intervals.
 
   Declared UCUM subset: factors joined by `.` and `/` (division
-  negates the next factor), integer or `10*n` coefficients, metric
-  prefixes, trailing or `^` exponents, `{annotation}` segments.
-  Parenthesised terms and the full UCUM table are outside this
-  subset and parse to `none` — a printed failure, not a guess.
+  negates the next factor), parenthesised terms (a denominator
+  group negates every factor inside it), integer or `10*n`
+  coefficients, metric prefixes including femto, trailing or `^`
+  exponents, `{annotation}` segments. The full UCUM table remains
+  outside this subset; unknown codes parse to `none` — a printed
+  failure, not a guess.
+
+  Subset expansion 2026-12-21, after inspecting the seven real
+  clinical spellings the smoke suite printed as failures:
+  * `U` (enzyme/catalytic unit, defined as umol/min) and femto
+    `f` are ordinary linear expansions.
+  * `eq`/`Eq` and `osm`/`osmol` parse as quantity-kind-fenced
+    equivalents: they convert only within their own family
+    (mEq/L to eq/L, mosm/kg to osmol/kg), never silently to
+    mol/mmol — the species charge / osmotic-particle count is
+    not in the unit, so that conversion is not ours to make.
+  * Arbitrary units may compound (`[IU]/L` parses and receipts)
+    but never convert, to anything.
+  * Parentheses group (`ug/(kg.min)`); a decimal body-surface
+    denominator (`mL/(min.1.73_m2)`) still fails here — BSA
+    normalisation is an annotation, and the FHIR bridge declares
+    that repair in the open (Steward.FHIRUCUM).
 
   License fence: UCUM is the Unified Code for Units of Measure
   (Regenstrief Institute / UCUM Organization). This module is an
@@ -126,12 +144,16 @@ theorem dimension_add_zero (a : Dimension) :
 
 /-- Linear units convert by factor. Affine units (temperature)
     convert by factor and offset. Logarithmic and arbitrary units
-    are fenced: they parse and receipt, but never convert. -/
+    are fenced: they parse and receipt, but never convert.
+    Equivalent units (eq, osm) are quantity-kind fenced: exact
+    factors, but conversion only within the same declared family,
+    never to plain amount (mol). -/
 inductive UnitKind where
   | linear
   | affine
   | logarithmic
   | arbitrary
+  | equivalent
 deriving DecidableEq, Repr
 
 structure UnitDef where
@@ -142,6 +164,9 @@ structure UnitDef where
   /-- Additive offset to base (affine units only; else zero). -/
   offset : Exact
   kind : UnitKind
+  /-- Quantity-kind family for equivalent units ("eq", "osm");
+      empty for every other kind. -/
+  family : String
 deriving Repr
 
 private def dimL : Dimension := ⟨1, 0, 0, 0, 0, 0, 0⟩
@@ -153,7 +178,13 @@ private def dimN : Dimension := ⟨0, 0, 0, 0, 0, 1, 0⟩
 private def dimJ : Dimension := ⟨0, 0, 0, 0, 0, 0, 1⟩
 
 private def lin (code : String) (dim : Dimension) (f : Exact) : UnitDef :=
-  ⟨code, dim, f, Exact.zero, .linear⟩
+  ⟨code, dim, f, Exact.zero, .linear, ""⟩
+
+/-- Quantity-kind-fenced equivalent unit (eq, osm): factor is
+    exact, conversion stays inside `family`. -/
+private def equiv (code family : String) (dim : Dimension)
+    (f : Exact) : UnitDef :=
+  ⟨code, dim, f, Exact.zero, .equivalent, family⟩
 
 /-- Declared unit table (subset). Factors are exact: gram to
     kilogram, litre to cubic metre, minute/hour/day to second,
@@ -187,12 +218,23 @@ def unitTable : List UnitDef := [
   lin "[ft_i]" dimL ⟨3048, 10000⟩,
   lin "[lb_av]" dimM ⟨45359237, 100000000⟩,
   lin "mm[Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨133322387415, 1000000000⟩,
-  ⟨"Cel", dimTh, Exact.one, ⟨5463, 20⟩, .affine⟩,
-  ⟨"[degF]", dimTh, ⟨5, 9⟩, ⟨45967, 180⟩, .affine⟩,
-  ⟨"[IU]", Dimension.zero, Exact.one, Exact.zero, .arbitrary⟩,
-  ⟨"[arb'U]", Dimension.zero, Exact.one, Exact.zero, .arbitrary⟩,
-  ⟨"B", Dimension.zero, Exact.one, Exact.zero, .logarithmic⟩,
-  ⟨"[pH]", Dimension.zero, Exact.one, Exact.zero, .logarithmic⟩
+  -- Enzyme unit U: catalytic activity, defined as umol/min, so
+  -- 1 U = 10^-6 mol / 60 s exactly. Linear; method comparability
+  -- is a clinical judgement this module does not make.
+  lin "U" ⟨0, 0, -1, 0, 0, 1, 0⟩ ⟨1, 60000000⟩,
+  -- Equivalents: eq/Eq (charge equivalents) and osm/osmol
+  -- (osmotic particles). Amount dimension, exact factor 1, but
+  -- quantity-kind fenced — see UnitKind.equivalent.
+  equiv "eq" "eq" dimN Exact.one,
+  equiv "Eq" "eq" dimN Exact.one,
+  equiv "osm" "osm" dimN Exact.one,
+  equiv "osmol" "osm" dimN Exact.one,
+  ⟨"Cel", dimTh, Exact.one, ⟨5463, 20⟩, .affine, ""⟩,
+  ⟨"[degF]", dimTh, ⟨5, 9⟩, ⟨45967, 180⟩, .affine, ""⟩,
+  ⟨"[IU]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩,
+  ⟨"[arb'U]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩,
+  ⟨"B", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩,
+  ⟨"[pH]", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩
 ]
 
 /-- Metric prefixes (declared subset), exact powers of ten.
@@ -202,7 +244,8 @@ def prefixTable : List (List Char × Exact) := [
   (['d','a'], ⟨10, 1⟩), (['k'], ⟨1000, 1⟩), (['M'], ⟨1000000, 1⟩),
   (['G'], ⟨1000000000, 1⟩), (['h'], ⟨100, 1⟩), (['d'], ⟨1, 10⟩),
   (['c'], ⟨1, 100⟩), (['m'], ⟨1, 1000⟩), (['u'], ⟨1, 1000000⟩),
-  (['n'], ⟨1, 1000000000⟩), (['p'], ⟨1, 1000000000000⟩)
+  (['n'], ⟨1, 1000000000⟩), (['p'], ⟨1, 1000000000000⟩),
+  (['f'], ⟨1, 1000000000000000⟩)
 ]
 
 def lookupExact (code : String) : Option UnitDef :=
@@ -226,7 +269,7 @@ def lookupUnitChars (chars : List Char) : Option UnitDef :=
         | some u =>
           if u.kind = .affine then none
           else some ⟨String.mk chars, u.dim, f.mul u.factor,
-            Exact.zero, u.kind⟩
+            Exact.zero, u.kind, u.family⟩
         | none => none
       else none)
 
@@ -274,16 +317,45 @@ private def stripAnnotations :
   | c :: rest, true, acc, ann => stripAnnotations rest true acc (c :: ann)
   | c :: rest, false, acc, ann => stripAnnotations rest false (c :: acc) ann
 
-/-- Split into factors at `.` and `/`; `/` negates the next factor. -/
-private def splitFactors :
-    List Char → Int → List Char → List (Int × List Char) →
-    List (Int × List Char)
-  | [], sign, cur, acc => (acc ++ [(sign, cur.reverse)])
-  | '.' :: rest, sign, cur, acc =>
-      splitFactors rest 1 [] (acc ++ [(sign, cur.reverse)])
-  | '/' :: rest, sign, cur, acc =>
-      splitFactors rest (-1) [] (acc ++ [(sign, cur.reverse)])
-  | c :: rest, sign, cur, acc => splitFactors rest sign (c :: cur) acc
+/-- Split into signed factors at `.` and `/`, honouring
+    parenthesised terms: a group after `/` negates every factor
+    inside it (`ug/(kg.min)` = ug.kg-1.min-1), a group after `.`
+    or at the start preserves signs, and groups nest. `/` outside
+    a group negates only the next factor, as UCUM left-to-right
+    evaluation requires. Malformed grouping — unbalanced, empty
+    group, operator at a group boundary, juxtaposition or an
+    exponent after `)` — is `none`, printed as failure.
+    Arguments: chars, sign of the factor being accumulated, stack
+    of enclosing group base signs, current factor (reversed),
+    whether the previous token was a closing group, factors so
+    far. -/
+private def splitFactorsP :
+    List Char → Int → List Int → List Char → Bool →
+    List (Int × List Char) → Option (List (Int × List Char))
+  | [], sign, [], cur, afterGroup, acc =>
+      if cur.isEmpty then
+        if afterGroup then some acc else none
+      else some (acc ++ [(sign, cur.reverse)])
+  | [], _, _ :: _, _, _, _ => none
+  | '(' :: rest, sign, stack, [], false, acc =>
+      splitFactorsP rest sign (sign :: stack) [] false acc
+  | '(' :: _, _, _, _, _, _ => none
+  | ')' :: rest, sign, base :: stack, cur, afterGroup, acc =>
+      if cur.isEmpty && !afterGroup then none
+      else splitFactorsP rest base stack [] true
+        (if cur.isEmpty then acc else acc ++ [(sign, cur.reverse)])
+  | ')' :: _, _, [], _, _, _ => none
+  | '.' :: rest, sign, stack, cur, afterGroup, acc =>
+      if cur.isEmpty && !afterGroup then none
+      else splitFactorsP rest (stack.head?.getD 1) stack [] false
+        (if cur.isEmpty then acc else acc ++ [(sign, cur.reverse)])
+  | '/' :: rest, sign, stack, cur, afterGroup, acc =>
+      if cur.isEmpty && !afterGroup then none
+      else splitFactorsP rest (-(stack.head?.getD 1)) stack [] false
+        (if cur.isEmpty then acc else acc ++ [(sign, cur.reverse)])
+  | c :: rest, sign, stack, cur, false, acc =>
+      splitFactorsP rest sign stack (c :: cur) false acc
+  | _ :: _, _, _, _, true, _ => none
 
 private def parseExponent : List Char → Option Int
   | [] => some 1
@@ -309,6 +381,7 @@ structure ParsedFactor where
   factor : Exact
   offset : Exact
   kind : UnitKind
+  family : String
   canonical : String
 deriving Repr
 
@@ -336,18 +409,18 @@ private def parseFactor (sign : Int) (chars : List Char) :
     if codeChars.isEmpty then
       if coeff.isZero then none
       else some ⟨Dimension.zero, coeff.powInt sign, Exact.zero,
-        .linear, if sign = 1 then "1" else "1"⟩
+        .linear, "", "1"⟩
     else
       match lookupUnitChars codeChars with
       | none => none
       | some u =>
         if u.kind = .affine && e ≠ 1 then none
-        else if (u.kind = .logarithmic || u.kind = .arbitrary)
-            && e ≠ 1 then none
+        else if (u.kind = .logarithmic || u.kind = .arbitrary
+            || u.kind = .equivalent) && e ≠ 1 then none
         else
           some ⟨u.dim.scale e, coeff.mul (u.factor.powInt e),
             if u.kind = .affine then u.offset else Exact.zero,
-            u.kind,
+            u.kind, u.family,
             (String.mk codeChars) ++
               (if e = 1 then "" else "^" ++ toString e)⟩
 
@@ -359,6 +432,8 @@ structure ParsedUnit where
   factor : Exact
   offset : Exact
   kind : UnitKind
+  /-- Equivalent family ("eq"/"osm") when kind is equivalent. -/
+  family : String
 deriving Repr
 
 private def insertSorted (s : String) : List String → List String
@@ -369,31 +444,44 @@ private def sortStrings : List String → List String
   | [] => []
   | s :: rest => insertSorted s (sortStrings rest)
 
-/-- Parse a UCUM expression in the declared subset. Affine,
-    logarithmic, and arbitrary units are valid only standing alone
-    with exponent 1; anything else is `none`, printed as failure. -/
+/-- Parse a UCUM expression in the declared subset. Affine and
+    logarithmic units are valid only standing alone with exponent
+    1. Arbitrary and equivalent units may compound with linear
+    factors (`[IU]/L`, `mEq/L`) — exactly one fenced factor, at
+    exponent 1 — and carry their fence into the parsed unit.
+    Anything else is `none`, printed as failure. -/
 def parseUnit (expr : String) : Option ParsedUnit :=
   let (clean, ann) := stripAnnotations expr.toList false [] []
   if clean.isEmpty then none
   else
-    let factors := splitFactors clean 1 [] []
-    match factors.mapM (fun (sign, cs) => parseFactor sign cs) with
+    match splitFactorsP clean 1 [] [] false [] with
     | none => none
-    | some fs =>
-      let fenced := fs.any (fun f => f.kind ≠ .linear)
-      if fenced && fs.length ≠ 1 then none
-      else
-        let dim := fs.foldl (fun d f => d.add f.dim) Dimension.zero
-        let factor := fs.foldl (fun a f => a.mul f.factor) Exact.one
-        let kind := match fs with
-          | [f] => f.kind
-          | _ => .linear
-        let offset := match fs with
-          | [f] => f.offset
-          | _ => Exact.zero
-        let canonical :=
-          String.intercalate "." (sortStrings (fs.map ParsedFactor.canonical))
-        some ⟨expr, canonical, String.mk ann, dim, factor, offset, kind⟩
+    | some factors =>
+      match factors.mapM (fun (sign, cs) => parseFactor sign cs) with
+      | none => none
+      | some fs =>
+        let fenced := fs.filter (fun f => f.kind ≠ .linear)
+        if fenced.length > 1 then none
+        else if fenced.any (fun f =>
+            f.kind = .affine || f.kind = .logarithmic)
+            && fs.length ≠ 1 then none
+        else
+          let dim := fs.foldl (fun d f => d.add f.dim) Dimension.zero
+          let factor := fs.foldl (fun a f => a.mul f.factor) Exact.one
+          let kind := match fenced with
+            | [f] => f.kind
+            | _ => .linear
+          let family := match fenced with
+            | [f] => f.family
+            | _ => ""
+          let offset := match fs with
+            | [f] => f.offset
+            | _ => Exact.zero
+          let canonical :=
+            String.intercalate "."
+              (sortStrings (fs.map ParsedFactor.canonical))
+          some ⟨expr, canonical, String.mk ann, dim, factor, offset,
+            kind, family⟩
 
 /-! ## Quantities and conversion -/
 
@@ -409,12 +497,17 @@ def quantity (value : Exact) (code : String) : Option Quantity :=
 def Quantity.toBase (q : Quantity) : Exact :=
   (q.value.mul q.unit.factor).add q.unit.offset
 
-/-- Convert, or `none`: dimension mismatch, or a logarithmic /
-    arbitrary unit on either side (fenced, never converted). -/
+/-- Convert, or `none`: dimension mismatch; a logarithmic or
+    arbitrary unit on either side (fenced, never converted, even
+    compounded); or an equivalent unit converting outside its
+    declared family (mEq/L never becomes mmol/L here). -/
 def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
   if q.unit.dim ≠ target.dim then none
   else if q.unit.kind = .logarithmic || q.unit.kind = .arbitrary
       || target.kind = .logarithmic || target.kind = .arbitrary then none
+  else if (q.unit.kind = .equivalent || target.kind = .equivalent)
+      && !(q.unit.kind = .equivalent && target.kind = .equivalent
+        && q.unit.family = target.family) then none
   else if target.canonical = q.unit.canonical then some q
   else
     some ⟨(q.toBase.sub target.offset).div target.factor, target⟩
@@ -523,6 +616,88 @@ theorem parse_lb_av :
       some ⟨0, 1, 0, 0, 0, 0, 0⟩ := by
   decide
 
+/-! ## Subset expansion conformance (2026-12-21)
+
+The seven spellings the smoke suite printed as failures,
+inspected one by one. Six now parse under declared rules; the
+BSA decimal denominator still fails in this layer by design. -/
+
+/-- U/L parses (catalytic activity per volume) and converts by
+    its definition: 60 U/L = 60 umol/min/L exactly. -/
+theorem enzyme_unit_convert :
+    Exact.crossEq
+      ((convertValue ⟨60, 1⟩ "U/L" "umol/min/L").getD Exact.zero)
+      ⟨60, 1⟩ := by
+  decide
+
+/-- mEq/L converts inside the eq family: 1000 mEq/L = 1 eq/L. -/
+theorem meq_within_family :
+    Exact.crossEq
+      ((convertValue ⟨1000, 1⟩ "mEq/L" "eq/L").getD Exact.zero)
+      ⟨1, 1⟩ := by
+  decide
+
+/-- But mEq/L never silently becomes mmol/L: the species charge
+    is not in the unit. Quantity-kind fence, printed. -/
+theorem meq_not_mmol :
+    convertValue ⟨1, 1⟩ "mEq/L" "mmol/L" = none ∧
+    convertValue ⟨1, 1⟩ "mmol/L" "mEq/L" = none := by
+  constructor <;> decide
+
+/-- osmol/kg converts inside the osm family
+    (1000 mosm/kg = 1 osmol/kg) and never to mol/kg. -/
+theorem osmol_family_fence :
+    Exact.crossEq
+        ((convertValue ⟨1000, 1⟩ "mosm/kg" "osmol/kg").getD
+          Exact.zero) ⟨1, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "osmol/kg" "mol/kg" = none := by
+  constructor <;> decide
+
+/-- Femto prefix: fL is a volume; 10^9 fL = 1 uL exactly. -/
+theorem femtoliter_convert :
+    ((parseUnit "fL").map ParsedUnit.dim) =
+        some ⟨3, 0, 0, 0, 0, 0, 0⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1000000000, 1⟩ "fL" "uL").getD Exact.zero)
+      ⟨1, 1⟩ := by
+  constructor <;> decide
+
+/-- Parenthesised denominator groups: ug/(kg.min) is the same
+    unit as ug.kg-1.min-1, dimension and factor. -/
+theorem parenthesised_denominator :
+    ((parseUnit "ug/(kg.min)").map ParsedUnit.dim) =
+        ((parseUnit "ug.kg-1.min-1").map ParsedUnit.dim) ∧
+    Exact.crossEq
+      (((parseUnit "ug/(kg.min)").map ParsedUnit.factor).getD
+        Exact.zero)
+      (((parseUnit "ug.kg-1.min-1").map ParsedUnit.factor).getD
+        Exact.zero) := by
+  constructor <;> decide
+
+/-- Malformed grouping fails printed: unbalanced, empty group,
+    exponent after a group. -/
+theorem malformed_parentheses_none :
+    (parseUnit "ug/(kg.min").isNone = true ∧
+    (parseUnit "ug/()").isNone = true ∧
+    (parseUnit "ug/(kg.min)2").isNone = true := by
+  constructor <;> decide
+
+/-- [IU]/L parses as a compounded arbitrary unit and receipts,
+    but never converts — not to [IU]/mL, not to plain 1/L. -/
+theorem iu_compound_fenced :
+    ((parseUnit "[IU]/L").map ParsedUnit.kind) =
+        some UnitKind.arbitrary ∧
+    convertValue ⟨5, 1⟩ "[IU]/L" "[IU]/mL" = none ∧
+    convertValue ⟨5, 1⟩ "[IU]/L" "1/L" = none := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-- The BSA decimal denominator still fails in Measure: 1.73_m2
+    is a normalisation annotation, not a unit factor. The FHIR
+    bridge declares the repair; this layer does not guess. -/
+theorem bsa_decimal_not_a_unit :
+    (parseUnit "mL/(min.1.73_m2)").isNone = true := by
+  decide
+
 /-! ## Uncertainty intervals -/
 
 structure Interval where
@@ -569,6 +744,9 @@ def receiptOf (u : ParsedUnit) : MeasureReceipt :=
    match u.kind with
    | .logarithmic => ["logarithmic unit: fenced, never converted"]
    | .arbitrary => ["arbitrary unit: fenced, never converted"]
+   | .equivalent =>
+     ["equivalent unit: converts only within family " ++ u.family
+       ++ ", never to plain amount"]
    | .affine => ["affine unit: offset applied on conversion"]
    | .linear => []⟩
 
