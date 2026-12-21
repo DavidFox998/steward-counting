@@ -12,3 +12,15 @@
 - Cite: DOI 10.5281/zenodo.25201011 (Psalter as Theorem, flagship).
 - Failures printed: rhythm separates inside classes [24,62,95,111],
   [98,118], [117,127]; offsets nonzero at 108 (-5), 116 (-1), 127 (-14).
+
+## Lord's Prayer data package (`Steward.LordsPrayer`)
+
+- Content: four-witness census (Greek Mt/Lk, Peshitta Mt/Lk),
+  Greek Matthew verse tokens, Greek/NASB/KJV marker positions.
+- Grain: word token for census; marker position for geometry.
+  Strata never merged; doxology excluded from marker strata.
+- Rights: Greek/KJV public domain; Peshitta via ETCBC syrnt (MIT);
+  NASB wording excluded, derived positions only, Lockman fence in type.
+- Failures printed: petition inventory Greek Luke 5/7; KJV hinge
+  (4,0,8); Greek–KJV overlap [35], NASB–KJV overlap [40].
+- Cite: DOI 10.5281/zenodo.25459162.

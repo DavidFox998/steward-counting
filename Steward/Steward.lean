@@ -7,3 +7,10 @@
 import Steward.Core
 import Steward.Psalter.Tunes
 import Steward.Psalter.Contrafactum
+
+import Steward.Corpus
+import Steward.Census
+import Steward.Receipt
+import Steward.Corpus.Alignment
+import Steward.Corpus.TEI
+import Steward.LordsPrayer

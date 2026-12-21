@@ -12,3 +12,10 @@ open StewardPsalter
 -- A pin, computed:
 #eval Steward.pairPin [1, 4]
 #eval Steward.litePin [1, 4]
+
+-- Phase 3 corpus foundation:
+#check Steward.Census.countWhere_partition
+#check Steward.Corpus.Alignment.zipAlign_complete
+#check Steward.Corpus.TEI.fromApparatus_no_preferred_no_lem
+#check Steward.LordsPrayer.package_publishable
+#eval Steward.LordsPrayer.hingeSplit Steward.LordsPrayer.kjvMarkers

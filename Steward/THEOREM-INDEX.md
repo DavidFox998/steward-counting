@@ -1,6 +1,6 @@
-# Theorem index — Steward package v0.1.0
+# Theorem index — Steward package (Phase 3, unminted)
 
-21 theorems. Build: Lean v4.12.0, `lake build` clean.
+Psalter/Core index plus Phase 3 corpus foundation. Build: Lean v4.12.0, `lake build` clean.
 Audit: `lake env lean Audit.lean` — no axioms except
 `intervals_transpose` (propext, Quot.sound). No sorryAx.
 
@@ -22,3 +22,27 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - `census_rhythm_status`, `census_offsets` — per-class rhythm/offset ledger.
 - `census_completeness` — 126 distinct interval sequences over all 150.
 - `census_members_distinct` — no psalm counted twice.
+
+## Steward.Corpus / Census / Receipt
+- `publishable_doi`, `publishable_sources_pinned`, `sameHub_refl/symm/trans`.
+- `countWhere_partition`, `countWhere_append`, `totalReadings_eq_sum`.
+- `valid_iff_complete_and_stated`, `measured_not_relabelled_proved`.
+
+## Steward.Corpus.Alignment
+- `complete_source_length`, `complete_target_length`.
+- `sourceTokens_append`, `targetTokens_append`, `complete_append`.
+- `zipAlign_complete` — positional baseline accounts for every token.
+- `counts_source_length`, `counts_target_length`.
+
+## Steward.Corpus.TEI
+- `fromApparatus_rdgs_length`, `fromApparatus_witnesses`.
+- `fromApparatus_no_preferred_no_lem` — no preferred witness, no lemma.
+- `rdgToReadings_length`, `rdgToReadings_witnesses`, `toApparatus_unit`.
+
+## Steward.LordsPrayer
+- `witness_census`, `petition_inventory_not_uniform` (Greek Luke 5/7).
+- `marker_counts`, `thou_us_ratio`, overlaps Greek–NASB/KJV and NASB–KJV.
+- `hinge_splits` — Greek/NASB (4,1,7), KJV (4,0,8) FAIL printed.
+- `greek_matthew_token_count`, `package_publishable`,
+  `greek_nasb_marker_alignment_complete`, `first_entry_tei_no_lem`,
+  `census_receipt_valid`.

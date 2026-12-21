@@ -1,6 +1,6 @@
 # Steward — canonical Lean package
 
-Operation No Quarter, Phase 2. The importable form of Steward Counting:
+Operation No Quarter, Phases 2–3. The importable form of Steward Counting:
 cite it by importing it, and by its DOI.
 
 ```lean
@@ -10,14 +10,9 @@ import Steward
 ## Cite this exact version
 
 > Fox, David J. (Entangled Technologies LLC). *Steward Counting:
-> Steward Lean package (Core + Psalter)*, version 0.1.0. Zenodo.
-> DOI: [10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838)
-> (concept DOI:
-> [10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837)).
-> GitHub: DavidFox998/steward-counting, tag `steward-v0.1.0`.
-
-The Psalter flagship paper/kernel remains separately citable at
-[10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
+> Psalter as Theorem*, version 1.0.1. Zenodo.
+> DOI: [10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
+> GitHub: DavidFox998/steward-counting.
 
 Full package/DOI list: `CITE-STEWARD.md` at the repository root.
 Attribution form required on redistribution: root `NOTICE`.
@@ -34,6 +29,19 @@ Attribution form required on redistribution: root `NOTICE`.
 - `Steward.Psalter.Contrafactum` — complete contrafactum census:
   20 collision classes, 44/150 members, 106 unique, 126 distinct
   interval sequences, completeness proved in-kernel.
+- `Steward.Corpus` — pinned sources, rights rows, witnesses, canonical
+  unit addresses, readings, and no-repair apparatus entries.
+- `Steward.Census` — partition/append census laws and exact density.
+- `Steward.Receipt` — receipt validation; Measured is never relabelled
+  Proved.
+- `Steward.Corpus.Alignment` — paired/source-only/target-only alignment
+  operations with projection completeness theorems.
+- `Steward.Corpus.TEI` — TEI `app`/`lem`/`rdg` bridge; no lemma is
+  invented when no preferred witness is declared.
+- `Steward.LordsPrayer` — first data package: four-witness census,
+  Greek/NASB/KJV marker strata, hinge splits, failures printed.
+  NASB wording is excluded; derived positions only, Lockman fence
+  explicit. DOI 10.5281/zenodo.25459162.
 
 ## Build and audit
 
@@ -51,9 +59,8 @@ This folder also carries its own `lakefile.toml`, so it builds
 standalone from inside `Steward/` with the same commands minus the
 `Steward/` prefix.
 
-Audit result at packaging (2026-12-20): every audited theorem depends
-on no axioms, except `intervals_transpose` on the standard Lean axioms
-`propext` and `Quot.sound`. No `sorryAx`, no `sorry`, no `native_decide`,
+Audit result (2026-12-20 Phase 3): audited theorems depend on no
+axioms or only standard `propext`/`Quot.sound`. No `sorryAx`, no `sorry`, no `native_decide`,
 no axiom declarations, no `:= True` sockets.
 
 Theorem index: `THEOREM-INDEX.md`. Dataset card: `DATASET-CARD.md`.
