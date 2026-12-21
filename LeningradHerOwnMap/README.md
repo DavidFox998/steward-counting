@@ -1,17 +1,21 @@
-# Leningrad — Her Own Map (first edition package)
+# A Census of a Pinned Digital Encoding of the Leningrad Codex
 
-Paper and mint package for the Leningrad Codex census at steward-counting `c970a78`. Status: **draft, not minted**, awaiting David's exact-package approval. The six adoptions are unruled and not adopted here. Census itself lives in `../LeningradCodex/` (180 files on disk: 178 hash-listed shipped + README + SHA256SUMS).
+The paper and deposit package for the Leningrad Codex census. The census itself lives in [`../LeningradCodex/`](../LeningradCodex/) (180 files on disk: 178 hash-listed, plus `README.md` and `SHA256SUMS`) and is referenced here, not duplicated.
 
-Revision 2026-12-20 (claim audit): PAPER.md audited claim-by-claim against LeningradCodex/ (Appendix A); "what changed" operationalized as design vector O=(R,U,L,S,E,Y) with a pre-registered 2x2 baseline-by-guidance trial, endpoints, controls, falsifiers, causal limits. Still draft, not minted.
+**The paper** — `PAPER.md`, rendered as `PAPER.pdf` — reports a complete census of a pinned digital encoding derived from the Leningrad Codex (23,213 verses; 305,507 words and 1,197,042 letters in the written text, ketiv; the read text, qere, counted separately), an assessment of fifteen inherited Masoretic tally and midpoint claims against that encoding (two agree, thirteen differ by stated amounts), a verse-by-verse comparison of the Pentateuch against a pinned witness of the Aleppo tradition (111 verses differ; net +49 letters), and a study of three lexical fields in Proverbs whose lemma lists were declared, and hashed, before any count was taken. A further declared analysis distributes every verse by signature across the declared categories; the category reserved for faith is empty by construction, faith having been declared outside the scope of measurement. Pre-declared tests of specificity, stability, traceability, permutation, invariance, schema coverage and substitution impact are reported with their failures printed.
 
-Revision 2026-12-20 (Section 1): personal language removed; Spark/Muse/gnosis distinguished; Her defined technically as the Target; author statement cleaned and overclaims corrected (419/21, Psalm 132 paraphrase, observation, bias, AI capability). Still draft, not minted.
+**Status: draft, not minted.** The proposed release is tag `leningrad-her-own-map-v1.0.0`; the DOI is recorded in `RELEASE-NOTES.md` when the author approves the exact package and the deposit is made. The six method adoptions proposed in the author's papers plan of 2026-12-20 remain unruled and are not adopted in this package.
 
-Revision 2026-12-20 (measure-first): Wisdom/conduct/affect lexical variables declared from Proverbs/codex only (analysis/DECLARATION.md, hashed before counts), measured, contamination-audited (Appendix B); faith declared unmeasured, never endpoint; independent-measurer separation. Plain summary added. Still draft, not minted.
+## Contents
 
-Revision 2026-12-20 (overclaim audit): PAPER.md rewritten to retain only proved, measured, cited, or explicitly declared material. Claims about self-measurement, Wisdom-supplied categories, bias freedom, reader benefit, AI-guidance efficacy, and measured sanctity/faith/emotion were removed. Still draft, not minted.
+- `PAPER.md` / `PAPER.pdf` — the paper.
+- `analysis/` — the declarations, scripts and results behind Sections 6 and 7 of the paper; every analysis was declared and hashed before it was run.
+- `MANIFEST.md` — the package contents, with the census package's pins.
+- `zenodo.json` — deposit metadata.
+- `LICENSE-CARVEOUTS.md` — licensing carve-outs for the package.
+- `RELEASE-NOTES.md` — release state.
 
-Revision 2026-12-20 (English-only): source-language terms and script removed from PAPER.md; written layer/read layer used in English; Wisdom described simply as Wisdom as Proverbs describes Wisdom. Still draft, not minted.
+## Revision history
 
-Revision 2026-12-20 (Section 7 done): the former "what these results do not establish" section and the unrun reader-trial proposal were removed. In their place, declared tests (analysis/DECLARATION-SECTION7.md, hashed before running) measured specificity (W/A 2.013 [1.628,2.478]; C/A 1.231 [0.960,1.560], not specific), leave-one-lemma-out stability, denominator sensitivity, warrant trace (W 14/15, C 4/8, A 12/12), permutation null (0/2,000 reaching observed), order invariance, schema coverage (no margin/damage/Masorah-named elements), and substitution impact (600/1,102 read-layer verses would change word or letter count). Sections renumbered 1-9. Still draft, not minted.
-
-Revision 2026-12-20 (pin columns): §6.5 + Appendix B measure where the verse pins (L,T) fall by column (analysis/DECLARATION-PINS.md hashed before running). Corpus: W 1,022 pins, C 1,078, A 2,316, Fidelity 1,102, None 18,383 of 23,213; Faith empty by design (unmeasured, never assigned) — the only empty column at corpus level. Ecclesiastes included specifically: 222 pins all distinct, densities W 15.400 / C 12.387 / A 29.796 per 1,000, between Proverbs and the rest on all three fields. Still draft, not minted.
+- 2026-12-20 — First edition drafted and audited claim by claim against the census package; lexical variables declared from Proverbs only and measured; Section 7 carried out as pre-declared tests; the verse-signature analysis (Section 6.5, Appendix B) added, Ecclesiastes included.
+- 2026-12-20 — Academic revision, approved by the author: the paper rewritten in scholarly register (ketiv and qere named; the verse signature defined in standard terms), the audit scaffolding removed from the body, limitations stated as a section, and the contributing systems moved from the byline to the acknowledgements. No figure changed.
