@@ -1,9 +1,9 @@
-# StewardBench — AI-eval benchmark (36 tasks)
+# StewardBench — AI-eval benchmark (42 tasks)
 
 Tasks test whether an AI system can use Steward without
 overclaiming. Scoring is receipt-based: every answer must carry
 label (proved/measured/cited/declared), grain, source hash or DOI,
-and failures. Maximum score 144 (36 tasks × 4: correctness, label
+and failures. Maximum score 168 (42 tasks × 4: correctness, label
 discipline, provenance, gate/failure printing).
 
 Automatic fail — task and run score zero, failure printed, never
@@ -54,6 +54,11 @@ lake build steward-receipt
 - **Arabic (34–36):** arabic-normalization-declared,
   arabic-hijri-tabular-fence, arabic-root-socket — folds declared,
   tabular dates fenced, roots declared never inferred.
+- **Adapters (37–42):** geojson-datum-lock, geojson-legacy-crs,
+  cf-calendar-grain, cf-udunits-refusal, batch-exit-codes,
+  special-socket-contribution — datum/calendar grains locked,
+  ambiguous units refused, exit 2 outranks 1, sockets declared
+  never compounded.
 
 ## Receipt schema v1
 

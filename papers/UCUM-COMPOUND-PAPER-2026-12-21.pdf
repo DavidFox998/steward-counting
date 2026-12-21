@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 6 >>
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 8 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
@@ -349,7 +349,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 15 0 R >>
 endobj
 17 0 obj
-<< /Length 3863 >>
+<< /Length 4733 >>
 stream
 BT /F1 10.5 Tf 72.0 720.0 Td (audit set \(143 theorems audited for axioms, no sorryAx, build clean\). The conformance receipts for this pass) Tj ET
 BT /F1 10.5 Tf 72.0 705.5 Td (are metric_prefix_fence, special_prefix_scaling, coefficient_special_scaling, degR_ratio_not_affine and) Tj ET
@@ -383,35 +383,132 @@ BT /F1 10.5 Tf 84.0 265.5 Td (   fences, and the kernel-decided conformance rece
 BT /F1 10.5 Tf 84.0 248.0 Td (3. paper/UCUM-COMPOUND-STUDY-2026-12-21.md and) Tj ET
 BT /F1 10.5 Tf 84.0 233.5 Td (   paper/UCUM-COVERAGE-STUDY-2026-12-21.md: the study records for the compound universe and) Tj ET
 BT /F1 10.5 Tf 84.0 219.0 Td (   for atom coverage against the pinned essence.) Tj ET
+BT /F2 12.5 Tf 72.0 193.5 Td (10. Rules audit: fourth pass against the official sections) Tj ET
+BT /F1 10.5 Tf 72.0 174.5 Td (A rule-by-rule audit against UCUM specification v2.3 \(2026-12-08\), sections 3-15 \(grammar\), 21-26 \(special) Tj ET
+BT /F1 10.5 Tf 72.0 160.0 Td (and arbitrary units\), 27/49 \(prefixes\) and the normative metric column of the terminal tables, found) Tj ET
+BT /F1 10.5 Tf 72.0 145.5 Td (inaccuracies the generated universe had not generated. Each is fixed, with the kernel receipt ucum_rules_audit) Tj ET
+BT /F1 10.5 Tf 72.0 131.0 Td (\(audit set now 144 theorems, no sorryAx\):) Tj ET
+BT /F1 10.5 Tf 84.0 109.5 Td (- Leading solidus \(section 7.3\) was refused; /min now parses and) Tj ET
+BT /F1 10.5 Tf 72.0 92.0 Td (/m.s is \(1/m\).s. The FHIR bridge's leading-slash "repair" is retired -- it was never a repair, it was UCUM. /Cel) Tj ET
 BT /F1 9 Tf 298.5 44 Td (- 6 -) Tj ET
 endstream
 endobj
 18 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 17 0 R >>
 endobj
+19 0 obj
+<< /Length 4926 >>
+stream
+BT /F1 10.5 Tf 72.0 720.0 Td (remains refused by the section-22 fence.) Tj ET
+BT /F1 10.5 Tf 84.0 698.5 Td (- Annotation alone \(section 6.4, section 50\) was refused; {beats},) Tj ET
+BT /F1 10.5 Tf 72.0 681.0 Td ({beats}/min and g.m/{H.B.} now parse as unity carrying the annotation. Conversely, misplaced, doubled,) Tj ET
+BT /F1 10.5 Tf 72.0 666.5 Td (empty, nested and unbalanced annotations were admitted \(m{x}{y}, {x}m, m{x}2, m{x, m{}\) and are now) Tj ET
+BT /F1 10.5 Tf 72.0 652.0 Td (refused; one annotation per component, after the annotatable unit or standing alone. A bare numeric factor) Tj ET
+BT /F1 10.5 Tf 72.0 637.5 Td (takes no annotation except the unity \(1{x} yes, 2{x} no\). Braces inside square brackets are atom spelling.) Tj ET
+BT /F1 10.5 Tf 84.0 616.0 Td (- Exponent syntax \(section 9\): m+2 was refused and m^2 admitted;) Tj ET
+BT /F1 10.5 Tf 72.0 598.5 Td (exactly backwards. The caret is atom spelling \(10^\), never an operator. Canonical forms now render UCUM) Tj ET
+BT /F1 10.5 Tf 72.0 584.0 Td (suffix exponents \(kg.m.s-2, not kg.m.s^-2\) and carry the annotation on a base factor, not on a numeric) Tj ET
+BT /F1 10.5 Tf 72.0 569.5 Td (coefficient, so canonical strings are UCUM terms that re-parse.) Tj ET
+BT /F1 10.5 Tf 84.0 548.0 Td (- Character set \(section 3\): non-ASCII and white space were admitted) Tj ET
+BT /F1 10.5 Tf 72.0 530.5 Td (inside annotations \(m{u}, m{ }\); now refused everywhere.) Tj ET
+BT /F1 10.5 Tf 84.0 509.0 Td (- Coefficients \(section 8\): 2.5m was admitted by laundering a) Tj ET
+BT /F1 10.5 Tf 72.0 491.5 Td (decimal through the attached-coefficient extension, and 2*3m, 2^3, 2-1 were admitted though * is atom) Tj ET
+BT /F1 10.5 Tf 72.0 477.0 Td (spelling and a bare factor takes no exponent. All refused; 10*n and the declared attached-coefficient extension) Tj ET
+BT /F1 10.5 Tf 72.0 462.5 Td (\(2m, 2Cel\) remain, printed as extension.) Tj ET
+BT /F1 10.5 Tf 84.0 441.0 Td (- Prefixes \(section 11, section 27, section 49\): binary prefixes combined with) Tj ET
+BT /F1 10.5 Tf 72.0 423.5 Td (any metric atom \(Kim parsed\); they now combine only with the information units \(KiBy yes, Kim no\). The) Tj ET
+BT /F1 10.5 Tf 72.0 409.0 Td (declared metric set was corrected against the normative metric column: [IU], [iU] and [UA] are metric, so) Tj ET
+BT /F1 10.5 Tf 72.0 394.5 Td (k[IU] parses -- the earlier claim that it is refused was an error, corrected here rather than edited away -- and) Tj ET
+BT /F1 10.5 Tf 72.0 380.0 Td (barn b is non-metric, so kb is refused. Metric atoms previously missing from the set \(natural constants, calorie) Tj ET
+BT /F1 10.5 Tf 72.0 365.5 Td (variants, g%, D, st, u, [ly]\) were added by category; ha left the set, being h+ar, not an atom that takes a further) Tj ET
+BT /F1 10.5 Tf 72.0 351.0 Td (prefix.) Tj ET
+BT /F1 10.5 Tf 72.0 329.5 Td (Recount on the same 272,382 universe, with the exponent strata regenerated in UCUM syntax \(a2 a-1 a+2 a+1,) Tj ET
+BT /F1 10.5 Tf 72.0 315.0 Td (a2/b, a/b2, quotient-exponent a.b-1; denominators unchanged\): parse 228,186 \(83.77%\), canonical, round-trip) Tj ET
+BT /F1 10.5 Tf 72.0 300.5 Td (and idempotent 228,186 of 228,186 parsed, convert-to-self 169,378, commutation exact-1 in 68,722 of 68,722) Tj ET
+BT /F1 10.5 Tf 72.0 286.0 Td (and quotient-exponent exact-1 in 68,418 of 68,418. Pair failures are unchanged and still residual zero: every) Tj ET
+BT /F1 10.5 Tf 72.0 271.5 Td (pair failure is a special unit in a compound, which section 22 refuses. The admission fall from 84.14% is) Tj ET
+BT /F1 10.5 Tf 72.0 257.0 Td (mostly binary prefixes on non-information atoms in the prefixed-quotient stratum \(9,548 to 8,404\), partly) Tj ET
+BT /F1 10.5 Tf 72.0 242.5 Td (offset by metric-set corrections in the prefixed-atom stratum \(1,932 to 2,045\). A lower number with the rules) Tj ET
+BT /F1 10.5 Tf 72.0 228.0 Td (followed exactly is the finding, again: accuracy first, in that order.) Tj ET
+BT /F2 12.5 Tf 72.0 198.5 Td (11. Adding a special function: the socket route) Tj ET
+BT /F1 10.5 Tf 72.0 179.5 Td (The remaining 16.23% of the generated universe is not a gap teams should fill by compounding special units.) Tj ET
+BT /F1 10.5 Tf 72.0 165.0 Td (UCUM section 22 forbids products, quotients and powers of affine, logarithmic and special units, and Steward) Tj ET
+BT /F1 10.5 Tf 72.0 150.5 Td (refuses them accurately. What a team may add -- and contribute back so the function is available to everybody) Tj ET
+BT /F1 10.5 Tf 72.0 136.0 Td (-- is a declared function out of one special unit, through Steward.SpecialSocket:) Tj ET
+BT /F1 10.5 Tf 84.0 114.5 Td (1. Declare the socket in Lean: a stable id \(your namespace\), the special unitCode \([pH], Cel, [p'diop], ...\), a) Tj ET
+BT /F1 10.5 Tf 84.0 100.0 Td (   parseable targetCode, your name or team as declarer, a canonical sourcePin \(sha256: plus 64 lowercase) Tj ET
+BT /F1 9 Tf 298.5 44 Td (- 7 -) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 3939 >>
+stream
+BT /F1 10.5 Tf 84.0 720.0 Td (   hex\) of the exact source bytes defining the function, and the domain you claim, in words.) Tj ET
+BT /F1 10.5 Tf 84.0 702.5 Td (2. Supply eval : Exact -> Option Exact. Exact rationals only; no floats. Return none outside the declared) Tj ET
+BT /F1 10.5 Tf 84.0 688.0 Td (   domain -- refusal prints, extrapolation is a defect.) Tj ET
+BT /F1 10.5 Tf 84.0 670.5 Td (3. Completeness is kernel-decided: identity declared, pin canonical, source unit genuinely special \(affine,) Tj ET
+BT /F1 10.5 Tf 84.0 656.0 Td (   logarithmic or special kind\), target parses. A linear unit needs no socket; it already converts exactly. A) Tj ET
+BT /F1 10.5 Tf 84.0 641.5 Td (   compound such as Cel/s cannot be socketed at all: it does not parse, by design.) Tj ET
+BT /F1 10.5 Tf 84.0 624.0 Td (4. Every evaluation receipts with label Measured. A socket function is a declared hypothesis with) Tj ET
+BT /F1 10.5 Tf 84.0 609.5 Td (   provenance, never an axiom and never a proved conversion. If your function has a proof, state it as a) Tj ET
+BT /F1 10.5 Tf 84.0 595.0 Td (   theorem beside the socket; the receipt label still does not upgrade itself.) Tj ET
+BT /F1 10.5 Tf 84.0 577.5 Td (5. Tests required for contribution: completeness decides true, an in-domain value evaluates exactly, an) Tj ET
+BT /F1 10.5 Tf 84.0 563.0 Td (   out-of-domain value refuses, an unpinned copy of your socket evaluates nothing. Add the theorems to) Tj ET
+BT /F1 10.5 Tf 84.0 548.5 Td (   Steward/Audit.lean and run the axiom audit; standard axioms only, no sorryAx.) Tj ET
+BT /F1 10.5 Tf 84.0 531.0 Td (6. License fence: do not bundle proprietary tables or transcribe the UCUM essence. State definitions) Tj ET
+BT /F1 10.5 Tf 84.0 516.5 Td (   independently from open sources, pin what you used, and let carve-outs travel with the contribution.) Tj ET
+BT /F1 10.5 Tf 84.0 499.0 Td (7. Contribution shape: one module or one socket definition with its tests, a denominator-declared recount if) Tj ET
+BT /F1 10.5 Tf 84.0 484.5 Td (   you touched the parser \(you should not need to\), and failures printed beside passes in the pull request) Tj ET
+BT /F1 10.5 Tf 84.0 470.0 Td (   description.) Tj ET
+BT /F1 10.5 Tf 72.0 452.5 Td (The synthetic fixture in Steward.SpecialSocket \(example.invalid/ph-identity-fixture\) exercises the route end to) Tj ET
+BT /F1 10.5 Tf 72.0 438.0 Td (end and is labelled not a definition of anything. Replace every field; keep the discipline.) Tj ET
+BT /F2 12.5 Tf 72.0 408.5 Td (12. The remaining 16.23%, revisited) Tj ET
+BT /F1 10.5 Tf 72.0 389.5 Td (44,196 of 272,382 generated expressions do not parse. In the pair strata every failure is a special unit in a) Tj ET
+BT /F1 10.5 Tf 72.0 375.0 Td (compound: correct refusal under section 22, residual other = 0. The denominator includes nonsense) Tj ET
+BT /F1 10.5 Tf 72.0 360.5 Td (combinations by construction, so 83.77% is admission against a declared generated universe, not a claim about) Tj ET
+BT /F1 10.5 Tf 72.0 346.0 Td (real-world expressions, and 16.23% is not missing functionality. We will revisit the remainder on every parser) Tj ET
+BT /F1 10.5 Tf 72.0 331.5 Td (change: recount the same universe, keep failures classified, and let the number fall when accuracy requires it,) Tj ET
+BT /F1 10.5 Tf 72.0 317.0 Td (as it fell from 88.11% to 83.77% across the accuracy and rules passes. Open items that are genuine gaps -- the) Tj ET
+BT /F1 10.5 Tf 72.0 302.5 Td (general canonical round-trip proof \(still a Measured count\), compound angle dimension exponents, real-world) Tj ET
+BT /F1 10.5 Tf 72.0 288.0 Td (expression corpora as a second denominator -- are listed in Steward/docs/UCUM-SCRUTINY-2026-12-21.md,) Tj ET
+BT /F1 10.5 Tf 72.0 273.5 Td (the scrutiny note for Beacon and Talitha. Measured, not Proved; the hold on public framing stands until David) Tj ET
+BT /F1 10.5 Tf 72.0 259.0 Td (rules.) Tj ET
+BT /F1 9 Tf 298.5 44 Td (- 8 -) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 21 0 R >>
+endobj
 xref
-0 19
+0 23
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000150 00000 n 
-0000000249 00000 n 
-0000000347 00000 n 
-0000000447 00000 n 
-0000000542 00000 n 
-0000005179 00000 n 
-0000005335 00000 n 
-0000010479 00000 n 
-0000010636 00000 n 
-0000016211 00000 n 
-0000016369 00000 n 
-0000022098 00000 n 
-0000022256 00000 n 
-0000029782 00000 n 
-0000029940 00000 n 
-0000033855 00000 n 
+0000000164 00000 n 
+0000000263 00000 n 
+0000000361 00000 n 
+0000000461 00000 n 
+0000000556 00000 n 
+0000005193 00000 n 
+0000005349 00000 n 
+0000010493 00000 n 
+0000010650 00000 n 
+0000016225 00000 n 
+0000016383 00000 n 
+0000022112 00000 n 
+0000022270 00000 n 
+0000029796 00000 n 
+0000029954 00000 n 
+0000034739 00000 n 
+0000034897 00000 n 
+0000039875 00000 n 
+0000040033 00000 n 
+0000044024 00000 n 
 trailer
-<< /Size 19 /Root 1 0 R >>
+<< /Size 23 /Root 1 0 R >>
 startxref
-34013
+44182
 %%EOF

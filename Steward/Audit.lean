@@ -155,3 +155,21 @@ import Steward
 #print axioms Steward.Measure.coefficient_special_scaling
 #print axioms Steward.Measure.degR_ratio_not_affine
 #print axioms Steward.Measure.special_units_fenced
+
+#print axioms Steward.ReceiptJson.canonical_pin_decides
+#print axioms Steward.SpecialSocket.synthetic_socket_complete
+#print axioms Steward.SpecialSocket.synthetic_socket_domain_refusal
+#print axioms Steward.SpecialSocket.special_compound_not_socketed
+#print axioms Steward.SpecialSocket.apply_label_measured
+#print axioms Steward.Adapter.GeoJSON.legacy_crs_pin_not_transform
+#print axioms Steward.Adapter.GeoJSON.valid_mllw_gauge_verified
+#print axioms Steward.Adapter.GeoJSON.survey_foot_distinct
+#print axioms Steward.Adapter.CF.calendar_360day_fenced_from_gregorian
+#print axioms Steward.Adapter.CF.bare_1e3_not_psu
+#print axioms Steward.Adapter.CF.cf_mappings_parse_ucum
+#print axioms Steward.Batch.exit_code_schema_outranks_semantic
+#print axioms Steward.Batch.batch_measure_pass
+#print axioms Steward.Batch.batch_beats_grain_refused
+#print axioms Steward.Batch.batch_relabel_semantic_fail
+#print axioms Steward.Batch.batch_geojson_pass
+#print axioms Steward.Batch.batch_cf_pass

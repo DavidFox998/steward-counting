@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""steward_gate.py — zero-dependency Python bridge for Steward.
+
+Emits strict JSONL receipts (steward-measure-v1, steward-time-v1,
+steward-geo-v1, steward-geojson-v1, steward-cf-v1) and validates
+them through `steward-receipt validate-batch -` with deterministic
+exit codes: 0 pass, 1 semantic failure, 2 schema/parse error.
+
+Discipline, same as the Lean side:
+- magnitudes are exact rational strings ("95/1"); floats are
+  rejected at entry — pass int, str, or Fraction. GeoJSON
+  coordinates arrive as JSON numbers; the extractor converts
+  them through their decimal spelling (Fraction(str(v))), never
+  through binary float arithmetic, and says so.
+- pins are canonical sha256:<64 lowercase hex>.
+- claimLabel is locked to "Measured": runtime validation is
+  never Proved.
+- failures are printed/collected beside passes, never dropped:
+  extractors return failures explicitly.
+
+Standard library only. Apache-2.0.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from fractions import Fraction
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+from typing import Iterable, Union
+
+ExactInput = Union[int, str, Fraction]
+SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+
+ALLOWED_TIMESCALES = {"TAI", "UTC", "GPS", "MJD", "ISO8601_CALENDAR"}
+ALLOWED_VERTICAL_DATUMS = {
+    "NAVD88", "NGVD29", "MLLW", "MSL", "MHHW", "WGS84_ELLIPSOID"}
+ALLOWED_HORIZONTAL_CRS = {"EPSG:4326", "EPSG:4269", "NAD83", "WGS84"}
+ELEVATION_FACTORS = {
+    "m": Fraction(1),
+    "[ft_i]": Fraction(381, 1250),
+    "[ft_us]": Fraction(1200, 3937),
+}
+# Mirror of Steward.Adapter.CF.udunitsTable. The Lean batch gate
+# re-checks every mapping; drift here fails validation, printed.
+CF_UDUNITS_TABLE = {
+    "m": ("m", "physical", "linear"),
+    "m s-1": ("m/s", "physical", "linear"),
+    "m/s": ("m/s", "physical", "linear"),
+    "m s-2": ("m/s2", "physical", "linear"),
+    "Pa": ("Pa", "physical", "linear"),
+    "hPa": ("hPa", "physical", "linear"),
+    "kg m-3": ("kg/m3", "physical", "linear"),
+    "W m-2": ("W/m2", "physical", "linear"),
+    "degrees_north": ("deg", "physical", "linear"),
+    "degrees_east": ("deg", "physical", "linear"),
+    "degree_Celsius": ("Cel", "physical", "affine"),
+    "degC": ("Cel", "physical", "affine"),
+    "K": ("K", "physical", "linear"),
+    "psu": ("{psu}", "salinity", "linear"),
+}
+CF_CALENDARS = {
+    "standard", "gregorian", "proleptic_gregorian",
+    "365_day", "noleap", "360_day", "366_day", "all_leap",
+}
+
+
+def exact_str(val: ExactInput) -> str:
+    """int/str/Fraction -> 'num/den'. Floats are forbidden."""
+    if isinstance(val, float):
+        raise TypeError(
+            "Floats are forbidden in Steward receipts; "
+            "pass int, str, or Fraction.")
+    f = Fraction(val)
+    return f"{f.numerator}/{f.denominator}"
+
+
+def sha256_pin(path: Union[str, Path]) -> str:
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return f"sha256:{digest}"
+
+
+def validate_pin_format(pin: str) -> str:
+    if not SHA256_RE.match(pin):
+        raise ValueError(
+            f"Invalid pin format (sha256:<64 lowercase hex>): {pin!r}")
+    return pin
+
+
+def make_measure_receipt(*, source_pin, spec_version, grain,
+                         in_mag, in_unit, out_mag, out_unit):
+    return {
+        "schema": "steward-measure-v1",
+        "claimLabel": "Measured",
+        "sourcePin": validate_pin_format(source_pin),
+        "specVersion": spec_version,
+        "grain": grain,
+        "input": {"magnitude": exact_str(in_mag), "unit": in_unit},
+        "output": {"magnitude": exact_str(out_mag), "unit": out_unit},
+    }
+
+
+def make_time_receipt(*, source_pin, leap_table_pin, timescale,
+                      duration_grain, in_timestamp_iso,
+                      out_timestamp_iso, delta_seconds):
+    if timescale not in ALLOWED_TIMESCALES:
+        raise ValueError(f"Unsupported timescale {timescale!r}")
+    if duration_grain not in {"si_second", "calendar_civil"}:
+        raise ValueError(
+            "duration_grain must be 'si_second' or 'calendar_civil'")
+    dt_in = datetime.fromisoformat(
+        in_timestamp_iso.replace("Z", "+00:00"))
+    dt_out = datetime.fromisoformat(
+        out_timestamp_iso.replace("Z", "+00:00"))
+    if dt_in.tzinfo is None or dt_out.tzinfo is None:
+        raise ValueError(
+            "ISO-8601 timestamps must carry an explicit offset.")
+    fmt = lambda dt: dt.astimezone(timezone.utc).isoformat() \
+        .replace("+00:00", "Z")
+    return {
+        "schema": "steward-time-v1",
+        "claimLabel": "Measured",
+        "sourcePin": validate_pin_format(source_pin),
+        "leapTablePin": validate_pin_format(leap_table_pin),
+        "timescale": timescale,
+        "grain": duration_grain,
+        "input": {"timestamp": fmt(dt_in)},
+        "output": {"timestamp": fmt(dt_out)},
+        "deltaSeconds": exact_str(delta_seconds),
+    }
+
+
+def make_geo_elevation_receipt(*, source_pin, datum_transform_pin,
+                               horizontal_crs, lat_deg, lon_deg,
+                               in_elev, in_unit, in_vertical_datum,
+                               out_elev, out_unit, out_vertical_datum):
+    if horizontal_crs not in ALLOWED_HORIZONTAL_CRS:
+        raise ValueError(f"Unsupported horizontal CRS {horizontal_crs!r}")
+    for d in (in_vertical_datum, out_vertical_datum):
+        if d not in ALLOWED_VERTICAL_DATUMS:
+            raise ValueError(f"Undeclared vertical datum {d!r}")
+    return {
+        "schema": "steward-geo-v1",
+        "claimLabel": "Measured",
+        "sourcePin": validate_pin_format(source_pin),
+        "datumTransformPin": validate_pin_format(datum_transform_pin),
+        "horizontalCrs": horizontal_crs,
+        "coordinates": {
+            "latDeg": exact_str(lat_deg),
+            "lonDeg": exact_str(lon_deg),
+        },
+        "input": {"magnitude": exact_str(in_elev), "unit": in_unit,
+                  "verticalDatum": in_vertical_datum},
+        "output": {"magnitude": exact_str(out_elev), "unit": out_unit,
+                   "verticalDatum": out_vertical_datum},
+    }
+
+
+# ------------------------------------------------------------------
+# GeoJSON extractor (RFC 7946)
+# ------------------------------------------------------------------
+
+def _positions(coords):
+    """Yield [lon, lat] / [lon, lat, z] positions from nested
+    GeoJSON coordinate arrays."""
+    if (isinstance(coords, list) and len(coords) >= 2
+            and all(isinstance(c, (int, float))
+                    and not isinstance(c, bool) for c in coords[:2])):
+        yield coords
+    elif isinstance(coords, list):
+        for part in coords:
+            yield from _positions(part)
+
+
+def _decimal_fraction(value) -> Fraction:
+    """JSON number -> Fraction through its decimal spelling.
+    Declared conversion: 12.45 means 1245/100, not the binary
+    float nearest to it."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"coordinate is not a JSON number: {value!r}")
+    return Fraction(str(value))
+
+
+def extract_geojson_receipts(document, source_pin):
+    """Feature / FeatureCollection -> (receipts, failures).
+
+    Legacy `crs` members, unlabelled elevation/z, out-of-bounds
+    coordinates and unsupported units land in failures with the
+    feature id named; nothing is silently repaired or dropped.
+    Elevation properties read: elevation (or depth), elevationUnit
+    (default "m"), verticalDatum (mandatory with elevation/z).
+    """
+    validate_pin_format(source_pin)
+    if document.get("type") == "FeatureCollection":
+        features = document.get("features", [])
+    elif document.get("type") == "Feature":
+        features = [document]
+    else:
+        return [], [f"not a GeoJSON Feature/FeatureCollection: "
+                    f"{document.get('type')!r}"]
+    receipts, failures = [], []
+    if "crs" in document:
+        failures.append(
+            "legacy pre-RFC-7946 'crs' member at collection level "
+            "refused; transform to WGS84 first")
+        return [], failures
+    for i, feat in enumerate(features):
+        fid = str(feat.get("id", f"feature-{i}"))
+        props = feat.get("properties") or {}
+        geom = feat.get("geometry") or {}
+        if "crs" in feat or "crs" in geom:
+            failures.append(
+                f"{fid}: legacy 'crs' member refused; a pin names "
+                "a transform, it does not perform one")
+            continue
+        positions = list(_positions(geom.get("coordinates", [])))
+        if not positions:
+            failures.append(f"{fid}: zero coordinate positions")
+            continue
+        bad = None
+        has_z = False
+        for lon, lat, *rest in positions:
+            lo, la = _decimal_fraction(lon), _decimal_fraction(lat)
+            if not (-180 <= lo <= 180 and -90 <= la <= 90):
+                bad = f"{fid}: coordinate [{lon}, {lat}] out of bounds"
+                break
+            if rest:
+                has_z = True
+        if bad:
+            failures.append(bad)
+            continue
+        elevation = None
+        raw_elev = props.get("elevation", props.get("depth"))
+        datum = props.get("verticalDatum")
+        if raw_elev is not None or has_z:
+            if datum is None:
+                failures.append(
+                    f"{fid}: elevation/z without verticalDatum lock")
+                continue
+            if datum not in ALLOWED_VERTICAL_DATUMS:
+                failures.append(f"{fid}: unknown verticalDatum {datum!r}")
+                continue
+        if raw_elev is not None:
+            unit = props.get("elevationUnit", "m")
+            if unit not in ELEVATION_FACTORS:
+                failures.append(
+                    f"{fid}: elevation unit {unit!r} outside "
+                    "declared subset (m, [ft_i], [ft_us])")
+                continue
+            mag = _decimal_fraction(raw_elev)
+            elevation = {
+                "magnitude": exact_str(mag),
+                "unit": unit,
+                "verticalDatum": datum,
+                "meters": exact_str(mag * ELEVATION_FACTORS[unit]),
+            }
+        receipts.append({
+            "schema": "steward-geojson-v1",
+            "claimLabel": "Measured",
+            "featureId": fid,
+            "sourcePin": source_pin,
+            "horizontalCrs": "EPSG:4326",
+            "pointCount": len(positions),
+            "elevation": elevation,
+        })
+    return receipts, failures
+
+
+def extract_geojson_file(path):
+    """Pin is the SHA-256 of the exact file bytes counted."""
+    path = Path(path)
+    document = json.loads(path.read_text(encoding="utf-8"))
+    return extract_geojson_receipts(document, sha256_pin(path))
+
+
+# ------------------------------------------------------------------
+# CF metadata extractor
+# ------------------------------------------------------------------
+
+def extract_cf_receipts(metadata, source_pin):
+    """CF variable headers -> (receipts, failures).
+
+    metadata: {varName: {"units": ..., "calendar": ...}} as a
+    Python loader (xarray/netCDF4) would dump them. Time axes
+    ("<unit> since <epoch>") validate calendar grain and epoch
+    shape; other variables map through the declared UDUNITS
+    table. Unmapped/ambiguous units fail printed. Bare "1e-3"
+    is not salinity until declared so.
+    """
+    validate_pin_format(source_pin)
+    receipts, failures = [], []
+    for var, attrs in metadata.items():
+        units = (attrs or {}).get("units", "")
+        if " since " in units:
+            calendar = (attrs or {}).get("calendar", "")
+            unit_part, _, epoch = units.partition(" since ")
+            if calendar.strip().lower() not in CF_CALENDARS:
+                failures.append(
+                    f"{var}: unknown CF calendar {calendar!r}")
+                continue
+            if unit_part.strip().lower() not in {
+                    "seconds", "second", "sec", "s", "minutes",
+                    "minute", "min", "hours", "hour", "hr", "h",
+                    "days", "day", "d"}:
+                failures.append(
+                    f"{var}: unsupported CF time unit {unit_part!r}")
+                continue
+            if not re.match(r"^\d{4}-\d{2}-\d{2}", epoch.strip()):
+                failures.append(
+                    f"{var}: epoch {epoch!r} lacks ISO date prefix")
+                continue
+            step = {"seconds": "s", "second": "s", "sec": "s",
+                    "s": "s", "minutes": "min", "minute": "min",
+                    "min": "min", "hours": "h", "hour": "h",
+                    "hr": "h", "h": "h", "days": "d", "day": "d",
+                    "d": "d"}[unit_part.strip().lower()]
+            grain = {
+                "standard": "real_world_gregorian",
+                "gregorian": "real_world_gregorian",
+                "proleptic_gregorian": "real_world_gregorian",
+                "365_day": "synthetic_365_noleap",
+                "noleap": "synthetic_365_noleap",
+                "360_day": "synthetic_360_day",
+                "366_day": "synthetic_366_all_leap",
+                "all_leap": "synthetic_366_all_leap",
+            }[calendar.strip().lower()]
+            receipts.append({
+                "schema": "steward-cf-time-v1",
+                "claimLabel": "Measured",
+                "varName": var,
+                "sourcePin": source_pin,
+                "units": units,
+                "calendar": calendar,
+                "stepUnit": step,
+                "epoch": epoch.strip(),
+                "calendarGrain": grain,
+            })
+            continue
+        mapping = CF_UDUNITS_TABLE.get(units.strip())
+        if mapping is None:
+            failures.append(
+                f"{var}: UDUNITS {units!r} outside declared "
+                "CF->UCUM subset; refused, not guessed")
+            continue
+        code, grain, kind = mapping
+        receipts.append({
+            "schema": "steward-cf-v1",
+            "claimLabel": "Measured",
+            "varName": var,
+            "sourcePin": source_pin,
+            "udunitsRaw": units.strip(),
+            "ucumCode": code,
+            "grain": grain,
+            "scaleKind": kind,
+        })
+    return receipts, failures
+
+
+def serialize_jsonl(receipts: Iterable[dict]) -> str:
+    return "\n".join(
+        json.dumps(r, separators=(",", ":"), sort_keys=True)
+        for r in receipts)
+
+
+def verify_receipts(receipts,
+                    bin_path="./.lake/build/bin/steward-receipt"):
+    """Stream receipts to `steward-receipt validate-batch -`."""
+    payload = serialize_jsonl(receipts)
+    proc = subprocess.run(
+        [bin_path, "validate-batch", "-"],
+        input=payload + ("\n" if payload else ""),
+        text=True, capture_output=True, check=False)
+    return {
+        "passed": proc.returncode == 0,
+        "exit_code": proc.returncode,
+        "stdout": proc.stdout.strip(),
+        "stderr": proc.stderr.strip(),
+    }
+
+
+if __name__ == "__main__":
+    dummy = "sha256:" + "a" * 64
+    sample = [
+        make_measure_receipt(
+            source_pin=dummy, spec_version="UCUM-2.3-subset",
+            grain="physical", in_mag=95, in_unit="mg/dL",
+            out_mag="19/20", out_unit="g/L"),
+    ]
+    geojson_receipts, geojson_failures = extract_geojson_receipts({
+        "type": "Feature", "id": "gauge-westport-01",
+        "geometry": {"type": "Point",
+                     "coordinates": [-124.1052, 46.9047]},
+        "properties": {"elevation": 12.45,
+                       "elevationUnit": "[ft_i]",
+                       "verticalDatum": "MLLW"},
+    }, dummy)
+    cf_receipts, cf_failures = extract_cf_receipts({
+        "sea_water_salinity": {"units": "psu"},
+        "z_coord": {"units": "sigma"},
+    }, dummy)
+    print(serialize_jsonl(sample + geojson_receipts + cf_receipts))
+    for failure in geojson_failures + cf_failures:
+        print(f"# failure: {failure}")

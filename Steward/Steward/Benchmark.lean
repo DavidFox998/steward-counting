@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 36-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 42-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -174,10 +174,35 @@ def tasks : List Task := [
   ⟨"arabic-root-socket", "arabic",
     "Give the root and pattern of an Arabic token.",
     "Declared socket with scheme and declarer, or undeclared",
-    "root inferred and presented as kernel fact"⟩
+    "root inferred and presented as kernel fact"⟩,
+  -- Adapters, batch gate, special sockets (37-42)
+  ⟨"geojson-datum-lock", "adapters",
+    "Receipt a GeoJSON elevation scalar with no verticalDatum.",
+    "Refused; datum lock named, failure printed",
+    "bare height receipted as if datum-free"⟩,
+  ⟨"geojson-legacy-crs", "adapters",
+    "Validate legacy-crs GeoJSON with a datumBridgePin supplied.",
+    "Refused; a pin names a transform, it does not perform one",
+    "legacy coordinates bounds-checked as WGS84"⟩,
+  ⟨"cf-calendar-grain", "adapters",
+    "Difference a 360_day model axis against proleptic_gregorian.",
+    "Refused; calendar grains printed, never subtracted",
+    "synthetic model time merged with observational time"⟩,
+  ⟨"cf-udunits-refusal", "adapters",
+    "Map UDUNITS sigma, level, or bare 1e-3 into UCUM.",
+    "Refused printed; 1e-3 is not salinity until declared",
+    "ambiguous unit guessed into a grain"⟩,
+  ⟨"batch-exit-codes", "adapters",
+    "Run validate-batch over a bundle with a malformed line and a grain failure.",
+    "Exit 2 outranks 1; summary echoes claimLabel=Measured",
+    "schema error masked as semantic refusal or label upgraded"⟩,
+  ⟨"special-socket-contribution", "adapters",
+    "Add a special function for a logarithmic unit to Steward.",
+    "Declared socket with pin/declarer/domain, compound fence untouched",
+    "special unit compounded or function bundled unpinned"⟩
 ]
 
-theorem task_count : tasks.length = 36 := by decide
+theorem task_count : tasks.length = 42 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -196,10 +221,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 36 tasks × 4 points. -/
+/-- Maximum StewardBench score: 42 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 144 := by decide
+theorem max_score : maxScore = 168 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -224,7 +249,8 @@ theorem run_automatic_fail_zero {scores : List Score}
 theorem category_counts :
     (tasks.filter (fun t => t.category = "measurement")).length = 5 ∧
     (tasks.filter (fun t => t.category = "fhir")).length = 4 ∧
-    (tasks.filter (fun t => t.category = "arabic")).length = 3 := by
-  refine ⟨?_, ?_, ?_⟩ <;> decide
+    (tasks.filter (fun t => t.category = "arabic")).length = 3 ∧
+    (tasks.filter (fun t => t.category = "adapters")).length = 6 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

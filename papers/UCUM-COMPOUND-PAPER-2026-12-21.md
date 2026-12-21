@@ -492,3 +492,73 @@ non-information atoms in the prefixed-quotient stratum
 in the prefixed-atom stratum (1,932 to 2,045). A lower
 number with the rules followed exactly is the finding,
 again: accuracy first, in that order.
+
+## 11. Adding a special function: the socket route
+
+The remaining 16.23% of the generated universe is not a gap
+teams should fill by compounding special units. UCUM section
+22 forbids products, quotients and powers of affine,
+logarithmic and special units, and Steward refuses them
+accurately. What a team may add — and contribute back so the
+function is available to everybody — is a declared function
+out of one special unit, through `Steward.SpecialSocket`:
+
+1. Declare the socket in Lean: a stable `id` (your namespace),
+   the special `unitCode` (`[pH]`, `Cel`, `[p'diop]`, ...), a
+   parseable `targetCode`, your name or team as `declarer`, a
+   canonical `sourcePin` (`sha256:` plus 64 lowercase hex) of
+   the exact source bytes defining the function, and the
+   `domain` you claim, in words.
+2. Supply `eval : Exact -> Option Exact`. Exact rationals
+   only; no floats. Return `none` outside the declared
+   domain — refusal prints, extrapolation is a defect.
+3. Completeness is kernel-decided: identity declared, pin
+   canonical, source unit genuinely special (affine,
+   logarithmic or special kind), target parses. A linear unit
+   needs no socket; it already converts exactly. A compound
+   such as `Cel/s` cannot be socketed at all: it does not
+   parse, by design.
+4. Every evaluation receipts with label Measured. A socket
+   function is a declared hypothesis with provenance, never
+   an axiom and never a proved conversion. If your function
+   has a proof, state it as a theorem beside the socket; the
+   receipt label still does not upgrade itself.
+5. Tests required for contribution: completeness decides
+   true, an in-domain value evaluates exactly, an
+   out-of-domain value refuses, an unpinned copy of your
+   socket evaluates nothing. Add the theorems to
+   `Steward/Audit.lean` and run the axiom audit; standard
+   axioms only, no sorryAx.
+6. License fence: do not bundle proprietary tables or
+   transcribe the UCUM essence. State definitions
+   independently from open sources, pin what you used, and
+   let carve-outs travel with the contribution.
+7. Contribution shape: one module or one socket definition
+   with its tests, a denominator-declared recount if you
+   touched the parser (you should not need to), and failures
+   printed beside passes in the pull request description.
+
+The synthetic fixture in `Steward.SpecialSocket`
+(`example.invalid/ph-identity-fixture`) exercises the route
+end to end and is labelled not a definition of anything.
+Replace every field; keep the discipline.
+
+## 12. The remaining 16.23%, revisited
+
+44,196 of 272,382 generated expressions do not parse. In the
+pair strata every failure is a special unit in a compound:
+correct refusal under section 22, residual other = 0. The
+denominator includes nonsense combinations by construction,
+so 83.77% is admission against a declared generated universe,
+not a claim about real-world expressions, and 16.23% is not
+missing functionality. We will revisit the remainder on
+every parser change: recount the same universe, keep failures
+classified, and let the number fall when accuracy requires
+it, as it fell from 88.11% to 83.77% across the accuracy and
+rules passes. Open items that are genuine gaps — the general
+canonical round-trip proof (still a Measured count), compound
+angle dimension exponents, real-world expression corpora as
+a second denominator — are listed in
+`Steward/docs/UCUM-SCRUTINY-2026-12-21.md`, the scrutiny note
+for Beacon and Talitha. Measured, not Proved; the hold on
+public framing stands until David rules.

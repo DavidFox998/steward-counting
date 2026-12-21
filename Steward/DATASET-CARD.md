@@ -61,7 +61,7 @@
 - Receipt schema v1: strict JSON, exact keys, canonical
   `sha256:<64 lowercase hex>` pins; example receipt/source in
   `benchmark/` (source is the three bytes `abc`).
-- StewardBench: 36 tasks, max 144, automatic fail zeroes the run.
+- StewardBench: 42 tasks, max 168, automatic fail zeroes the run.
   Expansion categories: measurement (UCUM grains/fences), fhir
   (cardinality, terminology socket, grain bridge, range socket),
   arabic (declared normalization, tabular-Hijri fence, root socket).

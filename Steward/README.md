@@ -70,11 +70,21 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  36-task AI-eval ledger (max 144, automatic fail zeroes the run)
+  42-task AI-eval ledger (max 168, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
-  `relabel`, `benchmark`).
+  `relabel`, `benchmark`, `validate-measure`, `validate-batch`
+  streaming JSONL with exit 0/1/2, summary `claimLabel=Measured`).
+- `Steward.SpecialSocket` — caller-declared special-function
+  sockets (pin/declarer/domain, exact evaluator, domain refusal
+  printed, Measured receipts). The compound fence stays: sockets
+  never compound a special unit (paper §11).
+- `Steward.Adapter.GeoJSON` / `Steward.Adapter.CF` — RFC 7946
+  datum-locked features (legacy `crs` refused even with a bridge
+  pin) and CF calendar-grain/UDUNITS→UCUM headers (bare `1e-3`
+  is not psu). `Steward.Batch` validates their JSONL receipts;
+  `scripts/steward_gate.py` extracts them from Python pipelines.
 - `docs/FOUNDATION-PAPER-DRAFT.md` — draft, not minted/submitted.
 
 - `Steward.Measure` — verified measurement: exact rational

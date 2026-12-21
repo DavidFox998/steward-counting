@@ -33,3 +33,7 @@ import Steward.LocusAdapter
 import Steward.DosingMath
 import Steward.UCUMCanonical
 import Steward.Time
+import Steward.SpecialSocket
+import Steward.Adapter.GeoJSON
+import Steward.Adapter.CF
+import Steward.Batch

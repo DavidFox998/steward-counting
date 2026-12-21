@@ -10,7 +10,7 @@ builds clean, and is audited. Failures print beside passes at every step.
   DOI 10.5281/zenodo.25501297 (concept 25467837); foundation paper
   DOI 10.5281/zenodo.25501446. DOI follow-up commit `117163e1`.
 - 30/30 modules, Lean v4.12.0, zero dependencies, 98 audited theorems,
-  no custom axioms. StewardBench 36 tasks / max 144.
+  no custom axioms. StewardBench 42 tasks / max 168 (adapters category added 2026-12-21).
 - Already built: Core, Corpus, Census, Receipt, ReceiptJson (strict schema,
   canonical `sha256:<64 hex>` pins), pure-Lean SHA-256, Measure (exact
   rationals, UCUM subset parser), UCUM (grain-indexed `UnitExpr γ`,
@@ -105,6 +105,10 @@ regression coverage as it lands.
   socket; gauge readings across datums refuse aggregation.
 
 ### Step 6 — CLI batch gate + Python wrapper + CI
+- Status 2026-12-21: validate-measure/validate-batch, steward_gate.py
+  (measure/time/geo/geojson/cf extractors), unittest suite and CI
+  gate (.github/workflows/steward-gate.yml: build, audit, Python
+  tests, exit 0/1/2) landed; prebuilt binaries still open.
 - Build: `steward-receipt validate-measure <file.json>` and
   `validate-batch <bundle.jsonl | ->` streaming JSONL in constant memory;
   deterministic exit codes 0 pass / 1 semantic failure (grain, datum,
@@ -148,6 +152,9 @@ regression coverage as it lands.
   grain/datum mismatch yields unknown, never a silent pass.
 
 ### Step 9 — Open-format adapters: GeoJSON + CF Conventions
+- Status 2026-12-21: GeoJSON + CF adapters, batch schemas and Python
+  extractors landed (legacy crs refused even with bridge pin;
+  bare 1e-3 not psu). Uniform-stride verification still open.
 - GeoJSON (RFC 7946): exact rational coordinate parsing (NaN/Infinity
   refused), lon/lat bounds in kernel, explicit verticalDatum + UCUM unit
   required for elevation properties, legacy `crs` member trapped unless a

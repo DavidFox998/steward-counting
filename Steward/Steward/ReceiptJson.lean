@@ -222,12 +222,25 @@ private def parseLabel : String → Option ClaimLabel
   | "declared" => some .declared
   | _ => none
 
-/-- Canonical source pin spelling: `sha256:` + 64 lowercase hex. -/
+/-- Canonical source pin spelling: `sha256:` + 64 lowercase hex.
+    Checked on the char list: `String.startsWith` does not reduce
+    in the kernel, so the previous spelling was runtime-only and
+    no conformance example could be kernel-decided (same reason
+    as Measure's prefix table and Time's leap pin). -/
 def canonicalSourcePin (pin : String) : Bool :=
-  pin.startsWith "sha256:" &&
-  (pin.drop 7).length == 64 &&
-  (pin.drop 7).toList.all (fun c =>
-    ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'f'))
+  match pin.toList with
+  | 's' :: 'h' :: 'a' :: '2' :: '5' :: '6' :: ':' :: hex =>
+      hex.length == 64 &&
+      hex.all (fun c =>
+        ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'f'))
+  | _ => false
+
+theorem canonical_pin_decides :
+    canonicalSourcePin
+      "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      = true ∧
+    canonicalSourcePin "sha256:XYZ" = false ∧
+    canonicalSourcePin "" = false := by decide
 
 /-- Schema v1 receipt. `schemaVersion` must be the JSON number `1`
     exactly; every other field is a string, the grain object, or the
