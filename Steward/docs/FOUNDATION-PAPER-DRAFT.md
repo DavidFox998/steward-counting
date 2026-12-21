@@ -1,7 +1,26 @@
 # Steward: a verified empirical-corpus layer for Lean 4
 
-**Finished draft — not minted, not submitted.** Fox, David J.
-(Entangled Technologies LLC). ORCID 0009-0008-1290-6105.
+Fox, David J. (Entangled Technologies LLC). ORCID 0009-0008-1290-6105.
+2026-12-21. Package: github.com/DavidFox998/steward-counting,
+concept DOI 10.5281/zenodo.25467837. Drafted with Beacon, AI
+collaborator at Entangled Technologies LLC; every number below is
+reproducible from the repository.
+
+## In plain language
+
+Most counting disputes are not about arithmetic. They are about what
+was counted, from which source, under which rule — and those choices
+are usually made quietly, after the answer is known. Steward makes
+them loudly, before: freeze the source and hash it, declare the grain
+(verses? letters? beats per minute, or plain frequency?), keep every
+witness separate, never silently repair a reading, and print the
+failures next to the passes with a receipt anyone can re-check. The
+same discipline then turns out to fit quantities as well as texts:
+a hospital unit string like `72 {beats}/min` carries its grain in
+braces, and software that erases the braces manufactures errors
+nobody can trace. Steward refuses the erasure, in the type, and the
+Lean kernel checks the refusal. That is the whole idea; the rest of
+this paper is the ledger.
 
 ## Abstract
 
@@ -184,6 +203,20 @@ sockets. A socket replacement preserving his theorem shapes was
 prepared and sent to the author on 2026-12-20; no reply is claimed
 here.
 
+On the measurement side, the neighbours are dimensional-analysis
+libraries: Physlib (SI/ISQ dimensions for physics) and Englib
+(engineering certificates, including biomedical dosing), both
+Mathlib-based and neither parsing UCUM strings nor modelling FHIR
+Quantity; Mathlib itself has no quantity or unit types. The nearest
+Lean–FHIR work found is DoseGate (medication-rendering verification;
+its UCUM normalisation lives outside its Lean core) and MedLean
+(oncology guideline rules). No other public UCUM implementation in
+Lean 4 was found as of 2026-12-21; Steward's wedge is the interchange
+grammar itself — the strings hospitals write — with grain, fences,
+and receipts, at zero dependencies. These are complements, not
+competitors: SI physics, engineering certificates, guideline rules,
+and UCUM interchange are four different jobs.
+
 ## Reproducibility
 
 From the repository root, Lean v4.12.0, zero dependencies:
@@ -218,6 +251,4 @@ must cite is not scripture or subject matter — those belong to
 everybody — but this encoding, these addresses, these pins, and
 these receipts, under the attribution terms in the repository
 `NOTICE` and licence matrix. The Leningrad package remains
-unminted behind its encoded gate; held corpora remain held. This
-paper is a finished draft, not minted and not submitted; minting
-and submission are the author's separate decisions.
+unminted behind its encoded gate; held corpora remain held.

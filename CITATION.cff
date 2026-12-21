@@ -1,14 +1,9 @@
 cff-version: 1.2.0
 message: >-
-  If you use Steward Counting — its Lean kernels, pinned corpora, datasets,
-  or papers — please cite the exact version you used, by its version DOI.
-  Cite the package you actually used (see CITE-STEWARD.md), not only this
-  umbrella record.
-title: "Steward Counting"
-abstract: >-
-  Kernel-checked counting of scripture, language, and historical corpora:
-  declared grain, frozen pins, two-way counts, failures printed beside
-  passes. Steward witnesses and measures; it does not judge.
+  If you use the Steward Lean package, cite the exact version by its
+  version DOI. Concept DOI below resolves to the latest version; see
+  CITE-STEWARD.md at the repository root for every package.
+title: "Steward (Lean package): verified counting and verified measurement"
 type: software
 authors:
   - family-names: Fox
@@ -16,34 +11,15 @@ authors:
     orcid: "https://orcid.org/0009-0008-1290-6105"
     affiliation: "Entangled Technologies LLC"
 repository-code: "https://github.com/DavidFox998/steward-counting"
-version: "0.1.0"
-date-released: "2026-12-20"
-doi: "10.5281/zenodo.25467838"
 license: Apache-2.0
+version: "0.2.0"
+doi: "10.5281/zenodo.25467837"
 keywords:
   - Lean 4
-  - formal verification
+  - UCUM
+  - HL7 FHIR
+  - units of measure
+  - declared grain
   - corpus census
-  - digital humanities
-  - scripture
   - provenance
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25467837"
-    description: "Concept DOI for the Steward Lean package (all versions); cite the version DOI for v0.1.0."
-references:
-  - type: software
-    title: "Steward Counting: Steward Lean package (Core + Psalter), v0.1.0 (tag steward-v0.1.0)"
-    doi: "10.5281/zenodo.25467838"
-  - type: dataset
-    title: "Steward Counting: Psalter as Theorem (flagship)"
-    doi: "10.5281/zenodo.25201011"
-  - type: dataset
-    title: "Steward Counting: Saints Series"
-    doi: "10.5281/zenodo.25458984"
-  - type: dataset
-    title: "Steward Counting: Lord's Prayer"
-    doi: "10.5281/zenodo.25459162"
-  - type: dataset
-    title: "Steward Counting: Solomonic Kernel"
-    doi: "10.5281/zenodo.25460530"
+  - receipts

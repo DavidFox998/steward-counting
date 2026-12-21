@@ -7,6 +7,31 @@ with level-typed facts, pins, and refusals.
 table, every gate report is open to read, to check, and to re-run.
 Nothing is hidden. Nothing is trusted from a relay alone.
 
+## Use it in your project (zero dependencies)
+
+Steward needs nothing but Lean v4.12.0 — no Mathlib, no downloads
+beyond Steward itself. Add to your `lakefile.toml`:
+
+```toml
+[[require]]
+name = "steward"
+git = "https://github.com/DavidFox998/steward-counting"
+rev = "steward-v0.2.0"
+```
+
+Then `lake update` and either `import Steward` for everything, or the
+narrow surface you need — `import Steward.UCUM` for grain-indexed
+units, `import Steward.FHIRUCUM` for the FHIR bridge,
+`import Steward.Core` for pins, grain, and receipts.
+
+What it feels like: `72 {beats}/min` converts to `4320 {beats}/h` and
+provably refuses to become plain `/min`; `90 mg/dL = 900 g/m3`
+exactly, no floats; `mEq/L` never silently becomes `mmol/L`; verse
+counts never become letter counts. `Steward/examples/Quickstart.lean`
+runs the checks and prints the axiom audit (no custom axioms) in
+seconds. Cite the exact version by its DOI:
+concept DOI https://doi.org/10.5281/zenodo.25467837
+
 ## What steward counting does
 
 Counting is done as theorems, not as tables typed by hand.
