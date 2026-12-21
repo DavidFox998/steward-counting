@@ -136,3 +136,7 @@ import Steward
 #print axioms Steward.FHIRUCUM.grain_maps_unified
 #print axioms Steward.FHIRUCUM.mol_fenced_at_bridge
 #print axioms Steward.UCUMCanonical.canonical_pure_no_clinical_repairs
+
+#print axioms Steward.Measure.tranche_prefixes_and_rad
+#print axioms Steward.Measure.tranche_si_and_kinds
+#print axioms Steward.Measure.tranche_exact_customary

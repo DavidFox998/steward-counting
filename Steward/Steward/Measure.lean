@@ -10,7 +10,7 @@
   Declared UCUM subset: factors joined by `.` and `/` (division
   negates the next factor), parenthesised terms (a denominator
   group negates every factor inside it), integer or `10*n`
-  coefficients, metric prefixes including femto, trailing or `^`
+  coefficients, all 24 UCUM prefixes (SI + IEC binary), trailing or `^`
   exponents, `{annotation}` segments. The full UCUM table remains
   outside this subset; unknown codes parse to `none` — a printed
   failure, not a guess.
@@ -234,18 +234,88 @@ def unitTable : List UnitDef := [
   ⟨"[IU]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩,
   ⟨"[arb'U]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩,
   ⟨"B", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩,
-  ⟨"[pH]", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩
+  ⟨"[pH]", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩,
+  -- Tranche 2026-12-21 (test expansion): definitions stated from
+  -- SI/IEC and exact customary definitions, independently of the
+  -- UCUM essence table (not transcribed; see measurement doc).
+  -- Quantity-kind families fence angle/activity/dose/info kinds
+  -- whose SI dimension alone would erase the kind.
+  equiv "rad" "rad" Dimension.zero Exact.one,
+  equiv "sr" "sr" Dimension.zero Exact.one,
+  equiv "deg" "deg" Dimension.zero Exact.one,
+  equiv "gon" "deg" Dimension.zero ⟨9, 10⟩,
+  equiv "'" "deg" Dimension.zero ⟨1, 60⟩,
+  equiv "''" "deg" Dimension.zero ⟨1, 3600⟩,
+  lin "F" ⟨-2, -1, 4, 2, 0, 0, 0⟩ Exact.one,
+  lin "S" ⟨-2, -1, 3, 2, 0, 0, 0⟩ Exact.one,
+  lin "Wb" ⟨2, 1, -2, -1, 0, 0, 0⟩ Exact.one,
+  lin "T" ⟨0, 1, -2, -1, 0, 0, 0⟩ Exact.one,
+  lin "H" ⟨2, 1, -2, -2, 0, 0, 0⟩ Exact.one,
+  lin "lm" dimJ Exact.one,
+  lin "lx" ⟨-2, 0, 0, 0, 0, 0, 1⟩ Exact.one,
+  equiv "Bq" "Bq" ⟨0, 0, -1, 0, 0, 0, 0⟩ Exact.one,
+  equiv "Gy" "Gy" ⟨2, 0, -2, 0, 0, 0, 0⟩ Exact.one,
+  equiv "Sv" "Sv" ⟨2, 0, -2, 0, 0, 0, 0⟩ Exact.one,
+  lin "kat" ⟨0, 0, -1, 0, 0, 1, 0⟩ Exact.one,
+  lin "ha" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨10000, 1⟩,
+  lin "ar" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨100, 1⟩,
+  lin "t" dimM ⟨1000, 1⟩,
+  lin "bar" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨100000, 1⟩,
+  lin "[atm]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨101325, 1⟩,
+  lin "[eV]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨1602176634, 10000000000000000000000000000⟩,
+  lin "[yd_i]" dimL ⟨9144, 10000⟩,
+  lin "[mi_i]" dimL ⟨1609344, 1000⟩,
+  lin "[nmi_i]" dimL ⟨1852, 1⟩,
+  lin "[oz_av]" dimM ⟨45359237, 1600000000⟩,
+  lin "[gal_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨3785411784, 1000000000000⟩,
+  lin "[qt_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨946352946, 1000000000000⟩,
+  lin "[pt_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨473176473, 1000000000000⟩,
+  lin "[foz_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨295735295625, 10000000000000000⟩,
+  lin "dyn" ⟨1, 1, -2, 0, 0, 0, 0⟩ ⟨1, 100000⟩,
+  lin "erg" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨1, 10000000⟩,
+  lin "Gal" ⟨1, 0, -2, 0, 0, 0, 0⟩ ⟨1, 100⟩,
+  lin "P" ⟨-1, 1, -1, 0, 0, 0, 0⟩ ⟨1, 10⟩,
+  lin "St" ⟨2, 0, -1, 0, 0, 0, 0⟩ ⟨1, 10000⟩,
+  lin "Mx" ⟨2, 1, -2, -1, 0, 0, 0⟩ ⟨1, 100000000⟩,
+  lin "G" ⟨0, 1, -2, -1, 0, 0, 0⟩ ⟨1, 10000⟩,
+  equiv "Oe" "Oe" ⟨-1, 0, 0, 1, 0, 0, 0⟩ Exact.one,
+  lin "cal_IT" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨41868, 10000⟩,
+  lin "[cal]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨4184, 1000⟩,
+  lin "[Btu_IT]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨105505585262, 100000000⟩,
+  lin "a_j" dimT ⟨31557600, 1⟩,
+  lin "a_g" dimT ⟨31556952, 1⟩,
+  lin "[ly]" dimL ⟨9460730472580800, 1⟩,
+  lin "[AU]" dimL ⟨149597870700, 1⟩,
+  lin "[ppm]" Dimension.zero ⟨1, 1000000⟩,
+  lin "[ppb]" Dimension.zero ⟨1, 1000000000⟩,
+  lin "[pph]" Dimension.zero ⟨1, 100⟩,
+  lin "[ppt]" Dimension.zero ⟨1, 1000000000000⟩,
+  equiv "bit" "info" Dimension.zero Exact.one,
+  equiv "By" "info" Dimension.zero ⟨8, 1⟩,
+  equiv "Bd" "Bd" ⟨0, 0, -1, 0, 0, 0, 0⟩ Exact.one,
+  ⟨"[degR]", dimTh, ⟨5, 9⟩, Exact.zero, .affine, ""⟩,
+  ⟨"Np", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩,
+  ⟨"[iU]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩
 ]
 
 /-- Metric prefixes (declared subset), exact powers of ten.
     Prefixes are char lists: `String.startsWith` does not reduce
     in the kernel, and conformance examples are kernel-decided. -/
 def prefixTable : List (List Char × Exact) := [
-  (['d','a'], ⟨10, 1⟩), (['k'], ⟨1000, 1⟩), (['M'], ⟨1000000, 1⟩),
-  (['G'], ⟨1000000000, 1⟩), (['h'], ⟨100, 1⟩), (['d'], ⟨1, 10⟩),
-  (['c'], ⟨1, 100⟩), (['m'], ⟨1, 1000⟩), (['u'], ⟨1, 1000000⟩),
-  (['n'], ⟨1, 1000000000⟩), (['p'], ⟨1, 1000000000000⟩),
-  (['f'], ⟨1, 1000000000000000⟩)
+  (['K','i'], ⟨1024, 1⟩), (['M','i'], ⟨1048576, 1⟩),
+  (['G','i'], ⟨1073741824, 1⟩), (['T','i'], ⟨1099511627776, 1⟩),
+  (['d','a'], ⟨10, 1⟩),
+  (['Y'], ⟨1000000000000000000000000, 1⟩),
+  (['Z'], ⟨1000000000000000000000, 1⟩),
+  (['E'], ⟨1000000000000000000, 1⟩), (['P'], ⟨1000000000000000, 1⟩),
+  (['T'], ⟨1000000000000, 1⟩), (['G'], ⟨1000000000, 1⟩),
+  (['M'], ⟨1000000, 1⟩), (['k'], ⟨1000, 1⟩), (['h'], ⟨100, 1⟩),
+  (['d'], ⟨1, 10⟩), (['c'], ⟨1, 100⟩), (['m'], ⟨1, 1000⟩),
+  (['u'], ⟨1, 1000000⟩), (['n'], ⟨1, 1000000000⟩),
+  (['p'], ⟨1, 1000000000000⟩), (['f'], ⟨1, 1000000000000000⟩),
+  (['a'], ⟨1, 1000000000000000000⟩),
+  (['z'], ⟨1, 1000000000000000000000⟩),
+  (['y'], ⟨1, 1000000000000000000000000⟩)
 ]
 
 def lookupExact (code : String) : Option UnitDef :=
@@ -697,6 +767,28 @@ theorem iu_compound_fenced :
 theorem bsa_decimal_not_a_unit :
     (parseUnit "mL/(min.1.73_m2)").isNone = true := by
   decide
+
+/-! ## Coverage tranche conformance (2026-12-21) -/
+
+theorem tranche_prefixes_and_rad :
+    (parseUnit "Ym").isSome = true ∧ (parseUnit "ym").isSome = true ∧
+    (parseUnit "KiBy").isSome = true ∧ (parseUnit "rad").isSome = true ∧
+    convertValue ⟨1, 1⟩ "rad" "1" = none ∧
+    Exact.crossEq ((convertValue ⟨1000, 1⟩ "mrad" "rad").getD Exact.zero) ⟨1, 1⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+theorem tranche_si_and_kinds :
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "T" "G").getD Exact.zero) ⟨10000, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "Bq" "Hz" = none ∧
+    convertValue ⟨1, 1⟩ "Gy" "Sv" = none ∧
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "By" "bit").getD Exact.zero) ⟨8, 1⟩ ∧
+    Exact.crossEq ((convertValue ⟨49167, 100⟩ "[degR]" "K").getD Exact.zero) ⟨5463, 20⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+theorem tranche_exact_customary :
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "[mi_i]" "m").getD Exact.zero) ⟨1609344, 1000⟩ ∧
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "[gal_us]" "L").getD Exact.zero) ⟨3785411784, 1000000000⟩ := by
+  constructor <;> decide
 
 /-! ## Uncertainty intervals -/
 

@@ -163,7 +163,7 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - Essence pin: `essencePin`, `essence_pin_complete` — official
   ucum-essence.xml v2.3 (2026-12-08) SHA-256 recorded, table
   not bundled. Denominator 344 atoms (24 prefixes, 7 base,
-  313 units); measured atom coverage 36/320 parse, 32/320
+  313 units); measured atom coverage 86/320 parse after tranche test (36/320 before), 80/320
   convert-to-self, 12/24 prefixes. See
   `docs/UCUM-MEASUREMENT-2026-12-21.md`.
 - DimVec group laws: `mul_comm`, `mul_assoc`, `mul_inv_cancel`,

@@ -102,3 +102,39 @@ is not accurate and is not claimed.
   relabeling of this count.
 - Independent gate on Talitha's side: build/audit log from
   this block is relayed with it.
+
+## Coverage tranche test — 2026-12-21 (later)
+
+Test expansion, measured the same way against the same pin.
+Definitions were stated from SI/IEC and exact customary
+definitions independently; the essence table was not transcribed
+into the repository (license fence above: a transcribed/partial
+table risks the §3(a) derivative/modification bar, while software
+interoperating with an unmodified official instance is carved
+out in §1.3). Codes were used locally only to recount.
+
+Added: all 12 missing prefixes (SI Y/Z/E/P/T/a/z/y and IEC
+Ki/Mi/Gi/Ti), `rad`/`sr` and angle kinds fenced by family
+(rad never converts to plain `1`; deg/gon/arcminute/arcsecond
+convert only within the deg family — rad↔deg is irrational and
+is not approximated), SI derived F/S/Wb/T/H/lm/lx/kat, kind-fenced
+Bq/Gy/Sv, ha/ar/t/bar/[atm]/[eV], exact customary
+[yd_i]/[mi_i]/[nmi_i]/[oz_av]/[gal_us]/[qt_us]/[pt_us]/[foz_us],
+cgs dyn/erg/Gal/P/St/Mx/G with Oe fenced, cal_IT/[cal]/[Btu_IT],
+a_j/a_g/[ly]/[AU], [ppm]/[ppb]/[pph]/[ppt], bit/By/Bd,
+affine [degR], logarithmic Np, arbitrary [iU].
+
+| Check | Before | After |
+|---|---|---|
+| Parse | 36 / 320 | **86 / 320 = 26.875%** |
+| Typed parse | 36 / 320 | 86 / 320 |
+| Converts to itself | 32 / 320 | 80 / 320 |
+| Canonicalizes / idempotent | 36 / 320 | 86 / 320 |
+| Base units | 6 / 7 | **7 / 7** |
+| Prefixes | 12 / 24 | **24 / 24** |
+
+Still open, printed: 234/320 atoms remain outside the subset;
+canonical general proof remains suite-only; typed DimVec for
+compound angle expressions does not yet carry rad exponents
+(atom `rad` parses and is family-fenced at Measure layer).
+No public framing changes on this test alone.
