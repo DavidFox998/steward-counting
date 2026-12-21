@@ -191,3 +191,87 @@ Build clean 31/31, audit 138 theorems, no sorryAx. The general
 canonical round-trip proof remains open — the 240,015/240,015
 count is a Measured receipt over this declared universe, not a
 proof. No mint, no public framing change; the hold stands.
+
+## Accuracy pass — prefix fencing and special units (2026-12-21, later still)
+
+Full paper: `papers/UCUM-COMPOUND-PAPER-2026-12-21.md`
+(PDF alongside it, same folder). This section is the study
+record; the paper carries the denomination/denominator and
+special-unit analysis in full.
+
+The 88.11% above still admitted false positives: a prefix on
+any non-affine atom (`kmin`, `k[in_i]`, `k[IU]` all parsed),
+while refusing true positives (`mCel`). UCUM section 11:
+only metric atoms combine with a prefix. Section 22: special
+units take part in no product, quotient or power, but may be
+scaled by a prefix or a numeric factor. Fixes, accuracy first
+even where the rate drops:
+
+1. **Declared metric set** (`metricCodes`, 70 atoms, defined
+   independently by category — SI base/derived, SI-accepted
+   and metric use, cgs family, clinical metric, information —
+   not transcribed from the essence table). Prefixes combine
+   only with it, plus the declared special-scaling set
+   (`Cel`, `B`, `Np`, `B[...]` levels: `mCel`, `dB`,
+   `dB[SPL]`; not `d[pH]`, not `m[degF]`). Exact atoms win
+   over prefix readings (`cd` is candela, not centi-day).
+   The scale multiplies the factor and never the affine
+   origin: 0 mCel = 273.15 K, 1 kCel = 1273.15 K.
+2. **Numeric scaling of special units**: `2Cel`, `2.Cel`,
+   `Cel/2`, `20.dB`, `%.Cel` parse with the section-22.5
+   semantics; `Cel.[IU]`, `Cel.rad`, `Cel/s`, `B2` stay
+   refused. Zero coefficients (`0Cel`, `0m`) are refused.
+3. **`[degR]` is ratio, not affine** (absolute zero, 5/9 K
+   per degree): reclassified linear, compounds and takes
+   powers (`J/[degR]`, `[degR]2`), non-metric so no prefix
+   (`m[degR]` refused).
+4. **Four special units reclassified** from equivalent:
+   `[p'diop]`, `%[slope]`, `bit_s`, `[m/s2/Hz^(1/2)]`
+   (tan/sqrt/ld definitions). They stand alone or
+   scalar-scaled and never convert; `[m/s2/Hz^(1/2)].s`,
+   admitted in the fix pass above, is now refused — that
+   example is superseded, printed here rather than edited
+   away above. Atom kinds now: 222 linear, 3 affine,
+   14 logarithmic, 47 arbitrary, 40 equivalent, 4 special
+   (affine + logarithmic + special = the 21 special units).
+
+Same declared universe, same harness, recount (percentages
+are the harness basis-point rendering; exact counts are the
+record):
+
+| stratum | total | parse before | parse after | after % |
+|---|---:|---:|---:|---:|
+| pairProduct a.b | 108,900 | 97,344 | 96,027 | 88.17% |
+| pairQuotient a/b | 108,900 | 97,344 | 95,754 | 87.92% |
+| tripleCore a.b/c | 13,824 | 10,648 | 10,648 | 77.20% |
+| tripleParen a/(b.c) | 13,824 | 10,648 | 10,648 | 77.20% |
+| prefixedAtom p.a | 7,920 | 7,761 | 1,932 | 24.39% |
+| prefixedQuotient p.a/b | 13,824 | 11,616 | 9,548 | 69.60% |
+| exponentAtom | 1,320 | 1,248 | 1,236 | 93.63% |
+| exponentPair | 1,152 | 968 | 968 | 84.20% |
+| annotation | 1,482 | 1,298 | 1,298 | 87.58% |
+| coefficient | 1,236 | 1,140 | 1,140 | 92.23% |
+| **TOTAL** | **272,382** | **240,015 (88.11%)** | **229,199** | **84.14%** |
+
+Canonical / round-trip / idempotent: **229,199/229,199 parsed
+(100%)**, every stratum. Convert-to-self 170,801 (refusals
+are logarithmic/special/arbitrary fences). Commute and
+quotient-exponent conversion: exact 1 in **137,405/137,405**
+converted.
+
+Pair failures after: product 12,873 = 1,893 affine + 8,596
+logarithmic + 2,384 special + **0 other**; quotient 13,146 =
+1,932 affine + 8,778 logarithmic + 2,436 special + **0
+other**. The product/quotient asymmetry is the special
+denominator: a special unit in a denominator is a power
+(exponent -1) and refused, while a dimensionless scalar
+denominator scales it (`Cel/2`).
+
+The drop is the point: 5,829 prefixed-atom admissions were
+prefixes on non-metric atoms — false positives, now refused.
+The remaining pair boundary is largely correct refusal under
+section 22, not a coverage gap. Kernel receipts:
+`metric_prefix_fence`, `special_prefix_scaling`,
+`coefficient_special_scaling`, `degR_ratio_not_affine`,
+`special_units_fenced`. No mint, no public framing change;
+the hold stands.

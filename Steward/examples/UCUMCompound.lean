@@ -43,7 +43,8 @@
 
   Parse failures in the pair strata are classified by declared
   priority: affine in compound, logarithmic in compound,
-  grammar-character atom code, fenced denominator (quotient
+  special in compound, grammar-character atom code, fenced
+  denominator (quotient
   only), more than one fenced factor, other. (Priority puts the
   special-unit fences first so a logarithmic bracket atom such
   as `B[10.nV]` counts as logarithmic, not grammar.)
@@ -216,6 +217,7 @@ structure FailCounts where
   grammarAtom : Nat := 0
   affine : Nat := 0
   logarithmic : Nat := 0
+  special : Nat := 0
   multiFenced : Nat := 0
   denominatorFenced : Nat := 0
   other : Nat := 0
@@ -232,6 +234,8 @@ def classifyPair (sep : String) : FailCounts :=
       else if p.1.kind = .logarithmic
           || p.2.kind = .logarithmic then
         { c with logarithmic := c.logarithmic + 1 }
+      else if p.1.kind = .special || p.2.kind = .special then
+        { c with special := c.special + 1 }
       else if grammarChar p.1.code || grammarChar p.2.code then
         { c with grammarAtom := c.grammarAtom + 1 }
       else if sep = "/" && p.2.kind ≠ .linear then
@@ -246,6 +250,7 @@ def classifyPair (sep : String) : FailCounts :=
 def failLine (name : String) (c : FailCounts) : String :=
   s!"{name} failures={c.failures} grammarAtom={c.grammarAtom} "
   ++ s!"affine={c.affine} logarithmic={c.logarithmic} "
+  ++ s!"special={c.special} "
   ++ s!"multiFenced={c.multiFenced} "
   ++ s!"denominatorFenced={c.denominatorFenced} other={c.other}"
 

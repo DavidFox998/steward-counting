@@ -123,6 +123,15 @@ Audit: `lake env lean Audit.lean` — no axioms except
   (`rad2` ↛ `rad-1`), `multi_fenced_compound`,
   `grammar_atoms_compound` (bracket-literal spellings, `10*`/`10^`
   factors), `special_compound_refused` (affine/log stand alone).
+- UCUM prefix/special accuracy pass (2026-12-21): 
+  `metric_prefix_fence` (declared metric set only; `kmin`,
+  `k[IU]` refused), `special_prefix_scaling` (`mCel`/`kCel`
+  scale value not origin, `dB`/`dB[SPL]` fenced, `d[pH]`
+  refused), `coefficient_special_scaling` (`2Cel`, `2.Cel`,
+  `Cel/2`, `20.dB`; zero coefficient refused),
+  `degR_ratio_not_affine` (`J/[degR]` compounds, no prefix),
+  `special_units_fenced` (`[p'diop]`, `%[slope]`, `bit_s`,
+  amplitude spectral density stand alone).
 - UCUMCanonical: `canonical_newton`, `canonical_concentration_dedupe`
   (mg/dL = cg/L), `canonical_beats_not_plain`, `canonical_fenced_self`,
   `canonical_equivalent_fenced`, `canonical_mmHg`,
@@ -182,8 +191,12 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - Compound measurement (2026-12-21): `examples/UCUMCompound.lean`
   generated universe 272,382 expressions; after the compound-gap
   fixes parse 240,015 (88.11% of generated, nonsense combinations
-  included by declaration; 196,898 = 72.28% before),
-  canonical/roundtrip/idempotent 240,015/240,015 parsed, convert
-  exact-1 140,450/140,450 converted, pair failures affine/
-  logarithmic only (residual other=0). Measured, not proved;
-  study `paper/UCUM-COMPOUND-STUDY-2026-12-21.md`.
+  included by declaration; 196,898 = 72.28% before), then after
+  the prefix/special accuracy pass parse 229,199 (84.14% harness
+  basis points) — the drop is false admissions refused
+  (non-metric prefixes), not lost coverage;
+  canonical/roundtrip/idempotent 229,199/229,199 parsed, convert
+  exact-1 137,405/137,405 converted, pair failures affine/
+  logarithmic/special only (residual other=0). Measured, not
+  proved; study `paper/UCUM-COMPOUND-STUDY-2026-12-21.md`,
+  paper `papers/UCUM-COMPOUND-PAPER-2026-12-21.md` (+ PDF).

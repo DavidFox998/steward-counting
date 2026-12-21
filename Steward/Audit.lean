@@ -149,3 +149,8 @@ import Steward
 #print axioms Steward.Measure.multi_fenced_compound
 #print axioms Steward.Measure.grammar_atoms_compound
 #print axioms Steward.Measure.special_compound_refused
+#print axioms Steward.Measure.metric_prefix_fence
+#print axioms Steward.Measure.special_prefix_scaling
+#print axioms Steward.Measure.coefficient_special_scaling
+#print axioms Steward.Measure.degR_ratio_not_affine
+#print axioms Steward.Measure.special_units_fenced

@@ -3,8 +3,9 @@
 
   Operation No Quarter foundation layer. Exact rational magnitudes
   (no floats anywhere), UCUM unit-expression parsing for a declared
-  subset, dimension vectors, affine temperature, logarithmic and
-  arbitrary units fenced (never silently converted), annotations
+  subset, dimension vectors, affine temperature, logarithmic,
+  special and arbitrary units fenced (never silently converted),
+  annotations
   preserved in receipts, uncertainty intervals.
 
   Declared UCUM subset: factors joined by `.` and `/` (division
@@ -143,8 +144,14 @@ theorem dimension_add_zero (a : Dimension) :
 /-! ## Units -/
 
 /-- Linear units convert by factor. Affine units (temperature)
-    convert by factor and offset. Logarithmic and arbitrary units
-    are fenced: they parse and receipt, but never convert.
+    convert by factor and offset. Logarithmic, special (non-ratio
+    scales that are neither affine nor logarithmic: prism
+    diopter, percent of slope, Shannon bit, amplitude spectral
+    density) and arbitrary units are fenced: they parse and
+    receipt, but never convert. Affine, logarithmic and special
+    together are the special units of UCUM §21: no product,
+    quotient or power (§22.1); scaling by a prefix or a numeric
+    factor only (§22.3-5), where the declared subset admits it.
     Equivalent units (eq, osm) are quantity-kind fenced: exact
     factors, but conversion only within the same declared family,
     never to plain amount (mol). -/
@@ -154,6 +161,7 @@ inductive UnitKind where
   | logarithmic
   | arbitrary
   | equivalent
+  | special
 deriving DecidableEq, Repr
 
 structure UnitDef where
@@ -193,6 +201,13 @@ private def arb (code : String) : UnitDef :=
 /-- Logarithmic unit: parses and receipts, never converts. -/
 private def logu (code : String) : UnitDef :=
   ⟨code, Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩
+
+/-- Special unit on a non-ratio scale, neither affine nor
+    logarithmic (tan/sqrt/ld definitions): parses and receipts,
+    never converts, never compounds. `dim` is the dimension of
+    the corresponding proper unit. -/
+private def spec (code : String) (dim : Dimension) : UnitDef :=
+  ⟨code, dim, Exact.one, Exact.zero, .special, ""⟩
 
 /-- Declared unit table (subset). Factors are exact: gram to
     kilogram, litre to cubic metre, minute/hour/day to second,
@@ -301,7 +316,10 @@ def unitTable : List UnitDef := [
   equiv "bit" "info" Dimension.zero Exact.one,
   equiv "By" "info" Dimension.zero ⟨8, 1⟩,
   equiv "Bd" "Bd" ⟨0, 0, -1, 0, 0, 0, 0⟩ Exact.one,
-  ⟨"[degR]", dimTh, ⟨5, 9⟩, Exact.zero, .affine, ""⟩,
+  -- [degR] is a ratio scale (absolute zero, 5/9 K per degree):
+  -- a proper linear unit, not affine/special. It compounds and
+  -- takes powers (J/[degR]); it is non-metric, so no prefix.
+  lin "[degR]" dimTh ⟨5, 9⟩,
   ⟨"Np", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩,
   ⟨"[iU]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩,
   -- Tranche 2 (2026-12-21): customary atoms, definitions stated
@@ -473,8 +491,8 @@ def unitTable : List UnitDef := [
   lin "[PRU]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨26664477483, 200⟩,
   lin "[wood'U]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨79993432449, 10000⟩,
   lin "[diop]" ⟨-1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[p'diop]" "pdiop" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 100⟩,
-  equiv "%[slope]" "slope" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 100⟩,
+  spec "[p'diop]" Dimension.zero,
+  spec "%[slope]" Dimension.zero,
   lin "[mesh_i]" ⟨-1, 0, 0, 0, 0, 0, 0⟩ ⟨5000, 127⟩,
   equiv "[Ch]" "Ch" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 3000⟩,
   lin "[drp]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨1, 20000000⟩,
@@ -545,14 +563,14 @@ def unitTable : List UnitDef := [
   lin "[car_m]" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨1, 5000⟩,
   equiv "[car_Au]" "carAu" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 24⟩,
   lin "[smoot]" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨8509, 5000⟩,
-  equiv "[m/s2/Hz^(1/2)]" "asd" ⟨1, 0, -2, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  spec "[m/s2/Hz^(1/2)]" ⟨1, 0, -2, 0, 0, 0, 0⟩,
   arb "[NTU]",
   arb "[FNU]",
   arb "[Shore_A_scale]",
   arb "[Shore_D_scale]",
   arb "[Shore_OO_scale]",
   lin "[Torr]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨20265, 152⟩,
-  equiv "bit_s" "info" ⟨0, 0, -1, 0, 0, 0, 0⟩ ⟨1, 1⟩
+  spec "bit_s" Dimension.zero
 ]
 
 /-- Metric prefixes (declared subset), exact powers of ten.
@@ -583,9 +601,54 @@ private def hasPrefixChars : List Char → List Char → Bool
   | _ :: _, [] => false
   | p :: ps, c :: cs => p = c && hasPrefixChars ps cs
 
-/-- Exact table first (so `min`, `mol`, `cd`, `d` win), then a
-    metric prefix on a table unit. Affine units take no prefix in
-    this subset. -/
+/-- Declared metric set of this subset: the atoms that may take
+    a prefix (UCUM §4/§11: only metric atoms combine with a
+    prefix). Defined independently, by category, not transcribed
+    from the UCUM essence table (license fence): SI base and
+    derived units, SI-accepted and other units in standard metric
+    use, the cgs metric family, clinical metric units, and
+    information units. Everything else in `unitTable` is
+    non-metric in this subset — customary and bracketed legacy
+    atoms, calendar time (`min`, `h`, `d`), angle degrees,
+    arbitrary units, constants — and a prefix on it is refused,
+    printed as `none` (`kmin`, `k[in_i]`, `k[IU]`), even where a
+    wider table might admit one: a refusal is a declared subset
+    boundary, a false admission would be an error. -/
+def metricCodes : List String := [
+  -- SI base (UCUM basis: m s g rad K C cd) and SI derived
+  "m", "s", "g", "rad", "K", "C", "cd", "A", "mol",
+  "Hz", "N", "Pa", "J", "W", "V", "Ohm", "F", "S", "Wb", "T",
+  "H", "lm", "lx", "Bq", "Gy", "Sv", "kat", "sr",
+  -- SI-accepted / standard metric use
+  "L", "l", "t", "ha", "ar", "bar", "eV", "pc", "b", "cal",
+  -- cgs and metric-legacy family
+  "dyn", "erg", "Gal", "P", "St", "Mx", "G", "Oe", "Ky", "Bi",
+  "Gb", "sb", "Lmb", "ph", "Ci", "R", "RAD", "REM", "gf",
+  "mho", "[Torr]", "tex",
+  -- clinical metric units
+  "U", "eq", "Eq", "osm", "osmol", "m[H2O]", "m[Hg]",
+  -- information units
+  "bit", "By", "Bd"
+]
+
+/-- Special units that may be scaled by a prefix in this subset
+    (UCUM §22.3): degree Celsius (SI practice, `mCel`) and the
+    level units (`dB`, `dB[SPL]`, `cNp`). The other special
+    units take no prefix here (`d[pH]`, `m[degF]` are `none`);
+    numeric scaling (§22.5) remains available to all of them. -/
+def specialScalingCodes : List String := [
+  "Cel", "B", "Np", "B[SPL]", "B[V]", "B[mV]", "B[uV]",
+  "B[10.nV]", "B[W]", "B[kW]"
+]
+
+/-- Exact table first (so `min`, `mol`, `cd`, `Pa`, `ph`, `Gb`
+    win over any prefix reading), then the longest prefix whose
+    remainder is a metric atom or a prefix-scalable special unit
+    (UCUM §4.4). The scale factor multiplies the factor and
+    leaves an affine offset unscaled: `x` in `mCel` is
+    `x/1000` degrees Celsius, so kelvin is `x/1000 + 273.15` —
+    the prefix scales the measurement value inside the special
+    function (§22.4), it does not move the origin. -/
 def lookupUnitChars (chars : List Char) : Option UnitDef :=
   match lookupExact (String.mk chars) with
   | some u => some u
@@ -594,9 +657,11 @@ def lookupUnitChars (chars : List Char) : Option UnitDef :=
       if hasPrefixChars p chars then
         match lookupExact (String.mk (chars.drop p.length)) with
         | some u =>
-          if u.kind = .affine then none
-          else some ⟨String.mk chars, u.dim, f.mul u.factor,
-            Exact.zero, u.kind, u.family⟩
+          if metricCodes.contains u.code
+              || specialScalingCodes.contains u.code then
+            some ⟨String.mk chars, u.dim, f.mul u.factor,
+              u.offset, u.kind, u.family⟩
+          else none
         | none => none
       else none)
 
@@ -778,23 +843,27 @@ where
     | none => none
     | some exp =>
       let e := sign * exp
-      if codeChars.isEmpty then
-        if coeff.isZero then none
-        else some ⟨Dimension.zero, coeff.powInt sign, Exact.zero,
+      if coeff.isZero then none
+      else if codeChars.isEmpty then
+        some ⟨Dimension.zero, coeff.powInt sign, Exact.zero,
           .linear, "", "1"⟩
       else
         match lookupUnitChars codeChars with
         | none => none
         | some u =>
-          -- Affine and logarithmic (special, non-ratio) units:
-          -- exponent 1 only, and `parseUnit` keeps them alone.
+          -- Affine, logarithmic and special (non-ratio) units:
+          -- exponent 1 only, and `parseUnit` keeps them alone
+          -- apart from dimensionless scalar scaling. An attached
+          -- coefficient scales them (§22.5): `2Cel` has factor 2
+          -- and the unscaled offset, so 1·(2Cel) = 275.15 K.
           -- Arbitrary and equivalent units may carry any nonzero
           -- exponent — denominator included (`L/[IU]`, `m/eq`) —
           -- but never exponent 0, which would erase the fence.
           -- The equivalent family carries the exponent
           -- (`eq^-1`, `deg^-1`) so dimensionless kinds cannot
           -- convert across powers (`rad2` never becomes `rad-1`).
-          if (u.kind = .affine || u.kind = .logarithmic) && e ≠ 1
+          if (u.kind = .affine || u.kind = .logarithmic
+              || u.kind = .special) && e ≠ 1
           then none
           else if (u.kind = .arbitrary || u.kind = .equivalent)
               && e = 0 then none
@@ -828,10 +897,13 @@ private def sortStrings : List String → List String
   | [] => []
   | s :: rest => insertSorted s (sortStrings rest)
 
-/-- Parse a UCUM expression in the declared subset. Affine and
-    logarithmic (special, non-ratio) units are valid only
-    standing alone with exponent 1: `Cel/s`, `[pH].m` have no
-    linear semantics and are refused, printed. Arbitrary and
+/-- Parse a UCUM expression in the declared subset. Affine,
+    logarithmic and special (non-ratio) units take part in no
+    product, quotient or power (UCUM §22.1): `Cel/s`, `[pH].m`,
+    `B2` are refused, printed. The one admitted companion is
+    dimensionless scalar scaling (§22.5): `20.dB`, `2.Cel`,
+    `Cel/2`, `%.Cel` scale the special unit, factor multiplied,
+    affine offset unscaled. Arbitrary and
     equivalent units may compound at any nonzero exponent,
     denominator included (`[IU]/L`, `L/[IU]`, `mEq/L`, `m/eq`),
     and with each other; the parsed unit carries the fence —
@@ -854,9 +926,16 @@ def parseUnit (expr : String) : Option ParsedUnit :=
       | none => none
       | some fs =>
         let fenced := fs.filter (fun f => f.kind ≠ .linear)
-        if fenced.any (fun f =>
-            f.kind = .affine || f.kind = .logarithmic)
-            && fs.length ≠ 1 then none
+        let specials := fs.filter (fun f =>
+          f.kind = .affine || f.kind = .logarithmic
+            || f.kind = .special)
+        if !specials.isEmpty
+            && !(specials.length = 1
+              && fs.all (fun f =>
+                f.kind = .affine || f.kind = .logarithmic
+                  || f.kind = .special
+                  || (f.kind = .linear
+                    && f.dim = Dimension.zero))) then none
         else
           let dim := fs.foldl (fun d f => d.add f.dim) Dimension.zero
           let factor := fs.foldl (fun a f => a.mul f.factor) Exact.one
@@ -872,9 +951,11 @@ def parseUnit (expr : String) : Option ParsedUnit :=
               (sortStrings (fenced.filterMap (fun f =>
                 if f.kind = .equivalent then some f.family
                 else none)))
-          let offset := match fs with
-            | [f] => f.offset
-            | _ => Exact.zero
+          -- Only an affine factor carries a nonzero offset, and
+          -- it stands alone or with dimensionless scalars, whose
+          -- offsets are zero: the sum is the unscaled offset.
+          let offset := fs.foldl
+            (fun a f => a.add f.offset) Exact.zero
           let canonical :=
             String.intercalate "."
               (sortStrings (fs.map ParsedFactor.canonical))
@@ -902,7 +983,9 @@ def Quantity.toBase (q : Quantity) : Exact :=
 def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
   if q.unit.dim ≠ target.dim then none
   else if q.unit.kind = .logarithmic || q.unit.kind = .arbitrary
-      || target.kind = .logarithmic || target.kind = .arbitrary then none
+      || q.unit.kind = .special
+      || target.kind = .logarithmic || target.kind = .arbitrary
+      || target.kind = .special then none
   else if (q.unit.kind = .equivalent || target.kind = .equivalent)
       && !(q.unit.kind = .equivalent && target.kind = .equivalent
         && q.unit.family = target.family) then none
@@ -1198,11 +1281,12 @@ theorem multi_fenced_compound :
 
 /-- Grammar-character atoms compound: bracketed spellings are
     literal (`[m/s2/Hz^(1/2)].s`), and the number-ten atoms are
-    factors (`10*.m` = 10 m, `m/10^` = m/10). The logarithmic
-    bracket atom still refuses compound use. -/
+    factors (`10*.m` = 10 m, `m/10^` = m/10). The special
+    bracket atoms still refuse compound use. -/
 theorem grammar_atoms_compound :
-    ((parseUnit "[m/s2/Hz^(1/2)].s").map ParsedUnit.family) =
-        some "asd" ∧
+    (parseUnit "[m/s2/Hz^(1/2)].s").isNone = true ∧
+    ((parseUnit "[m/s2/Hz^(1/2)]").map ParsedUnit.kind) =
+        some UnitKind.special ∧
     Exact.crossEq
       ((convertValue ⟨1, 1⟩ "10*.m" "m").getD Exact.zero)
       ⟨10, 1⟩ ∧
@@ -1210,16 +1294,120 @@ theorem grammar_atoms_compound :
       ((convertValue ⟨1, 1⟩ "m/10^" "m").getD Exact.zero)
       ⟨1, 10⟩ ∧
     (parseUnit "B[10.nV].m").isNone = true := by
-  refine ⟨by decide, by decide, by decide, by decide⟩
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
 
 /-- Affine/logarithmic compounding stays refused, printed:
-    special non-ratio units stand alone or not at all. -/
+    special non-ratio units stand alone (or scalar-scaled)
+    or not at all. -/
 theorem special_compound_refused :
     (parseUnit "Cel/s").isNone = true ∧
     (parseUnit "[pH].m").isNone = true ∧
     (parseUnit "m/B").isNone = true ∧
     (parseUnit "Cel2").isNone = true := by
   refine ⟨by decide, by decide, by decide, by decide⟩
+
+/-! ## Prefix fencing and special scaling (2026-12-21, accuracy pass)
+
+Prefixes combine only with the declared metric set (§11);
+special units scale by prefix or numeric factor (§22.3-5)
+and otherwise stand alone; [degR] is ratio, not affine. -/
+
+/-- Non-metric atoms take no prefix, printed: calendar time,
+    customary, arbitrary. Metric atoms do; exact atoms win over
+    prefix readings (`cd` is candela, not centi-day). -/
+theorem metric_prefix_fence :
+    (parseUnit "kmin").isNone = true ∧
+    (parseUnit "kh").isNone = true ∧
+    (parseUnit "k[in_i]").isNone = true ∧
+    (parseUnit "k[IU]").isNone = true ∧
+    (parseUnit "km").isSome = true ∧
+    ((parseUnit "cd").map ParsedUnit.dim) =
+      some ⟨0, 0, 0, 0, 0, 0, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1000, 1⟩ "mEq/L" "eq/L").getD Exact.zero)
+      ⟨1, 1⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide⟩
+
+/-- Prefix scaling of special units: `mCel` and `kCel` scale the
+    value, never the origin (0 mCel = 273.15 K, 1 kCel =
+    1273.15 K); `dB` and `dB[SPL]` parse fenced. The other
+    special units take no prefix in this subset. -/
+theorem special_prefix_scaling :
+    Exact.crossEq
+      ((convertValue ⟨0, 1⟩ "mCel" "K").getD Exact.zero)
+      ⟨5463, 20⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1000, 1⟩ "mCel" "Cel").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "kCel" "K").getD Exact.zero)
+      ⟨25463, 20⟩ ∧
+    ((parseUnit "dB").map ParsedUnit.kind) =
+      some UnitKind.logarithmic ∧
+    ((parseUnit "dB[SPL]").map ParsedUnit.kind) =
+      some UnitKind.logarithmic ∧
+    (parseUnit "d[pH]").isNone = true ∧
+    (parseUnit "m[degF]").isNone = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide⟩
+
+/-- Numeric scaling of special units (§22.5), attached or as a
+    dimensionless factor: 1·(2Cel) = 1·(2.Cel) = 275.15 K,
+    2·(Cel/2) = 274.15 K, `20.dB` and `%.Cel` parse. A zero
+    coefficient is not a unit. -/
+theorem coefficient_special_scaling :
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "2Cel" "K").getD Exact.zero)
+      ⟨5503, 20⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "2.Cel" "K").getD Exact.zero)
+      ⟨5503, 20⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨2, 1⟩ "Cel/2" "K").getD Exact.zero)
+      ⟨5483, 20⟩ ∧
+    ((parseUnit "20.dB").map ParsedUnit.kind) =
+      some UnitKind.logarithmic ∧
+    ((parseUnit "%.Cel").map ParsedUnit.kind) =
+      some UnitKind.affine ∧
+    (parseUnit "0Cel").isNone = true ∧
+    (parseUnit "0m").isNone = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide⟩
+
+/-- [degR] is a ratio scale: it compounds, denominators and
+    powers included, and converts by factor alone; non-metric,
+    so it takes no prefix. -/
+theorem degR_ratio_not_affine :
+    ((parseUnit "[degR]/h").map ParsedUnit.kind) =
+      some UnitKind.linear ∧
+    ((parseUnit "J/[degR]").map ParsedUnit.dim) =
+      some ⟨2, 1, -2, 0, -1, 0, 0⟩ ∧
+    (parseUnit "[degR]2").isSome = true ∧
+    Exact.crossEq
+      ((convertValue ⟨9, 1⟩ "[degR]" "K").getD Exact.zero)
+      ⟨5, 1⟩ ∧
+    (parseUnit "m[degR]").isNone = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+/-- The remaining special units (prism diopter, percent of
+    slope, Shannon bit) are fenced like the logarithmic ones:
+    alone or scalar-scaled, never compounded, never converted. -/
+theorem special_units_fenced :
+    ((parseUnit "[p'diop]").map ParsedUnit.kind) =
+      some UnitKind.special ∧
+    (parseUnit "[p'diop].m").isNone = true ∧
+    (parseUnit "%[slope]/s").isNone = true ∧
+    ((parseUnit "bit_s").map ParsedUnit.kind) =
+      some UnitKind.special ∧
+    (parseUnit "bit_s.s").isNone = true ∧
+    convertValue ⟨1, 1⟩ "bit_s" "bit" = none ∧
+    ((parseUnit "2.[p'diop]").map ParsedUnit.kind) =
+      some UnitKind.special ∧
+    (parseUnit "Cel.[IU]").isNone = true ∧
+    (parseUnit "Cel.rad").isNone = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, by decide⟩
 
 /-! ## Uncertainty intervals -/
 
@@ -1266,6 +1454,7 @@ def receiptOf (u : ParsedUnit) : MeasureReceipt :=
   ⟨u.original, u.canonical, u.annotation, u.dim, u.kind, .measured,
    match u.kind with
    | .logarithmic => ["logarithmic unit: fenced, never converted"]
+   | .special => ["special unit: fenced, never converted"]
    | .arbitrary => ["arbitrary unit: fenced, never converted"]
    | .equivalent =>
      ["equivalent unit: converts only within family " ++ u.family

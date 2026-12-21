@@ -337,6 +337,7 @@ def scaleOfParsed (u : ParsedUnit) : ScaleKind :=
   -- carry quantity-kind families, so it refuses rather than
   -- risk an eq-to-mol conversion. Printed, not hidden.
   | .equivalent => .arbitrary u.original
+  | .special => .special u.original
 
 def fromParsed {γ : Type u} (grain : γ) (u : ParsedUnit) : UnitExpr γ :=
   { rawCode := u.original, canonical := u.canonical,

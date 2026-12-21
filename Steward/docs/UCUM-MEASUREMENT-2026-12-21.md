@@ -230,3 +230,34 @@ stays refused: special non-ratio units stand alone. Exponent 0
 on a fenced factor stays refused — it would erase the fence.
 General canonical proof and compound angle DimVec rad exponents
 remain open, printed. No public framing change; hold stands.
+
+## Prefix/special accuracy pass — 2026-12-21 (later still)
+
+Accuracy first, even where the parse rate drops. Prefixes now
+combine only with a declared metric set defined independently
+by category in `Steward.Measure` (`metricCodes`, 70 atoms: SI
+base/derived, SI-accepted/metric use, cgs family, clinical
+metric, information), not transcribed from the essence table;
+`kmin`, `kh`, `k[in_i]`, `k[IU]` are refused. Special units
+(UCUM section 22) take part in no product, quotient or power;
+they may be scaled by a prefix where declared (`mCel`, `kCel`,
+`dB`, `dB[SPL]`, `cNp`; not `d[pH]`, not `m[degF]`) or by a
+numeric/dimensionless factor (`2Cel`, `2.Cel`, `Cel/2`,
+`20.dB`, `%.Cel`), the scale multiplying the factor and never
+the affine origin (0 mCel = 273.15 K). `[degR]` is a ratio
+scale, reclassified linear: `J/[degR]` compounds, no prefix.
+`[p'diop]`, `%[slope]`, `bit_s` and `[m/s2/Hz^(1/2)]` are
+special units, reclassified from equivalent: they stand alone
+or scalar-scaled (the earlier `[m/s2/Hz^(1/2)].s` example is
+superseded — it is now refused, printed). Zero coefficients
+are refused.
+
+Same declared universe, recount: parse 240,015 (88.11%) ->
+**229,199 (84.14%)** of 272,382 generated; canonical/
+round-trip/idempotent 229,199/229,199 parsed; convert exact-1
+137,405/137,405. Pair failures: product 12,873 = 1,893 affine
++ 8,596 logarithmic + 2,384 special; quotient 13,146 = 1,932
++ 8,778 + 2,436; residual other = 0 in both. The remaining
+boundary is largely correct refusal, not a gap. Full paper:
+`papers/UCUM-COMPOUND-PAPER-2026-12-21.md` (+ PDF). No mint,
+no public framing change; hold stands.
