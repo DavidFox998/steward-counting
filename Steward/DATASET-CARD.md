@@ -64,7 +64,7 @@
 - StewardBench: 24 tasks, max 96, automatic fail zeroes the run.
   No held text is included in either.
 
-## Measure / FHIR / Arabic foundation (`Steward.Measure`, `Steward.FHIR`, `Steward.Arabic`)
+## Measure / FHIR / Arabic / UCUM foundation (`Steward.Measure`, `Steward.FHIR`, `Steward.Arabic`, `Steward.UCUM`)
 
 - Content: code only, no bundled datasets or corpus text.
 - UCUM: independent implementation of a declared grammar subset;

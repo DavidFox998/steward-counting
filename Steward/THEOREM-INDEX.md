@@ -90,6 +90,10 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - FHIR: `quantity_wrong_system`, `countValid_append`,
   `glucose_valid`, `glucose_converts`, `bad_unit_invalid`,
   `empty_obs_issues`, `provider_socket_bites`, `bundle_count`.
+- UCUM: `glucose_typed_convert` (90 mg/dL = 900 g/m3 typed),
+  `verses_not_commensurate_letters`, `canonical_roundtrip_mg_dL`,
+  `annotation_promoted_to_grain`, `receipt_fenced_failure_printed`,
+  parser validation (`unbalanced_is_none`, `empty_factor_is_none`).
 - Arabic: `normalize_raw_chars`, `normalize_length_le`,
   `abjad_muhammad`, `numeral_arabic_indic`, `dediacritize_example`,
   `tokenize_example`, `hijri_epoch`, `hijri_roundtrip`,

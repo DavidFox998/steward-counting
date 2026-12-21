@@ -61,3 +61,8 @@ import Steward
 #print axioms Steward.Arabic.normalize_length_le
 #print axioms Steward.Arabic.hijri_roundtrip
 #print axioms Steward.Arabic.gregorian_roundtrip
+#print axioms Steward.UCUM.glucose_typed_convert
+#print axioms Steward.UCUM.verses_not_commensurate_letters
+#print axioms Steward.UCUM.canonical_roundtrip_mg_dL
+#print axioms Steward.UCUM.receipt_fenced_failure_printed
+#print axioms Steward.UCUM.DimVec.mul_dimensionless

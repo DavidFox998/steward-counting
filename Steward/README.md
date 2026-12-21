@@ -88,6 +88,11 @@ Attribution form required on redistribution: root `NOTICE`.
   traversal, terminology as caller-supplied provider socket
   (SNOMED/LOINC/ICD/CPT/RxNorm not bundled — own licenses).
   Verification kernel, not a clinical product.
+- `Steward.UCUM` — grain-indexed typed quantities over Measure:
+  UCUM-base DimVec (m, s, g, rad, K, C, cd), UnitExpr/Quantity
+  carrying grain in the type, Commensurate conversion witness
+  (same grain + same dimension + linear), spec pin and receipt.
+  {verses} and {letters} counts cannot convert into each other.
 - `Steward.Arabic` — Arabic text kernel + tabular Hijri calendar:
   declared normalization options (nothing folds silently),
   dediacritization, Arabic-Indic numerals, abjad values, token

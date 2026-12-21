@@ -53,3 +53,6 @@ open StewardPsalter
 #check Steward.Arabic.hijri_roundtrip
 #eval Steward.Arabic.hijriToGregorian ⟨1447, 1, 1⟩
 #eval Steward.Arabic.normalize Steward.Arabic.searchOptions "بِسْمِ"
+#check Steward.UCUM.parseUnitExpr
+#check Steward.UCUM.glucose_typed_convert
+#eval (Steward.UCUM.parseUnitExpr "1{verses}").map Steward.UCUM.UnitExpr.grain
