@@ -42,9 +42,11 @@
     quotientExponent a/b → a.b^-1     atoms × atoms
 
   Parse failures in the pair strata are classified by declared
-  priority: grammar-character atom code, affine in compound,
-  logarithmic in compound, fenced denominator (quotient only),
-  more than one fenced factor, other.
+  priority: affine in compound, logarithmic in compound,
+  grammar-character atom code, fenced denominator (quotient
+  only), more than one fenced factor, other. (Priority puts the
+  special-unit fences first so a logarithmic bracket atom such
+  as `B[10.nV]` counts as logarithmic, not grammar.)
   The residual "other" count is printed; a nonzero residual is
   a finding, not a rounding error.
 
@@ -225,17 +227,17 @@ def classifyPair (sep : String) : FailCounts :=
     if (parseUnit (p.1.code ++ sep ++ p.2.code)).isSome then c
     else
       let c := { c with failures := c.failures + 1 }
-      if grammarChar p.1.code || grammarChar p.2.code then
-        { c with grammarAtom := c.grammarAtom + 1 }
-      else if p.1.kind = .affine || p.2.kind = .affine then
+      if p.1.kind = .affine || p.2.kind = .affine then
         { c with affine := c.affine + 1 }
       else if p.1.kind = .logarithmic
           || p.2.kind = .logarithmic then
         { c with logarithmic := c.logarithmic + 1 }
+      else if grammarChar p.1.code || grammarChar p.2.code then
+        { c with grammarAtom := c.grammarAtom + 1 }
       else if sep = "/" && p.2.kind ≠ .linear then
-        -- fenced factor at exponent -1: the subset admits
-        -- exactly one fenced factor at exponent 1, so a fenced
-        -- denominator (L/[IU], m/eq) is outside it, printed.
+        -- Legacy class, kept printed: fenced denominators
+        -- (L/[IU], m/eq) parse since the 2026-12-21 fix, so a
+        -- nonzero count here is a finding, not a boundary.
         { c with denominatorFenced := c.denominatorFenced + 1 }
       else if p.1.kind ≠ .linear && p.2.kind ≠ .linear then
         { c with multiFenced := c.multiFenced + 1 }

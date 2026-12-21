@@ -205,3 +205,28 @@ Correction pass (independent review): `D` is the debye
 3.5 mL/min/kg; retired `[hp'_*]` logarithmic-fenced;
 `[HPF]`/`[LPF]` dimensionless 1/100 by convention; `[S]`
 linear Svedberg. Self-convert recount 259/320.
+
+## Compound-gap fixes — 2026-12-21 (later still)
+
+The compound measurement over 272,382 generated expressions
+(`paper/UCUM-COMPOUND-STUDY-2026-12-21.md`) named its
+boundaries; the safe ones are fixed and recounted on the same
+declared universe: parse 196,898 (72.28%) → **240,015
+(88.11%)**, canonical/round-trip/idempotent 240,015/240,015
+parsed, convert exact-1 140,450/140,450. Pair-stratum failures
+are now affine (2,624) and logarithmic (8,932) only, in both
+product and quotient; grammar-atom, fenced-denominator,
+multi-fenced, and residual-other counts are all 0.
+
+Fixes: arbitrary/equivalent factors at any nonzero exponent,
+denominator included (`L/[IU]`, `m/eq`), with the equivalent
+family carrying the exponent (`eq^-1`) so dimensionless kinds
+cannot convert across powers; multiple fenced factors compound
+with composite family identity (`deg*rad`), arbitrary dominating
+and never converting; bracketed spellings are literal in the
+splitter (`[m/s2/Hz^(1/2)].s`); the number-ten atoms `10*`/`10^`
+are factors (`10*.m`, `m/10^`). Affine/logarithmic compounding
+stays refused: special non-ratio units stand alone. Exponent 0
+on a fenced factor stays refused — it would erase the fence.
+General canonical proof and compound angle DimVec rad exponents
+remain open, printed. No public framing change; hold stands.

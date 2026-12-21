@@ -143,3 +143,9 @@ import Steward
 #print axioms Steward.Measure.tranche_customary_and_survey
 #print axioms Steward.Measure.tranche_clinical_and_levels
 #print axioms Steward.Measure.tranche_time_and_heat
+
+#print axioms Steward.Measure.fenced_denominator_parses
+#print axioms Steward.Measure.equivalent_power_fence
+#print axioms Steward.Measure.multi_fenced_compound
+#print axioms Steward.Measure.grammar_atoms_compound
+#print axioms Steward.Measure.special_compound_refused

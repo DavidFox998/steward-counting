@@ -127,3 +127,67 @@ lake build ucum-compound
 Runtime ~14 s compiled. Denominators are the generation
 rules in the harness header; change a rule and the count
 changes with it, in the open.
+
+## Fix pass — same universe, recounted (2026-12-21, later)
+
+The named boundaries above were inspected one by one. The safe
+ones are fixed in `Steward.Measure`; the special-unit fence is
+kept because it is accurate, not because it is convenient.
+Same declared universe, same harness, recount:
+
+| stratum | total | parse before | parse after | after % |
+|---|---:|---:|---:|---:|
+| pairProduct a.b | 108,900 | 88,000 | 97,344 | 89.38% |
+| pairQuotient a/b | 108,900 | 68,200 | 97,344 | 89.38% |
+| tripleCore a.b/c | 13,824 | 9,600 | 10,648 | 77.20% |
+| tripleParen a/(b.c) | 13,824 | 8,800 | 10,648 | 77.20% |
+| prefixedAtom p·a | 7,920 | 7,713 | 7,761 | 97.99% |
+| prefixedQuotient p·a/b | 13,824 | 10,560 | 11,616 | 84.20% |
+| exponentAtom | 1,320 | 882 | 1,248 | 94.54% |
+| exponentPair | 1,152 | 840 | 968 | 84.20% |
+| annotation | 1,482 | 1,210 | 1,298 | 87.58% |
+| coefficient | 1,236 | 1,093 | 1,140 | 92.23% |
+| **TOTAL** | **272,382** | **196,898 (72.28%)** | **240,015** | **88.11%** |
+
+Canonical / round-trip / idempotent: **240,015/240,015 parsed
+(100%)**, every stratum. Convert-to-self 179,921 (refusals are
+logarithmic/arbitrary fences). Commute and quotient-exponent
+conversion: exact 1 in **140,450/140,450** converted.
+
+Pair failures after, both strata identical: 11,556 = 2,624
+affine + 8,932 logarithmic + **0 grammar-atom + 0
+fenced-denominator + 0 multi-fenced + 0 other**. (Classification
+priority now puts the special fences first, so the logarithmic
+bracket atom `B[10.nV]` counts as logarithmic, not grammar.)
+
+What changed, and why it is safe:
+
+1. **Fenced denominators and powers.** Arbitrary and equivalent
+   factors may carry any nonzero exponent, denominator included
+   (`L/[IU]`, `m/eq`, `[IU]2`). Arbitrary still never converts.
+   Equivalent conversion stays inside the family, and the family
+   now carries the exponent (`eq^-1`, `deg^-1`), so dimensionless
+   kinds cannot convert across powers: `rad2` never becomes
+   `rad-1`, while `deg-1` → `gon-1` is exact 9/10. Exponent 0 on
+   a fenced factor stays refused — it would erase the fence.
+2. **Multiple fenced factors** compound with composite identity:
+   equivalent families compose sorted (`rad.deg` = `deg.rad`,
+   never plain `deg`); any arbitrary factor makes the whole
+   arbitrary-fenced, receipted, never converted.
+3. **Grammar-character atoms compound.** Bracketed spellings are
+   literal in the splitter (`[m/s2/Hz^(1/2)].s` parses, family
+   `asd`), and the number-ten atoms are factors (`10*.m` = 10 m,
+   `m/10^` = m/10), with the coefficient reading (`10*3uL`)
+   unchanged where a code follows.
+4. **Affine/logarithmic compounding stays refused.** `Cel/s`,
+   `[pH].m`, `m/B`, `Cel2` are `none`, printed. Special non-ratio
+   units have no compound linear semantics; admitting them would
+   invent one. This is now the entire pair-stratum boundary.
+
+Kernel-decided receipts: `fenced_denominator_parses`,
+`equivalent_power_fence`, `multi_fenced_compound`,
+`grammar_atoms_compound`, `special_compound_refused` (Measure).
+Build clean 31/31, audit 138 theorems, no sorryAx. The general
+canonical round-trip proof remains open — the 240,015/240,015
+count is a Measured receipt over this declared universe, not a
+proof. No mint, no public framing change; the hold stands.

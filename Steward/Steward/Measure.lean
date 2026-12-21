@@ -625,13 +625,15 @@ private def isCodeChar (c : Char) : Bool :=
   -- '_' included 2026-12-21: without it the table's own [lb_av]
   -- was unreachable (canonical smoke suite caught it).
 
-/-- Code characters, with digits admitted inside brackets only
-    (`m[H2O]`, `[CCID_50]`), so a trailing exponent outside
-    brackets (`m2`) is still an exponent, not part of the code. -/
+/-- Code characters outside brackets; inside brackets every
+    character is literal until the matching `]`, so bracketed
+    spellings containing grammar characters (`B[10.nV]`,
+    `[m/s2/Hz^(1/2)]`) stay one code, while a trailing exponent
+    outside brackets (`m2`, `[IU]2`) is still an exponent. -/
 private def takeCodeIn : Nat → List Char → List Char × List Char
   | _, [] => ([], [])
   | depth, c :: rest =>
-    if isCodeChar c || (depth > 0 && isDigitC c) then
+    if depth > 0 || isCodeChar c then
       let depth' := if c = '[' then depth + 1
         else if c = ']' && depth > 0 then depth - 1 else depth
       let (cs, r) := takeCodeIn depth' rest
@@ -660,37 +662,43 @@ private def stripAnnotations :
     evaluation requires. Malformed grouping — unbalanced, empty
     group, operator at a group boundary, juxtaposition or an
     exponent after `)` — is `none`, printed as failure.
+    Bracketed spellings are literal: operators inside `[...]`
+    do not split (`B[10.nV]`, `[m/s2/Hz^(1/2)]`).
     Arguments: chars, sign of the factor being accumulated, stack
     of enclosing group base signs, current factor (reversed),
     whether the previous token was a closing group, factors so
     far. -/
 private def splitFactorsP :
-    List Char → Int → List Int → List Char → Bool →
+    List Char → Int → List Int → List Char → Bool → Nat →
     List (Int × List Char) → Option (List (Int × List Char))
-  | [], sign, [], cur, afterGroup, acc =>
+  | [], sign, [], cur, afterGroup, 0, acc =>
       if cur.isEmpty then
         if afterGroup then some acc else none
       else some (acc ++ [(sign, cur.reverse)])
-  | [], _, _ :: _, _, _, _ => none
-  | '(' :: rest, sign, stack, [], false, acc =>
-      splitFactorsP rest sign (sign :: stack) [] false acc
-  | '(' :: _, _, _, _, _, _ => none
-  | ')' :: rest, sign, base :: stack, cur, afterGroup, acc =>
+  | [], _, _, _, _, _, _ => none
+  | '(' :: rest, sign, stack, [], false, 0, acc =>
+      splitFactorsP rest sign (sign :: stack) [] false 0 acc
+  | ')' :: rest, sign, base :: stack, cur, afterGroup, 0, acc =>
       if cur.isEmpty && !afterGroup then none
-      else splitFactorsP rest base stack [] true
+      else splitFactorsP rest base stack [] true 0
         (if cur.isEmpty then acc else acc ++ [(sign, cur.reverse)])
-  | ')' :: _, _, [], _, _, _ => none
-  | '.' :: rest, sign, stack, cur, afterGroup, acc =>
+  | '.' :: rest, sign, stack, cur, afterGroup, 0, acc =>
       if cur.isEmpty && !afterGroup then none
-      else splitFactorsP rest (stack.head?.getD 1) stack [] false
+      else splitFactorsP rest (stack.head?.getD 1) stack [] false 0
         (if cur.isEmpty then acc else acc ++ [(sign, cur.reverse)])
-  | '/' :: rest, sign, stack, cur, afterGroup, acc =>
+  | '/' :: rest, sign, stack, cur, afterGroup, 0, acc =>
       if cur.isEmpty && !afterGroup then none
-      else splitFactorsP rest (-(stack.head?.getD 1)) stack [] false
+      else splitFactorsP rest (-(stack.head?.getD 1)) stack [] false 0
         (if cur.isEmpty then acc else acc ++ [(sign, cur.reverse)])
-  | c :: rest, sign, stack, cur, false, acc =>
-      splitFactorsP rest sign stack (c :: cur) false acc
-  | _ :: _, _, _, _, true, _ => none
+  | c :: rest, sign, stack, cur, afterGroup, depth, acc =>
+      -- Inside brackets (depth > 0) every character is literal:
+      -- `.` `/` `(` `)` there are spelling, not operators
+      -- (`B[10.nV]`, `[m/s2/Hz^(1/2)]`).
+      if afterGroup && depth = 0 then none
+      else
+        let depth' := if c = '[' then depth + 1
+          else if c = ']' && depth > 0 then depth - 1 else depth
+        splitFactorsP rest sign stack (c :: cur) false depth' acc
 
 private def parseExponent : List Char → Option Int
   | [] => some 1
@@ -724,40 +732,81 @@ deriving Repr
     unit code, optional exponent. `sign` is +1 or -1 from `/`. -/
 private def parseFactor (sign : Int) (chars : List Char) :
     Option ParsedFactor :=
-  let (coeff, rest) : Exact × List Char :=
+  -- The number-ten atoms `10*` / `10^` (factor 10, dimensionless)
+  -- as a whole factor, with optional exponent: `10*.m`,
+  -- `m/10*`, `10*-3`. When a unit code follows the exponent
+  -- digits (`10*3{cells}/uL` after annotation stripping) the
+  -- coefficient reading below applies instead; both readings
+  -- give the same factor where they overlap (`10*3` = 1000).
+  let tenAtom : Option (List Char) :=
     match chars with
-    | c :: _ =>
-      if isDigitC c then
-        let (ds, r) := takeDigits chars
-        match r with
-        | '*' :: r2 =>
-          let (es, r3) := takeDigits r2
-          (Exact.ofNat ((parseNatChars ds) ^ (parseNatChars es)), r3)
-        | _ => (Exact.ofNat (parseNatChars ds), r)
-      else (Exact.one, chars)
-    | [] => (Exact.one, chars)
-  let (codeChars, expChars) := takeCode rest
-  match parseExponent expChars with
-  | none => none
-  | some exp =>
-    let e := sign * exp
-    if codeChars.isEmpty then
-      if coeff.isZero then none
-      else some ⟨Dimension.zero, coeff.powInt sign, Exact.zero,
-        .linear, "", "1"⟩
-    else
-      match lookupUnitChars codeChars with
-      | none => none
-      | some u =>
-        if u.kind = .affine && e ≠ 1 then none
-        else if (u.kind = .logarithmic || u.kind = .arbitrary
-            || u.kind = .equivalent) && e ≠ 1 then none
-        else
-          some ⟨u.dim.scale e, coeff.mul (u.factor.powInt e),
-            if u.kind = .affine then u.offset else Exact.zero,
-            u.kind, u.family,
-            (String.mk codeChars) ++
-              (if e = 1 then "" else "^" ++ toString e)⟩
+    | '1' :: '0' :: '*' :: rest => some rest
+    | '1' :: '0' :: '^' :: rest => some rest
+    | _ => none
+  match tenAtom with
+  | some rest =>
+    match parseExponent rest with
+    | some exp =>
+      let e := sign * exp
+      if e = 0 then none
+      else some ⟨Dimension.zero, (⟨10, 1⟩ : Exact).powInt e,
+        Exact.zero, .linear, "",
+        "10*" ++ (if e = 1 then "" else "^" ++ toString e)⟩
+    | none =>
+      -- Not a bare ten-atom factor; fall through to the
+      -- coefficient reading (`10*3uL` and kin).
+      parseFactorCoeff sign chars
+  | none => parseFactorCoeff sign chars
+where
+  parseFactorCoeff (sign : Int) (chars : List Char) :
+      Option ParsedFactor :=
+    let (coeff, rest) : Exact × List Char :=
+      match chars with
+      | c :: _ =>
+        if isDigitC c then
+          let (ds, r) := takeDigits chars
+          match r with
+          | '*' :: r2 =>
+            let (es, r3) := takeDigits r2
+            if es.isEmpty then (Exact.ofNat (parseNatChars ds), r)
+            else (Exact.ofNat ((parseNatChars ds) ^ (parseNatChars es)), r3)
+          | _ => (Exact.ofNat (parseNatChars ds), r)
+        else (Exact.one, chars)
+      | [] => (Exact.one, chars)
+    let (codeChars, expChars) := takeCode rest
+    match parseExponent expChars with
+    | none => none
+    | some exp =>
+      let e := sign * exp
+      if codeChars.isEmpty then
+        if coeff.isZero then none
+        else some ⟨Dimension.zero, coeff.powInt sign, Exact.zero,
+          .linear, "", "1"⟩
+      else
+        match lookupUnitChars codeChars with
+        | none => none
+        | some u =>
+          -- Affine and logarithmic (special, non-ratio) units:
+          -- exponent 1 only, and `parseUnit` keeps them alone.
+          -- Arbitrary and equivalent units may carry any nonzero
+          -- exponent — denominator included (`L/[IU]`, `m/eq`) —
+          -- but never exponent 0, which would erase the fence.
+          -- The equivalent family carries the exponent
+          -- (`eq^-1`, `deg^-1`) so dimensionless kinds cannot
+          -- convert across powers (`rad2` never becomes `rad-1`).
+          if (u.kind = .affine || u.kind = .logarithmic) && e ≠ 1
+          then none
+          else if (u.kind = .arbitrary || u.kind = .equivalent)
+              && e = 0 then none
+          else
+            some ⟨u.dim.scale e, coeff.mul (u.factor.powInt e),
+              if u.kind = .affine then u.offset else Exact.zero,
+              u.kind,
+              if u.kind = .equivalent && e ≠ 1 then
+                u.family ++ "^" ++ toString e
+              else u.family,
+              (String.mk codeChars) ++
+                (if e = 1 then "" else "^" ++ toString e)⟩
 
 structure ParsedUnit where
   original : String
@@ -780,42 +829,49 @@ private def sortStrings : List String → List String
   | s :: rest => insertSorted s (sortStrings rest)
 
 /-- Parse a UCUM expression in the declared subset. Affine and
-    logarithmic units are valid only standing alone with exponent
-    1. Arbitrary and equivalent units may compound with linear
-    factors (`[IU]/L`, `mEq/L`) — exactly one fenced factor, at
-    exponent 1 — and carry their fence into the parsed unit.
-    Anything else is `none`, printed as failure. -/
+    logarithmic (special, non-ratio) units are valid only
+    standing alone with exponent 1: `Cel/s`, `[pH].m` have no
+    linear semantics and are refused, printed. Arbitrary and
+    equivalent units may compound at any nonzero exponent,
+    denominator included (`[IU]/L`, `L/[IU]`, `mEq/L`, `m/eq`),
+    and with each other; the parsed unit carries the fence —
+    arbitrary dominates, equivalent families compose sorted
+    (`deg*rad`) so conversion stays inside the exact composite
+    kind. Anything else is `none`, printed as failure. -/
 def parseUnit (expr : String) : Option ParsedUnit :=
   let (clean, ann) := stripAnnotations expr.toList false [] []
   if clean.isEmpty then none
   else if let some u := lookupExact (String.mk clean) then
-    -- Whole-expression exact atom: codes whose spelling contains
-    -- grammar characters (`10*`, `B[10.nV]`, `[m/s2/Hz^(1/2)]`)
-    -- parse as the declared atom they are, alone. Compound use
-    -- of such spellings remains outside the subset, printed.
+    -- Whole-expression exact atom first, so a declared atom
+    -- spelling wins over any compound reading of it.
     some ⟨expr, String.mk clean, String.mk ann, u.dim, u.factor,
       u.offset, u.kind, u.family⟩
   else
-    match splitFactorsP clean 1 [] [] false [] with
+    match splitFactorsP clean 1 [] [] false 0 [] with
     | none => none
     | some factors =>
       match factors.mapM (fun (sign, cs) => parseFactor sign cs) with
       | none => none
       | some fs =>
         let fenced := fs.filter (fun f => f.kind ≠ .linear)
-        if fenced.length > 1 then none
-        else if fenced.any (fun f =>
+        if fenced.any (fun f =>
             f.kind = .affine || f.kind = .logarithmic)
             && fs.length ≠ 1 then none
         else
           let dim := fs.foldl (fun d f => d.add f.dim) Dimension.zero
           let factor := fs.foldl (fun a f => a.mul f.factor) Exact.one
-          let kind := match fenced with
-            | [f] => f.kind
-            | _ => .linear
-          let family := match fenced with
-            | [f] => f.family
-            | _ => ""
+          let kind :=
+            if fenced.any (fun f => f.kind = .arbitrary) then
+              .arbitrary
+            else match fenced with
+              | [] => .linear
+              | [f] => f.kind
+              | _ => .equivalent
+          let family :=
+            String.intercalate "*"
+              (sortStrings (fenced.filterMap (fun f =>
+                if f.kind = .equivalent then some f.family
+                else none)))
           let offset := match fs with
             | [f] => f.offset
             | _ => Exact.zero
@@ -1093,6 +1149,77 @@ theorem tranche_time_and_heat :
     Exact.crossEq ((convertValue ⟨80, 1⟩ "[degRe]" "Cel").getD Exact.zero)
         ⟨100, 1⟩ := by
   refine ⟨by decide, by decide, by decide⟩
+
+/-! ## Compound-gap fixes (2026-12-21)
+
+The compound measurement (272,382 generated expressions) named
+its boundaries; these are the safe fixes, kernel-decided.
+Affine/logarithmic compounding stays refused — special
+non-ratio units have no compound linear semantics. -/
+
+/-- Fenced denominators parse: `L/[IU]` is arbitrary and never
+    converts; `m/eq` is equivalent with exponent-carrying family
+    and converts inside it (1 m/eq = 1/1000 m/meq), never to
+    plain amount. -/
+theorem fenced_denominator_parses :
+    ((parseUnit "L/[IU]").map ParsedUnit.kind) =
+        some UnitKind.arbitrary ∧
+    convertValue ⟨1, 1⟩ "L/[IU]" "L/[arb'U]" = none ∧
+    ((parseUnit "m/eq").map ParsedUnit.family) = some "eq^-1" ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "m/eq" "m/meq").getD Exact.zero)
+      ⟨1, 1000⟩ ∧
+    convertValue ⟨1, 1⟩ "m/eq" "m/mol" = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+/-- Dimensionless equivalent kinds cannot convert across powers:
+    the family carries the exponent, so `rad2` never becomes
+    `rad-1`, while `deg^-1` converts to `gon^-1` exactly. -/
+theorem equivalent_power_fence :
+    convertValue ⟨1, 1⟩ "rad2" "rad-1" = none ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "deg-1" "gon-1").getD Exact.zero)
+      ⟨9, 10⟩ ∧
+    convertValue ⟨1, 1⟩ "[IU]0" "1" = none := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-- Multiple fenced factors compound with composite identity:
+    arbitrary products receipt and never convert; equivalent
+    products convert only to the same composite family. -/
+theorem multi_fenced_compound :
+    ((parseUnit "[IU]/[arb'U]").map ParsedUnit.kind) =
+        some UnitKind.arbitrary ∧
+    convertValue ⟨1, 1⟩ "[IU]/[arb'U]" "[IU]/[arb'U]" = none ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "rad.deg" "deg.rad").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "rad.deg" "deg" = none := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Grammar-character atoms compound: bracketed spellings are
+    literal (`[m/s2/Hz^(1/2)].s`), and the number-ten atoms are
+    factors (`10*.m` = 10 m, `m/10^` = m/10). The logarithmic
+    bracket atom still refuses compound use. -/
+theorem grammar_atoms_compound :
+    ((parseUnit "[m/s2/Hz^(1/2)].s").map ParsedUnit.family) =
+        some "asd" ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "10*.m" "m").getD Exact.zero)
+      ⟨10, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "m/10^" "m").getD Exact.zero)
+      ⟨1, 10⟩ ∧
+    (parseUnit "B[10.nV].m").isNone = true := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Affine/logarithmic compounding stays refused, printed:
+    special non-ratio units stand alone or not at all. -/
+theorem special_compound_refused :
+    (parseUnit "Cel/s").isNone = true ∧
+    (parseUnit "[pH].m").isNone = true ∧
+    (parseUnit "m/B").isNone = true ∧
+    (parseUnit "Cel2").isNone = true := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
 
 /-! ## Uncertainty intervals -/
 

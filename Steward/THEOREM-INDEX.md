@@ -118,6 +118,11 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `parenthesised_denominator`, `malformed_parentheses_none`,
   `iu_compound_fenced`, `bsa_decimal_not_a_unit` (Measure) with
   `bsa_repair_declared` (FHIRUCUM bridge).
+- UCUM compound-gap fixes (2026-12-21): `fenced_denominator_parses`
+  (`L/[IU]`, `m/eq` family `eq^-1`), `equivalent_power_fence`
+  (`rad2` ↛ `rad-1`), `multi_fenced_compound`,
+  `grammar_atoms_compound` (bracket-literal spellings, `10*`/`10^`
+  factors), `special_compound_refused` (affine/log stand alone).
 - UCUMCanonical: `canonical_newton`, `canonical_concentration_dedupe`
   (mg/dL = cg/L), `canonical_beats_not_plain`, `canonical_fenced_self`,
   `canonical_equivalent_fenced`, `canonical_mmHg`,
@@ -175,9 +180,10 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - Pure canonical: `canonical_pure_no_clinical_repairs`;
   renderer `render_dimvec_examples`.
 - Compound measurement (2026-12-21): `examples/UCUMCompound.lean`
-  generated universe 272,382 expressions, parse 196,898
-  (72.28% of generated, nonsense combinations included by
-  declaration), canonical/roundtrip/idempotent 196,898/196,898
-  parsed, convert exact-1 125,180/125,180 converted, pair
-  failures fully classified (residual other=0). Measured, not
-  proved; study `paper/UCUM-COMPOUND-STUDY-2026-12-21.md`.
+  generated universe 272,382 expressions; after the compound-gap
+  fixes parse 240,015 (88.11% of generated, nonsense combinations
+  included by declaration; 196,898 = 72.28% before),
+  canonical/roundtrip/idempotent 240,015/240,015 parsed, convert
+  exact-1 140,450/140,450 converted, pair failures affine/
+  logarithmic only (residual other=0). Measured, not proved;
+  study `paper/UCUM-COMPOUND-STUDY-2026-12-21.md`.

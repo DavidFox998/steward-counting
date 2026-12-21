@@ -143,9 +143,11 @@ theorem smoke_expansion_fences :
 
 /-! ## Printed failures: still outside, still `none`
 
-Malformed grouping, affine/logarithmic compounds, doubled
-arbitrary units, and unknown codes fail printed — the honest
-boundary after the expansion. -/
+Malformed grouping, affine/logarithmic compounds, exponent-zero
+fence erasure, and unknown codes fail printed — the honest
+boundary after the expansion. (Doubled arbitrary units such as
+`[IU]/[IU]` compound since the 2026-12-21 compound-gap fix:
+receipted, arbitrary-fenced, never converted.) -/
 
 def failureCodes : List String := [
   "furlong",          -- unknown code, not in declared table
@@ -153,7 +155,7 @@ def failureCodes : List String := [
   "ug/()",            -- empty group
   "Cel/min",          -- affine units stand alone only
   "[pH]/L",           -- logarithmic units stand alone only
-  "[IU]/[IU]"         -- at most one arbitrary factor
+  "[IU]0"            -- exponent 0 would erase the fence
 ]
 
 theorem smoke_failures_printed :
