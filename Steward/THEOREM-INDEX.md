@@ -129,3 +129,31 @@ Audit: `lake env lean Audit.lean` — no axioms except
   outside spellings still `none`).
 - Benchmark expansion: `category_counts` (measurement 5, fhir 4,
   arabic 3 beside the original 24).
+
+## Steward.Time (roadmap Step 1, post-v0.2.0, unminted)
+- Grains: `duration_grain_names`, `duration_grain_mismatch_refused`
+  (civil + elapsed refuses, both orders, all values),
+  `addParsed_same_grain`.
+- ISO 8601 subset: `parse_grain_separation` (`P1D` civil vs
+  `PT86400S` elapsed; `P1M` civil month vs `PT1M` = 60 s),
+  `parse_examples`, `parse_failures_printed` (10 outside-subset
+  spellings `none`), `duration_render_roundtrip` (mixed-sign and
+  non-decimal seconds refuse to render).
+- Timescales: `epoch_anchors` (MJD 0, TAI 36204, UTC 41317,
+  GPS 44244 via Arabic JDN), `mjd_gregorian_roundtrip`,
+  `mjd_days_roundtrip`, `tai_gps_offset_19` (exact, all
+  instants), `tai_gps_roundtrip`, `gps_epoch_tai_reading`.
+- Leap socket: `utc_without_socket_refused` (all readings),
+  `synthetic_socket_complete`, `utc_with_pinned_socket`
+  (conversion, leap-second round-trip, out-of-coverage and
+  non-leap 86400 refusals), `utc_incomplete_socket_refused`
+  (bad pin / unnamed declarer / two-second step). Fixture is
+  synthetic, not IERS.
+- Civil arithmetic: `civil_month_end_clamp_refuse`,
+  `civil_to_elapsed_anchor` (`P1D` = 86400 s TAI-anchored,
+  86401 s across the synthetic UTC leap), `civil_to_elapsed_refusals`
+  (UTC without socket, MJD anchor, month-end refuse).
+- Receipts: `receipt_measured` (Measured, fences printed).
+- TimeSmoke (examples/): 18 spellings by grain with render
+  round-trip, `smoke_grain_trap`, `smoke_timescales`,
+  `smoke_failures_printed` (13 spellings).

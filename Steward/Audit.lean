@@ -105,3 +105,19 @@ import Steward
 #print axioms Steward.Measure.bsa_decimal_not_a_unit
 #print axioms Steward.FHIRUCUM.bsa_repair_declared
 #print axioms Steward.UCUMCanonical.canonical_equivalent_fenced
+
+#print axioms Steward.Time.duration_grain_mismatch_refused
+#print axioms Steward.Time.parse_grain_separation
+#print axioms Steward.Time.parse_failures_printed
+#print axioms Steward.Time.duration_render_roundtrip
+#print axioms Steward.Time.epoch_anchors
+#print axioms Steward.Time.mjd_gregorian_roundtrip
+#print axioms Steward.Time.tai_gps_offset_19
+#print axioms Steward.Time.tai_gps_roundtrip
+#print axioms Steward.Time.utc_without_socket_refused
+#print axioms Steward.Time.utc_with_pinned_socket
+#print axioms Steward.Time.utc_incomplete_socket_refused
+#print axioms Steward.Time.civil_month_end_clamp_refuse
+#print axioms Steward.Time.civil_to_elapsed_anchor
+#print axioms Steward.Time.civil_to_elapsed_refusals
+#print axioms Steward.Time.receipt_measured

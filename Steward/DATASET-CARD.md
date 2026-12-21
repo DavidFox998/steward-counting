@@ -107,3 +107,21 @@
   no Lean_Scripture code or data bundled (Friedman, DOI
   10.5281/zenodo.25168405, cited as the neighbouring address
   scheme); unmapped loci print as failures.
+
+## Time (`Steward.Time`) — roadmap Step 1, post-v0.2.0, unminted
+- Content: code only, no bundled datasets. ISO 8601 duration
+  grammar subset (independent implementation; standard text not
+  reproduced), TAI/UTC/GPS/MJD instant types, JDN epoch anchors
+  reusing `Steward.Arabic`.
+- Fences: `calendar_civil` durations never silently coerce to
+  `si_second` elapsed seconds (declared anchor required);
+  UTC conversion only through a caller-supplied hash-pinned
+  leap-second socket — the IERS table is NOT bundled, and the
+  in-module fixture is synthetic, labelled not for real UTC
+  conversion; MJD's underlying timescale is caller-declared;
+  observational/religious calendar dates belong to authorities.
+- Failures printed: grain mismatch, missing/incomplete leap
+  socket, out-of-coverage days, malformed durations, and
+  month-end refusal are `none` beside the passes.
+  Smoke suite `examples/TimeSmoke.lean`: 18 spellings by grain,
+  13 failure spellings.

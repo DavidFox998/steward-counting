@@ -118,6 +118,20 @@ Attribution form required on redistribution: root `NOTICE`.
   mg/dL = cg/L) while {beats}/min never joins /min and mEq/L
   never joins mmol/L. Round-trip and idempotence kernel-decided
   over a declared 38-code suite.
+- `Steward.Time` — timescales and ISO 8601 durations,
+  grain-separated (roadmap Step 1, 2026-12-21; post-v0.2.0,
+  unminted — not covered by the v0.2.0 DOI): `calendar_civil`
+  durations (any date component, whole) never silently coerce
+  to `si_second` elapsed seconds; `P1D` refuses to add to
+  `PT86400S`, `P1M` is not `PT1M`. TAI/UTC/GPS/MJD are instant
+  types with JDN epoch anchors; TAI-GPS = 19 s exact; UTC
+  conversion only through a caller-supplied hash-pinned
+  leap-second socket (no IERS table bundled; synthetic fixture
+  labelled not for real conversion), leap second carried as
+  second-of-day in [86400, 86401); civil-to-elapsed only
+  through a declared anchor (date, timescale, month-end rule,
+  leap socket for UTC). Smoke suite: `examples/TimeSmoke.lean`
+  (18 spellings by grain, failures printed).
 - `examples/UCUMSmoke.lean` — 50 common clinical lab/vital
   UCUM expressions kernel-checked (parse, grain, canonical
   round-trip), plus the 7 formerly-failing spellings inspected
