@@ -10,7 +10,8 @@ builds clean, and is audited. Failures print beside passes at every step.
   DOI 10.5281/zenodo.25501297 (concept 25467837); foundation paper
   DOI 10.5281/zenodo.25501446. DOI follow-up commit `117163e1`.
 - 30/30 modules, Lean v4.12.0, zero dependencies, 98 audited theorems,
-  no custom axioms. StewardBench 42 tasks / max 168 (adapters category added 2026-12-21).
+  no custom axioms. StewardBench 48 tasks / max 192 (adapters + pipeline categories
+  added 2026-12-21).
 - Already built: Core, Corpus, Census, Receipt, ReceiptJson (strict schema,
   canonical `sha256:<64 hex>` pins), pure-Lean SHA-256, Measure (exact
   rationals, UCUM subset parser), UCUM (grain-indexed `UnitExpr γ`,
@@ -131,6 +132,18 @@ regression coverage as it lands.
   0/1/2 against the real binary, failures printed.
 
 ### Step 7 — Steward.Pipeline (cross-domain provenance)
+- Status 2026-12-21: core landed — ContextLock, claim-join
+  monotonicity, window-fold uniform-lock law, steward-pipeline-v1
+  hash chain in validate-batch (canonical JSON + pure-Lean
+  SHA-256 recompute; tamper exit 2, broken link/frame drift/
+  relabel exit 1), build_pipeline_chain in steward_gate.py,
+  Bench pipeline category. Reconciled: unitConvert factor
+  derived from UCUM (parameter must equal it), datumShift is a
+  declared offset socket (pin names the transform), and
+  windowAggregate / nonzero timescaleShift are refused in v1
+  printed (no sample set / timestamp field to verify against)
+  until schema v2. Full remaining ledger:
+  docs/EQUIPMENT-LIST-2026-12-21.md.
 - Build: ContextLock (timescale + duration grain + leap pin; CRS +
   vertical datum + datum pin; UnitExpr γ) required to combine, difference,
   or window records; PipelineNode DAG with parentHashes (content-addressed

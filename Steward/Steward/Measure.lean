@@ -112,6 +112,41 @@ theorem exact_mul_one_cross (a : Exact) :
 theorem exact_example : (⟨1, 2⟩ : Exact).add ⟨1, 3⟩ |>.crossEq ⟨5, 6⟩ := by
   decide
 
+/-- Exact magnitude spelling: `-?digits` or `-?digits/digits`,
+    denominator positive. Decimals and floats are refused:
+    exactness is declared at entry, never recovered. Shared by
+    every receipt schema (Batch, Pipeline) so one spelling rule
+    governs all magnitudes. -/
+def Exact.parse (s : String) : Option Exact :=
+  let parseNat (t : String) : Option Nat :=
+    if t.isEmpty || !(t.toList.all (fun c => '0' ≤ c && c ≤ '9'))
+    then none
+    else some (t.toList.foldl
+      (fun acc c => acc * 10 + (c.toNat - 48)) 0)
+  let parseInt (t : String) : Option Int :=
+    if t.toList.head? == some '-' then
+      (parseNat (t.drop 1)).map (fun n => -(n : Int))
+    else (parseNat t).map (fun n => (n : Int))
+  let rec splitSlash : List Char → List (List Char)
+    | [] => [[]]
+    | '/' :: rest => [] :: splitSlash rest
+    | c :: rest => match splitSlash rest with
+        | part :: parts => (c :: part) :: parts
+        | [] => [[c]]
+  match (splitSlash s.toList).map String.mk with
+  | [num] => (parseInt num).map (fun n => ⟨n, 1⟩)
+  | [num, den] => do
+      let n ← parseInt num
+      let d ← parseNat den
+      if d == 0 then none else some ⟨n, d⟩
+  | _ => none
+
+theorem exact_parse_spelling :
+    Exact.parse "19/20" = some ⟨19, 20⟩ ∧
+    Exact.parse "-3" = some ⟨-3, 1⟩ ∧
+    Exact.parse "1.5" = none ∧
+    Exact.parse "1/0" = none := by decide
+
 /-! ## Dimensions -/
 
 /-- SI dimension vector: length, mass, time, current, temperature,

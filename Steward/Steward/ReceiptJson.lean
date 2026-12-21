@@ -371,4 +371,126 @@ def jsonSchema : String :=
   "  }\n" ++
   "}\n"
 
+/-! ## Canonical encoding (content addressing)
+
+    Compact, object keys sorted, string escaping byte-identical
+    to Python `json.dumps(..., separators=(",", ":"),
+    sort_keys=True)` with its default ASCII escaping, so a
+    receiptHash computed by `scripts/steward_gate.py` recomputes
+    identically here. Numbers keep their raw spelling; schemas
+    that content-address (steward-pipeline-v1) admit no raw
+    numbers except none at all, so no float spelling can enter
+    a hash. -/
+
+private def hex4 (n : Nat) : String :=
+  let digits := "0123456789abcdef".toList
+  "\\u" ++ String.mk
+    [digits[n / 4096 % 16]!, digits[n / 256 % 16]!,
+     digits[n / 16 % 16]!, digits[n % 16]!]
+
+private def canonicalEscapeChar (c : Char) : String :=
+  match c with
+  | '"' => "\\\""
+  | '\\' => "\\\\"
+  | '\n' => "\\n"
+  | '\r' => "\\r"
+  | '\t' => "\\t"
+  | '\x08' => "\\b"
+  | '\x0c' => "\\f"
+  | _ =>
+      let n := c.toNat
+      if n < 0x20 || n == 0x7f then hex4 n
+      else if n < 0x80 then String.mk [c]
+      else if n ≤ 0xffff then hex4 n
+      else
+        let m := n - 0x10000
+        hex4 (0xd800 + m / 0x400) ++ hex4 (0xdc00 + m % 0x400)
+
+private def canonicalQuote (s : String) : String :=
+  "\"" ++ (s.toList.map canonicalEscapeChar).foldl (· ++ ·) "" ++ "\""
+
+mutual
+/-- JSON nesting depth, structural: the canonical encoder's
+    fuel budget. -/
+private def Json.depth : Json → Nat
+  | .null => 1
+  | .bool _ => 1
+  | .number _ => 1
+  | .string _ => 1
+  | .array items => depthList items + 1
+  | .object fields => depthFields fields + 1
+
+private def depthList : List Json → Nat
+  | [] => 0
+  | item :: rest => max item.depth (depthList rest)
+
+private def depthFields : List (String × Json) → Nat
+  | [] => 0
+  | (_, value) :: rest => max value.depth (depthFields rest)
+end
+
+/-- Lexicographic key order on char lists. `List.mergeSort`
+    and `String` ≤ do not reduce in the kernel, so canonical
+    sorting is a structural insertion sort the kernel can
+    decide on examples. -/
+private def cmpChars : List Char → List Char → Ordering
+  | [], [] => .eq
+  | [], _ :: _ => .lt
+  | _ :: _, [] => .gt
+  | a :: as, b :: bs =>
+      if a < b then .lt
+      else if b < a then .gt
+      else cmpChars as bs
+
+private def keyLe (a b : String) : Bool :=
+  cmpChars a.toList b.toList != .gt
+
+private def insertField (entry : String × Json) :
+    List (String × Json) → List (String × Json)
+  | [] => [entry]
+  | head :: rest =>
+      if keyLe entry.1 head.1 then entry :: head :: rest
+      else head :: insertField entry rest
+
+private def sortFields : List (String × Json) →
+    List (String × Json)
+  | [] => []
+  | entry :: rest => insertField entry (sortFields rest)
+
+/-- Fuel-bounded canonical encoder: fuel is the JSON depth
+    budget, supplied by `Json.depth`, so termination is
+    structural on fuel and the encoding is total on every
+    parsed value. -/
+private def canonicalEncodeFuel : Nat → Json → String
+  | 0, _ => ""
+  | _ + 1, .null => "null"
+  | _ + 1, .bool true => "true"
+  | _ + 1, .bool false => "false"
+  | _ + 1, .number raw => raw
+  | _ + 1, .string s => canonicalQuote s
+  | fuel + 1, .array items =>
+      "[" ++ (items.map (canonicalEncodeFuel fuel)).foldl
+        (fun acc item =>
+          if acc.isEmpty then item else acc ++ "," ++ item)
+        "" ++ "]"
+  | fuel + 1, .object fields =>
+      let sorted := sortFields fields
+      "{" ++ (sorted.map (fun e =>
+          canonicalQuote e.1 ++ ":" ++
+            canonicalEncodeFuel fuel e.2)).foldl
+        (fun acc item =>
+          if acc.isEmpty then item else acc ++ "," ++ item)
+        "" ++ "}"
+
+/-- Canonical compact encoding of a JSON value: sorted object
+    keys, no whitespace. Duplicate keys are preserved here;
+    schema layers reject them before hashing. -/
+def canonicalEncode (value : Json) : String :=
+  canonicalEncodeFuel (value.depth + 1) value
+
+theorem canonical_encode_sorted_compact :
+    canonicalEncode (.object
+      [("b", .number "1"), ("a", .string "x")]) =
+      "{\"a\":\"x\",\"b\":1}" := by decide
+
 end Steward.ReceiptJson

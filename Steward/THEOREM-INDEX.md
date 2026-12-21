@@ -72,7 +72,7 @@ Audit: `lake env lean Audit.lean` — no axioms except
   gate ledger, receipt valid, DOI 25460530.
 - `Steward.AddressGraph` — declared edges, well-formedness,
   reachability transitivity, nomination ≠ identity.
-- `Steward.Benchmark` — StewardBench 42 tasks, max score 168,
+- `Steward.Benchmark` — StewardBench 48 tasks, max score 192,
   automatic-fail zero (task and run level), ids unique.
 - `Steward.Sha256` — pure-Lean FIPS 180-4; NIST vectors pass by
   evaluation (Measured, not stated as theorems);
@@ -92,7 +92,13 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - `Steward.Batch` — `exit_code_schema_outranks_semantic`,
   `batch_measure_pass`, `batch_beats_grain_refused`,
   `batch_relabel_semantic_fail`, `batch_geojson_pass`,
-  `batch_cf_pass`. Audit set 161 theorems, no sorryAx.
+  `batch_cf_pass`.
+- `Steward.Pipeline` — `claim_join_measured`, `claim_join_comm`,
+  `compose_preserves_locks`, `windowFold_requires_uniform_lock`,
+  `pipeline_claim_monotone`, `westport_tide_pipeline_check`,
+  `beats_lock_grain_is_beats`; steward-pipeline-v1 hash chain
+  verified in Batch (Measured by evaluation). Audit set 170
+  theorems, no sorryAx.
 
 ## Steward.Measure / FHIR / Arabic (foundation)
 - Measure: `convert_dim_mismatch`, `convert_logarithmic_fenced`,

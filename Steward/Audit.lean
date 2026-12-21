@@ -173,3 +173,13 @@ import Steward
 #print axioms Steward.Batch.batch_relabel_semantic_fail
 #print axioms Steward.Batch.batch_geojson_pass
 #print axioms Steward.Batch.batch_cf_pass
+
+#print axioms Steward.Measure.exact_parse_spelling
+#print axioms Steward.ReceiptJson.canonical_encode_sorted_compact
+#print axioms Steward.Pipeline.claim_join_measured
+#print axioms Steward.Pipeline.claim_join_comm
+#print axioms Steward.Pipeline.compose_preserves_locks
+#print axioms Steward.Pipeline.windowFold_requires_uniform_lock
+#print axioms Steward.Pipeline.pipeline_claim_monotone
+#print axioms Steward.Pipeline.westport_tide_pipeline_check
+#print axioms Steward.Pipeline.beats_lock_grain_is_beats

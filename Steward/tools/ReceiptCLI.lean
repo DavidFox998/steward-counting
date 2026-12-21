@@ -7,7 +7,7 @@
     steward-receipt sha256 <file>
     steward-receipt schema
     steward-receipt relabel measured proved   (prints false)
-    steward-receipt benchmark                 (StewardBench 42)
+    steward-receipt benchmark                 (StewardBench 48)
     steward-receipt validate-measure <file.json | ->
     steward-receipt validate-batch <bundle.jsonl | ->
   Exit 0 valid/verified, 1 semantic failure, 2 schema/usage/IO
@@ -43,7 +43,8 @@ def readReceipt (path : String) : IO (Option Receipt) := do
     printing each failure beside the running count. Blank lines
     are skipped; every other line is judged by Steward.Batch. -/
 partial def streamBatch (stream : IO.FS.Stream)
-    (stats : Batch.Stats := {}) : IO Batch.Stats := do
+    (stats : Batch.Stats := {})
+    (chain : Pipeline.ChainState := {}) : IO Batch.Stats := do
   let line ← stream.getLine
   if line.isEmpty then
     return stats
@@ -51,16 +52,17 @@ partial def streamBatch (stream : IO.FS.Stream)
     let lineNum := stats.linesRead + 1
     let stats' := { stats with linesRead := lineNum }
     if line.trim.isEmpty then
-      streamBatch stream stats'
+      streamBatch stream stats' chain
     else
-      let verdict := Batch.checkLine line.trim
+      let (verdict, chain') :=
+        Batch.checkLineState chain line.trim
       match verdict with
       | .pass => pure ()
       | .semanticFail msg =>
           IO.eprintln s!"FAIL line={lineNum} code=1 reason={msg}"
       | .schemaError msg =>
           IO.eprintln s!"ERROR line={lineNum} code=2 reason={msg}"
-      streamBatch stream (stats'.record verdict)
+      streamBatch stream (stats'.record verdict) chain'
 
 def openInput (target : String) :
     IO (Except String IO.FS.Stream) := do

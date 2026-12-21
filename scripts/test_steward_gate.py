@@ -24,6 +24,10 @@ class TestExact(unittest.TestCase):
         with self.assertRaises(TypeError):
             gate.exact_str(1.5)
 
+    def test_bool_rejected(self):
+        with self.assertRaises(TypeError):
+            gate.exact_str(True)
+
     def test_fraction_spelling(self):
         self.assertEqual(gate.exact_str(Fraction(19, 20)), "19/20")
         self.assertEqual(gate.exact_str("12.45"), "249/20")
@@ -85,6 +89,91 @@ class TestCfExtractor(unittest.TestCase):
                          "synthetic_360_day")
 
 
+def westport_chain():
+    lock_ft = gate.make_context_lock(
+        timescale="UTC", duration_grain="si_second",
+        leap_table_pin="sha256:" + "b" * 64,
+        horizontal_crs="NAD83", vertical_datum="MLLW",
+        datum_pin="sha256:" + "c" * 64,
+        ucum_code="[ft_i]", unit_grain="physical")
+    lock_m = {**lock_ft, "ucumCode": "m"}
+    vdatum = "sha256:" + "d" * 64
+    lock_navd88 = {**lock_m, "verticalDatum": "NAVD88",
+                   "datumPin": vdatum}
+    return gate.build_pipeline_chain(
+        initial_node_id="westport-gauge-ingest",
+        source_pin=PIN, initial_mag="1245/100",
+        initial_lock=lock_ft,
+        steps=[
+            {"node_id": "step-1-intl-foot-to-meter",
+             "op_kind": "unitConvert", "parameter": "381/1250",
+             "output_lock": lock_m},
+            {"node_id": "step-2-mllw-to-navd88",
+             "op_kind": "datumShift",
+             "parameter": "-118262/100000",
+             "bridge_pin": vdatum,
+             "output_lock": lock_navd88},
+        ])
+
+
+class TestPipelineChain(unittest.TestCase):
+    def test_chain_shape_and_hashes(self):
+        chain = westport_chain()
+        self.assertEqual(len(chain), 3)
+        self.assertEqual(chain[0]["parentHashes"], [PIN])
+        for prev, cur in zip(chain, chain[1:]):
+            self.assertEqual(cur["parentHashes"],
+                             [prev["receiptHash"]])
+            self.assertEqual(cur["input"], prev["output"])
+        for n in chain:
+            unsigned = {k: v for k, v in n.items()
+                        if k != "receiptHash"}
+            self.assertEqual(gate.compute_node_hash(unsigned),
+                             n["receiptHash"])
+            self.assertEqual(n["claimLabel"], "Measured")
+        self.assertEqual(chain[2]["output"]["magnitude"],
+                         "130607/50000")
+
+    def test_window_and_timescale_refused_v1(self):
+        lock = gate.make_context_lock(
+            timescale="UTC", duration_grain="si_second",
+            leap_table_pin=PIN, horizontal_crs="NAD83",
+            vertical_datum="MLLW", datum_pin=PIN,
+            ucum_code="m", unit_grain="physical")
+        with self.assertRaises(ValueError):
+            gate.build_pipeline_chain(
+                initial_node_id="i", source_pin=PIN,
+                initial_mag=1, initial_lock=lock,
+                steps=[{"node_id": "w",
+                        "op_kind": "windowAggregate",
+                        "parameter": 1, "output_lock": lock}])
+        with self.assertRaises(ValueError):
+            gate.build_pipeline_chain(
+                initial_node_id="i", source_pin=PIN,
+                initial_mag=1, initial_lock=lock,
+                steps=[{"node_id": "t",
+                        "op_kind": "timescaleShift",
+                        "parameter": 37, "output_lock": lock}])
+
+    def test_float_and_bad_lock_refused(self):
+        lock = gate.make_context_lock(
+            timescale="UTC", duration_grain="si_second",
+            leap_table_pin=PIN, horizontal_crs="NAD83",
+            vertical_datum="MLLW", datum_pin=PIN,
+            ucum_code="m", unit_grain="physical")
+        with self.assertRaises(TypeError):
+            gate.build_pipeline_chain(
+                initial_node_id="i", source_pin=PIN,
+                initial_mag=12.45, initial_lock=lock, steps=[])
+        with self.assertRaises(ValueError):
+            gate.make_context_lock(
+                timescale="UTC",
+                duration_grain="synthetic_360_day",
+                leap_table_pin=PIN, horizontal_crs="NAD83",
+                vertical_datum="MLLW", datum_pin=PIN,
+                ucum_code="m", unit_grain="physical")
+
+
 @unittest.skipUnless(BIN, "STEWARD_RECEIPT_BIN not set")
 class TestBatchExitCodes(unittest.TestCase):
     def measure(self, grain="physical", in_unit="mg/dL",
@@ -121,6 +210,36 @@ class TestBatchExitCodes(unittest.TestCase):
         result = gate.verify_receipts([beats], BIN)
         self.assertEqual(result["exit_code"], 1, result)
         self.assertIn("grain mismatch", result["stderr"])
+
+    def test_pipeline_chain_exit_0(self):
+        result = gate.verify_receipts(westport_chain(), BIN)
+        self.assertEqual(result["exit_code"], 0, result)
+        self.assertIn("claimLabel=Measured", result["stdout"])
+
+    def test_pipeline_tamper_exit_2(self):
+        chain = westport_chain()
+        chain[1] = dict(chain[1])
+        chain[1]["output"] = dict(chain[1]["output"],
+                                  magnitude="1/1")
+        result = gate.verify_receipts(chain, BIN)
+        self.assertEqual(result["exit_code"], 2, result)
+        self.assertIn("receiptHash mismatch", result["stderr"])
+
+    def test_pipeline_broken_parent_exit_1(self):
+        chain = westport_chain()[1:]
+        result = gate.verify_receipts(chain, BIN)
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("broken DAG link", result["stderr"])
+
+    def test_pipeline_relabel_exit_1(self):
+        chain = westport_chain()
+        node = dict(chain[0], claimLabel="Proved")
+        unsigned = {k: v for k, v in node.items()
+                    if k != "receiptHash"}
+        node["receiptHash"] = gate.compute_node_hash(unsigned)
+        result = gate.verify_receipts([node], BIN)
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("never relabelled", result["stderr"])
 
     def test_exit_2_schema_outranks(self):
         beats = gate.make_measure_receipt(

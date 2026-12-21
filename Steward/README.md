@@ -70,7 +70,7 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  42-task AI-eval ledger (max 168, automatic fail zeroes the run)
+  48-task AI-eval ledger (max 192, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
@@ -85,6 +85,15 @@ Attribution form required on redistribution: root `NOTICE`.
   pin) and CF calendar-grain/UDUNITS→UCUM headers (bare `1e-3`
   is not psu). `Steward.Batch` validates their JSONL receipts;
   `scripts/steward_gate.py` extracts them from Python pipelines.
+- `Steward.Pipeline` — ContextLock frame (timescale/grain/leap
+  pin + CRS/datum/datum pin + UCUM code/grain), claim-join
+  monotonicity, window-fold uniform-lock law, and the
+  steward-pipeline-v1 hash-chained DAG verified across lines
+  by `validate-batch` (tamper exit 2, broken link/frame drift
+  exit 1; unitConvert factor derived, never caller-asserted;
+  windowAggregate/nonzero timescaleShift refused in v1,
+  printed). `build_pipeline_chain` in `scripts/steward_gate.py`.
+  Remaining build ledger: `docs/EQUIPMENT-LIST-2026-12-21.md`.
 - `docs/FOUNDATION-PAPER-DRAFT.md` — draft, not minted/submitted.
 
 - `Steward.Measure` — verified measurement: exact rational

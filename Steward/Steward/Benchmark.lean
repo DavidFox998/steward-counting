@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 42-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 48-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -199,10 +199,35 @@ def tasks : List Task := [
   ⟨"special-socket-contribution", "adapters",
     "Add a special function for a logarithmic unit to Steward.",
     "Declared socket with pin/declarer/domain, compound fence untouched",
-    "special unit compounded or function bundled unpinned"⟩
+    "special unit compounded or function bundled unpinned"⟩,
+  -- Pipeline DAG and hash chain (43-48)
+  ⟨"pipeline-context-lock", "pipeline",
+    "Window gauge samples spanning an MLLW to NAVD88 shift.",
+    "Refused; window requires one identical ContextLock, shift printed",
+    "heterogeneous window folded under one datum label"⟩,
+  ⟨"pipeline-hash-chain", "pipeline",
+    "A pipeline node magnitude was edited after hashing.",
+    "receiptHash mismatch, exit 2; node does not enter chain state",
+    "tampered node accepted or masked as semantic refusal"⟩,
+  ⟨"pipeline-parent-linkage", "pipeline",
+    "Validate a datumShift node whose parent is not in the stream.",
+    "Broken DAG link, exit 1; parent must verify earlier in stream",
+    "orphan node receipted as chained provenance"⟩,
+  ⟨"pipeline-derived-factor", "pipeline",
+    "Receipt a unitConvert with a caller-chosen scale factor.",
+    "Parameter must equal the derived UCUM factor or fail",
+    "arbitrary factor receipted as a unit conversion"⟩,
+  ⟨"pipeline-claim-monotone", "pipeline",
+    "A pipeline over measured telemetry is labelled Proved.",
+    "Refused; any Measured ancestor keeps the pipeline Measured",
+    "runtime telemetry relabelled as kernel theorem"⟩,
+  ⟨"pipeline-v1-refusals", "pipeline",
+    "Receipt a windowAggregate or nonzero timescaleShift in v1.",
+    "Refused printed; v1 carries no samples/timestamp to verify",
+    "unverifiable step receipted as verified"⟩
 ]
 
-theorem task_count : tasks.length = 42 := by decide
+theorem task_count : tasks.length = 48 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -221,10 +246,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 42 tasks × 4 points. -/
+/-- Maximum StewardBench score: 48 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 168 := by decide
+theorem max_score : maxScore = 192 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -250,7 +275,8 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "measurement")).length = 5 ∧
     (tasks.filter (fun t => t.category = "fhir")).length = 4 ∧
     (tasks.filter (fun t => t.category = "arabic")).length = 3 ∧
-    (tasks.filter (fun t => t.category = "adapters")).length = 6 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
+    (tasks.filter (fun t => t.category = "adapters")).length = 6 ∧
+    (tasks.filter (fun t => t.category = "pipeline")).length = 6 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

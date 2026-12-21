@@ -2,7 +2,8 @@
 """steward_gate.py — zero-dependency Python bridge for Steward.
 
 Emits strict JSONL receipts (steward-measure-v1, steward-time-v1,
-steward-geo-v1, steward-geojson-v1, steward-cf-v1) and validates
+steward-geo-v1, steward-geojson-v1, steward-cf-v1,
+steward-cf-time-v1, steward-pipeline-v1 hash chains) and validates
 them through `steward-receipt validate-batch -` with deterministic
 exit codes: 0 pass, 1 semantic failure, 2 schema/parse error.
 
@@ -29,12 +30,17 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from typing import Iterable, Union
 
 ExactInput = Union[int, str, Fraction]
 SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 
-ALLOWED_TIMESCALES = {"TAI", "UTC", "GPS", "MJD", "ISO8601_CALENDAR"}
+ALLOWED_TIMESCALES = {
+    "TAI", "UTC", "GPS", "MJD", "ISO8601_CALENDAR", "CF_MODEL"}
+ALLOWED_DURATION_GRAINS = {
+    "si_second", "calendar_civil", "synthetic_360_day",
+    "synthetic_365_noleap", "synthetic_366_all_leap"}
 ALLOWED_VERTICAL_DATUMS = {
     "NAVD88", "NGVD29", "MLLW", "MSL", "MHHW", "WGS84_ELLIPSOID"}
 ALLOWED_HORIZONTAL_CRS = {"EPSG:4326", "EPSG:4269", "NAD83", "WGS84"}
@@ -69,10 +75,10 @@ CF_CALENDARS = {
 
 def exact_str(val: ExactInput) -> str:
     """int/str/Fraction -> 'num/den'. Floats are forbidden."""
-    if isinstance(val, float):
+    if isinstance(val, (float, bool)):
         raise TypeError(
-            "Floats are forbidden in Steward receipts; "
-            "pass int, str, or Fraction.")
+            "Floats (and bools) are forbidden in Steward "
+            "receipts; pass int, str, or Fraction.")
     f = Fraction(val)
     return f"{f.numerator}/{f.denominator}"
 
@@ -358,6 +364,185 @@ def extract_cf_receipts(metadata, source_pin):
     return receipts, failures
 
 
+
+# ------------------------------------------------------------------
+# Pipeline chains (steward-pipeline-v1)
+# ------------------------------------------------------------------
+
+ALLOWED_STEP_OPS = {
+    "ingest", "unitConvert", "datumShift", "timescaleShift",
+    "windowAggregate"}
+CONTEXT_LOCK_KEYS = {
+    "timescale", "durationGrain", "leapTablePin",
+    "horizontalCrs", "verticalDatum", "datumPin", "ucumCode",
+    "unitGrain"}
+
+
+def _timescale_grain_ok(timescale, duration_grain):
+    if timescale == "ISO8601_CALENDAR":
+        return duration_grain == "calendar_civil"
+    if timescale == "CF_MODEL":
+        return duration_grain.startswith("synthetic_")
+    return duration_grain == "si_second"
+
+
+def make_context_lock(*, timescale, duration_grain,
+                      leap_table_pin, horizontal_crs,
+                      vertical_datum, datum_pin, ucum_code,
+                      unit_grain):
+    """Construct an indivisible ContextLock matching
+    Steward.Pipeline.ContextLock. The Lean gate re-checks
+    every field, including that unit_grain is the grain the
+    UCUM code actually carries ({beats}/min is beats)."""
+    if timescale not in ALLOWED_TIMESCALES:
+        raise ValueError(f"Unsupported timescale: {timescale!r}")
+    if duration_grain not in ALLOWED_DURATION_GRAINS:
+        raise ValueError(
+            f"Unsupported duration grain: {duration_grain!r}")
+    if not _timescale_grain_ok(timescale, duration_grain):
+        raise ValueError(
+            f"Timescale {timescale!r} cannot carry duration "
+            f"grain {duration_grain!r}: calendar and synthetic "
+            "durations are not SI seconds")
+    if horizontal_crs not in ALLOWED_HORIZONTAL_CRS:
+        raise ValueError(
+            f"Unsupported horizontal CRS: {horizontal_crs!r}")
+    if vertical_datum not in ALLOWED_VERTICAL_DATUMS:
+        raise ValueError(
+            f"Unsupported vertical datum: {vertical_datum!r}")
+    if not ucum_code or not unit_grain:
+        raise ValueError("ucum_code and unit_grain must be declared")
+    return {
+        "timescale": timescale,
+        "durationGrain": duration_grain,
+        "leapTablePin": validate_pin_format(leap_table_pin),
+        "horizontalCrs": horizontal_crs,
+        "verticalDatum": vertical_datum,
+        "datumPin": validate_pin_format(datum_pin),
+        "ucumCode": ucum_code,
+        "unitGrain": unit_grain,
+    }
+
+
+def _validate_context_lock(lock):
+    if not isinstance(lock, dict) or set(lock) != CONTEXT_LOCK_KEYS:
+        raise ValueError(
+            "ContextLock must have exactly the eight lock fields")
+    return make_context_lock(
+        timescale=lock["timescale"],
+        duration_grain=lock["durationGrain"],
+        leap_table_pin=lock["leapTablePin"],
+        horizontal_crs=lock["horizontalCrs"],
+        vertical_datum=lock["verticalDatum"],
+        datum_pin=lock["datumPin"],
+        ucum_code=lock["ucumCode"],
+        unit_grain=lock["unitGrain"])
+
+
+def compute_node_hash(unsigned_node):
+    """Canonical sha256 pin over key-sorted compact JSON of
+    the node without receiptHash. The Lean gate recomputes
+    this byte-identically (Steward.ReceiptJson.canonicalEncode
+    + Steward.Sha256); a mismatch is exit 2."""
+    if "receiptHash" in unsigned_node:
+        raise ValueError("hash the unsigned node, without receiptHash")
+    canonical = json.dumps(
+        unsigned_node, separators=(",", ":"), sort_keys=True)
+    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    return f"sha256:{digest}"
+
+
+def build_pipeline_chain(*, initial_node_id, source_pin,
+                         initial_mag, initial_lock, steps):
+    """Construct an append-only, content-addressed
+    steward-pipeline-v1 chain: ingest node anchored to
+    source_pin, then one node per step, each parented to the
+    previous receiptHash.
+
+    Each step dict: node_id, op_kind (unitConvert |
+    datumShift | timescaleShift), parameter (exact multiplier
+    for unitConvert — the Lean gate checks it against the
+    derived UCUM factor; exact offset for datumShift; must be
+    zero for timescaleShift in v1), bridge_pin (defaults to
+    source_pin; datumShift requires the output datumPin,
+    timescaleShift the output leapTablePin), output_lock
+    (full target ContextLock).
+
+    windowAggregate is refused here as in the Lean gate:
+    schema v1 carries no sample set to verify a fold against.
+    Floats and bools are forbidden everywhere.
+    """
+    validate_pin_format(source_pin)
+    if not initial_node_id:
+        raise ValueError("initial_node_id must be declared")
+    curr_mag = Fraction(exact_str(initial_mag))
+    curr_lock = _validate_context_lock(initial_lock)
+    seen_ids = {initial_node_id}
+
+    def node(node_id, parents, kind, parameter, bridge_pin,
+             in_mag, in_lock, out_mag, out_lock):
+        unsigned = {
+            "schema": "steward-pipeline-v1",
+            "nodeId": node_id,
+            "parentHashes": parents,
+            "claimLabel": "Measured",
+            "op": {"kind": kind,
+                   "parameter": exact_str(parameter),
+                   "bridgePin": validate_pin_format(bridge_pin)},
+            "input": {"magnitude": exact_str(in_mag),
+                      "lock": in_lock},
+            "output": {"magnitude": exact_str(out_mag),
+                       "lock": out_lock},
+        }
+        return {**unsigned,
+                "receiptHash": compute_node_hash(unsigned)}
+
+    ingest = node(initial_node_id, [source_pin], "ingest", 1,
+                  source_pin, curr_mag, curr_lock,
+                  curr_mag, curr_lock)
+    chain = [ingest]
+    prev_hash = ingest["receiptHash"]
+    for step in steps:
+        op_kind = step["op_kind"]
+        node_id = step["node_id"]
+        if op_kind not in ALLOWED_STEP_OPS or op_kind == "ingest":
+            raise ValueError(f"Invalid step op_kind: {op_kind!r}")
+        if op_kind == "windowAggregate":
+            raise ValueError(
+                "windowAggregate refused in steward-pipeline-v1: "
+                "v1 carries no sample set to verify the fold "
+                "against; use Steward.Pipeline.windowFoldSum "
+                "in Lean until schema v2 carries samples")
+        if not node_id or node_id in seen_ids:
+            raise ValueError(f"Duplicate/empty node_id: {node_id!r}")
+        seen_ids.add(node_id)
+        parameter = Fraction(exact_str(step["parameter"]))
+        bridge_pin = step.get("bridge_pin", source_pin)
+        next_lock = _validate_context_lock(step["output_lock"])
+        if op_kind == "unitConvert":
+            if parameter == 0:
+                raise ValueError(
+                    "unitConvert scale factor cannot be zero")
+            next_mag = curr_mag * parameter
+        elif op_kind == "datumShift":
+            next_mag = curr_mag + parameter
+        else:  # timescaleShift
+            if parameter != 0:
+                raise ValueError(
+                    "Nonzero timescaleShift refused in "
+                    "steward-pipeline-v1: v1 carries no "
+                    "timestamp to shift; schema v2 carries "
+                    "timestamps")
+            next_mag = curr_mag
+        built = node(node_id, [prev_hash], op_kind, parameter,
+                     bridge_pin, curr_mag, curr_lock,
+                     next_mag, next_lock)
+        chain.append(built)
+        prev_hash = built["receiptHash"]
+        curr_mag, curr_lock = next_mag, next_lock
+    return chain
+
+
 def serialize_jsonl(receipts: Iterable[dict]) -> str:
     return "\n".join(
         json.dumps(r, separators=(",", ":"), sort_keys=True)
@@ -400,6 +585,31 @@ if __name__ == "__main__":
         "sea_water_salinity": {"units": "psu"},
         "z_coord": {"units": "sigma"},
     }, dummy)
-    print(serialize_jsonl(sample + geojson_receipts + cf_receipts))
+    lock_ft = make_context_lock(
+        timescale="UTC", duration_grain="si_second",
+        leap_table_pin="sha256:" + "b" * 64,
+        horizontal_crs="NAD83", vertical_datum="MLLW",
+        datum_pin="sha256:" + "c" * 64,
+        ucum_code="[ft_i]", unit_grain="physical")
+    lock_m = {**lock_ft, "ucumCode": "m"}
+    vdatum_pin = "sha256:" + "d" * 64
+    lock_navd88 = {**lock_m, "verticalDatum": "NAVD88",
+                   "datumPin": vdatum_pin}
+    chain = build_pipeline_chain(
+        initial_node_id="westport-gauge-ingest",
+        source_pin=dummy, initial_mag="1245/100",
+        initial_lock=lock_ft,
+        steps=[
+            {"node_id": "step-1-intl-foot-to-meter",
+             "op_kind": "unitConvert", "parameter": "381/1250",
+             "output_lock": lock_m},
+            {"node_id": "step-2-mllw-to-navd88",
+             "op_kind": "datumShift",
+             "parameter": "-118262/100000",
+             "bridge_pin": vdatum_pin,
+             "output_lock": lock_navd88},
+        ])
+    print(serialize_jsonl(
+        sample + geojson_receipts + cf_receipts + chain))
     for failure in geojson_failures + cf_failures:
-        print(f"# failure: {failure}")
+        print(f"# failure: {failure}", file=sys.stderr)

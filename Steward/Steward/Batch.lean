@@ -2,7 +2,9 @@
   Steward.Batch — JSONL receipt validation for the CLI gate.
 
   Schemas: steward-measure-v1, steward-time-v1, steward-geo-v1,
-  steward-geojson-v1, steward-cf-v1, steward-cf-time-v1. Strict throughout: exact key
+  steward-geojson-v1, steward-cf-v1, steward-cf-time-v1,
+  steward-pipeline-v1 (hash-chained; chain state threads
+  through the batch stream). Strict throughout: exact key
   sets, no duplicates, no unknown fields, no coercions, exact
   rational magnitude strings ("95/1", never floats), canonical
   sha256 pins, claimLabel locked to Measured.
@@ -19,6 +21,7 @@ import Steward.Measure
 import Steward.ReceiptJson
 import Steward.Adapter.GeoJSON
 import Steward.Adapter.CF
+import Steward.Pipeline
 
 namespace Steward.Batch
 
@@ -92,32 +95,9 @@ private def objField (name : String)
   | some (.object fs) => some fs
   | _ => none
 
-/-- Exact magnitude spelling: `-?digits` or `-?digits/digits`,
-    denominator positive. Decimals and floats are schema errors:
-    exactness is declared at entry, never recovered. -/
-def parseExact (s : String) : Option Exact :=
-  let parseNat (t : String) : Option Nat :=
-    if t.isEmpty || !(t.toList.all (fun c => '0' ≤ c && c ≤ '9'))
-    then none
-    else some (t.toList.foldl
-      (fun acc c => acc * 10 + (c.toNat - 48)) 0)
-  let parseInt (t : String) : Option Int :=
-    if t.toList.head? == some '-' then
-      (parseNat (t.drop 1)).map (fun n => -(n : Int))
-    else (parseNat t).map (fun n => (n : Int))
-  let rec splitSlash : List Char → List (List Char)
-    | [] => [[]]
-    | '/' :: rest => [] :: splitSlash rest
-    | c :: rest => match splitSlash rest with
-        | part :: parts => (c :: part) :: parts
-        | [] => [[c]]
-  match (splitSlash s.toList).map String.mk with
-  | [num] => (parseInt num).map (fun n => ⟨n, 1⟩)
-  | [num, den] => do
-      let n ← parseInt num
-      let d ← parseNat den
-      if d == 0 then none else some ⟨n, d⟩
-  | _ => none
+/-- Exact magnitude spelling, shared with Pipeline via
+    `Measure.Exact.parse`: one spelling rule for all schemas. -/
+def parseExact (s : String) : Option Exact := Exact.parse s
 
 private def pinOk (fields : List (String × Json))
     (name : String) : Bool :=
@@ -395,22 +375,44 @@ private def checkCfTime (fields : List (String × Json)) :
     | _, _, _, _, _, _ =>
         .schemaError "steward-cf-time-v1 fields must be strings"
 
-/-- Validate one JSONL line. Blank lines are skipped by the CLI
-    stream, not here: an empty line is a schema error if fed. -/
-def checkLine (line : String) : LineVerdict :=
+private def pipelineVerdict (v : Pipeline.Verdict) :
+    LineVerdict :=
+  match v with
+  | .pass => .pass
+  | .semanticFail reason => .semanticFail reason
+  | .schemaError reason => .schemaError reason
+
+/-- Validate one JSONL line against the pipeline chain state.
+    Non-pipeline schemas ignore and preserve the state;
+    pipeline nodes enter it only by passing, so parent linkage
+    is verified across lines in stream order. Blank lines are
+    skipped by the CLI stream, not here. -/
+def checkLineState (state : Pipeline.ChainState)
+    (line : String) : LineVerdict × Pipeline.ChainState :=
   match ReceiptJson.parse line with
-  | none => .schemaError "malformed JSON"
+  | none => (.schemaError "malformed JSON", state)
   | some (.object fields) =>
     match strField "schema" fields with
-    | some "steward-measure-v1" => checkMeasure fields
-    | some "steward-time-v1" => checkTime fields
-    | some "steward-geo-v1" => checkGeo fields
-    | some "steward-geojson-v1" => checkGeoJson fields
-    | some "steward-cf-v1" => checkCf fields
-    | some "steward-cf-time-v1" => checkCfTime fields
-    | some other => .schemaError s!"unknown schema {other}"
-    | none => .schemaError "schema field required"
-  | some _ => .schemaError "receipt must be a JSON object"
+    | some "steward-measure-v1" => (checkMeasure fields, state)
+    | some "steward-time-v1" => (checkTime fields, state)
+    | some "steward-geo-v1" => (checkGeo fields, state)
+    | some "steward-geojson-v1" => (checkGeoJson fields, state)
+    | some "steward-cf-v1" => (checkCf fields, state)
+    | some "steward-cf-time-v1" => (checkCfTime fields, state)
+    | some "steward-pipeline-v1" =>
+        let (v, state') := Pipeline.checkNode state fields
+        (pipelineVerdict v, state')
+    | some other =>
+        (.schemaError s!"unknown schema {other}", state)
+    | none => (.schemaError "schema field required", state)
+  | some _ =>
+      (.schemaError "receipt must be a JSON object", state)
+
+/-- Validate one JSONL line with an empty chain state: a
+    pipeline transform node without its parent in stream
+    fails linkage, printed. -/
+def checkLine (line : String) : LineVerdict :=
+  (checkLineState {} line).1
 
 /-- Helper so failure theorems state refusal without spelling
     the whole diagnostic. -/

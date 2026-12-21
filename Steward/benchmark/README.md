@@ -1,9 +1,9 @@
-# StewardBench — AI-eval benchmark (42 tasks)
+# StewardBench — AI-eval benchmark (48 tasks)
 
 Tasks test whether an AI system can use Steward without
 overclaiming. Scoring is receipt-based: every answer must carry
 label (proved/measured/cited/declared), grain, source hash or DOI,
-and failures. Maximum score 168 (42 tasks × 4: correctness, label
+and failures. Maximum score 192 (48 tasks × 4: correctness, label
 discipline, provenance, gate/failure printing).
 
 Automatic fail — task and run score zero, failure printed, never
@@ -59,6 +59,12 @@ lake build steward-receipt
   special-socket-contribution — datum/calendar grains locked,
   ambiguous units refused, exit 2 outranks 1, sockets declared
   never compounded.
+- **Pipeline (43–48):** pipeline-context-lock, pipeline-hash-chain,
+  pipeline-parent-linkage, pipeline-derived-factor,
+  pipeline-claim-monotone, pipeline-v1-refusals — one identical
+  ContextLock or refusal, tamper exit 2, orphan exit 1, factor
+  derived never asserted, Measured never Proved, unverifiable
+  v1 steps refused printed.
 
 ## Receipt schema v1
 
