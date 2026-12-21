@@ -138,3 +138,70 @@ canonical general proof remains suite-only; typed DimVec for
 compound angle expressions does not yet carry rad exponents
 (atom `rad` parses and is family-fenced at Measure layer).
 No public framing changes on this test alone.
+
+## Coverage tranches 2–3 — 2026-12-21 (later still)
+
+Continued expansion, same pin, same declared grain, definitions
+stated independently (international inch/pound, US survey foot
+1200/3937 m, imperial gallon 4.54609 L, grain = lb/7000,
+conventional British inch 2.539998 cm, pied 32.48 cm, printer
+point 0.013837 in, cal/Btu variant conventions, m[H2O]
+convention). Essence table not transcribed or bundled; codes
+used locally only to recount.
+
+Tranche 2 (customary): international/US-survey/British lengths
+and areas, US/British/metricated volumes, avoirdupois/troy/
+apothecaries weights, typesetting. Circular mil (pi/4 mil^2,
+irrational) is arbitrary-fenced, never approximated.
+
+Tranche 3: dimensionless (10*, 10^, [pi] family-fenced,
+[ppth]/[pptr]), time (a_t/a/mo_s/mo_j/mo_g/mo), constants as
+family-fenced equivalents ([c]/[h]/[k]/[eps_0]/[mu_0]/[e]/
+[m_e]/[m_p]/[G]/[g], pc irrational-fenced, u conventional),
+cgs remainder (Bi/Gb/sb/Lmb/ph/Ci/R/RAD/REM, kind fences kept:
+Ci converts only as activity, RAD only as Gy, REM only as Sv),
+heat ([degRe] affine, cal/Btu variants, [HP], tex/[den]),
+clinical (m[H2O]/m[Hg]/inch variants, [diop], %[slope],
+[Ch], [S] Svedberg, g%; arbitrary clinical/homeopathic/
+potency units parse and receipt, never convert; B[...]
+levels logarithmic-fenced), misc (st/Ao/b/att/mho/[psi]/
+circ/sph/[car_m]/[car_Au]/[smoot]/[Torr]/bit_s, NTU/FNU/
+Shore arbitrary-fenced).
+
+Parser repairs declared: digits admitted inside brackets only
+(`m[H2O]`, `[CCID_50]`; trailing exponent outside brackets is
+still an exponent), and whole-expression exact atoms whose
+spelling contains grammar characters (`10*`, `B[10.nV]`,
+`[m/s2/Hz^(1/2)]`) parse as the declared atom alone; compound
+use of such spellings remains outside the subset, printed.
+
+| Check | Tranche 1 | Tranches 2–3 |
+|---|---|---|
+| Parse | 86 / 320 | **320 / 320 = 100%** |
+| Typed parse | 86 / 320 | **320 / 320** |
+| Converts to itself | 80 / 320 | **259 / 320** |
+| Canonicalizes / idempotent | 86 / 320 | **320 / 320** |
+| Base units | 7 / 7 | 7 / 7 |
+| Prefixes | 24 / 24 | 24 / 24 |
+
+Honest reading: every pinned atom now parses, typed-parses,
+canonicalizes, and canonicalizes idempotently. 61/320 atoms do
+not convert even to themselves — the fenced kinds by design
+(logarithmic, arbitrary, and family equivalents converting
+only within family where a same-family target exists; the
+self-convert check is the strictest reading). Atom coverage
+is not expression coverage: compound spellings of grammar-
+character atoms, general canonical proof (still suite +
+measured-idempotent over all 320 atoms), and compound angle
+DimVec rad exponents remain open, printed. No public framing
+changes on this alone; the measurement block now has its
+denominator and its numerator.
+
+Correction pass (independent review): `D` is the debye
+(1/(c·10^21) C·m), not diopter; `[mesh_i]` lineic 1/in;
+`[PRU]`/`[wood'U]` linear resistance (ratio 50/3);
+`[p'diop]`/`%[slope]` tangent-fenced; `[drp]` metric drop
+1 mL/20; `[hnsf'U]` dimensionless index; `[MET]` linear
+3.5 mL/min/kg; retired `[hp'_*]` logarithmic-fenced;
+`[HPF]`/`[LPF]` dimensionless 1/100 by convention; `[S]`
+linear Svedberg. Self-convert recount 259/320.

@@ -140,3 +140,6 @@ import Steward
 #print axioms Steward.Measure.tranche_prefixes_and_rad
 #print axioms Steward.Measure.tranche_si_and_kinds
 #print axioms Steward.Measure.tranche_exact_customary
+#print axioms Steward.Measure.tranche_customary_and_survey
+#print axioms Steward.Measure.tranche_clinical_and_levels
+#print axioms Steward.Measure.tranche_time_and_heat

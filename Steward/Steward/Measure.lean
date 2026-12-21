@@ -186,6 +186,14 @@ private def equiv (code family : String) (dim : Dimension)
     (f : Exact) : UnitDef :=
   ⟨code, dim, f, Exact.zero, .equivalent, family⟩
 
+/-- Arbitrary unit: parses and receipts, never converts. -/
+private def arb (code : String) : UnitDef :=
+  ⟨code, Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩
+
+/-- Logarithmic unit: parses and receipts, never converts. -/
+private def logu (code : String) : UnitDef :=
+  ⟨code, Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩
+
 /-- Declared unit table (subset). Factors are exact: gram to
     kilogram, litre to cubic metre, minute/hour/day to second,
     inch/pound by their exact definitions, mmHg by the conventional
@@ -295,7 +303,256 @@ def unitTable : List UnitDef := [
   equiv "Bd" "Bd" ⟨0, 0, -1, 0, 0, 0, 0⟩ Exact.one,
   ⟨"[degR]", dimTh, ⟨5, 9⟩, Exact.zero, .affine, ""⟩,
   ⟨"Np", Dimension.zero, Exact.one, Exact.zero, .logarithmic, ""⟩,
-  ⟨"[iU]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩
+  ⟨"[iU]", Dimension.zero, Exact.one, Exact.zero, .arbitrary, ""⟩,
+  -- Tranche 2 (2026-12-21): customary atoms, definitions stated
+  -- independently (international inch/pound, US survey foot
+  -- 1200/3937 m, imperial gallon 4.54609 L, grain = lb/7000).
+  -- British _br lengths use the conventional pre-1959 inch
+  -- 2.539998 cm; pied chain uses conventional 32.48 cm;
+  -- printer point conventional 0.013837 in. Circular mil is
+  -- pi/4 mil^2, irrational: arbitrary-fenced, never approximated.
+  lin "[fth_i]" dimL ⟨1143, 625⟩,
+  lin "[kn_i]" ⟨1, 0, -1, 0, 0, 0, 0⟩ ⟨463, 900⟩,
+  lin "[sin_i]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨16129, 25000000⟩,
+  lin "[sft_i]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨145161, 1562500⟩,
+  lin "[syd_i]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨1306449, 1562500⟩,
+  lin "[cin_i]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨2048383, 125000000000⟩,
+  lin "[cft_i]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨55306341, 1953125000⟩,
+  lin "[cyd_i]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨1493271207, 1953125000⟩,
+  lin "[bf_i]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨18435447, 7812500000⟩,
+  lin "[cr_i]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨884901456, 244140625⟩,
+  lin "[mil_i]" dimL ⟨127, 5000000⟩,
+  arb "[cml_i]",
+  lin "[hd_i]" dimL ⟨127, 1250⟩,
+  lin "[acr_ft]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨75271680000000, 61023377953⟩,
+  lin "[acr_i]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨316160658, 78125⟩,
+  lin "[ft_us]" dimL ⟨1200, 3937⟩,
+  lin "[yd_us]" dimL ⟨3600, 3937⟩,
+  lin "[in_us]" dimL ⟨100, 3937⟩,
+  lin "[rd_us]" dimL ⟨19800, 3937⟩,
+  lin "[ch_us]" dimL ⟨79200, 3937⟩,
+  lin "[lk_us]" dimL ⟨792, 3937⟩,
+  lin "[rch_us]" dimL ⟨120000, 3937⟩,
+  lin "[rlk_us]" dimL ⟨1200, 3937⟩,
+  lin "[fth_us]" dimL ⟨7200, 3937⟩,
+  lin "[fur_us]" dimL ⟨792000, 3937⟩,
+  lin "[mi_us]" dimL ⟨6336000, 3937⟩,
+  lin "[acr_us]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨62726400000, 15499969⟩,
+  lin "[srd_us]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨392040000, 15499969⟩,
+  lin "[smi_us]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨40144896000000, 15499969⟩,
+  lin "[sct]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨40144896000000, 15499969⟩,
+  lin "[twp]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨1445216256000000, 15499969⟩,
+  lin "[mil_us]" dimL ⟨1, 39370⟩,
+  lin "[in_br]" dimL ⟨1269999, 50000000⟩,
+  lin "[ft_br]" dimL ⟨3809997, 12500000⟩,
+  lin "[rd_br]" dimL ⟨125729901, 25000000⟩,
+  lin "[ch_br]" dimL ⟨125729901, 6250000⟩,
+  lin "[lk_br]" dimL ⟨125729901, 625000000⟩,
+  lin "[fth_br]" dimL ⟨11429991, 6250000⟩,
+  lin "[pc_br]" dimL ⟨3809997, 5000000⟩,
+  lin "[yd_br]" dimL ⟨11429991, 12500000⟩,
+  lin "[mi_br]" dimL ⟨125729901, 78125⟩,
+  lin "[nmi_br]" dimL ⟨144779886, 78125⟩,
+  lin "[kn_br]" ⟨1, 0, -1, 0, 0, 0, 0⟩ ⟨8043327, 15625000⟩,
+  lin "[acr_br]" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨15808008005469801, 3906250000000⟩,
+  lin "[bbl_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨9936705933, 62500000000⟩,
+  lin "[gil_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨473176473, 4000000000000⟩,
+  lin "[fdr_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨473176473, 128000000000000⟩,
+  lin "[min_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨157725491, 2560000000000000⟩,
+  lin "[crd_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨884901456, 244140625⟩,
+  lin "[bu_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨220244188543, 6250000000000⟩,
+  lin "[gal_wi]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨220244188543, 50000000000000⟩,
+  lin "[pk_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨220244188543, 25000000000000⟩,
+  lin "[dqt_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨220244188543, 200000000000000⟩,
+  lin "[dpt_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨220244188543, 400000000000000⟩,
+  lin "[tbs_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨473176473, 32000000000000⟩,
+  lin "[tsp_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨157725491, 32000000000000⟩,
+  lin "[cup_us]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨473176473, 2000000000000⟩,
+  lin "[foz_m]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨3, 100000⟩,
+  lin "[cup_m]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨3, 12500⟩,
+  lin "[tsp_m]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨1, 200000⟩,
+  lin "[tbs_m]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨3, 200000⟩,
+  lin "[gal_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 100000000⟩,
+  lin "[pk_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 50000000⟩,
+  lin "[bu_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 12500000⟩,
+  lin "[qt_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 400000000⟩,
+  lin "[pt_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 800000000⟩,
+  lin "[gil_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 3200000000⟩,
+  lin "[foz_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 16000000000⟩,
+  lin "[fdr_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 128000000000⟩,
+  lin "[min_br]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨454609, 7680000000000⟩,
+  lin "[gr]" dimM ⟨6479891, 100000000000⟩,
+  lin "[dr_av]" dimM ⟨45359237, 25600000000⟩,
+  lin "[scwt_av]" dimM ⟨45359237, 1000000⟩,
+  lin "[lcwt_av]" dimM ⟨317514659, 6250000⟩,
+  lin "[ston_av]" dimM ⟨45359237, 50000⟩,
+  lin "[lton_av]" dimM ⟨317514659, 312500⟩,
+  lin "[stone_av]" dimM ⟨317514659, 50000000⟩,
+  lin "[pwt_tr]" dimM ⟨19439673, 12500000000⟩,
+  lin "[oz_tr]" dimM ⟨19439673, 625000000⟩,
+  lin "[lb_tr]" dimM ⟨58319019, 156250000⟩,
+  lin "[sc_ap]" dimM ⟨6479891, 5000000000⟩,
+  lin "[dr_ap]" dimM ⟨19439673, 5000000000⟩,
+  lin "[oz_ap]" dimM ⟨19439673, 625000000⟩,
+  lin "[lb_ap]" dimM ⟨58319019, 156250000⟩,
+  lin "[oz_m]" dimM ⟨7, 250⟩,
+  lin "[lne]" dimL ⟨127, 60000⟩,
+  lin "[pnt]" dimL ⟨127, 360000⟩,
+  lin "[pca]" dimL ⟨127, 30000⟩,
+  lin "[pnt_pr]" dimL ⟨1757299, 5000000000⟩,
+  lin "[pca_pr]" dimL ⟨5271897, 1250000000⟩,
+  lin "[pied]" dimL ⟨203, 625⟩,
+  lin "[pouce]" dimL ⟨203, 7500⟩,
+  lin "[ligne]" dimL ⟨203, 90000⟩,
+  lin "[didot]" dimL ⟨203, 540000⟩,
+  lin "[cicero]" dimL ⟨203, 45000⟩,
+  -- Tranche 3: dimless/time/constants/cgs/heat/clinical/misc.
+  -- Irrational or kind-bound atoms (pi, pc, Gb, Lmb, MET, PRU)
+  -- are family-fenced equivalents; arbitrary clinical units and
+  -- homeopathic potencies parse/receipt and never convert;
+  -- B[...] levels are logarithmic-fenced. Conventional factors
+  -- (cal/Btu variants, m[H2O]) stated as conventions.
+  lin "10*" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨10, 1⟩,
+  lin "10^" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨10, 1⟩,
+  equiv "[pi]" "pi" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "[ppth]" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1000⟩,
+  lin "[pptr]" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1000000000000⟩,
+  lin "a_t" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨3944615652, 125⟩,
+  lin "a" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨31557600, 1⟩,
+  lin "mo_s" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨318930372, 125⟩,
+  lin "mo_j" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨2629800, 1⟩,
+  lin "mo_g" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨2629746, 1⟩,
+  lin "mo" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨2629800, 1⟩,
+  equiv "u" "u" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨8302695333, 5000000000000000000000000000000000000⟩,
+  lin "eV" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨801088317, 5000000000000000000000000000⟩,
+  lin "AU" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨149597870700, 1⟩,
+  equiv "pc" "pc" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[c]" "[c]" ⟨1, 0, -1, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[h]" "[h]" ⟨2, 1, -1, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[k]" "[k]" ⟨2, 1, -2, 0, -1, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[eps_0]" "[eps_0]" ⟨-3, -1, 4, 2, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[mu_0]" "[mu_0]" ⟨1, 1, -2, -2, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[e]" "[e]" ⟨0, 0, 1, 1, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[m_e]" "[m_e]" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[m_p]" "[m_p]" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[G]" "[G]" ⟨3, -1, -2, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[g]" "[g]" ⟨1, 0, -2, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "atm" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨101325, 1⟩,
+  lin "gf" ⟨1, 1, -2, 0, 0, 0, 0⟩ ⟨196133, 20000000⟩,
+  lin "[lbf_av]" ⟨1, 1, -2, 0, 0, 0, 0⟩ ⟨8896443230521, 2000000000000⟩,
+  lin "Ky" ⟨-1, 0, 0, 0, 0, 0, 0⟩ ⟨100, 1⟩,
+  lin "Bi" ⟨0, 0, 0, 1, 0, 0, 0⟩ ⟨10, 1⟩,
+  equiv "Gb" "Gb" ⟨0, 0, 0, 1, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "sb" ⟨-2, 0, 0, 0, 0, 0, 1⟩ ⟨10000, 1⟩,
+  equiv "Lmb" "Lmb" ⟨-2, 0, 0, 0, 0, 0, 1⟩ ⟨1, 1⟩,
+  lin "ph" ⟨-2, 0, 0, 0, 0, 0, 1⟩ ⟨10000, 1⟩,
+  equiv "Ci" "Bq" ⟨0, 0, -1, 0, 0, 0, 0⟩ ⟨37000000000, 1⟩,
+  equiv "R" "R" ⟨0, -1, 1, 1, 0, 0, 0⟩ ⟨129, 500000⟩,
+  equiv "RAD" "Gy" ⟨2, 0, -2, 0, 0, 0, 0⟩ ⟨1, 100⟩,
+  equiv "REM" "Sv" ⟨2, 0, -2, 0, 0, 0, 0⟩ ⟨1, 100⟩,
+  ⟨"[degRe]", dimTh, ⟨5, 4⟩, ⟨5463, 20⟩, .affine, ""⟩,
+  lin "cal_[15]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨20929, 5000⟩,
+  lin "cal_[20]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨41819, 10000⟩,
+  lin "cal_m" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨209501, 50000⟩,
+  lin "cal_th" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨523, 125⟩,
+  lin "cal" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨523, 125⟩,
+  lin "[Cal]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨4184, 1⟩,
+  lin "[Btu_39]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨105967, 100⟩,
+  lin "[Btu_59]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨5274, 5⟩,
+  lin "[Btu_60]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨26367, 25⟩,
+  lin "[Btu_m]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨105587, 100⟩,
+  lin "[Btu_th]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨21087, 20⟩,
+  lin "[Btu]" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨21087, 20⟩,
+  lin "[HP]" ⟨2, 1, -3, 0, 0, 0, 0⟩ ⟨37284993579113511, 50000000000000⟩,
+  lin "tex" ⟨-1, 1, 0, 0, 0, 0, 0⟩ ⟨1, 1000000⟩,
+  lin "[den]" ⟨-1, 1, 0, 0, 0, 0, 0⟩ ⟨1, 9000000⟩,
+  lin "m[H2O]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨196133, 20⟩,
+  lin "m[Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨26664477483, 200000⟩,
+  lin "[in_i'H2O]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨24908891, 100000⟩,
+  lin "[in_i'Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨3386388640341, 1000000000⟩,
+  lin "[PRU]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨26664477483, 200⟩,
+  lin "[wood'U]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨79993432449, 10000⟩,
+  lin "[diop]" ⟨-1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  equiv "[p'diop]" "pdiop" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 100⟩,
+  equiv "%[slope]" "slope" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 100⟩,
+  lin "[mesh_i]" ⟨-1, 0, 0, 0, 0, 0, 0⟩ ⟨5000, 127⟩,
+  equiv "[Ch]" "Ch" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 3000⟩,
+  lin "[drp]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨1, 20000000⟩,
+  lin "[hnsf'U]" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "[MET]" ⟨3, -1, -1, 0, 0, 0, 0⟩ ⟨7, 120000000⟩,
+  logu "[hp'_X]",
+  logu "[hp'_C]",
+  logu "[hp'_M]",
+  logu "[hp'_Q]",
+  arb "[hp_X]",
+  arb "[hp_C]",
+  arb "[hp_M]",
+  arb "[hp_Q]",
+  arb "[kp_X]",
+  arb "[kp_C]",
+  arb "[kp_M]",
+  arb "[kp_Q]",
+  arb "[UA]",
+  lin "g%" ⟨-3, 1, 0, 0, 0, 0, 0⟩ ⟨10, 1⟩,
+  lin "[S]" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨1, 10000000000000⟩,
+  lin "[HPF]" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "[LPF]" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨100, 1⟩,
+  arb "[USP'U]",
+  arb "[GPL'U]",
+  arb "[MPL'U]",
+  arb "[APL'U]",
+  arb "[beth'U]",
+  arb "[anti'Xa'U]",
+  arb "[todd'U]",
+  arb "[dye'U]",
+  arb "[smgy'U]",
+  arb "[bdsk'U]",
+  arb "[ka'U]",
+  arb "[knk'U]",
+  arb "[mclg'U]",
+  arb "[tb'U]",
+  arb "[CCID_50]",
+  arb "[TCID_50]",
+  arb "[EID_50]",
+  arb "[PFU]",
+  arb "[FFU]",
+  arb "[CFU]",
+  arb "[IR]",
+  arb "[BAU]",
+  arb "[Amb'a'1'U]",
+  arb "[PNU]",
+  arb "[Lf]",
+  arb "[D'ag'U]",
+  arb "[FEU]",
+  arb "[ELU]",
+  arb "[EU]",
+  lin "D" ⟨1, 0, 1, 1, 0, 0, 0⟩ ⟨1, 299792458000000000000000000000⟩,
+  logu "B[SPL]",
+  logu "B[V]",
+  logu "B[mV]",
+  logu "B[uV]",
+  logu "B[10.nV]",
+  logu "B[W]",
+  logu "B[kW]",
+  lin "st" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "Ao" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 10000000000⟩,
+  lin "b" ⟨2, 0, 0, 0, 0, 0, 0⟩ ⟨1, 10000000000000000000000000000⟩,
+  lin "att" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨980665, 10⟩,
+  lin "mho" ⟨-2, -1, 3, 2, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "[psi]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨8896443230521, 1290320000⟩,
+  equiv "circ" "deg" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨360, 1⟩,
+  equiv "sph" "sph" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "[car_m]" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨1, 5000⟩,
+  equiv "[car_Au]" "carAu" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 24⟩,
+  lin "[smoot]" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨8509, 5000⟩,
+  equiv "[m/s2/Hz^(1/2)]" "asd" ⟨1, 0, -2, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  arb "[NTU]",
+  arb "[FNU]",
+  arb "[Shore_A_scale]",
+  arb "[Shore_D_scale]",
+  arb "[Shore_OO_scale]",
+  lin "[Torr]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨20265, 152⟩,
+  equiv "bit_s" "info" ⟨0, 0, -1, 0, 0, 0, 0⟩ ⟨1, 1⟩
 ]
 
 /-- Metric prefixes (declared subset), exact powers of ten.
@@ -368,13 +625,21 @@ private def isCodeChar (c : Char) : Bool :=
   -- '_' included 2026-12-21: without it the table's own [lb_av]
   -- was unreachable (canonical smoke suite caught it).
 
-private def takeCode : List Char → List Char × List Char
-  | [] => ([], [])
-  | c :: rest =>
-    if isCodeChar c then
-      let (cs, r) := takeCode rest
+/-- Code characters, with digits admitted inside brackets only
+    (`m[H2O]`, `[CCID_50]`), so a trailing exponent outside
+    brackets (`m2`) is still an exponent, not part of the code. -/
+private def takeCodeIn : Nat → List Char → List Char × List Char
+  | _, [] => ([], [])
+  | depth, c :: rest =>
+    if isCodeChar c || (depth > 0 && isDigitC c) then
+      let depth' := if c = '[' then depth + 1
+        else if c = ']' && depth > 0 then depth - 1 else depth
+      let (cs, r) := takeCodeIn depth' rest
       (c :: cs, r)
     else ([], c :: rest)
+
+private def takeCode (chars : List Char) : List Char × List Char :=
+  takeCodeIn 0 chars
 
 /-- Strip `{annotation}` segments, collecting their text. The
     annotation is preserved for the receipt and discarded
@@ -523,6 +788,13 @@ private def sortStrings : List String → List String
 def parseUnit (expr : String) : Option ParsedUnit :=
   let (clean, ann) := stripAnnotations expr.toList false [] []
   if clean.isEmpty then none
+  else if let some u := lookupExact (String.mk clean) then
+    -- Whole-expression exact atom: codes whose spelling contains
+    -- grammar characters (`10*`, `B[10.nV]`, `[m/s2/Hz^(1/2)]`)
+    -- parse as the declared atom they are, alone. Compound use
+    -- of such spellings remains outside the subset, printed.
+    some ⟨expr, String.mk clean, String.mk ann, u.dim, u.factor,
+      u.offset, u.kind, u.family⟩
   else
     match splitFactorsP clean 1 [] [] false [] with
     | none => none
@@ -789,6 +1061,38 @@ theorem tranche_exact_customary :
     Exact.crossEq ((convertValue ⟨1, 1⟩ "[mi_i]" "m").getD Exact.zero) ⟨1609344, 1000⟩ ∧
     Exact.crossEq ((convertValue ⟨1, 1⟩ "[gal_us]" "L").getD Exact.zero) ⟨3785411784, 1000000000⟩ := by
   constructor <;> decide
+
+
+/-! ## Coverage tranches 2–3 conformance (2026-12-21) -/
+
+theorem tranche_customary_and_survey :
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "[ft_us]" "m").getD Exact.zero)
+        ⟨1200, 3937⟩ ∧
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "[gal_br]" "L").getD Exact.zero)
+        ⟨454609, 100000⟩ ∧
+    Exact.crossEq ((convertValue ⟨7000, 1⟩ "[gr]" "[lb_av]").getD Exact.zero)
+        ⟨1, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "[cml_i]" "[sin_i]" = none := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+theorem tranche_clinical_and_levels :
+    ((parseUnit "m[H2O]").map ParsedUnit.dim) =
+        some ⟨-1, 1, -2, 0, 0, 0, 0⟩ ∧
+    ((parseUnit "[CCID_50]").map ParsedUnit.kind) =
+        some UnitKind.arbitrary ∧
+    convertValue ⟨1, 1⟩ "[CFU]" "1" = none ∧
+    convertValue ⟨1, 1⟩ "B[SPL]" "B" = none ∧
+    convertValue ⟨1, 1⟩ "[pi]" "1" = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+theorem tranche_time_and_heat :
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "a_t" "d").getD Exact.zero)
+        ⟨36524219, 100000⟩ ∧
+    Exact.crossEq ((convertValue ⟨1, 1⟩ "[Cal]" "cal").getD Exact.zero)
+        ⟨1000, 1⟩ ∧
+    Exact.crossEq ((convertValue ⟨80, 1⟩ "[degRe]" "Cel").getD Exact.zero)
+        ⟨100, 1⟩ := by
+  refine ⟨by decide, by decide, by decide⟩
 
 /-! ## Uncertainty intervals -/
 
