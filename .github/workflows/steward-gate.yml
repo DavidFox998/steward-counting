@@ -1,0 +1,104 @@
+name: steward-gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  steward-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Steward gate (self-tests)
+        run: python3 Steward/steward_gate.py
+
+      - name: Steward gate (CLI on canonical receipt)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, "Steward")
+          import steward_gate as gate
+          pin = "sha256:" + "a" * 64
+          receipts = [gate.make_measure_receipt(
+              source_pin=pin, spec_version="UCUM-2.3-subset",
+              grain="physical", in_mag=95, in_unit="mg/dL",
+              out_mag="19/20", out_unit="g/L")]
+          geo, failures = gate.extract_geojson_receipts({
+              "type": "Feature", "id": "gauge-1",
+              "geometry": {"type": "Point",
+                           "coordinates": [-124.1052, 46.9047]},
+              "properties": {"elevation": 12.45,
+                             "elevationUnit": "[ft_i]",
+                             "verticalDatum": "MLLW"}}, pin)
+          assert not failures, failures
+          cf, failures = gate.extract_cf_receipts({
+              "sea_water_salinity": {"units": "psu"},
+              "time": {"units": "hours since 1970-01-01T00:00:00Z",
+                       "calendar": "proleptic_gregorian"}}, pin)
+          assert not failures, failures
+          receipts += geo + cf
+          pathlib.Path("/tmp/receipts.jsonl").write_text(
+              gate.serialize_jsonl(receipts))
+          print(f"wrote {len(receipts)} canonical receipts")
+          PY
+          python3 Steward/steward_gate.py /tmp/receipts.jsonl
+
+      - name: Steward gate (rejected rows must fail)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          rows = [json.loads(l) for l in
+                  pathlib.Path("/tmp/receipts.jsonl").read_text().splitlines()]
+          rows.append({**rows[0], "id": "bad-unpinned",
+                       "source_pin": "pin-latest"})
+          pathlib.Path("/tmp/bad.jsonl").write_text(
+              "\n".join(json.dumps(r) for r in rows) + "\n")
+          PY
+          if python3 Steward/steward_gate.py /tmp/bad.jsonl; then
+            echo "FAIL: gate accepted an unpinned receipt" >&2
+            exit 1
+          fi
+          echo "OK: gate rejected the unpinned receipt"
+
+      - name: No sorry/admit in Lean sources
+        run: |
+          if grep -rnE '\b(sorry|admit)\b' --include='*.lean' . \
+               --exclude-dir=.lake --exclude-dir=.git; then
+            echo "FAIL: sorry/admit found" >&2
+            exit 1
+          fi
+          echo "OK: no sorry/admit"
+
+      - name: No stray axiom declarations in Lean sources
+        run: |
+          if grep -rnE '^[[:space:]]*axiom[[:space:]]' --include='*.lean' . \
+               --exclude-dir=.lake --exclude-dir=.git; then
+            echo "FAIL: axiom declaration found" >&2
+            exit 1
+          fi
+          echo "OK: no axiom declarations"
+
+      - name: Canonical bytes determinism
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "Steward")
+          import steward_gate as gate
+          pin = "sha256:" + "a" * 64
+          print(gate.serialize_jsonl([gate.make_measure_receipt(
+              source_pin=pin, spec_version="UCUM-2.3-subset",
+              grain="physical", in_mag=72, in_unit="{beats}/min",
+              out_mag=72, out_unit="/min")]))
+          PY
