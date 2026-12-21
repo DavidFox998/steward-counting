@@ -4,6 +4,10 @@ Default posture: code Apache-2.0, papers/data/documentation CC BY 4.0
 where rights allow. A component row overrides the default. Already-released
 grants are not retroactively tightened.
 
+Root `LICENSE` is the verbatim Apache License 2.0 text — the code license,
+presented at root so GitHub/Reservoir detect it. Papers, data, and
+documentation remain CC BY 4.0 per this matrix and `NOTICE`; no terms change.
+
 | Component | Status | Terms / fence |
 |---|---|---|
 | Steward kernels, papers, datasets (general) | Released | Apache-2.0 (code) / CC BY 4.0 (papers, data); NOTICE + requested citation form |
