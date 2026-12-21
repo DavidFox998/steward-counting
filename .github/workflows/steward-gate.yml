@@ -1,10 +1,16 @@
+# steward-gate — GitHub Actions template.
+# NOT active here. To activate: copy this file to
+# .github/workflows/steward-gate.yml (the same bytes). Kept in docs/ci/
+# because the authoring token lacked the `workflow` scope.
 name: steward-gate
 
+# Pushes to main and pull requests run the gate. No secrets are needed:
+# the gate is pure Python stdlib plus grep over the Lean sources (it does
+# NOT build Lean — that stays a local / future-job concern).
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,7 +18,6 @@ permissions:
 jobs:
   steward-gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
