@@ -118,3 +118,40 @@ Dual-licensed, per the LICENSE file at the root: the code
 data and documents (corpus, Pym, records, documentation)
 under CC BY 4.0. The scripture texts themselves are
 public domain.
+
+## Use as a Lean package (Reservoir)
+
+This repository root is the `steward` Lake package (Operation No
+Quarter, Phase 2): root `lakefile.toml`, `lean-toolchain`
+(`leanprover/lean4:v4.12.0`), and `lake-manifest.json` make it
+indexable by Reservoir and require-able from other Lean projects.
+The library sources live in `Steward/` — archive folders and paths
+are unchanged; the root lakefile points the `Steward` library at
+that folder.
+
+```toml
+[[require]]
+name = "steward"
+git = "https://github.com/DavidFox998/steward-counting"
+rev = "main"
+```
+
+```lean
+import Steward              -- Steward.Core + Steward.Psalter
+import Steward.Core         -- pins, declared grain, claim labels, receipts
+import Steward.Psalter.Tunes
+import Steward.Psalter.Contrafactum
+```
+
+Build and audit from the root:
+
+```bash
+lake build
+lake env lean Steward/Audit.lean
+lake env lean Steward/examples/Example.lean
+```
+
+Cite the exact version used, by DOI — see `CITE-STEWARD.md` and
+`CITATION.cff` at this root. Psalter flagship:
+[10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
+Attribution on redistribution: root `NOTICE`.

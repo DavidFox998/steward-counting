@@ -34,11 +34,17 @@ Attribution form required on redistribution: root `NOTICE`.
 
 Toolchain pinned: `leanprover/lean4:v4.12.0`. No dependencies.
 
+From the repository root (the Reservoir package root):
+
 ```bash
-lake build                  # clean, ~37 s on the build machine
-lake env lean Audit.lean    # axiom audit
-lake env lean examples/Example.lean
+lake build                             # clean, ~37 s on the build machine
+lake env lean Steward/Audit.lean       # axiom audit
+lake env lean Steward/examples/Example.lean
 ```
+
+This folder also carries its own `lakefile.toml`, so it builds
+standalone from inside `Steward/` with the same commands minus the
+`Steward/` prefix.
 
 Audit result at packaging (2026-12-20): every audited theorem depends
 on no axioms, except `intervals_transpose` on the standard Lean axioms
@@ -73,10 +79,9 @@ the theorem index.
 
 ## Reservoir
 
-`lakefile.toml` carries Reservoir-ready metadata (name `steward`,
-version, keywords, description, homepage, license). Reservoir indexes
-repositories with a root lakefile; this package lives in a subdirectory
-of the archive repository, so listing it on Reservoir is a separate
-step (dedicated repo or root restructure) requiring David's word.
-Until then, depend on it by git subdirectory or vendoring, and cite
-the DOI.
+The repository root carries the Reservoir package files
+(`lakefile.toml` with name `steward`, version, keywords, description,
+homepage, license; `lean-toolchain`; `lake-manifest.json`), and its
+`Steward` library points at this folder via `srcDir`, so archive
+paths are unchanged and `import Steward` resolves from the root.
+Depend on it by git require (see root `README.md`) and cite the DOI.
