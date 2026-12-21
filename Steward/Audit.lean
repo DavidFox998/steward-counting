@@ -214,3 +214,5 @@ import Steward
 
 #print axioms Steward.UCUM.valid_annotation_text_is_not_grammar
 #print axioms Steward.UCUMCanonical.canonical_pure_annotation_join_idempotent
+#print axioms Steward.Measure.parseUnit_original
+#print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent_fenced

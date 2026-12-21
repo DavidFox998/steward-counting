@@ -176,6 +176,35 @@ def PureCanonicalSubclass (expr : String) : Prop :=
     ∧ (u.kind ≠ .linear
        ∨ (0 < u.factor.num ∧ 0 < u.factor.den))
 
+/-- Fenced half of the locked subclass: canonical form is the
+    original string, which already validated and parsed, so
+    pure canonical form is a fixed point. -/
+theorem canonicalFormPure_idempotent_fenced
+    {expr c : String} {u : ParsedUnit}
+    (hvalid : Steward.UCUM.validExpr expr = true)
+    (hparse : Steward.Measure.parseUnit expr = some u)
+    (hkind : u.kind ≠ .linear)
+    (hcanon : canonicalOfParsed u = some c) :
+    canonicalFormPure c = some c := by
+  have horig : u.original = expr :=
+    Steward.Measure.parseUnit_original hparse
+  have hcanon' : canonicalOfParsed u = some u.original := by
+    unfold canonicalOfParsed
+    cases hk : u.kind with
+    | linear => exact absurd hk hkind
+    | affine => simp [hk]
+    | logarithmic => simp [hk]
+    | arbitrary => simp [hk]
+    | equivalent => simp [hk]
+    | special => simp [hk]
+  have hc : c = expr := by
+    rw [hcanon'] at hcanon
+    injection hcanon with hcanon
+    rw [← hcanon, horig]
+  unfold canonicalFormPure
+  rw [hc, hvalid]
+  simp [hparse, hcanon', horig]
+
 /-- Regression (2026-12-21): the annotation-join counterexample.
     Before the annotation-aware `validExpr` fix,
     `canonicalFormPure "m{a..b}.s"` was `none` — the canonical

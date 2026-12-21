@@ -1089,6 +1089,28 @@ def parseUnit (expr : String) : Option ParsedUnit :=
           some ⟨expr, canonical, String.mk ann, dim, factor, offset,
             kind, family⟩
 
+/-- The parser records the input verbatim: both construction
+    sites in `parseUnit` build `⟨expr, ...⟩`. -/
+theorem parseUnit_original {expr : String} {u : ParsedUnit}
+    (h : parseUnit expr = some u) : u.original = expr := by
+  unfold parseUnit at h
+  split at h
+  · cases h
+  · split at h
+    · cases h
+    · split at h
+      · cases h
+      · split at h
+        · injection h with h; subst h; rfl
+        · split at h
+          · cases h
+          · split at h
+            · cases h
+            · simp only [] at h
+              split at h
+              · cases h
+              · injection h with h; subst h; rfl
+
 /-! ## Quantities and conversion -/
 
 structure Quantity where
