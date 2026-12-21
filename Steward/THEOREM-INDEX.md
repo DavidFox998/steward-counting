@@ -72,5 +72,12 @@ Audit: `lake env lean Audit.lean` — no axioms except
   gate ledger, receipt valid, DOI 25460530.
 - `Steward.AddressGraph` — declared edges, well-formedness,
   reachability transitivity, nomination ≠ identity.
-- `Steward.Benchmark` — 8 AI-eval tasks, automatic-fail zero.
-- `steward-receipt` CLI — validate/relabel/benchmark.
+- `Steward.Benchmark` — StewardBench 24 tasks, max score 96,
+  automatic-fail zero (task and run level), ids unique.
+- `Steward.Sha256` — pure-Lean FIPS 180-4; NIST vectors pass by
+  evaluation (Measured, not stated as theorems);
+  `verifyPin_sourcePin` proved (propext).
+- `Steward.ReceiptJson` — strict schema-v1 JSON receipts;
+  `verifySource_of_pin` proved (propext).
+- `steward-receipt` CLI — validate/validate-json/verify-source/
+  sha256/schema/relabel/benchmark.

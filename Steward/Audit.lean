@@ -41,3 +41,9 @@ import Steward
 #print axioms Steward.AddressGraph.wellFormed_edges_declared
 #print axioms Steward.AddressGraph.reachable_trans
 #print axioms Steward.Benchmark.automatic_fail_zero
+#print axioms Steward.Sha256.verifyPin_sourcePin
+#print axioms Steward.ReceiptJson.verifySource_of_pin
+#print axioms Steward.Benchmark.task_count
+#print axioms Steward.Benchmark.task_ids_unique
+#print axioms Steward.Benchmark.max_score
+#print axioms Steward.Benchmark.run_automatic_fail_zero

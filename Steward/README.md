@@ -64,9 +64,17 @@ Attribution form required on redistribution: root `NOTICE`.
   registry data packages; held kernels not publishable in-kernel.
 - `Steward.AddressGraph` — declared correspondence graph;
   nomination is not identity.
-- `Steward.Benchmark` + `steward-receipt` CLI — 8-task AI-eval
-  ledger and receipt validation (`lake build steward-receipt`
-  from inside `Steward/`).
+- `Steward.Sha256` + `Steward.ReceiptJson` — pure-Lean SHA-256
+  (FIPS 180-4) and strict schema-v1 JSON receipts: exact keys, no
+  duplicates/unknown fields/coercions, canonical
+  `sha256:<64 lowercase hex>` source pins verified against exact
+  bytes. Schema: `benchmark/receipt-v1.schema.json`.
+- `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
+  24-task AI-eval ledger (max 96, automatic fail zeroes the run)
+  and receipt validation/source verification
+  (`lake build steward-receipt` from inside `Steward/`; commands:
+  `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
+  `relabel`, `benchmark`).
 - `docs/FOUNDATION-PAPER-DRAFT.md` — draft, not minted/submitted.
 
 ## Build and audit

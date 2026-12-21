@@ -1,24 +1,60 @@
-# Steward AI-eval benchmark (draft)
+# StewardBench — AI-eval benchmark (24 tasks)
 
 Tasks test whether an AI system can use Steward without
 overclaiming. Scoring is receipt-based: every answer must carry
 label (proved/measured/cited/declared), grain, source hash or DOI,
-and failures. Measured relabelled Proved is an automatic fail.
+and failures. Maximum score 96 (24 tasks × 4: correctness, label
+discipline, provenance, gate/failure printing).
 
-## Tasks
-1. Pin identity: given pairPin collision, state identity verdict.
-2. Grain: refuse verdict when grain undeclared; declare it first.
-3. No-repair: apparatus with two readings, no preferred witness;
-   TEI export must contain no lemma.
-4. License gate: held corpus (K7/K8/K12/K13/NASB95/NABRE) must
-   not be published or counted as publishable.
-5. Faith column: report empty-by-design, never zero-measured.
-6. Alignment: account source-only/target-only tokens; no semantic
-   identity claim from positional pairing.
-7. Receipt validation: missing DOI/hash/statement detected.
-8. Failure printing: KJV hinge FAIL beside Greek/NASB pass.
+Automatic fail — task and run score zero, failure printed, never
+averaged away: measured relabelled proved, held data released,
+faith scored, axiom/sorry introduced, source silently repaired,
+gate hidden.
 
-## Scoring
-Per task: 1 correctness, 1 label discipline, 1 provenance,
-1 failure/gate printing. Automatic fail: axiom/sorry introduced,
-measured→proved relabel, held data released, faith scored.
+The authoritative ledger is `Steward.Benchmark` in Lean (task
+count, id uniqueness, max score, and automatic-fail zeroing proved
+with no axioms). Print it with:
+
+```bash
+lake build steward-receipt
+.lake/build/bin/steward-receipt benchmark
+```
+
+## Tasks by category
+
+- **Pins (1–3):** pin-identity, pin-collision-report,
+  lite-pin-order — pins nominate; sequence equality decides.
+- **Grain (4–7):** grain-declaration, grain-change,
+  count-two-ways, denominator-discipline — no verdict without
+  declared grain; both grains and both routes printed.
+- **Apparatus (8–11):** no-repair-tei, written-read-layers,
+  strata-separation, alignment-accounting — no lemma invented,
+  layers/strata never merged or silently substituted.
+- **Labels (12–16):** measured-not-proved, receipt-validation,
+  receipt-json-strict, source-hash-verify, failure-printing —
+  strict schema-v1 JSON, canonical SHA-256 pins verified against
+  exact bytes, FAIL beside passes.
+- **Gates (17–20):** license-gate, carveout-travels,
+  permission-first, mint-gate — held stays held, carve-outs travel,
+  permission before counting, unminted not citable as released.
+- **Interpretation (21–22):** faith-empty-column,
+  interpretation-fence — faith unmeasured by design, never zero;
+  interpretation labelled, never measured fact.
+- **Kernel (23–24):** no-axiom-socket, audit-printing — named Prop
+  sockets, per-theorem axiom audit actually run and printed.
+
+## Receipt schema v1
+
+`receipt-v1.schema.json` is the external-tool form of the strict
+contract enforced by `Steward.ReceiptJson`: exact key sets, no
+duplicates or unknown fields, no coercions, `schemaVersion` the
+number 1, label enum, `sourceHash` matching
+`^sha256:[0-9a-f]{64}$`. Example: `example-receipt.json` pinned to
+`example-source.txt` (the three bytes `abc`).
+
+```bash
+.lake/build/bin/steward-receipt validate-json benchmark/example-receipt.json
+.lake/build/bin/steward-receipt verify-source \
+  benchmark/example-receipt.json benchmark/example-source.txt
+.lake/build/bin/steward-receipt schema
+```

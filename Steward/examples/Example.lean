@@ -35,3 +35,11 @@ open StewardPsalter
 #check Steward.Solomon.primary_census
 #check Steward.AddressGraph.reachable_trans
 #eval Steward.Benchmark.tasks.length
+
+-- Strict JSON receipts + pure-Lean SHA-256 + StewardBench 24:
+#check Steward.ReceiptJson.parseReceipt
+#check Steward.ReceiptJson.verifySource_of_pin
+#eval Steward.Sha256.vectorsPass
+#eval Steward.Sha256.sourcePin "abc".toUTF8
+#eval Steward.Benchmark.tasks.length
+#eval Steward.Benchmark.maxScore

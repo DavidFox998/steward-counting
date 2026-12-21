@@ -11,6 +11,8 @@ import Steward.Psalter.Contrafactum
 import Steward.Corpus
 import Steward.Census
 import Steward.Receipt
+import Steward.Sha256
+import Steward.ReceiptJson
 import Steward.Corpus.Alignment
 import Steward.Corpus.TEI
 import Steward.LordsPrayer

@@ -56,3 +56,10 @@
   pre-1931 PD editions, failures printed.
 - Solomon: DOI 10.5281/zenodo.25460530, primary 1,688 verses /
   18,018 tokens, secondary separate, gate ledger printed.
+
+## Receipts and StewardBench
+- Receipt schema v1: strict JSON, exact keys, canonical
+  `sha256:<64 lowercase hex>` pins; example receipt/source in
+  `benchmark/` (source is the three bytes `abc`).
+- StewardBench: 24 tasks, max 96, automatic fail zeroes the run.
+  No held text is included in either.
