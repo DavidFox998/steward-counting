@@ -1,14 +1,14 @@
 name = "steward"
-version = "0.1.0"
-keywords = ["steward-counting", "psalter", "corpus-census", "provenance", "digital-humanities"]
-description = "Steward Counting canonical Lean package: Steward.Core (pins, declared grain, receipts) and Steward.Psalter (150 Genevan tunes, contrafactum census). Cite by DOI 10.5281/zenodo.25201011."
+version = "0.2.0"
+keywords = ["steward-counting", "ucum", "fhir", "units-of-measure", "corpus-census", "provenance", "digital-humanities"]
+description = "Steward: verified counting and verified measurement in Lean 4, zero dependencies. Pinned corpora under declared grain with receipts, plus a grain-indexed UCUM parser and FHIR R4 Quantity bridge ({beats}/min never erases to /min). Cite by DOI 10.5281/zenodo.25467837."
 homepage = "https://github.com/DavidFox998/steward-counting"
 license = "Apache-2.0"
 defaultTargets = ["Steward"]
 
 [[lean_lib]]
 name = "Steward"
-
+srcDir = "."
 [[lean_exe]]
 name = "steward-receipt"
 root = "ReceiptCLI"

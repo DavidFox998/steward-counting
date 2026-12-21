@@ -157,3 +157,20 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - TimeSmoke (examples/): 18 spellings by grain with render
   round-trip, `smoke_grain_trap`, `smoke_timescales`,
   `smoke_failures_printed` (13 spellings).
+
+## UCUM measurement block (2026-12-21, post-v0.2.0, unminted)
+
+- Essence pin: `essencePin`, `essence_pin_complete` — official
+  ucum-essence.xml v2.3 (2026-12-08) SHA-256 recorded, table
+  not bundled. Denominator 344 atoms (24 prefixes, 7 base,
+  313 units); measured atom coverage 36/320 parse, 32/320
+  convert-to-self, 12/24 prefixes. See
+  `docs/UCUM-MEASUREMENT-2026-12-21.md`.
+- DimVec group laws: `mul_comm`, `mul_assoc`, `mul_inv_cancel`,
+  `pow_add`, `pow_mul`, `div_eq_mul_pow`.
+- Commensurate composition: `refl`/`symm`/`trans`,
+  `convert_trans_value`, `glucose_roundtrip`.
+- Mol fence: `mol_scale_is_amount`, `mol_fenced_at_bridge`.
+- Grain maps unified: `grain_maps_unified`.
+- Pure canonical: `canonical_pure_no_clinical_repairs`;
+  renderer `render_dimvec_examples`.

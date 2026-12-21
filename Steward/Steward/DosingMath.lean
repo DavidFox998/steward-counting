@@ -48,13 +48,16 @@ open Steward.UCUM (UnitExpr Quantity ScaleKind DimVec)
     not at all. -/
 def combineUnit (u v : UnitExpr ClinicalGrain) :
     Option (UnitExpr ClinicalGrain) :=
-  match u.scale, v.scale with
-  | .linear f₁, .linear f₂ =>
+  match u.scale.factor?, v.scale.factor? with
+  | some f₁, some f₂ =>
     if u.grain = v.grain then
       some { rawCode := u.rawCode ++ "." ++ v.rawCode,
              canonical := u.canonical ++ "." ++ v.canonical,
              annotation := u.annotation, grain := u.grain,
-             dim := u.dim.mul v.dim, scale := .linear (f₁.mul f₂) }
+             dim := u.dim.mul v.dim,
+             scale := if u.scale.isAmount != v.scale.isAmount
+               then .linearAmount (f₁.mul f₂)
+               else .linear (f₁.mul f₂) }
     else none
   | _, _ => none
 
@@ -62,13 +65,16 @@ def combineUnit (u v : UnitExpr ClinicalGrain) :
     divide. Zero divisor factor refuses. -/
 def divideUnit (u v : UnitExpr ClinicalGrain) :
     Option (UnitExpr ClinicalGrain) :=
-  match u.scale, v.scale with
-  | .linear f₁, .linear f₂ =>
+  match u.scale.factor?, v.scale.factor? with
+  | some f₁, some f₂ =>
     if u.grain = v.grain && f₂.num ≠ 0 then
       some { rawCode := u.rawCode ++ "/(" ++ v.rawCode ++ ")",
              canonical := u.canonical ++ "." ++ v.canonical,
              annotation := u.annotation, grain := u.grain,
-             dim := u.dim.div v.dim, scale := .linear (f₁.div f₂) }
+             dim := u.dim.div v.dim,
+             scale := if u.scale.isAmount != v.scale.isAmount
+               then .linearAmount (f₁.div f₂)
+               else .linear (f₁.div f₂) }
     else none
   | _, _ => none
 

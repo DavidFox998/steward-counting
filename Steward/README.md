@@ -194,6 +194,13 @@ the theorem index.
   a citable release until David approves the exact package.
   See root `LICENSE-MATRIX.md`.
 
+> **UCUM coverage, measured 2026-12-21:** against the pinned
+> official essence (v2.3, SHA-256 in `Steward.UCUM.essencePin`),
+> the declared subset parses 36 of 320 unit/base atoms and
+> 12 of 24 prefixes. It is a clinical-expression subset, not
+> the full UCUM table. Counts and fences:
+> `docs/UCUM-MEASUREMENT-2026-12-21.md`.
+
 ## Reservoir
 
 The repository root carries the Reservoir package files

@@ -42,15 +42,20 @@ def grainOfAnnotation : String → ClinicalGrain
   | "" => .physical
   | "beats" => .beats
   | "cells" => .cells
-  | "verses" => .counted "verses"
-  | "letters" => .counted "letters"
-  | "tokens" => .counted "tokens"
-  | _ => .physical
+  | a => .counted a
 
 theorem grain_of_beats : grainOfAnnotation "beats" = .beats := rfl
 theorem grain_of_cells : grainOfAnnotation "cells" = .cells := rfl
 theorem grain_of_creatinine :
-    grainOfAnnotation "creatinine" = .physical := rfl
+    grainOfAnnotation "creatinine" = .counted "creatinine" := rfl
+
+/-- Grain maps unified (2026-12-21): an unknown annotation is
+    its own counted grain in both MeasureGrain and
+    ClinicalGrain; neither falls back to physical. -/
+theorem grain_maps_unified :
+    grainOfAnnotation "creatinine" = .counted "creatinine" ∧
+    Steward.UCUM.grainOfAnnotation "creatinine" =
+      .counted "creatinine" := ⟨rfl, rfl⟩
 
 /-- Unify with Steward.Core.Grain: declared unit, inclusion,
     exclusion, as everywhere in Steward. -/
@@ -116,7 +121,8 @@ theorem bsa_repair_declared :
     (parseClinical "mL/(min.1.73_m2)").map
         Steward.UCUM.UnitExpr.annotation = some "1.73_m2" ∧
     (parseClinical "mL/(min.1.73_m2)").map
-        Steward.UCUM.UnitExpr.grain = some ClinicalGrain.physical := by
+        Steward.UCUM.UnitExpr.grain =
+      some (ClinicalGrain.counted "1.73_m2") := by
   constructor <;> decide
 
 /-! ## Typed FHIR quantities -/
@@ -154,12 +160,18 @@ theorem toTyped_wrong_system (q : Steward.FHIR.Quantity)
 def tryCommensurate
     (u₁ u₂ : Steward.UCUM.UnitExpr ClinicalGrain) :
     Option (Steward.UCUM.Commensurate u₁ u₂) :=
-  match h₁ : u₁.scale, h₂ : u₂.scale with
-  | .linear f₁, .linear f₂ =>
+  match hf₁ : u₁.scale.factor?, hf₂ : u₂.scale.factor? with
+  | some f₁, some f₂ =>
     if hg : u₁.grain = u₂.grain then
       if hd : u₁.dim = u₂.dim then
-        if hn : f₂.num ≠ 0 then
-          some ⟨hg, hd, f₁, f₂, h₁, h₂, hn⟩
+        if ha : u₁.scale.isAmount = u₂.scale.isAmount then
+          if hn : f₂.num ≠ 0 then
+            some ⟨hg, hd, ha, f₁, f₂,
+              by cases h : u₁.scale <;> simp_all
+                [Steward.UCUM.ScaleKind.factor?],
+              by cases h : u₂.scale <;> simp_all
+                [Steward.UCUM.ScaleKind.factor?], hn⟩
+          else none
         else none
       else none
     else none
@@ -322,5 +334,17 @@ theorem logarithmic_fenced_at_bridge :
       (parseClinical "1").bind (fun v =>
         (tryCommensurate u v).map (fun _ => ())))).isNone = true := by
   decide
+
+/-- Mol fence at the bridge: mol does not convert to a plain
+    count, and mol/L does not convert to plain 1/L; amount
+    converts within amount (mol/L to mmol/L). -/
+theorem mol_fenced_at_bridge :
+    ((parseClinical "mol").bind (fun u =>
+      (parseClinical "1").bind (fun v =>
+        (tryCommensurate u v).map (fun _ => ())))).isNone = true ∧
+    ((parseClinical "mol/L").bind (fun u =>
+      (parseClinical "mmol/L").bind (fun v =>
+        (tryCommensurate u v).map (fun _ => ())))).isSome = true := by
+  constructor <;> decide
 
 end Steward.FHIRUCUM

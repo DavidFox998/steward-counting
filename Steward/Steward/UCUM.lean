@@ -81,6 +81,31 @@ theorem div_self (a : DimVec) : a.div a = dimensionless := by
 theorem pow_one (a : DimVec) : a.pow 1 = a := by
   cases a; simp [pow]
 
+/-- Group laws (2026-12-21 measurement block): the exponent
+    vector is an abelian group under `mul`. -/
+theorem mul_comm (a b : DimVec) : a.mul b = b.mul a := by
+  cases a; cases b; simp [mul, Int.add_comm]
+
+theorem mul_assoc (a b c : DimVec) :
+    (a.mul b).mul c = a.mul (b.mul c) := by
+  cases a; cases b; cases c; simp [mul, Int.add_assoc]
+
+theorem mul_inv_cancel (a : DimVec) :
+    a.mul (a.pow (-1)) = dimensionless := by
+  cases a; simp only [mul, pow, dimensionless, Int.mul_neg, Int.mul_one]; congr 1 <;> omega
+
+theorem pow_add (a : DimVec) (n m : Int) :
+    a.pow (n + m) = (a.pow n).mul (a.pow m) := by
+  cases a; simp [pow, mul, Int.mul_add]
+
+theorem pow_mul (a : DimVec) (n m : Int) :
+    (a.pow n).pow m = a.pow (n * m) := by
+  cases a; simp [pow, Int.mul_assoc]
+
+theorem div_eq_mul_pow (a b : DimVec) :
+    a.div b = a.mul (b.pow (-1)) := by
+  cases a; cases b; simp [div, mul, pow, Int.sub_eq_add_neg]
+
 end DimVec
 
 /-- Bridge from Measure's SI dimension to the UCUM base.
@@ -107,10 +132,27 @@ theorem ampere_dimvec :
     `Commensurate` — they receipt and stop. -/
 inductive ScaleKind where
   | linear (factor : Exact)
+  | linearAmount (factor : Exact)
   | special (scaleId : String)
   | logarithmic (scaleId : String)
   | arbitrary (unitId : String)
 deriving DecidableEq, Repr
+
+/-- Exact factor of a linear scale, amount-bearing or not. -/
+def ScaleKind.factor? : ScaleKind → Option Exact
+  | .linear f => some f
+  | .linearAmount f => some f
+  | _ => none
+
+/-- Amount-bearing linear units (mol and compounds carrying an
+    amount exponent) are fenced from plain counts: in the UCUM
+    base mol drops to dimensionless, so without this fence a
+    mol quantity and a plain count would be commensurate.
+    Amount converts to amount (mol/L to mmol/L); amount never
+    converts to plain. Declared 2026-12-21, mol fence. -/
+def ScaleKind.isAmount : ScaleKind → Bool
+  | .linearAmount _ => true
+  | _ => false
 
 /-- A UCUM unit expression carrying its grain in the type.
     The {annotation} is promoted to `grain`; `annotation` keeps
@@ -133,11 +175,37 @@ structure Quantity {γ : Type u} (u : UnitExpr γ) where
 structure Commensurate {γ : Type u} (u₁ u₂ : UnitExpr γ) where
   same_grain : u₁.grain = u₂.grain
   same_dim : u₁.dim = u₂.dim
+  same_amount : u₁.scale.isAmount = u₂.scale.isAmount
   f₁ : Exact
   f₂ : Exact
-  h_lin₁ : u₁.scale = ScaleKind.linear f₁
-  h_lin₂ : u₂.scale = ScaleKind.linear f₂
+  h_lin₁ : u₁.scale = ScaleKind.linear f₁ ∨
+    u₁.scale = ScaleKind.linearAmount f₁
+  h_lin₂ : u₂.scale = ScaleKind.linear f₂ ∨
+    u₂.scale = ScaleKind.linearAmount f₂
   h_nz : f₂.num ≠ 0
+
+/-- Identity witness, given a nonzero factor. -/
+def Commensurate.refl {γ : Type u} (u : UnitExpr γ) (f : Exact)
+    (h : u.scale = ScaleKind.linear f ∨
+      u.scale = ScaleKind.linearAmount f)
+    (hnz : f.num ≠ 0) : Commensurate u u :=
+  ⟨rfl, rfl, rfl, f, f, h, h, hnz⟩
+
+/-- Symmetry, given the source factor is nonzero. -/
+def Commensurate.symm {γ : Type u} {u₁ u₂ : UnitExpr γ}
+    (w : Commensurate u₁ u₂) (hnz : w.f₁.num ≠ 0) :
+    Commensurate u₂ u₁ :=
+  ⟨w.same_grain.symm, w.same_dim.symm, w.same_amount.symm,
+   w.f₂, w.f₁, w.h_lin₂, w.h_lin₁, hnz⟩
+
+/-- Transitivity: witnesses compose. -/
+def Commensurate.trans {γ : Type u} {u₁ u₂ u₃ : UnitExpr γ}
+    (w : Commensurate u₁ u₂) (v : Commensurate u₂ u₃) :
+    Commensurate u₁ u₃ :=
+  ⟨w.same_grain.trans v.same_grain,
+   w.same_dim.trans v.same_dim,
+   w.same_amount.trans v.same_amount,
+   w.f₁, v.f₂, w.h_lin₁, v.h_lin₂, v.h_nz⟩
 
 def convert {γ : Type u} {u₁ u₂ : UnitExpr γ}
     (w : Commensurate u₁ u₂) (q : Quantity u₁) : Quantity u₂ :=
@@ -146,6 +214,14 @@ def convert {γ : Type u} {u₁ u₂ : UnitExpr γ}
 theorem convert_value {γ : Type u} {u₁ u₂ : UnitExpr γ}
     (w : Commensurate u₁ u₂) (q : Quantity u₁) :
     (convert w q).value = q.value.mul (w.f₁.div w.f₂) := rfl
+
+/-- Composed conversion multiplies by the composed factor:
+    transitivity at the value level, by definition. -/
+theorem convert_trans_value {γ : Type u} {u₁ u₂ u₃ : UnitExpr γ}
+    (w : Commensurate u₁ u₂) (v : Commensurate u₂ u₃)
+    (q : Quantity u₁) :
+    (convert (w.trans v) q).value =
+      q.value.mul (w.f₁.div v.f₂) := rfl
 
 /-! ## Measure grains -/
 
@@ -156,6 +232,7 @@ inductive MeasureGrain where
   | verseCount
   | letterCount
   | tokenCount
+  | counted (annotation : String)
 deriving DecidableEq, Repr
 
 /-- Unify with Steward.Core.Grain: every MeasureGrain is a
@@ -169,18 +246,24 @@ def MeasureGrain.toGrain : MeasureGrain → Steward.Grain
       "verses, tokens, physical quantities"⟩
   | .tokenCount => ⟨"token", "tokens at declared grain",
       "verses, letters, physical quantities"⟩
+  | .counted a => ⟨a, "counted " ++ a ++ " at declared grain",
+      "every other grain"⟩
 
-/-- Annotation text to grain. Unknown annotations are physical
-    (e.g. {creatinine}); the three count grains must be named. -/
+/-- Annotation text to grain, unified with ClinicalGrain
+    (2026-12-21): every nonempty annotation is its own grain.
+    Unknown annotations are counted under their own name
+    ({creatinine} is not plain physical), never erased. -/
 def grainOfAnnotation : String → MeasureGrain
+  | "" => .physical
   | "verses" => .verseCount
   | "letters" => .letterCount
   | "tokens" => .tokenCount
-  | _ => .physical
+  | a => .counted a
 
 theorem grain_of_verses : grainOfAnnotation "verses" = .verseCount := rfl
 theorem grain_of_creatinine :
-    grainOfAnnotation "creatinine" = .physical := rfl
+    grainOfAnnotation "creatinine" = .counted "creatinine" := rfl
+theorem grain_of_empty : grainOfAnnotation "" = .physical := rfl
 
 /-! ## Parser layer over Measure.parseUnit
 
@@ -243,7 +326,9 @@ def validExpr (expr : String) : Bool :=
 
 def scaleOfParsed (u : ParsedUnit) : ScaleKind :=
   match u.kind with
-  | .linear => .linear u.factor
+  | .linear =>
+    if u.dim.amount = 0 then .linear u.factor
+    else .linearAmount u.factor
   | .affine => .special u.original
   | .logarithmic => .logarithmic u.original
   | .arbitrary => .arbitrary u.original
@@ -283,9 +368,18 @@ theorem annotation_promoted_to_grain :
     (parseUnitExpr "1{verses}").map UnitExpr.grain =
       some MeasureGrain.verseCount := by decide
 
-theorem creatinine_stays_physical :
+theorem creatinine_own_grain :
     (parseUnitExpr "mg{creatinine}/dL").map UnitExpr.grain =
-      some MeasureGrain.physical := by decide
+      some (MeasureGrain.counted "creatinine") := by decide
+
+theorem mol_scale_is_amount :
+    ((parseUnitExpr "mol").map UnitExpr.scale).map
+      ScaleKind.isAmount = some true ∧
+    ((parseUnitExpr "1").map UnitExpr.scale).map
+      ScaleKind.isAmount = some false ∧
+    ((parseUnitExpr "mol/L").map UnitExpr.scale).map
+      ScaleKind.isAmount = some true := by
+  refine ⟨by decide, by decide, by decide⟩
 
 /-- Canonical form re-parses to the same UCUM dimension:
     round-trip canonicalization for the declared subset example. -/
@@ -322,11 +416,19 @@ theorem mgPerDL_matches_parser :
 def glucoseCommensurate : Commensurate mgPerDL gPerM3 where
   same_grain := by decide
   same_dim := by decide
+  same_amount := by decide
   f₁ := ⟨1, 100⟩
   f₂ := ⟨1, 1000⟩
-  h_lin₁ := by decide
-  h_lin₂ := by decide
+  h_lin₁ := Or.inl (by decide)
+  h_lin₂ := Or.inl (by decide)
   h_nz := by decide
+
+/-- There and back, kernel-decided on the worked example:
+    90 mg/dL → 900 g/m3 → 90 mg/dL. -/
+theorem glucose_roundtrip :
+    (convert (glucoseCommensurate.symm (by decide))
+      (convert glucoseCommensurate ⟨⟨90, 1⟩⟩)).value.crossEq
+      ⟨90, 1⟩ := by decide
 
 /-- 90 mg/dL = 900 g/m3, kernel-checked through the typed layer. -/
 theorem glucose_typed_convert :
@@ -390,6 +492,45 @@ def scaleFailures : ScaleKind → List String
   | .logarithmic _ => ["logarithmic unit: fenced, never converted"]
   | .arbitrary _ => ["arbitrary unit: fenced, never converted"]
   | .linear _ => []
+  | .linearAmount _ =>
+    ["amount-bearing unit: converts only to amount, never plain"]
+
+/-- The pinned UCUM essence, measured 2026-12-21: official
+    ucum-essence.xml, version 2.3, revision-date 2026-12-08,
+    84,949 bytes. Only the hash and counts are recorded here;
+    the table itself is not bundled (UCUM license v1.2: no
+    derivative works; interoperate with an unmodified official
+    instance). Denominator, declared grain: 24 prefixes +
+    7 base units + 313 non-base units = 344 atoms. Coverage
+    counts against this denominator are in
+    docs/UCUM-MEASUREMENT-2026-12-21.md. -/
+def essencePin : UCUMSpecPin :=
+  ⟨"UCUM essence 2.3 (2026-12-08)",
+   "950c302aa4c2f5cc9409da6f94130874093b934f67af8bcd2a05f1e8c76d0784",
+   "ucum-essence.xml atoms=344 prefixes=24 base=7 units=313"⟩
+
+theorem essence_pin_complete : essencePin.complete = true := by
+  decide
+
+/-- Render a DimVec in UCUM syntax (m.s^-1.g style), so
+    receipts print a unit string, not a structure dump.
+    Dimensionless renders as "1". -/
+def renderDimVec (d : DimVec) : String :=
+  let seg (code : String) (e : Int) : Option String :=
+    if e = 0 then none
+    else if e = 1 then some code
+    else some (code ++ "^" ++ toString e)
+  let parts := [seg "m" d.m, seg "s" d.s, seg "g" d.g,
+    seg "rad" d.rad, seg "K" d.K, seg "C" d.C,
+    seg "cd" d.cd].filterMap id
+  if parts.isEmpty then "1"
+  else String.intercalate "." parts
+
+theorem render_dimvec_examples :
+    renderDimVec DimVec.dimensionless = "1" ∧
+    renderDimVec { m := -3, g := 1 } = "m^-3.g" ∧
+    renderDimVec { s := -1, C := 1 } = "s^-1.C" := by
+  refine ⟨by decide, by decide, by decide⟩
 
 /-- Receipt for a parsed expression. Fenced kinds and incomplete
     pins print as failures beside the measurement. -/

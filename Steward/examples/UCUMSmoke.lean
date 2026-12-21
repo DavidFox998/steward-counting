@@ -58,7 +58,7 @@ def hemeCodes : List (String × ClinicalGrain) := [
     as the declared annotation {1.73_m2}; the parenthesised
     spelling is outside the subset (failure list below). -/
 def renalCodes : List (String × ClinicalGrain) := [
-  ("mL/min", .physical), ("mL/min{1.73_m2}", .physical),
+  ("mL/min", .physical), ("mL/min{1.73_m2}", .counted "1.73_m2"),
   ("L/d", .physical), ("mL/h", .physical),
   ("L/min", .physical), ("mol/kg", .physical),
   ("mg/kg", .physical)
@@ -126,7 +126,7 @@ def expandedCodes : List (String × ClinicalGrain) := [
   ("U/L", .physical), ("mEq/L", .physical),
   ("osmol/kg", .physical), ("fL", .physical),
   ("ug/(kg.min)", .physical), ("[IU]/L", .physical),
-  ("mL/(min.1.73_m2)", .physical)
+  ("mL/(min.1.73_m2)", .counted "1.73_m2")
 ]
 
 theorem smoke_expanded_count : expandedCodes.length = 7 := by decide

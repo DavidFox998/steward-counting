@@ -121,3 +121,18 @@ import Steward
 #print axioms Steward.Time.civil_to_elapsed_anchor
 #print axioms Steward.Time.civil_to_elapsed_refusals
 #print axioms Steward.Time.receipt_measured
+
+#print axioms Steward.UCUM.DimVec.mul_comm
+#print axioms Steward.UCUM.DimVec.mul_assoc
+#print axioms Steward.UCUM.DimVec.pow_add
+#print axioms Steward.UCUM.DimVec.pow_mul
+#print axioms Steward.UCUM.DimVec.div_eq_mul_pow
+#print axioms Steward.UCUM.convert_trans_value
+#print axioms Steward.UCUM.glucose_roundtrip
+#print axioms Steward.UCUM.mol_scale_is_amount
+#print axioms Steward.UCUM.essence_pin_complete
+#print axioms Steward.UCUM.render_dimvec_examples
+#print axioms Steward.UCUM.grain_of_creatinine
+#print axioms Steward.FHIRUCUM.grain_maps_unified
+#print axioms Steward.FHIRUCUM.mol_fenced_at_bridge
+#print axioms Steward.UCUMCanonical.canonical_pure_no_clinical_repairs

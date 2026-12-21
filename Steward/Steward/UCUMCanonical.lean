@@ -124,6 +124,24 @@ def canonicalForm (expr : String) : Option String :=
     (Steward.FHIRUCUM.normalizeClinicalCode expr)).bind
     canonicalOfParsed
 
+/-- Pure-UCUM canonical form: no FHIR spelling repairs.
+    `/min` and the BSA decimal spelling are `none` here; they
+    canonicalize only through the declared clinical bridge.
+    Added 2026-12-21 so non-FHIR consumers never inherit
+    clinical repairs silently. -/
+def canonicalFormPure (expr : String) : Option String :=
+  if Steward.UCUM.validExpr expr then
+    (Steward.Measure.parseUnit expr).bind canonicalOfParsed
+  else none
+
+theorem canonical_pure_no_clinical_repairs :
+    (canonicalFormPure "/min").isNone = true ∧
+    (canonicalFormPure "mL/(min.1.73_m2)").isNone = true ∧
+    canonicalFormPure "mg/dL" = some "1/100.kg.m^-3" ∧
+    canonicalFormPure "1{beats}/min" =
+      some "1/60{beats}.s^-1" := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
 /-! ## Deduplication examples (kernel-decided) -/
 
 /-- N and kg.m/s2 are the same unit, one canonical string. -/
@@ -228,6 +246,8 @@ def roundtripCheck (expr : String) : Bool :=
       u₁.dim = u₂.dim && u₁.grain = u₂.grain &&
         (match u₁.scale, u₂.scale with
          | .linear f₁, .linear f₂ => crossEqBool f₁ f₂
+         | .linearAmount f₁, .linearAmount f₂ =>
+           crossEqBool f₁ f₂
          | _, _ => true)
     | none => false
   | _, _ => false
