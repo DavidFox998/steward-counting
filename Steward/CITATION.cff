@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  If you use the Steward Lean package, cite the exact version by its
+  version DOI. Psalter flagship DOI below; see CITE-STEWARD.md at the
+  repository root for every package.
+title: "Steward (Lean package): Core + Psalter"
+type: software
+authors:
+  - family-names: Fox
+    given-names: David J.
+    orcid: "https://orcid.org/0009-0008-1290-6105"
+    affiliation: "Entangled Technologies LLC"
+repository-code: "https://github.com/DavidFox998/steward-counting"
+license: Apache-2.0
+version: "0.1.0"
+doi: "10.5281/zenodo.25201011"
+keywords:
+  - Lean 4
+  - Genevan Psalter
+  - contrafactum
+  - corpus census
+  - provenance

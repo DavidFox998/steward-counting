@@ -1,0 +1,82 @@
+# Steward — canonical Lean package
+
+Operation No Quarter, Phase 2. The importable form of Steward Counting:
+cite it by importing it, and by its DOI.
+
+```lean
+import Steward
+```
+
+## Cite this exact version
+
+> Fox, David J. (Entangled Technologies LLC). *Steward Counting:
+> Psalter as Theorem*, version 1.0.1. Zenodo.
+> DOI: [10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
+> GitHub: DavidFox998/steward-counting.
+
+Full package/DOI list: `CITE-STEWARD.md` at the repository root.
+Attribution form required on redistribution: root `NOTICE`.
+
+## Modules
+
+- `Steward.Core` — pins (`Pin`, `pairPin`, `litePin`), declared grain
+  (`Grain`), claim labels (`ClaimLabel`: proved / measured / cited /
+  declared), receipts (`Receipt`) with provenance and failures printed.
+- `Steward.Psalter.Tunes` — all 150 Genevan tunes declared as
+  (MIDI pitch, ticks) pairs, namespace `StewardPsalter` preserved from
+  the minted kernel. Interval sequences, rhythm, transposition
+  invariance proved.
+- `Steward.Psalter.Contrafactum` — complete contrafactum census:
+  20 collision classes, 44/150 members, 106 unique, 126 distinct
+  interval sequences, completeness proved in-kernel.
+
+## Build and audit
+
+Toolchain pinned: `leanprover/lean4:v4.12.0`. No dependencies.
+
+```bash
+lake build                  # clean, ~37 s on the build machine
+lake env lean Audit.lean    # axiom audit
+lake env lean examples/Example.lean
+```
+
+Audit result at packaging (2026-12-20): every audited theorem depends
+on no axioms, except `intervals_transpose` on the standard Lean axioms
+`propext` and `Quot.sound`. No `sorryAx`, no `sorry`, no `native_decide`,
+no axiom declarations, no `:= True` sockets.
+
+Theorem index: `THEOREM-INDEX.md`. Dataset card: `DATASET-CARD.md`.
+
+## Documentation
+
+Modules carry doc comments throughout, ready for doc-gen4. The doc-gen4
+dependency is deliberately not vendored in this package (it would break
+the zero-dependency, pinned-toolchain build); generate docs from a
+downstream project that requires both `steward` and `doc-gen4`, or see
+the theorem index.
+
+## Licenses and fences — read before reuse
+
+- Code: Apache-2.0. Papers/data/docs: CC BY 4.0 where rights allow.
+  Root `LICENSE`, `NOTICE`, `LICENSE-MATRIX.md` govern.
+- Declared tune data: 109 KLCCL edited scores (CC0) + 41 frozen
+  Goudimel tenor transcriptions (**CC BY-NC-SA, licence note at
+  Talitha's gate**). That carve-out travels with the data; this package
+  does not relicense it.
+- Nothing here claims ownership of scripture, the Genevan tunes as
+  historical material, mathematical facts, or subject matter. What is
+  protected is the original expression: this encoding, selection,
+  arrangement, proofs, and documentation — with attribution as above.
+- Held items (K7/K8/K12/K13, cuneiform, NASB95, NABRE, Leningrad
+  unminted) are not in this package and are not citable releases.
+  See root `LICENSE-MATRIX.md`.
+
+## Reservoir
+
+`lakefile.toml` carries Reservoir-ready metadata (name `steward`,
+version, keywords, description, homepage, license). Reservoir indexes
+repositories with a root lakefile; this package lives in a subdirectory
+of the archive repository, so listing it on Reservoir is a separate
+step (dedicated repo or root restructure) requiring David's word.
+Until then, depend on it by git subdirectory or vendoring, and cite
+the DOI.

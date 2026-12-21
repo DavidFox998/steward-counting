@@ -1,0 +1,9 @@
+/-
+  Steward — canonical Lean package for Steward Counting.
+  Copyright 2026 David J. Fox (Entangled Technologies LLC), Apache-2.0.
+  Cite the exact version used, by its version DOI (see CITE-STEWARD.md
+  at the repository root). Psalter flagship: 10.5281/zenodo.25201011.
+-/
+import Steward.Core
+import Steward.Psalter.Tunes
+import Steward.Psalter.Contrafactum
