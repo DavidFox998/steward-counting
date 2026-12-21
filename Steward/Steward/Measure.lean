@@ -251,7 +251,9 @@ private def takeDigits : List Char → List Char × List Char
     else ([], c :: rest)
 
 private def isCodeChar (c : Char) : Bool :=
-  c.isAlpha || c = '[' || c = ']' || c = '%' || c = '\''
+  c.isAlpha || c = '[' || c = ']' || c = '%' || c = '\'' || c = '_'
+  -- '_' included 2026-12-21: without it the table's own [lb_av]
+  -- was unreachable (canonical smoke suite caught it).
 
 private def takeCode : List Char → List Char × List Char
   | [] => ([], [])
@@ -512,6 +514,13 @@ theorem mismatch_is_none :
 /-- Unknown codes are `none`. -/
 theorem unknown_is_none :
     (parseUnit "furlong").isNone = true := by
+  decide
+
+/-- [lb_av] parses: underscore is a code character (repair
+    2026-12-21; the table entry was previously unreachable). -/
+theorem parse_lb_av :
+    ((parseUnit "[lb_av]").map ParsedUnit.dim) =
+      some ⟨0, 1, 0, 0, 0, 0, 0⟩ := by
   decide
 
 /-! ## Uncertainty intervals -/

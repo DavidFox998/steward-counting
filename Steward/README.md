@@ -107,6 +107,21 @@ Attribution form required on redistribution: root `NOTICE`.
   sockets only: no range bundled, no clinical claim; missing
   provider/range/provenance or grain mismatch is `unknown`,
   printed.
+- `Steward.DosingMath` — dimensional cancellation as pure unit
+  arithmetic (non-clinical): per-mass rates cancel against a
+  pinned mass quantity, concentration × volume-rate likewise,
+  grain- and fence-checked, failures `none`. It verifies units
+  cancel; it recommends and bounds nothing.
+- `Steward.UCUMCanonical` — semantic canonical form: exact
+  normalized coefficient × sorted SI base factors, annotation
+  carried, so equivalent units deduplicate (N = kg.m/s2,
+  mg/dL = cg/L) while {beats}/min never joins /min. Round-trip
+  and idempotence kernel-decided over a declared 31-code suite.
+- `examples/UCUMSmoke.lean` — 50 common clinical lab/vital
+  UCUM expressions kernel-checked (parse, grain, canonical
+  round-trip), with 7 real spellings outside the declared
+  subset printed as failures (U/L, mEq/L, fL, parenthesised
+  terms, [IU]/L).
 - `Steward.LocusAdapter` — neutral external-locus adapter
   (tradition, unit path, uid) to UnitRef through a caller-declared
   mapping socket; no Lean_Scripture code/data bundled, adapted

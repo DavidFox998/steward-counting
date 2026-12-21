@@ -108,5 +108,15 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `grain_mismatch_unknown`, `incomplete_range_unknown`.
 - LocusAdapter: `example_adapts`, `unmapped_tradition_is_none`,
   `receipt_carries_uid`, `edge_kind_is_alignment`.
+- DosingMath (non-clinical cancellation): `cancel_mass_example`
+  (5 ug.kg-1.min-1 × 70 kg = 21 mg/h), `concentration_rate_example`,
+  `beats_do_not_cancel_plain`, `affine_does_not_combine`,
+  `parenthesised_outside_subset`, `divide_returns_rate`.
+- UCUMCanonical: `canonical_newton`, `canonical_concentration_dedupe`
+  (mg/dL = cg/L), `canonical_beats_not_plain`, `canonical_fenced_self`,
+  `canonical_mmHg`, `canonical_roundtrip_suite` +
+  `canonical_idempotent_suite` (31 codes, kernel-decided).
+- UCUMSmoke (examples/): 50 clinical codes, `smoke_count`,
+  per-category `smoke_*`, `smoke_failures_printed` (7 outside subset).
 - Benchmark expansion: `category_counts` (measurement 5, fhir 4,
   arabic 3 beside the original 24).

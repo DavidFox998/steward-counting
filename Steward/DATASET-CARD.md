@@ -89,6 +89,15 @@
 - Clinical (`Steward.Clinical`): reference ranges are caller-
   declared sockets with provenance; no range data bundled, the
   only fixture is synthetic and labelled not clinical guidance.
+- DosingMath (`Steward.DosingMath`): dimensional cancellation
+  only — no drug, range, patient, or dosing claim; synthetic
+  exact-arithmetic examples. UCUMCanonical
+  (`Steward.UCUMCanonical`): semantic canonical form for
+  deduplication, grain carried in the string; round-trip
+  kernel-decided over a declared suite, not yet a general
+  proof. UCUMSmoke: 50 clinical unit expressions checked,
+  7 outside-subset spellings printed as failures. Same
+  UCUM/FHIR terminology fences as above.
 - LocusAdapter (`Steward.LocusAdapter`): neutral locus shape
   (tradition/path/uid) mapped through caller-declared sockets;
   no Lean_Scripture code or data bundled (Friedman, DOI

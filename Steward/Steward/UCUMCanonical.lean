@@ -1,0 +1,232 @@
+/-
+  Steward.UCUMCanonical — semantic canonical form for UCUM
+  expressions in the declared subset, with round-trip checks.
+
+  `Steward.Measure.ParsedUnit.canonical` is syntactic: factors
+  sorted, exponents attached. It does not deduplicate equivalent
+  units (mg/dL and cg/L differ syntactically, and a coefficient
+  like `10*3` is dropped from the string). This module adds the
+  semantic form an external FHIR system can deduplicate on:
+
+    canonicalForm e = "<p>/<q>{annotation}.<base factors>"
+
+  where p/q is the exact factor to the SI base combination,
+  normalized by gcd, and the base factors are the SI base units
+  (A, K, cd, kg, m, mol, s — sorted) at minimal nonzero
+  exponents. Equivalent linear units share one canonical string:
+  N and kg.m/s2 both canonicalize to "kg.m.s^-2"; mg/dL and
+  cg/L both to "1/100.kg.m^-3". The {annotation} is carried, so
+  1{beats}/min and /min never share a canonical form — grain is
+  part of identity here, as everywhere in Steward.
+
+  Declared limits, printed rather than hidden:
+  * Affine, logarithmic, and arbitrary units are fenced: their
+    canonical form is the code itself (Cel, [pH], [IU]), never
+    expanded into base units.
+  * The round-trip property is kernel-decided over a declared
+    suite (`canonical_roundtrip_suite`,
+    `canonical_idempotent_suite`), not proved for every string
+    in the subset. A general parser round-trip proof is future
+    work; the suite is the receipt until then.
+  * Amount (mol) is an SI base here (Measure.Dimension); the
+    UCUM-base DimVec bridge in Steward.UCUM drops it, printed
+    there. Canonical form is stated in Measure's SI base.
+
+  License fence as in Steward.Measure/Steward.UCUM: independent
+  implementation of a declared UCUM subset; UCUM table/spec text
+  not reproduced; not a competing standard. No axiom, no sorry.
+-/
+import Steward.FHIRUCUM
+
+namespace Steward.UCUMCanonical
+
+open Steward.Measure (Exact Dimension ParsedUnit)
+
+/-! ## Exact normalization -/
+
+/-- Gcd is core `Nat.gcd`: kernel-accelerated, so `decide`
+    evaluates normalization even on the mm[Hg] factor. (A
+    hand-rolled well-founded gcd does not reduce in the kernel;
+    that failure is why this is core's.) -/
+def gcdNat (a b : Nat) : Nat := Nat.gcd a b
+
+/-- Normalize an exact rational: divide numerator and denominator
+    by their gcd. Zero normalizes to 0/1. -/
+def normalizeExact (e : Exact) : Exact :=
+  if e.num = 0 then ⟨0, 1⟩
+  else
+    let g := gcdNat e.num.natAbs e.den
+    if g = 0 then e
+    else ⟨e.num / (g : Int), e.den / g⟩
+
+theorem normalize_example :
+    normalizeExact ⟨10000, 1000000⟩ = ⟨1, 100⟩ := by decide
+
+theorem normalize_zero : normalizeExact ⟨0, 7⟩ = ⟨0, 1⟩ := by decide
+
+/-- Semantic equality of exacts as a decidable check. -/
+def crossEqBool (a b : Exact) : Bool :=
+  a.num * (b.den : Int) = b.num * (a.den : Int)
+
+/-! ## Canonical form -/
+
+/-- One SI base factor at a nonzero exponent, UCUM syntax. -/
+private def baseFactor (code : String) (e : Int) : Option String :=
+  if e = 0 then none
+  else if e = 1 then some code
+  else some (code ++ "^" ++ toString e)
+
+/-- Sorted SI base factors for a dimension: A, K, cd, kg, m,
+    mol, s (lexicographic by code). -/
+def baseFactors (d : Dimension) : List String :=
+  [baseFactor "A" d.current, baseFactor "K" d.temperature,
+   baseFactor "cd" d.luminous, baseFactor "kg" d.mass,
+   baseFactor "m" d.length, baseFactor "mol" d.amount,
+   baseFactor "s" d.time].filterMap id
+
+/-- Coefficient segment: normalized p/q, omitted when 1 and base
+    factors follow; "1" alone for the dimensionless unit. The
+    annotation rides on the coefficient (or on "1"), so grain
+    survives canonicalization. -/
+private def coeffSegment (f : Exact) (ann : String)
+    (hasBase : Bool) : Option String :=
+  let n := normalizeExact f
+  if n.num ≤ 0 then none
+  else
+    let annSeg := if ann.isEmpty then "" else "{" ++ ann ++ "}"
+    if n.num = 1 && n.den = 1 then
+      if hasBase && ann.isEmpty then none
+      else some ("1" ++ annSeg)
+    else if n.den = 1 then some (toString n.num ++ annSeg)
+    else some (toString n.num ++ "/" ++ toString n.den ++ annSeg)
+
+/-- Semantic canonical form of a parsed unit. Linear units
+    expand to coefficient × SI base factors; fenced kinds
+    (affine/logarithmic/arbitrary) canonicalize to themselves. -/
+def canonicalOfParsed (u : ParsedUnit) : Option String :=
+  match u.kind with
+  | .linear =>
+    let bases := baseFactors u.dim
+    match coeffSegment u.factor u.annotation (!bases.isEmpty) with
+    | some coeff =>
+      some (String.intercalate "." (coeff :: bases))
+    | none =>
+      if bases.isEmpty then some "1"
+      else some (String.intercalate "." bases)
+  | _ => some u.original
+
+/-- Canonical form of a UCUM expression (clinical parse, so the
+    FHIR leading-slash repair `/min` → `1/min` applies and is
+    declared in Steward.FHIRUCUM). `none` outside the subset. -/
+def canonicalForm (expr : String) : Option String :=
+  (Steward.Measure.parseUnit
+    (Steward.FHIRUCUM.normalizeLeadingSlash expr)).bind
+    canonicalOfParsed
+
+/-! ## Deduplication examples (kernel-decided) -/
+
+/-- N and kg.m/s2 are the same unit, one canonical string. -/
+theorem canonical_newton :
+    canonicalForm "N" = some "kg.m.s^-2" ∧
+    canonicalForm "kg.m/s2" = some "kg.m.s^-2" := by
+  constructor <;> decide
+
+/-- mg/dL and cg/L deduplicate; g/L is a different unit and
+    does not join them. -/
+theorem canonical_concentration_dedupe :
+    canonicalForm "mg/dL" = some "1/100.kg.m^-3" ∧
+    canonicalForm "cg/L" = some "1/100.kg.m^-3" ∧
+    canonicalForm "g/L" = some "kg.m^-3" := by
+  constructor <;> decide
+
+/-- The coefficient the syntactic canonical drops is kept:
+    10*3{cells}/uL carries its 10^12 factor and its grain. -/
+theorem canonical_cell_count :
+    canonicalForm "10*3{cells}/uL" =
+      some "1000000000000{cells}.m^-3" := by decide
+
+/-- Grain is identity: {beats}/min and /min canonicalize
+    differently, forever. -/
+theorem canonical_beats_not_plain :
+    canonicalForm "1{beats}/min" = some "1/60{beats}.s^-1" ∧
+    canonicalForm "/min" = some "1/60.s^-1" ∧
+    canonicalForm "1{beats}/min" ≠ canonicalForm "/min" := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-- Fenced kinds canonicalize to themselves, never expanded. -/
+theorem canonical_fenced_self :
+    canonicalForm "Cel" = some "Cel" ∧
+    canonicalForm "[degF]" = some "[degF]" ∧
+    canonicalForm "[pH]" = some "[pH]" ∧
+    canonicalForm "[IU]" = some "[IU]" := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Dimensionless: % is 1/100, plain 1 is 1, a verse count
+    keeps its grain at coefficient 1. -/
+theorem canonical_dimensionless :
+    canonicalForm "%" = some "1/100" ∧
+    canonicalForm "1" = some "1" ∧
+    canonicalForm "1{verses}" = some "1{verses}" := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-- mm[Hg] expands with its conventional exact factor,
+    normalized: 133322387415/10^9 = 26664477483/2·10^8. -/
+theorem canonical_mmHg :
+    canonicalForm "mm[Hg]" =
+      some "26664477483/200000000.kg.m^-1.s^-2" := by decide
+
+/-- Outside the subset is `none`, printed: parenthesised terms
+    and unknown codes do not canonicalize. -/
+theorem canonical_outside_subset :
+    (canonicalForm "mL/(min.1.73_m2)").isNone = true ∧
+    (canonicalForm "furlong").isNone = true := by
+  constructor <;> decide
+
+/-! ## Round-trip suite
+
+For each expression in the declared suite: the canonical form
+re-parses (clinical parse) to the same dimension, the same
+grain, and a cross-equal factor; and canonicalizing the
+canonical form returns it unchanged. Kernel-decided over the
+suite — the receipt until a general proof exists. -/
+
+def roundtripSuite : List String := [
+  "mg/dL", "g/L", "mmol/L", "umol/L", "mm[Hg]", "kg.m/s2", "N",
+  "1{beats}/min", "/min", "10*3{cells}/uL", "Cel", "[pH]",
+  "[IU]", "%", "1", "1{verses}", "kg/m2", "mL/min", "mg/kg",
+  "ug.kg-1.min-1", "g/dL", "10*9/L", "Hz", "kPa", "cm",
+  "[lb_av]", "mol/L", "cd/m2", "A", "V", "Ohm"
+]
+
+/-- One round-trip check: canonical form re-parses to same
+    dimension, same clinical grain, cross-equal factor. Fenced
+    kinds check dimension and grain (factor is not their
+    semantics). -/
+def roundtripCheck (expr : String) : Bool :=
+  match canonicalForm expr,
+      Steward.FHIRUCUM.parseClinical expr with
+  | some canon, some u₁ =>
+    match Steward.FHIRUCUM.parseClinical canon with
+    | some u₂ =>
+      u₁.dim = u₂.dim && u₁.grain = u₂.grain &&
+        (match u₁.scale, u₂.scale with
+         | .linear f₁, .linear f₂ => crossEqBool f₁ f₂
+         | _, _ => true)
+    | none => false
+  | _, _ => false
+
+theorem canonical_roundtrip_suite :
+    roundtripSuite.all roundtripCheck = true := by decide
+
+/-- Canonical form is a fixed point on the suite. -/
+def idempotentCheck (expr : String) : Bool :=
+  match canonicalForm expr with
+  | some canon => canonicalForm canon = some canon
+  | none => false
+
+theorem canonical_idempotent_suite :
+    roundtripSuite.all idempotentCheck = true := by decide
+
+theorem roundtrip_suite_count : roundtripSuite.length = 31 := by decide
+
+end Steward.UCUMCanonical

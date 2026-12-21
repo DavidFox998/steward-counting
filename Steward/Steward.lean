@@ -30,3 +30,5 @@ import Steward.UCUM
 import Steward.FHIRUCUM
 import Steward.Clinical
 import Steward.LocusAdapter
+import Steward.DosingMath
+import Steward.UCUMCanonical

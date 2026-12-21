@@ -83,3 +83,16 @@ import Steward
 #print axioms Steward.LocusAdapter.incomplete_socket_adapts_nothing
 #print axioms Steward.LocusAdapter.edge_kind_is_alignment
 #print axioms Steward.LocusAdapter.example_adapts
+#print axioms Steward.Measure.parse_lb_av
+#print axioms Steward.DosingMath.cancel_mass_example
+#print axioms Steward.DosingMath.concentration_rate_example
+#print axioms Steward.DosingMath.beats_do_not_cancel_plain
+#print axioms Steward.DosingMath.affine_does_not_combine
+#print axioms Steward.DosingMath.parenthesised_outside_subset
+#print axioms Steward.DosingMath.divide_returns_rate
+#print axioms Steward.UCUMCanonical.canonical_newton
+#print axioms Steward.UCUMCanonical.canonical_concentration_dedupe
+#print axioms Steward.UCUMCanonical.canonical_beats_not_plain
+#print axioms Steward.UCUMCanonical.canonical_fenced_self
+#print axioms Steward.UCUMCanonical.canonical_roundtrip_suite
+#print axioms Steward.UCUMCanonical.canonical_idempotent_suite

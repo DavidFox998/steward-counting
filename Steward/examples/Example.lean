@@ -64,3 +64,11 @@ open StewardPsalter
 #check Steward.Clinical.grain_mismatch_unknown
 #check Steward.LocusAdapter.example_adapts
 #check Steward.Benchmark.category_counts
+
+-- Medical UCUM: dimensional cancellation + canonical form
+-- (non-clinical unit arithmetic; see examples/UCUMSmoke.lean):
+#check Steward.DosingMath.cancel_mass_example
+#check Steward.DosingMath.beats_do_not_cancel_plain
+#eval Steward.UCUMCanonical.canonicalForm "mg/dL"
+#eval Steward.UCUMCanonical.canonicalForm "1{beats}/min"
+#check Steward.UCUMCanonical.canonical_roundtrip_suite
