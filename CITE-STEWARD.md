@@ -12,6 +12,8 @@ you used, by its version DOI:
 
 | Package | Version DOI |
 |---|---|
+| Steward Lean package v0.2.0 (verified counting + UCUM/FHIR measurement, tag `steward-v0.2.0`) | [10.5281/zenodo.25501297](https://doi.org/10.5281/zenodo.25501297) |
+| Steward foundation paper — *Steward: a verified empirical-corpus layer for Lean 4* (2026-12-21) | [10.5281/zenodo.25501446](https://doi.org/10.5281/zenodo.25501446) |
 | Steward Lean package (Core + Psalter, v0.1.0, tag `steward-v0.1.0`) | [10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838) |
 | Psalter as Theorem (flagship, v1.0.1) | [10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011) |
 | Saints Series | [10.5281/zenodo.25458984](https://doi.org/10.5281/zenodo.25458984) |
@@ -33,18 +35,32 @@ you used, by its version DOI:
 
 Steward Lean package concept DOI (all versions):
 [10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837).
-Cite the version DOI above for v0.1.0.
+Cite the version DOI for the version you used (v0.2.0 above for the
+current release).
 
-BibTeX (Steward Lean package v0.1.0):
+BibTeX (Steward Lean package v0.2.0):
 
 ```bibtex
-@software{fox_steward_package_v010,
+@software{fox_steward_package_v020,
   author    = {Fox, David J.},
-  title     = {Steward Counting: Steward Lean package (Core + Psalter)},
-  version   = {0.1.0},
+  title     = {Steward: verified counting and verified measurement (Lean package)},
+  version   = {0.2.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25467838},
-  url       = {https://doi.org/10.5281/zenodo.25467838}
+  doi       = {10.5281/zenodo.25501297},
+  url       = {https://doi.org/10.5281/zenodo.25501297}
+}
+```
+
+BibTeX (foundation paper):
+
+```bibtex
+@misc{fox_steward_foundation_2026,
+  author    = {Fox, David J.},
+  title     = {Steward: a verified empirical-corpus layer for Lean 4},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25501446},
+  url       = {https://doi.org/10.5281/zenodo.25501446}
 }
 ```
 

@@ -29,8 +29,13 @@ provably refuses to become plain `/min`; `90 mg/dL = 900 g/m3`
 exactly, no floats; `mEq/L` never silently becomes `mmol/L`; verse
 counts never become letter counts. `Steward/examples/Quickstart.lean`
 runs the checks and prints the axiom audit (no custom axioms) in
-seconds. Cite the exact version by its DOI:
-concept DOI https://doi.org/10.5281/zenodo.25467837
+seconds. Cite the exact version by its DOI: v0.2.0 is
+[10.5281/zenodo.25501297](https://doi.org/10.5281/zenodo.25501297)
+(concept DOI, all versions:
+[10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837)).
+The foundation paper, *Steward: a verified empirical-corpus layer
+for Lean 4*, is
+[10.5281/zenodo.25501446](https://doi.org/10.5281/zenodo.25501446).
 
 ## What steward counting does
 
@@ -204,11 +209,15 @@ lake env lean Steward/examples/Example.lean
 ```
 
 Cite the exact version used, by DOI — see `CITE-STEWARD.md` and
-`CITATION.cff` at this root. Steward Lean package v0.1.0
-(tag `steward-v0.1.0`):
-[10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838)
-(concept DOI:
-[10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837)).
+`CITATION.cff` at this root. Steward Lean package v0.2.0
+(tag `steward-v0.2.0`):
+[10.5281/zenodo.25501297](https://doi.org/10.5281/zenodo.25501297)
+(concept DOI, all versions:
+[10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837);
+v0.1.0:
+[10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838)).
+Foundation paper:
+[10.5281/zenodo.25501446](https://doi.org/10.5281/zenodo.25501446).
 Psalter flagship:
 [10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
 Attribution on redistribution: root `NOTICE`.
