@@ -7,7 +7,7 @@
     steward-receipt sha256 <file>
     steward-receipt schema
     steward-receipt relabel measured proved   (prints false)
-    steward-receipt benchmark                 (StewardBench 24)
+    steward-receipt benchmark                 (StewardBench 36)
   Exit 0 valid/verified, 1 invalid/mismatch, 2 usage or IO error.
 -/
 import Steward

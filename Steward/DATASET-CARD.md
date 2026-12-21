@@ -61,7 +61,10 @@
 - Receipt schema v1: strict JSON, exact keys, canonical
   `sha256:<64 lowercase hex>` pins; example receipt/source in
   `benchmark/` (source is the three bytes `abc`).
-- StewardBench: 24 tasks, max 96, automatic fail zeroes the run.
+- StewardBench: 36 tasks, max 144, automatic fail zeroes the run.
+  Expansion categories: measurement (UCUM grains/fences), fhir
+  (cardinality, terminology socket, grain bridge, range socket),
+  arabic (declared normalization, tabular-Hijri fence, root socket).
   No held text is included in either.
 
 ## Measure / FHIR / Arabic / UCUM foundation (`Steward.Measure`, `Steward.FHIR`, `Steward.Arabic`, `Steward.UCUM`)
@@ -80,3 +83,14 @@
 - Failures printed: fenced log/arbitrary units, dimension
   mismatch and unknown codes are `none`; validation issues list
   beside every verdict.
+- FHIRUCUM bridge (`Steward.FHIRUCUM`): grain-indexed typed FHIR
+  quantities; {beats}/{cells} annotations bind to grains, never
+  erased. Same terminology/UCUM fences as above.
+- Clinical (`Steward.Clinical`): reference ranges are caller-
+  declared sockets with provenance; no range data bundled, the
+  only fixture is synthetic and labelled not clinical guidance.
+- LocusAdapter (`Steward.LocusAdapter`): neutral locus shape
+  (tradition/path/uid) mapped through caller-declared sockets;
+  no Lean_Scripture code or data bundled (Friedman, DOI
+  10.5281/zenodo.25168405, cited as the neighbouring address
+  scheme); unmapped loci print as failures.

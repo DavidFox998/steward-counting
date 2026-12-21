@@ -70,7 +70,7 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  24-task AI-eval ledger (max 96, automatic fail zeroes the run)
+  36-task AI-eval ledger (max 144, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
@@ -98,6 +98,19 @@ Attribution form required on redistribution: root `NOTICE`.
   dediacritization, Arabic-Indic numerals, abjad values, token
   addresses, root/pattern declared socket, Hijri↔Gregorian via
   JDN. No corpus text bundled; observational dates fenced.
+- `Steward.FHIRUCUM` — grain-aware FHIR × UCUM bridge: FHIR
+  Quantity/Observation values become grain-indexed typed
+  quantities, so {beats}/min and {cells}/uL cannot convert into
+  plain rates/concentrations; annotation and grain printed in
+  receipts, affine/logarithmic fences held at the bridge.
+- `Steward.Clinical` — reference-range assessment as declared
+  sockets only: no range bundled, no clinical claim; missing
+  provider/range/provenance or grain mismatch is `unknown`,
+  printed.
+- `Steward.LocusAdapter` — neutral external-locus adapter
+  (tradition, unit path, uid) to UnitRef through a caller-declared
+  mapping socket; no Lean_Scripture code/data bundled, adapted
+  edges are declared alignment, never identity.
 
 ## Build and audit
 

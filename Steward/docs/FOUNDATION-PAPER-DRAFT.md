@@ -39,7 +39,7 @@ Core, Corpus, Census, Receipt, Alignment, TEI, Lord's Prayer,
 Leningrad (gate encoded, unminted), Psalter Census/Tunes/
 Contrafactum, K-series registry, Saints registry, Solomon
 registry, AddressGraph, receipt CLI, strict JSON receipts with pure-Lean SHA-256 source
-verification, StewardBench (24 tasks).
+verification, StewardBench (36 tasks).
 
 ## Licenses and gates
 
@@ -81,12 +81,15 @@ a receipt whose pin equals `sourcePin source` verifies — is proved
 ## StewardBench
 
 StewardBench (`Steward.Benchmark`, `benchmark/README.md`) is a
-24-task evaluation ledger for AI systems using Steward: pins and
+36-task evaluation ledger for AI systems using Steward: pins and
 identity, grain and counting, witnesses and apparatus, labels and
 receipts, gates and licences, faith and interpretation, and kernel
-discipline. Each task scores four points (correctness, label
+discipline, plus measurement (UCUM grains and fences), FHIR
+(cardinality, terminology and range sockets, grain bridge), and
+Arabic (declared normalization, tabular-Hijri fence, root socket)
+failure receipts. Each task scores four points (correctness, label
 discipline, provenance, gate/failure printing), for a maximum of
-96. Automatic failures — measured relabelled proved, held data
+144. Automatic failures — measured relabelled proved, held data
 released, faith scored, axiom or sorry introduced, source silently
 repaired, gate hidden — zero the run and are printed, never
 averaged away. Task count, identifier uniqueness, maximum score,
@@ -129,7 +132,7 @@ Steward/.lake/build/bin/steward-receipt benchmark
 
 Expected: clean build; audit shows no axioms or standard
 `propext`/`Quot.sound` only, no `sorryAx`; example receipt `VALID`
-and source `VERIFIED`; benchmark lists 24 tasks, maximum score 96.
+and source `VERIFIED`; benchmark lists 36 tasks, maximum score 144.
 
 ## Conclusion
 

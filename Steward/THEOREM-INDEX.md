@@ -72,7 +72,7 @@ Audit: `lake env lean Audit.lean` — no axioms except
   gate ledger, receipt valid, DOI 25460530.
 - `Steward.AddressGraph` — declared edges, well-formedness,
   reachability transitivity, nomination ≠ identity.
-- `Steward.Benchmark` — StewardBench 24 tasks, max score 96,
+- `Steward.Benchmark` — StewardBench 36 tasks, max score 144,
   automatic-fail zero (task and run level), ids unique.
 - `Steward.Sha256` — pure-Lean FIPS 180-4; NIST vectors pass by
   evaluation (Measured, not stated as theorems);
@@ -98,3 +98,15 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `abjad_muhammad`, `numeral_arabic_indic`, `dediacritize_example`,
   `tokenize_example`, `hijri_epoch`, `hijri_roundtrip`,
   `gregorian_roundtrip`.
+- FHIRUCUM bridge: `beats_not_plain_rate`,
+  `beats_convert_within_grain` (72 {beats}/min = 4320 {beats}/h),
+  `cells_not_plain_concentration`, `glucose_typed_bridge`,
+  `affine_fenced_at_bridge`, `logarithmic_fenced_at_bridge`,
+  `componentsTyped_length`, `receipt_issues_extend_validation`.
+- Clinical sockets: `assess_no_ranges`, `synthetic_within/below/
+  above` (synthetic fixture, not clinical guidance),
+  `grain_mismatch_unknown`, `incomplete_range_unknown`.
+- LocusAdapter: `example_adapts`, `unmapped_tradition_is_none`,
+  `receipt_carries_uid`, `edge_kind_is_alignment`.
+- Benchmark expansion: `category_counts` (measurement 5, fhir 4,
+  arabic 3 beside the original 24).

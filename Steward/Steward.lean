@@ -27,3 +27,6 @@ import Steward.Measure
 import Steward.FHIR
 import Steward.Arabic
 import Steward.UCUM
+import Steward.FHIRUCUM
+import Steward.Clinical
+import Steward.LocusAdapter

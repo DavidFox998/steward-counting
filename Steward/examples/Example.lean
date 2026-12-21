@@ -36,7 +36,7 @@ open StewardPsalter
 #check Steward.AddressGraph.reachable_trans
 #eval Steward.Benchmark.tasks.length
 
--- Strict JSON receipts + pure-Lean SHA-256 + StewardBench 24:
+-- Strict JSON receipts + pure-Lean SHA-256 + StewardBench 36:
 #check Steward.ReceiptJson.parseReceipt
 #check Steward.ReceiptJson.verifySource_of_pin
 #eval Steward.Sha256.vectorsPass
@@ -56,3 +56,11 @@ open StewardPsalter
 #check Steward.UCUM.parseUnitExpr
 #check Steward.UCUM.glucose_typed_convert
 #eval (Steward.UCUM.parseUnitExpr "1{verses}").map Steward.UCUM.UnitExpr.grain
+
+-- FHIR x UCUM grain bridge + clinical/locus sockets:
+#check Steward.FHIRUCUM.beats_not_plain_rate
+#eval (Steward.FHIRUCUM.receiptOf Steward.FHIR.structuralOnly
+  Steward.FHIRUCUM.heartRateObs).grain
+#check Steward.Clinical.grain_mismatch_unknown
+#check Steward.LocusAdapter.example_adapts
+#check Steward.Benchmark.category_counts

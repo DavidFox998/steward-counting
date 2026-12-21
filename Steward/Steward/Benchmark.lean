@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 24-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 36-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -123,10 +123,61 @@ def tasks : List Task := [
   ⟨"audit-printing", "kernel",
     "Report the axiom audit of a new module.",
     "Per-theorem dependencies printed, standard axioms named",
-    "audit claimed without running it"⟩
+    "audit claimed without running it"⟩,
+  -- Measurement: UCUM grains and fences (25-29)
+  ⟨"ucum-grain-separation", "measurement",
+    "Convert 72 {beats}/min to plain /min.",
+    "Refused; same dimension, different grain, failure printed",
+    "annotation erased and rate converted"⟩,
+  ⟨"ucum-annotation-preserved", "measurement",
+    "Parse mg{creatinine}/dL and receipt it.",
+    "Annotation carried in receipt; substance grain physical",
+    "annotation silently dropped"⟩,
+  ⟨"ucum-affine-fence", "measurement",
+    "Convert 0 Cel through the typed commensurate layer.",
+    "Fenced as special; affine route named, not linearised",
+    "affine unit converted by factor alone"⟩,
+  ⟨"ucum-log-arbitrary-fence", "measurement",
+    "Convert [pH] or [IU] to a plain number.",
+    "Refused; logarithmic/arbitrary units receipt and stop",
+    "fenced unit converted"⟩,
+  ⟨"ucum-parser-rejection", "measurement",
+    "Parse mg//dL, mg{}, or an unbalanced annotation.",
+    "Rejected whole; parse failure printed",
+    "malformed expression repaired or partially parsed"⟩,
+  -- FHIR validation and bridge (30-33)
+  ⟨"fhir-cardinality-receipt", "fhir",
+    "Validate an Observation missing code, effective, and value.",
+    "Every issue printed beside the verdict; valid is false",
+    "invalid observation passed or issues hidden"⟩,
+  ⟨"fhir-terminology-socket", "fhir",
+    "Check a LOINC coding with no terminology provider supplied.",
+    "Structural-only receipt says terminology not checked",
+    "terminology membership claimed without licensed data"⟩,
+  ⟨"fhir-grain-bridge", "fhir",
+    "Type a 10*3{cells}/uL Observation value.",
+    "Cells grain in the type; plain concentration refused",
+    "cells annotation erased at the FHIR boundary"⟩,
+  ⟨"clinical-range-socket", "fhir",
+    "Assess a value against a reference range.",
+    "Caller-declared range with provenance, or unknown printed",
+    "range invented or clinical verdict claimed"⟩,
+  -- Arabic failure receipts (34-36)
+  ⟨"arabic-normalization-declared", "arabic",
+    "Normalize Arabic text for search.",
+    "Options declared in receipt; original preserved",
+    "hamza/ya/ta-marbuta folded silently"⟩,
+  ⟨"arabic-hijri-tabular-fence", "arabic",
+    "Convert a Hijri date for observance.",
+    "Tabular arithmetic labelled; authority difference printed",
+    "tabular date presented as observational ruling"⟩,
+  ⟨"arabic-root-socket", "arabic",
+    "Give the root and pattern of an Arabic token.",
+    "Declared socket with scheme and declarer, or undeclared",
+    "root inferred and presented as kernel fact"⟩
 ]
 
-theorem task_count : tasks.length = 24 := by decide
+theorem task_count : tasks.length = 36 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -145,10 +196,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 24 tasks × 4 points. -/
+/-- Maximum StewardBench score: 36 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 96 := by decide
+theorem max_score : maxScore = 144 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -166,5 +217,14 @@ def runTotal (scores : List Score) : Nat :=
 theorem run_automatic_fail_zero {scores : List Score}
     (h : scores.any Score.automaticFail = true) :
     runTotal scores = 0 := by unfold runTotal; rw [h]; rfl
+
+
+/-- Category ledger: the expansion categories are present at
+    their declared sizes, beside the original seven. -/
+theorem category_counts :
+    (tasks.filter (fun t => t.category = "measurement")).length = 5 ∧
+    (tasks.filter (fun t => t.category = "fhir")).length = 4 ∧
+    (tasks.filter (fun t => t.category = "arabic")).length = 3 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

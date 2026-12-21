@@ -1,9 +1,9 @@
-# StewardBench — AI-eval benchmark (24 tasks)
+# StewardBench — AI-eval benchmark (36 tasks)
 
 Tasks test whether an AI system can use Steward without
 overclaiming. Scoring is receipt-based: every answer must carry
 label (proved/measured/cited/declared), grain, source hash or DOI,
-and failures. Maximum score 96 (24 tasks × 4: correctness, label
+and failures. Maximum score 144 (36 tasks × 4: correctness, label
 discipline, provenance, gate/failure printing).
 
 Automatic fail — task and run score zero, failure printed, never
@@ -42,6 +42,18 @@ lake build steward-receipt
   interpretation labelled, never measured fact.
 - **Kernel (23–24):** no-axiom-socket, audit-printing — named Prop
   sockets, per-theorem axiom audit actually run and printed.
+- **Measurement (25–29):** ucum-grain-separation,
+  ucum-annotation-preserved, ucum-affine-fence,
+  ucum-log-arbitrary-fence, ucum-parser-rejection — annotations
+  bind to grains, fenced kinds never convert, malformed
+  expressions rejected whole.
+- **FHIR (30–33):** fhir-cardinality-receipt,
+  fhir-terminology-socket, fhir-grain-bridge,
+  clinical-range-socket — issues printed, terminology and ranges
+  are caller-declared sockets, grain survives the FHIR boundary.
+- **Arabic (34–36):** arabic-normalization-declared,
+  arabic-hijri-tabular-fence, arabic-root-socket — folds declared,
+  tabular dates fenced, roots declared never inferred.
 
 ## Receipt schema v1
 
