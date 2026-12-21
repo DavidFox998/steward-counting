@@ -10,9 +10,14 @@ import Steward
 ## Cite this exact version
 
 > Fox, David J. (Entangled Technologies LLC). *Steward Counting:
-> Psalter as Theorem*, version 1.0.1. Zenodo.
-> DOI: [10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
-> GitHub: DavidFox998/steward-counting.
+> Steward Lean package (Core + Psalter)*, version 0.1.0. Zenodo.
+> DOI: [10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838)
+> (concept DOI:
+> [10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837)).
+> GitHub: DavidFox998/steward-counting, tag `steward-v0.1.0`.
+
+The Psalter flagship paper/kernel remains separately citable at
+[10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
 
 Full package/DOI list: `CITE-STEWARD.md` at the repository root.
 Attribution form required on redistribution: root `NOTICE`.

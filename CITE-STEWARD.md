@@ -12,6 +12,7 @@ you used, by its version DOI:
 
 | Package | Version DOI |
 |---|---|
+| Steward Lean package (Core + Psalter, v0.1.0, tag `steward-v0.1.0`) | [10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838) |
 | Psalter as Theorem (flagship, v1.0.1) | [10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011) |
 | Saints Series | [10.5281/zenodo.25458984](https://doi.org/10.5281/zenodo.25458984) |
 | Lord's Prayer | [10.5281/zenodo.25459162](https://doi.org/10.5281/zenodo.25459162) |
@@ -29,6 +30,23 @@ you used, by its version DOI:
 | K10 Esperanto | [10.5281/zenodo.25147374](https://doi.org/10.5281/zenodo.25147374) |
 | K11 Toki Pona | [10.5281/zenodo.25147769](https://doi.org/10.5281/zenodo.25147769) |
 | In Memoriam — Kais Dukes | [10.5281/zenodo.25213810](https://doi.org/10.5281/zenodo.25213810) |
+
+Steward Lean package concept DOI (all versions):
+[10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837).
+Cite the version DOI above for v0.1.0.
+
+BibTeX (Steward Lean package v0.1.0):
+
+```bibtex
+@software{fox_steward_package_v010,
+  author    = {Fox, David J.},
+  title     = {Steward Counting: Steward Lean package (Core + Psalter)},
+  version   = {0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25467838},
+  url       = {https://doi.org/10.5281/zenodo.25467838}
+}
+```
 
 BibTeX (flagship example; substitute package and DOI):
 

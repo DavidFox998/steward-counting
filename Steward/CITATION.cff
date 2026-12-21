@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
   If you use the Steward Lean package, cite the exact version by its
-  version DOI. Psalter flagship DOI below; see CITE-STEWARD.md at the
+  version DOI. See CITE-STEWARD.md at the
   repository root for every package.
 title: "Steward (Lean package): Core + Psalter"
 type: software
@@ -13,7 +13,12 @@ authors:
 repository-code: "https://github.com/DavidFox998/steward-counting"
 license: Apache-2.0
 version: "0.1.0"
-doi: "10.5281/zenodo.25201011"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25467838"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25467837"
+    description: "Concept DOI for the Steward Lean package (all versions); cite the version DOI for v0.1.0."
 keywords:
   - Lean 4
   - Genevan Psalter

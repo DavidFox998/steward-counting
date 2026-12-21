@@ -133,7 +133,7 @@ that folder.
 [[require]]
 name = "steward"
 git = "https://github.com/DavidFox998/steward-counting"
-rev = "main"
+rev = "steward-v0.1.0"
 ```
 
 ```lean
@@ -152,6 +152,11 @@ lake env lean Steward/examples/Example.lean
 ```
 
 Cite the exact version used, by DOI — see `CITE-STEWARD.md` and
-`CITATION.cff` at this root. Psalter flagship:
+`CITATION.cff` at this root. Steward Lean package v0.1.0
+(tag `steward-v0.1.0`):
+[10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838)
+(concept DOI:
+[10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837)).
+Psalter flagship:
 [10.5281/zenodo.25201011](https://doi.org/10.5281/zenodo.25201011).
 Attribution on redistribution: root `NOTICE`.
