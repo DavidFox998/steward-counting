@@ -1,0 +1,21 @@
+Steward Counting
+Copyright 2026 David J. Fox (Entangled Technologies LLC)
+
+This product includes software, pinned corpora, datasets, and papers
+developed under the Steward Counting project
+(https://github.com/DavidFox998/steward-counting).
+
+Attribution requested form (Apache-2.0 NOTICE and CC BY 4.0):
+
+  Fox, David J. (Entangled Technologies LLC). Steward Counting: [package],
+  version [x.y.z]. Zenodo. DOI: [version DOI].
+  GitHub: DavidFox998/steward-counting, commit [hash].
+
+Cite the exact version used, by its version DOI. See CITE-STEWARD.md for
+the package list. Redistribution must retain this NOTICE, the license,
+and all copyright, patent, trademark, and attribution notices, and must
+prominently note any files changed.
+
+Component corpora retain their own source licenses and carve-outs; see
+LICENSE-MATRIX.md. Nothing in this NOTICE claims ownership of scripture,
+historical texts, mathematical facts, or subject matter.

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  If you use Steward Counting — its Lean kernels, pinned corpora, datasets,
+  or papers — please cite the exact version you used, by its version DOI.
+  Cite the package you actually used (see CITE-STEWARD.md), not only this
+  umbrella record.
+title: "Steward Counting"
+abstract: >-
+  Kernel-checked counting of scripture, language, and historical corpora:
+  declared grain, frozen pins, two-way counts, failures printed beside
+  passes. Steward witnesses and measures; it does not judge.
+type: software
+authors:
+  - family-names: Fox
+    given-names: David J.
+    orcid: "https://orcid.org/0009-0008-1290-6105"
+    affiliation: "Entangled Technologies LLC"
+repository-code: "https://github.com/DavidFox998/steward-counting"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - corpus census
+  - digital humanities
+  - scripture
+  - provenance
+references:
+  - type: dataset
+    title: "Steward Counting: Psalter as Theorem (flagship)"
+    doi: "10.5281/zenodo.25201011"
+  - type: dataset
+    title: "Steward Counting: Saints Series"
+    doi: "10.5281/zenodo.25458984"
+  - type: dataset
+    title: "Steward Counting: Lord's Prayer"
+    doi: "10.5281/zenodo.25459162"
+  - type: dataset
+    title: "Steward Counting: Solomonic Kernel"
+    doi: "10.5281/zenodo.25460530"
