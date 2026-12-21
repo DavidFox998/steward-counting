@@ -14,3 +14,5 @@ import Steward.Receipt
 import Steward.Corpus.Alignment
 import Steward.Corpus.TEI
 import Steward.LordsPrayer
+import Steward.Leningrad
+import Steward.Psalter.Census

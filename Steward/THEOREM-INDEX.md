@@ -46,3 +46,19 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - `greek_matthew_token_count`, `package_publishable`,
   `greek_nasb_marker_alignment_complete`, `first_entry_tei_no_lem`,
   `census_receipt_valid`.
+
+## Steward.Leningrad (not minted — gate encoded)
+- `book_count`, `codex_totals` — 39 books; 1,197,042 / 305,507 / 23,213.
+- `qere_totals`, `qere_empty_books` — read layer separate; Jonah/Mal empty.
+- `unit_totals`, `torah_verses` — codex units as sums; Torah 304,850.
+- `two_witnesses`, `located_difference_consistent` — MAM +49; 111/net/gross.
+- `masorah_grades` — 15 claims, 2 agree, 13 differ.
+- `faith_only_empty_column`, `pin_columns_partition_scopes`.
+- `not_publishable_until_mint`, `census_receipt_incomplete_until_mint`.
+
+## Steward.Psalter.Census
+- `five_book_partition`, `text_census`, `doxology_ends_are_book_ends`.
+- `collection_counts`, `attribution_partition` (sums to 150).
+- `divine_name_total` (1,269), `yhwh_absent_count`, `elohistic_inversion`.
+- `tune_census`, `tune_census_completeness` (126 distinct, kernel-tied).
+- `package_publishable`, `census_receipt_valid`.

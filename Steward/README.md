@@ -43,6 +43,23 @@ Attribution form required on redistribution: root `NOTICE`.
   NASB wording is excluded; derived positions only, Lockman fence
   explicit. DOI 10.5281/zenodo.25459162.
 
+- `Steward.Leningrad` — Leningrad Codex census data package: 39-book
+  table in codex order (23,213 verses; 305,507 written-layer words;
+  1,197,042 letters; read layer 1,278 words / 6,029 letters separate),
+  codex units, two Torah witnesses (304,850 vs MAM 304,801, located
+  difference 111 verses / net +49 / gross 113), Masorah grades
+  (2 agree, 13 differ), pin columns with faith the only empty column
+  by design. **Not minted**: no DOI, `package.publishable = false`
+  proved in-kernel; exact-package approval and six adoptions remain
+  David's ruling. morphhb/WLC + MAM attribution lines finalize at mint.
+- `Steward.Psalter.Census` — Psalter census package: five-book
+  partition (41+31+17+17+44=150; verses 637+495+368+323+704=2,527),
+  text census (19,587 tokens, 78,833 letters, qere 70/323 separate),
+  doxology ends, tradition-labelled collections, superscription
+  attribution partition, divine-name panel (1,269), tune census tied
+  to the contrafactum kernel theorems (20/44/106/126).
+  DOI 10.5281/zenodo.25201011.
+
 ## Build and audit
 
 Toolchain pinned: `leanprover/lean4:v4.12.0`. No dependencies.
@@ -85,8 +102,10 @@ the theorem index.
   historical material, mathematical facts, or subject matter. What is
   protected is the original expression: this encoding, selection,
   arrangement, proofs, and documentation — with attribution as above.
-- Held items (K7/K8/K12/K13, cuneiform, NASB95, NABRE, Leningrad
-  unminted) are not in this package and are not citable releases.
+- Held items (K7/K8/K12/K13, cuneiform, NASB95, NABRE) are not in
+  this package. Leningrad census data is in `Steward.Leningrad`
+  with its mint gate encoded (no DOI, not publishable); it is not
+  a citable release until David approves the exact package.
   See root `LICENSE-MATRIX.md`.
 
 ## Reservoir

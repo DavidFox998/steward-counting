@@ -19,3 +19,12 @@ open StewardPsalter
 #check Steward.Corpus.TEI.fromApparatus_no_preferred_no_lem
 #check Steward.LordsPrayer.package_publishable
 #eval Steward.LordsPrayer.hingeSplit Steward.LordsPrayer.kjvMarkers
+
+-- Leningrad census package (not minted; gate encoded):
+#check Steward.Leningrad.codex_totals
+#check Steward.Leningrad.not_publishable_until_mint
+#eval Steward.Leningrad.sumBy Steward.Leningrad.BookRow.letters Steward.Leningrad.books
+-- Psalter census package:
+#check Steward.PsalterCensus.five_book_partition
+#check Steward.PsalterCensus.tune_census_completeness
+#eval Steward.PsalterCensus.textCensus

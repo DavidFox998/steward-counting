@@ -22,3 +22,15 @@ import Steward
 #print axioms Steward.LordsPrayer.package_publishable
 #print axioms Steward.LordsPrayer.hinge_splits
 #print axioms Steward.LordsPrayer.petition_inventory_not_uniform
+
+#print axioms Steward.Leningrad.codex_totals
+#print axioms Steward.Leningrad.qere_totals
+#print axioms Steward.Leningrad.two_witnesses
+#print axioms Steward.Leningrad.masorah_grades
+#print axioms Steward.Leningrad.not_publishable_until_mint
+#print axioms Steward.PsalterCensus.five_book_partition
+#print axioms Steward.PsalterCensus.text_census
+#print axioms Steward.PsalterCensus.attribution_partition
+#print axioms Steward.PsalterCensus.divine_name_total
+#print axioms Steward.PsalterCensus.tune_census
+#print axioms Steward.PsalterCensus.package_publishable

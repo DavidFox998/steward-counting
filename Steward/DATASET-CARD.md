@@ -24,3 +24,27 @@
 - Failures printed: petition inventory Greek Luke 5/7; KJV hinge
   (4,0,8); Greek–KJV overlap [35], NASB–KJV overlap [40].
 - Cite: DOI 10.5281/zenodo.25459162.
+
+## Leningrad Codex census (`Steward.Leningrad`) — NOT MINTED
+
+- Content: 39-book census table, codex order; codex units; two Torah
+  witnesses; Masorah grades; pin columns (faith empty by design).
+- Grain: letters U+05D0–U+05EA; words maximal non-space runs = `<w>`;
+  ketiv/qere separate, qere never substituted.
+- Sources: morphhb/WLC pin SHA-256 fcae24c0…b4e89; MAM Torah pin
+  740aedbb…3e65. Hebrew text public domain; morphhb encoding layers
+  CC BY 4.0, attribution to Open Scriptures, line to finalize at mint.
+- Failures printed: Masorah 2 agree / 13 differ; conduct specificity
+  not established; encoding has no margins/damage marks.
+- Gate: no DOI; package not publishable in-kernel until David
+  approves exact package and mint. Six adoptions unruled.
+
+## Psalter census (`Steward.Psalter.Census`)
+
+- Content: five-book partition, text census, collections,
+  attribution, divine names, tune census ledger.
+- Grain: psalm/verse/main-text token; exact interval sequence for tunes.
+- Sources: WLC Ps.xml freeze f8ca52eb…ec334 (public-domain text);
+  tunes 109 KLCCL CC0 + 41 Goudimel CC BY-NC-SA carve-out at
+  Talitha's gate, not relicensed.
+- Cite: DOI 10.5281/zenodo.25201011.
