@@ -4130,7 +4130,9 @@ def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
   else if (q.unit.kind = .equivalent || target.kind = .equivalent)
       && !(q.unit.kind = .equivalent && target.kind = .equivalent
         && q.unit.family = target.family) then none
-  else if target.canonical = q.unit.canonical then some q
+  else if target.canonical = q.unit.canonical
+      ∧ target.factor = q.unit.factor
+      ∧ target.offset = q.unit.offset then some q
   else
     some ⟨(q.toBase.sub target.offset).div target.factor, target⟩
 
@@ -4169,8 +4171,11 @@ denominator positive — `parseUnit_factor_positive`,
 `parseUnit_offset_den_pos`). Failures printed: fenced kinds
 (logarithmic/arbitrary/special) still never convert, not even
 to themselves; the canonical shortcut returns the input
-quantity unchanged, so composition needs canonical coherence
-(see `convert_trans`). Measured examples stay examples; these
+quantity unchanged only when canonical, factor and offset
+all agree — canonical alone does not determine factor
+(`2m` vs `m`, `parseUnit_canonical_not_coherent`), so
+composition needs no coherence hypothesis
+(`convert_unit_factor_offset`, `convert_trans`). Measured examples stay examples; these
 are Proved, kernel-checked, no axiom/sorry/native_decide. -/
 
 theorem Exact.inv_of_pos_num {b : Exact} (hb : 0 < b.num) :
@@ -4654,10 +4659,14 @@ theorem convert_success_cases {q : Quantity} {target : ParsedUnit}
     ∧ ((q.unit.kind = .equivalent ∨ target.kind = .equivalent) →
         q.unit.kind = .equivalent ∧ target.kind = .equivalent
           ∧ q.unit.family = target.family)
-    ∧ ((q' = q ∧ target.canonical = q.unit.canonical)
+    ∧ ((q' = q ∧ target.canonical = q.unit.canonical
+          ∧ target.factor = q.unit.factor
+          ∧ target.offset = q.unit.offset)
         ∨ (q' = ⟨(q.toBase.sub target.offset).div target.factor,
               target⟩
-            ∧ target.canonical ≠ q.unit.canonical)) := by
+            ∧ ¬(target.canonical = q.unit.canonical
+              ∧ target.factor = q.unit.factor
+              ∧ target.offset = q.unit.offset))) := by
   unfold convert at h
   split at h
   · cases h
@@ -4711,14 +4720,56 @@ theorem convert_unit_mem {q : Quantity} {target : ParsedUnit}
 
 /-- The result unit always carries the target's canonical
     form — in the shortcut branch because the canonicals
-    already agreed. This is what makes canonical coherence
-    the exact hypothesis composition needs. -/
+    already agreed. -/
 theorem convert_unit_canonical {q : Quantity} {target : ParsedUnit}
     {q' : Quantity} (h : convert q target = some q') :
     q'.unit.canonical = target.canonical := by
-  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨rfl, hc⟩ | ⟨rfl, -⟩
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨rfl, hc, -, -⟩ | ⟨rfl, -⟩
   · exact hc.symm
   · rfl
+
+/-- Parser coherence, discharged at the convert layer
+    (2026-12-22): the result unit's factor and offset are
+    the target's, in both branches. This is the theorem
+    composition needs; canonical equality alone does NOT
+    determine factor/offset for parsed units — the factor
+    canonical drops the coefficient, so `2m` and `m` share
+    canonical `m` with factors 2 and 1
+    (`parseUnit_canonical_not_coherent`). The shortcut
+    therefore requires factor and offset equality too, and
+    `convert_trans` needs no coherence hypothesis. -/
+theorem convert_unit_factor_offset {q : Quantity}
+    {target : ParsedUnit} {q' : Quantity}
+    (h : convert q target = some q') :
+    q'.unit.factor = target.factor
+      ∧ q'.unit.offset = target.offset := by
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with
+    ⟨rfl, -, hf, ho⟩ | ⟨rfl, -⟩
+  · exact ⟨hf.symm, ho.symm⟩
+  · exact ⟨rfl, rfl⟩
+
+/-- Counterexample to canonical coherence as originally
+    stated, kernel-decided: `2m` and `m` parse to the same
+    canonical form with different factors. Any coherence
+    claim must therefore go through factor/offset, not
+    canonical alone. -/
+theorem parseUnit_canonical_not_coherent :
+    (parseUnit "2m").map ParsedUnit.canonical
+      = (parseUnit "m").map ParsedUnit.canonical
+    ∧ (parseUnit "2m").map ParsedUnit.factor
+      ≠ (parseUnit "m").map ParsedUnit.factor := by
+  decide
+
+/-- Regression: coefficient-scaled units convert by their
+    factor, not by the canonical shortcut. `1 (2m) = 2 m`
+    and `1 (2Cel) = 2 Cel` in value. -/
+theorem convert_coefficient_scaled :
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "2m" "m").getD Exact.zero) ⟨2, 1⟩
+    ∧ Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "2Cel" "Cel").getD Exact.zero)
+      ⟨2, 1⟩ := by
+  constructor <;> decide
 
 /-- Identity, extended: `convert_same` covered linear and
     affine; equivalent units also convert to themselves
@@ -4732,11 +4783,10 @@ theorem convert_same_convertible (q : Quantity)
   rcases hk with h | h | h <;> simp [h]
 
 /-- Canonical shortcut, stated plainly: same canonical form
-    (with dimension, fence and family conditions met) returns
-    the input quantity itself — unit unchanged, not the
-    target unit. Hand-built units whose canonical form lies
-    about factor/offset therefore do not compose; see
-    `convert_trans`. -/
+    AND same factor and offset (with dimension, fence and
+    family conditions met) returns the input quantity itself
+    — unit unchanged, not the target unit. Canonical alone
+    is not enough: `2m` and `m` share canonical `m`. -/
 theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
     (hdim : q.unit.dim = target.dim)
     (hqk : q.unit.kind ≠ .logarithmic ∧ q.unit.kind ≠ .arbitrary
@@ -4747,7 +4797,9 @@ theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
         ∨ target.kind = .equivalent) →
       q.unit.kind = .equivalent ∧ target.kind = .equivalent
         ∧ q.unit.family = target.family)
-    (hcanon : target.canonical = q.unit.canonical) :
+    (hcanon : target.canonical = q.unit.canonical)
+    (hfactor : target.factor = q.unit.factor)
+    (hoffset : target.offset = q.unit.offset) :
     convert q target = some q := by
   unfold convert
   rw [if_neg (by simp [hdim]),
@@ -4760,7 +4812,7 @@ theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
       · by_cases h2 : target.kind = .equivalent
         · exact False.elim (h1 (hequiv (Or.inr h2)).1)
         · simp [h1, h2]),
-    if_pos hcanon]
+    if_pos ⟨hcanon, hfactor, hoffset⟩]
 
 /-- Convert preserves base value: `q'.toBase` is crossEq
     `q.toBase`, affine offsets included. Only the target
@@ -4866,7 +4918,7 @@ theorem convert_roundtrip {q : Quantity} {target : ParsedUnit}
             · simp [h1, h2]),
         if_neg (by
           intro hc
-          exact hcanon hc.symm)]
+          exact hcanon ⟨hc.1.symm, hc.2.1.symm, hc.2.2.symm⟩)]
     · show (q.value.mul q.unit.factor |>.add q.unit.offset
           |>.sub target.offset |>.div target.factor
           |>.mul target.factor |>.add target.offset
@@ -4875,17 +4927,13 @@ theorem convert_roundtrip {q : Quantity} {target : ParsedUnit}
 
 /-- Composition / transitivity: converting `q → t₁ → t₂`
     agrees (crossEq) with converting `q → t₂` directly, and
-    the direct conversion succeeds. The coherence hypothesis
-    is exact, not decoration: the canonical shortcut returns
-    the input unchanged, so a hand-built unit whose canonical
-    form agrees with another's while its factor/offset
-    differ breaks composition. Parsed units are expected
-    coherent — canonical form determines factor/offset — but
-    that parser theorem is not proved here; printed limit,
-    next ring. When the three canonical forms are pairwise
-    distinct the hypothesis is vacuous. Denominator
-    positivity is the `crossEq_trans` regime; parsed units
-    supply it. -/
+    the direct conversion succeeds. No coherence hypothesis
+    (2026-12-22): canonical equality alone does not determine
+    factor/offset (`parseUnit_canonical_not_coherent` — `2m`
+    vs `m`), so the shortcut requires factor/offset equality
+    and `convert_unit_factor_offset` identifies both results
+    with `t₂`. Denominator positivity is the `crossEq_trans`
+    regime; parsed units supply it. -/
 theorem convert_trans {q : Quantity} {t₁ t₂ : ParsedUnit}
     {q₁ q₂ : Quantity}
     (h₁ : convert q t₁ = some q₁) (h₂ : convert q₁ t₂ = some q₂)
@@ -4893,12 +4941,7 @@ theorem convert_trans {q : Quantity} {t₁ t₂ : ParsedUnit}
     (hf₂ : 0 < t₂.factor.num)
     (hv : 0 < q.value.den) (hfqd : 0 < q.unit.factor.den)
     (hoqd : 0 < q.unit.offset.den) (hf₁d : 0 < t₁.factor.den)
-    (ho₁d : 0 < t₁.offset.den) (ho₂d : 0 < t₂.offset.den)
-    (hcoh : ∀ u v : ParsedUnit,
-      (u = q.unit ∨ u = t₁ ∨ u = t₂) →
-      (v = q.unit ∨ v = t₁ ∨ v = t₂) →
-      u.canonical = v.canonical →
-      u.factor = v.factor ∧ u.offset = v.offset) :
+    (ho₁d : 0 < t₁.offset.den) (ho₂d : 0 < t₂.offset.den) :
     ∃ q₂', convert q t₂ = some q₂'
       ∧ q₂.value.crossEq q₂'.value := by
   have hc₁ := convert_success_cases h₁
@@ -4958,22 +5001,20 @@ theorem convert_trans {q : Quantity} {t₁ t₂ : ParsedUnit}
     | none => exact absurd hd hdirect_ne
     | some q₂' => exact ⟨q₂', rfl⟩
   refine ⟨q₂', hdirect, ?_⟩
-  -- Both results carry t₂'s canonical form; coherence then
-  -- identifies their factor/offset.
+  -- Both results carry t₂'s factor/offset
+  -- (`convert_unit_factor_offset`, both branches).
   have hq₂mem : q₂.unit = q.unit ∨ q₂.unit = t₁ ∨ q₂.unit = t₂ := by
     rcases convert_unit_mem h₂ with h | h
     · rcases hq₁mem with h' | h'
       · exact Or.inl (h.trans h')
       · exact Or.inr (Or.inl (h.trans h'))
     · exact Or.inr (Or.inr h)
-  have hq₂'mem : q₂'.unit = q.unit ∨ q₂'.unit = t₁
-      ∨ q₂'.unit = t₂ := by
-    rcases convert_unit_mem hdirect with h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inr h)
-  have hcoh' := hcoh q₂.unit q₂'.unit hq₂mem hq₂'mem
-    ((convert_unit_canonical h₂).trans
-      (convert_unit_canonical hdirect).symm)
+  have hcoh' : q₂.unit.factor = q₂'.unit.factor
+      ∧ q₂.unit.offset = q₂'.unit.offset :=
+    ⟨(convert_unit_factor_offset h₂).1.trans
+        (convert_unit_factor_offset hdirect).1.symm,
+      (convert_unit_factor_offset h₂).2.trans
+        (convert_unit_factor_offset hdirect).2.symm⟩
   have hf₂u : 0 < q₂.unit.factor.num := by
     rcases hq₂mem with h | h | h
     · rw [h]; exact hfq
@@ -5043,12 +5084,7 @@ theorem convert_trans_of_parsed {q : Quantity}
     (hq : parseUnit exprq = some q.unit)
     (ht₁ : parseUnit expr₁ = some t₁)
     (ht₂ : parseUnit expr₂ = some t₂)
-    (hv : 0 < q.value.den)
-    (hcoh : ∀ u v : ParsedUnit,
-      (u = q.unit ∨ u = t₁ ∨ u = t₂) →
-      (v = q.unit ∨ v = t₁ ∨ v = t₂) →
-      u.canonical = v.canonical →
-      u.factor = v.factor ∧ u.offset = v.offset) :
+    (hv : 0 < q.value.den) :
     ∃ q₂', convert q t₂ = some q₂'
       ∧ q₂.value.crossEq q₂'.value :=
   convert_trans h₁ h₂
@@ -5061,7 +5097,6 @@ theorem convert_trans_of_parsed {q : Quantity}
     (parseUnit_factor_positive ht₁).2
     (parseUnit_offset_den_pos ht₁)
     (parseUnit_offset_den_pos ht₂)
-    hcoh
 
 /-! ## Conformance examples (kernel-decided)
 

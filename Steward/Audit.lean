@@ -310,6 +310,9 @@ import Steward
 #print axioms Steward.Measure.convert_success_cases
 #print axioms Steward.Measure.convert_unit_mem
 #print axioms Steward.Measure.convert_unit_canonical
+#print axioms Steward.Measure.convert_unit_factor_offset
+#print axioms Steward.Measure.parseUnit_canonical_not_coherent
+#print axioms Steward.Measure.convert_coefficient_scaled
 #print axioms Steward.Measure.convert_same_convertible
 #print axioms Steward.Measure.convert_canonical_self
 #print axioms Steward.Measure.convert_toBase_crossEq
