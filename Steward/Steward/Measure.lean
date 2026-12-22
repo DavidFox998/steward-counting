@@ -828,12 +828,134 @@ theorem lookupUnitChars_positive {chars : List Char} {u : UnitDef}
 
 /-! ## UCUM expression parser (declared subset) -/
 
-private def isDigitC (c : Char) : Bool := '0' ≤ c && c ≤ '9'
-private def digitVal (c : Char) : Nat := c.toNat - '0'.toNat
+/-- Digit helpers are public (2026-12-21, render-normalize):
+    the render-parse inverse in Steward.UCUMCanonical renders a
+    normalized coefficient with `toString` and re-parses it
+    here, so the digit lemmas below must be statable outside
+    this module. -/
+def isDigitC (c : Char) : Bool := '0' ≤ c && c ≤ '9'
+def digitVal (c : Char) : Nat := c.toNat - '0'.toNat
 
-private def parseNatChars : List Char → Nat
+def parseNatChars : List Char → Nat
   | [] => 0
   | c :: rest => digitVal c * 10 ^ rest.length + parseNatChars rest
+
+theorem digitVal_digitChar {d : Nat} (h : d < 10) :
+    digitVal (Nat.digitChar d) = d := by
+  have hd : d = 0 ∨ d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨
+      d = 6 ∨ d = 7 ∨ d = 8 ∨ d = 9 := by omega
+  rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl <;> decide
+
+theorem isDigitC_digitChar {d : Nat} (h : d < 10) :
+    isDigitC (Nat.digitChar d) = true := by
+  have hd : d = 0 ∨ d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨
+      d = 6 ∨ d = 7 ∨ d = 8 ∨ d = 9 := by omega
+  rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl <;> decide
+
+/-- Head-weighted digit parsing splits over append: the left
+    block is scaled by the width of the right block. -/
+theorem parseNatChars_append (xs ys : List Char) :
+    parseNatChars (xs ++ ys) =
+      parseNatChars xs * 10 ^ ys.length + parseNatChars ys := by
+  induction xs with
+  | nil => simp [parseNatChars]
+  | cons c xs ih =>
+    simp only [List.cons_append, List.append_eq, List.length_append,
+      parseNatChars, ih, Nat.pow_add]
+    rw [Nat.add_mul]
+    ac_rfl
+
+private theorem parseNatChars_toDigitsCore :
+    ∀ (fuel n : Nat) (ds : List Char), n ≤ fuel →
+      parseNatChars (Nat.toDigitsCore 10 fuel n ds) =
+        n * 10 ^ ds.length + parseNatChars ds := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro n ds hn
+    have hn0 : n = 0 := by omega
+    subst hn0
+    rw [Nat.toDigitsCore]
+    simp [parseNatChars]
+  | succ fuel ih =>
+    intro n ds hn
+    rw [Nat.toDigitsCore]
+    by_cases h10 : n / 10 = 0
+    · rw [if_pos h10]
+      have hnmod : n % 10 = n := by omega
+      have hnlt : n < 10 := by omega
+      simp only [List.length_cons, parseNatChars, hnmod,
+        digitVal_digitChar hnlt]
+    · rw [if_neg h10]
+      have hle : n / 10 ≤ fuel := by omega
+      rw [ih (n / 10) ((n % 10).digitChar :: ds) hle]
+      simp only [List.length_cons, parseNatChars,
+        digitVal_digitChar (Nat.mod_lt n (by decide)), Nat.pow_succ]
+      have hn_eq : n = n / 10 * 10 + n % 10 := by omega
+      have hmul : n * 10 ^ ds.length =
+          (n / 10 * 10 + n % 10) * 10 ^ ds.length := by
+        rw [← hn_eq]
+      rw [hmul, Nat.add_mul]
+      ac_rfl
+
+/-- Digit round-trip: parsing the decimal rendering of a
+    natural returns it. This is the coefficient half of the
+    render-parse inverse (a normalized `p/q` segment renders
+    `p` and `q` with `toString` and re-parses them here). -/
+theorem parseNatChars_toString (n : Nat) :
+    parseNatChars (toString n).toList = n := by
+  have h := parseNatChars_toDigitsCore (n + 1) n [] (Nat.le_succ n)
+  simp only [List.length_nil, Nat.pow_zero, Nat.mul_one,
+    parseNatChars, Nat.add_zero] at h
+  have hstr : (toString n).toList = Nat.toDigits 10 n := rfl
+  rw [hstr, Nat.toDigits]
+  exact h
+
+private theorem toDigitsCore_all_isDigitC :
+    ∀ (fuel n : Nat) (ds : List Char),
+      ds.all isDigitC = true →
+      (Nat.toDigitsCore 10 fuel n ds).all isDigitC = true := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro n ds hds
+    rw [Nat.toDigitsCore]
+    exact hds
+  | succ fuel ih =>
+    intro n ds hds
+    rw [Nat.toDigitsCore]
+    by_cases h10 : n / 10 = 0
+    · rw [if_pos h10]
+      simp [List.all_cons,
+        isDigitC_digitChar (Nat.mod_lt n (by decide)), hds]
+    · rw [if_neg h10]
+      exact ih (n / 10) _ (by
+        simp [List.all_cons,
+          isDigitC_digitChar (Nat.mod_lt n (by decide)), hds])
+
+/-- Every character of a decimal rendering is a digit, so a
+    digit-taking parser consumes the whole rendering. -/
+theorem toString_all_isDigitC (n : Nat) :
+    (toString n).toList.all isDigitC = true := by
+  have hstr : (toString n).toList = Nat.toDigits 10 n := rfl
+  rw [hstr, Nat.toDigits]
+  exact toDigitsCore_all_isDigitC (n + 1) n [] rfl
+
+/-- Positive-integer form: a normalized coefficient numerator
+    renders with `toString` and re-parses to its `natAbs`. -/
+theorem parseNatChars_toString_int {i : Int} (h : 0 < i) :
+    parseNatChars (toString i).toList = i.natAbs := by
+  cases i with
+  | ofNat m => exact parseNatChars_toString m
+  | negSucc m => simp at h
+
+theorem toString_int_all_isDigitC {i : Int} (h : 0 < i) :
+    (toString i).toList.all isDigitC = true := by
+  cases i with
+  | ofNat m => exact toString_all_isDigitC m
+  | negSucc m => simp at h
 
 private def takeDigits : List Char → List Char × List Char
   | [] => ([], [])
@@ -1387,6 +1509,2441 @@ theorem parseUnit_factor_positive {expr : String} {u : ParsedUnit}
                       mem_of_mapM_parseFactor hmap hf
                     exact parseFactor_positive hpf)
                   ⟨by decide, by decide⟩
+
+/-! ## Render-parse assembly interface
+
+Generic lemmas for re-parsing a rendered signed-factor string
+with at most one annotation segment. The canonical renderer
+produces exactly this shape; these lemmas are the assembly
+half of its render-parse inverse. -/
+
+/-- Current-component state after scanning simple characters:
+    the reversed component after the last operator. -/
+private def compAfter (cs : List Char) (cur : List Char) :
+    List Char :=
+  cs.foldl (fun cur c =>
+    if c = '.' || c = '/' || c = '(' || c = ')' then []
+    else c :: cur) cur
+
+private theorem stripAnnotations_simple_append
+    (cs rest : List Char) (acc ann cur : List Char)
+    (compAnn : Bool)
+    (hcs : ∀ c ∈ cs, c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    stripAnnotations (cs ++ rest) 0 false [] acc ann cur
+        compAnn false =
+      stripAnnotations rest 0 false [] (cs.reverse ++ acc) ann
+        (compAfter cs cur)
+        (compAnn && !(cs.any (fun c =>
+          c = '.' || c = '/' || c = '(' || c = ')'))) false := by
+  induction cs generalizing acc cur compAnn with
+  | nil => simp [compAfter]
+  | cons c cs ih =>
+    have hc := hcs c (by simp)
+    have hcs' : ∀ x ∈ cs, x ≠ '{' ∧ x ≠ '}' ∧ x ≠ '[' ∧ x ≠ ']' :=
+      fun x hx => hcs x (List.mem_cons_of_mem c hx)
+    simp only [List.cons_append]
+    simp only [stripAnnotations, hc.1, hc.2.1, hc.2.2.1,
+      hc.2.2.2, Bool.false_and, Bool.and_false, decide_False,
+      Bool.false_eq_true, if_false, decide_True, Bool.true_and]
+    rw [ih (c :: acc)
+      (if c = '.' || c = '/' || c = '(' || c = ')' then []
+       else c :: cur)
+      (if c = '.' || c = '/' || c = '(' || c = ')' then false
+       else compAnn) hcs']
+    congr 1 <;> simp [List.reverse_cons, List.append_assoc,
+      compAfter, Bool.and_assoc, Bool.and_comm, Bool.and_left_comm]
+
+private theorem stripAnnotations_annotation
+    (annChars suffix : List Char) (acc ann cur : List Char)
+    (hann : annChars ≠ [])
+    (hannChars : ∀ c ∈ annChars, c ≠ '{' ∧ c ≠ '}')
+    (hcur : cur ≠ [])
+    (hcurDigit : cur.all isDigitC = true → cur.reverse = ['1'])
+    (hsuffix : suffix = [] ∨ ∃ rest, suffix = '.' :: rest)
+    (hsuffixSimple : ∀ c ∈ suffix,
+      c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    stripAnnotations ('{' :: annChars ++ '}' :: suffix) 0 false []
+        acc ann cur false false =
+      some (acc.reverse ++ suffix, ann ++ annChars) := by
+  -- Open the annotation.
+  have hopen : stripAnnotations ('{' :: annChars ++ '}' :: suffix)
+        0 false [] acc ann cur false false =
+      stripAnnotations (annChars ++ '}' :: suffix) 0 true []
+        acc ann cur false false := by
+    simp only [stripAnnotations, Bool.false_and, decide_False,
+      Bool.false_eq_true, if_false, decide_True, Bool.true_and]
+    by_cases hdig : cur.all isDigitC = true
+    · have hrev := hcurDigit hdig
+      have hcur' : cur = ['1'] := by
+        have := congrArg List.reverse hrev
+        simpa using this
+      simp [hcur']
+    · simp [hcur, hdig]
+  rw [hopen]
+  -- Collect annotation characters.
+  have hcollect : ∀ (cs : List Char) (annCur : List Char),
+      (∀ c ∈ cs, c ≠ '{' ∧ c ≠ '}') →
+      stripAnnotations (cs ++ '}' :: suffix) 0 true annCur
+          acc ann cur false false =
+        stripAnnotations ('}' :: suffix) 0 true
+          (cs.reverse ++ annCur) acc ann cur false false := by
+    intro cs
+    induction cs with
+    | nil => intro annCur _; simp
+    | cons c cs ih =>
+      intro annCur hc
+      have hc' := hc c (by simp)
+      have hstep : stripAnnotations
+            ((c :: cs) ++ '}' :: suffix) 0 true annCur
+            acc ann cur false false =
+          stripAnnotations (cs ++ '}' :: suffix) 0 true
+            (c :: annCur) acc ann cur false false := by
+        simp [List.cons_append, stripAnnotations, hc'.2, hc'.1]
+      rw [hstep, ih (c :: annCur)
+        (fun x hx => hc x (List.mem_cons_of_mem c hx))]
+      congr 1
+      simp [List.reverse_cons, List.append_assoc]
+  rw [hcollect annChars [] hannChars]
+  simp only [List.append_nil]
+  -- Close, then scan the simple suffix after the annotation.
+  have hannEmpty : annChars.reverse.isEmpty = false := by
+    cases annChars with
+    | nil => exact absurd rfl hann
+    | cons c cs => simp
+  simp only [stripAnnotations, hannEmpty,
+    Bool.false_eq_true, if_false, decide_True, Bool.true_and,
+    List.reverse_reverse]
+  cases hsuffix with
+  | inl h =>
+    subst h
+    simp [stripAnnotations, hann]
+  | inr h =>
+    obtain ⟨rest, rfl⟩ := h
+    -- prevClose = true admits the '.' separator.
+    simp [stripAnnotations]
+    have h := stripAnnotations_simple_append rest [] ('.' :: acc)
+      (ann ++ annChars) [] false
+      (fun x hx => hsuffixSimple x (List.mem_cons_of_mem '.' hx))
+    simp only [List.append_nil] at h
+    rw [h]
+    simp [stripAnnotations, compAfter]
+
+/-- Strip a rendered string: simple prefix, one annotation
+    segment, simple suffix beginning with `.` or empty. -/
+theorem stripAnnotations_rendered
+    (pre annChars suffix : List Char)
+    (hpre : ∀ c ∈ pre,
+      c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']')
+    (hann : annChars ≠ [])
+    (hannChars : ∀ c ∈ annChars, c ≠ '{' ∧ c ≠ '}')
+    (hcur : compAfter pre [] ≠ [])
+    (hcurDigit : (compAfter pre []).all isDigitC = true →
+      (compAfter pre []).reverse = ['1'])
+    (hsuffix : suffix = [] ∨ ∃ rest, suffix = '.' :: rest)
+    (hsuffixSimple : ∀ c ∈ suffix,
+      c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    stripAnnotations
+        (pre ++ ('{' :: annChars ++ '}' :: suffix))
+        0 false [] [] [] [] false false =
+      some (pre ++ suffix, annChars) := by
+  have h := stripAnnotations_simple_append pre
+    ('{' :: annChars ++ '}' :: suffix) [] [] [] false hpre
+  simp only [Bool.false_and] at h
+  rw [h]
+  have h2 := stripAnnotations_annotation annChars suffix
+    (pre.reverse) [] (compAfter pre []) hann hannChars
+    hcur hcurDigit hsuffix hsuffixSimple
+  simp only [List.append_nil]
+  rw [h2]
+  simp
+
+/-- Strip a rendered string with no annotation. -/
+theorem stripAnnotations_simple
+    (cs : List Char)
+    (hcs : ∀ c ∈ cs, c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    stripAnnotations cs 0 false [] [] [] [] false false =
+      some (cs, []) := by
+  have h := stripAnnotations_simple_append cs [] [] [] [] false hcs
+  simp only [List.append_nil, Bool.false_and] at h
+  rw [h]
+  simp [stripAnnotations]
+
+
+/-- Rendered signed-factor characters: first factor bare, each
+    later factor preceded by `.` (sign +1) or `/` (sign -1). -/
+def signedFactorChars : List (Int × List Char) → List Char
+  | [] => []
+  | (_, cs) :: rest =>
+      cs ++ rest.foldr (fun (sign, cs) acc =>
+        (if sign = -1 then '/' else '.') :: cs ++ acc) []
+
+private theorem splitFactorsP_simple_nil
+    (cs : List Char) (sign : Int) (cur : List Char)
+    (acc : List (Int × List Char))
+    (hcs : ∀ c ∈ cs, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '(' ∧ c ≠ ')'
+      ∧ c ≠ '[' ∧ c ≠ ']')
+    (hfull : cur.reverse ++ cs ≠ []) :
+    splitFactorsP cs sign [] cur false 0 acc =
+      some (acc ++ [(sign, cur.reverse ++ cs)]) := by
+  induction cs generalizing cur with
+  | nil =>
+    have hcur : cur ≠ [] := by
+      intro h; apply hfull; simp [h]
+    simp [splitFactorsP, hcur]
+  | cons c cs ih =>
+    have hc := hcs c (by simp)
+    have hcs' : ∀ x ∈ cs, x ≠ '.' ∧ x ≠ '/' ∧ x ≠ '(' ∧ x ≠ ')'
+        ∧ x ≠ '[' ∧ x ≠ ']' :=
+      fun x hx => hcs x (List.mem_cons_of_mem c hx)
+    have hstep : splitFactorsP (c :: cs) sign [] cur false 0 acc =
+        splitFactorsP cs sign [] (c :: cur) false 0 acc := by
+      simp [splitFactorsP, hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1,
+        hc.2.2.2.2.1, hc.2.2.2.2.2]
+    rw [hstep, ih (c :: cur) hcs' (by
+      simpa [List.reverse_cons, List.append_assoc] using hfull)]
+    congr 2
+    simp [List.reverse_cons, List.append_assoc]
+
+private theorem splitFactorsP_simple_sep
+    (cs rest : List Char) (sep : Char) (sign : Int)
+    (cur : List Char) (acc : List (Int × List Char))
+    (hcs : ∀ c ∈ cs, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '(' ∧ c ≠ ')'
+      ∧ c ≠ '[' ∧ c ≠ ']')
+    (hfull : cur.reverse ++ cs ≠ [])
+    (hsep : sep = '.' ∨ sep = '/') :
+    splitFactorsP (cs ++ sep :: rest) sign [] cur false 0 acc =
+      splitFactorsP rest (if sep = '/' then -1 else 1) [] []
+        false 0 (acc ++ [(sign, cur.reverse ++ cs)]) := by
+  induction cs generalizing cur with
+  | nil =>
+    have hcur : cur ≠ [] := by
+      intro h; apply hfull; simp [h]
+    rcases hsep with rfl | rfl <;> simp [splitFactorsP, hcur]
+  | cons c cs ih =>
+    have hc := hcs c (by simp)
+    have hcs' : ∀ x ∈ cs, x ≠ '.' ∧ x ≠ '/' ∧ x ≠ '(' ∧ x ≠ ')'
+        ∧ x ≠ '[' ∧ x ≠ ']' :=
+      fun x hx => hcs x (List.mem_cons_of_mem c hx)
+    have hstep : splitFactorsP ((c :: cs) ++ sep :: rest) sign []
+          cur false 0 acc =
+        splitFactorsP (cs ++ sep :: rest) sign [] (c :: cur)
+          false 0 acc := by
+      simp [List.cons_append, splitFactorsP, hc.1, hc.2.1,
+        hc.2.2.1, hc.2.2.2.1, hc.2.2.2.2.1, hc.2.2.2.2.2]
+    rw [hstep, ih (c :: cur) hcs' (by
+      simpa [List.reverse_cons, List.append_assoc] using hfull)]
+    congr 2
+    simp [List.reverse_cons, List.append_assoc]
+
+/-- Splitting a rendered signed-factor string recovers the
+    signed factor list, when the first factor's sign is the
+    initial sign and every factor is simple and nonempty. -/
+theorem splitFactorsP_signedFactorChars
+    (xs : List (Int × List Char)) (sign : Int)
+    (acc : List (Int × List Char))
+    (hne : xs ≠ [])
+    (hhead : ∀ x rest, xs = x :: rest → x.1 = sign)
+    (hxs : ∀ x ∈ xs, (x.1 = 1 ∨ x.1 = -1) ∧ x.2 ≠ [] ∧
+      ∀ c ∈ x.2, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '(' ∧ c ≠ ')'
+        ∧ c ≠ '[' ∧ c ≠ ']') :
+    splitFactorsP (signedFactorChars xs) sign [] [] false 0 acc =
+      some (acc ++ xs) := by
+  induction xs generalizing sign acc with
+  | nil => exact absurd rfl hne
+  | cons x rest ih =>
+    obtain ⟨xsign, cs⟩ := x
+    have hx := hxs (xsign, cs) (by simp)
+    have hsign : xsign = sign := hhead (xsign, cs) rest rfl
+    subst hsign
+    cases rest with
+    | nil =>
+      simp only [signedFactorChars, List.foldr_nil, List.append_nil]
+      have h := splitFactorsP_simple_nil cs xsign [] acc
+        hx.2.2 (by simpa using hx.2.1)
+      simpa using h
+    | cons y rest =>
+      obtain ⟨ysign, ycs⟩ := y
+      have hy := hxs (ysign, ycs) (by simp)
+      have hrest : ∀ z ∈ (ysign, ycs) :: rest,
+          (z.1 = 1 ∨ z.1 = -1) ∧ z.2 ≠ [] ∧
+          ∀ c ∈ z.2, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '(' ∧ c ≠ ')'
+            ∧ c ≠ '[' ∧ c ≠ ']' :=
+        fun z hz => hxs z (List.mem_cons_of_mem _ hz)
+      have hrender : signedFactorChars
+            ((xsign, cs) :: (ysign, ycs) :: rest) =
+          cs ++ (if ysign = -1 then '/' else '.') ::
+            signedFactorChars ((ysign, ycs) :: rest) := by
+        simp [signedFactorChars, List.append_assoc]
+      rw [hrender]
+      have hsep : (if ysign = -1 then '/' else '.') = '.' ∨
+          (if ysign = -1 then '/' else '.') = '/' := by
+        split <;> simp_all
+      have h := splitFactorsP_simple_sep cs
+        (signedFactorChars ((ysign, ycs) :: rest))
+        (if ysign = -1 then '/' else '.') xsign [] acc
+        hx.2.2 (by simpa using hx.2.1) hsep
+      simp only [List.reverse_nil, List.nil_append] at h
+      rw [h]
+      have hsign' : (if (if ysign = -1 then '/' else '.') = '/'
+          then (-1 : Int) else 1) = ysign := by
+        rcases hy.1 with rfl | rfl <;> simp
+      rw [hsign', ih ysign (acc ++ [(xsign, cs)]) (by simp)
+        (by simp) hrest]
+      simp [List.append_assoc]
+
+/-! ## Render–parse interface
+
+The canonical renderer (Steward.UCUMCanonical) builds strings
+from a coefficient segment and SI base factors; proving it
+re-parses needs factor-level facts about the private parser
+above. This section is the minimal exposed surface for that
+proof: `ParsesFactor`/`ParsesFactors` name the private
+`parseFactor` without exposing it, and the two rendered-shape
+lemmas (`parsesFactor_nat`, `parsesFactor_code_exp`) say a
+rendered positive integer and a rendered linear code at a
+nonzero exponent parse back to the declared factor. Everything
+else here is private digit/exponent machinery or Exact/
+Dimension algebra the fold over rendered factors needs. -/
+
+/-- Public handle on the private factor parser: `f` is what
+    `parseFactor sign chars` returns. Downstream render–parse
+    proofs consume this predicate; the parser itself stays
+    private. -/
+def ParsesFactor (sign : Int) (chars : List Char)
+    (f : ParsedFactor) : Prop :=
+  parseFactor sign chars = some f
+
+/-- Factor-list form of `ParsesFactor`, in lockstep: the shape
+    a signed factor list (coefficient pieces, then base
+    factors) presents to the composition lemma. -/
+def ParsesFactors : List (Int × List Char) →
+    List ParsedFactor → Prop
+  | [], [] => True
+  | (sign, chars) :: rest, f :: fs =>
+      ParsesFactor sign chars f ∧ ParsesFactors rest fs
+  | _, _ => False
+
+private theorem mapM_parseFactor_of_parsesFactors
+    {xs : List (Int × List Char)} {fs : List ParsedFactor}
+    (h : ParsesFactors xs fs) :
+    xs.mapM (fun (sign, cs) => parseFactor sign cs) = some fs := by
+  induction xs generalizing fs with
+  | nil =>
+    cases fs with
+    | nil => rfl
+    | cons f fs => exact False.elim h
+  | cons x rest ih =>
+    obtain ⟨sign, cs⟩ := x
+    cases fs with
+    | nil => exact False.elim h
+    | cons f fs =>
+      have h' : ParsesFactor sign cs f ∧ ParsesFactors rest fs := h
+      have hf : parseFactor sign cs = some f := h'.1
+      simp [List.mapM_cons, hf, ih h'.2]
+
+theorem Exact.crossEq_mul {a a' b b' : Exact}
+    (ha : a.crossEq a') (hb : b.crossEq b') :
+    (a.mul b).crossEq (a'.mul b') := by
+  unfold Exact.crossEq Exact.mul at *
+  simp only [Int.ofNat_mul] at *
+  calc (a.num * b.num) * ((a'.den : Int) * (b'.den : Int))
+      = (a.num * (a'.den : Int)) * (b.num * (b'.den : Int)) := by ac_rfl
+    _ = (a'.num * (a.den : Int)) * (b'.num * (b.den : Int)) := by
+        rw [ha, hb]
+    _ = (a'.num * b'.num) * ((a.den : Int) * (b.den : Int)) := by ac_rfl
+
+private theorem Exact.crossEq_powNat_one {a : Exact}
+    (ha : a.crossEq Exact.one) (n : Nat) :
+    (a.powNat n).crossEq Exact.one := by
+  induction n with
+  | zero =>
+    unfold Exact.powNat Exact.crossEq Exact.one
+    simp
+  | succ n ih =>
+    unfold Exact.powNat
+    exact Exact.crossEq_mul ha ih
+
+private theorem Exact.crossEq_inv_one {a : Exact}
+    (ha : a.crossEq Exact.one) (hnum : 0 < a.num) :
+    a.inv.crossEq Exact.one := by
+  have hnum_eq : a.num = (a.den : Int) := by
+    unfold Exact.crossEq Exact.one at ha
+    simpa using ha
+  unfold Exact.inv
+  rw [if_pos (Int.le_of_lt hnum)]
+  unfold Exact.crossEq Exact.one
+  simp [hnum_eq]
+
+theorem Exact.crossEq_powInt_one {a : Exact}
+    (ha : a.crossEq Exact.one) (hnum : 0 < a.num) (e : Int) :
+    (a.powInt e).crossEq Exact.one := by
+  unfold Exact.powInt
+  split
+  · exact Exact.crossEq_powNat_one ha _
+  · exact Exact.crossEq_powNat_one (Exact.crossEq_inv_one ha hnum) _
+
+theorem dimension_zero_add (a : Dimension) :
+    Dimension.zero.add a = a := by
+  cases a; simp [Dimension.add, Dimension.zero]
+
+theorem dimension_add_assoc (a b c : Dimension) :
+    (a.add b).add c = a.add (b.add c) := by
+  cases a; cases b; cases c; simp [Dimension.add, Int.add_assoc]
+
+theorem dimension_scale_zero (a : Dimension) :
+    a.scale 0 = Dimension.zero := by
+  cases a; simp [Dimension.scale, Dimension.zero]
+
+theorem Exact.crossEq_refl (a : Exact) : a.crossEq a := rfl
+
+theorem Exact.crossEq_symm {a b : Exact} (h : a.crossEq b) :
+    b.crossEq a := h.symm
+
+theorem Exact.crossEq_trans {a b c : Exact}
+    (h1 : a.crossEq b) (h2 : b.crossEq c) (hbden : 0 < b.den) :
+    a.crossEq c := by
+  unfold Exact.crossEq at *
+  have hb : (b.den : Int) ≠ 0 := by omega
+  have key : (a.num * (c.den : Int)) * (b.den : Int)
+      = (c.num * (a.den : Int)) * (b.den : Int) := by
+    calc (a.num * (c.den : Int)) * (b.den : Int)
+        = (a.num * (b.den : Int)) * (c.den : Int) := by ac_rfl
+      _ = (b.num * (a.den : Int)) * (c.den : Int) := by rw [h1]
+      _ = (a.den : Int) * (b.num * (c.den : Int)) := by ac_rfl
+      _ = (a.den : Int) * (c.num * (b.den : Int)) := by rw [h2]
+      _ = (c.num * (a.den : Int)) * (b.den : Int) := by ac_rfl
+  exact Int.eq_of_mul_eq_mul_right hb key
+
+private theorem parseNatChars_cons (c : Char) (ds : List Char) :
+    parseNatChars (c :: ds)
+      = digitVal c * 10 ^ ds.length + parseNatChars ds := rfl
+
+private theorem digitVal_digitChar_base {d : Nat} (h : d < 10) :
+    digitVal (Nat.digitChar d) = d ∧ isDigitC (Nat.digitChar d) = true := by
+  exact match d, h with
+  | 0, _ => by decide
+  | 1, _ => by decide
+  | 2, _ => by decide
+  | 3, _ => by decide
+  | 4, _ => by decide
+  | 5, _ => by decide
+  | 6, _ => by decide
+  | 7, _ => by decide
+  | 8, _ => by decide
+  | 9, _ => by decide
+  | n + 10, h => by omega
+
+private theorem toDigitsCore_parse (fuel n : Nat) (ds : List Char)
+    (h : n < 10 ^ fuel) :
+    parseNatChars (Nat.toDigitsCore 10 fuel n ds)
+      = n * 10 ^ ds.length + parseNatChars ds
+    ∧ ∀ c ∈ Nat.toDigitsCore 10 fuel n ds,
+        isDigitC c = true ∨ c ∈ ds := by
+  induction fuel generalizing n ds with
+  | zero =>
+    have hn : n = 0 := by omega
+    subst hn
+    exact ⟨by simp [Nat.toDigitsCore, parseNatChars], fun c hc => Or.inr hc⟩
+  | succ fuel ih =>
+    unfold Nat.toDigitsCore
+    simp only []
+    by_cases hn : n / 10 = 0
+    · rw [if_pos hn]
+      have hd : n % 10 = n := by omega
+      constructor
+      · rw [parseNatChars_cons,
+          (digitVal_digitChar_base (by omega : n % 10 < 10)).1, hd]
+      · intro c hc
+        cases hc with
+        | head => exact Or.inl (digitVal_digitChar_base (by omega)).2
+        | tail _ hc => exact Or.inr hc
+    · rw [if_neg hn]
+      have hlt : n / 10 < 10 ^ fuel := by
+        rw [Nat.pow_succ] at h
+        omega
+      obtain ⟨hparse, hdig⟩ := ih (n / 10) (Nat.digitChar (n % 10) :: ds) hlt
+      constructor
+      · rw [hparse, parseNatChars_cons,
+          (digitVal_digitChar_base (by omega : n % 10 < 10)).1]
+        simp only [List.length_cons, Nat.pow_succ]
+        have hdm : (n / 10) * 10 + n % 10 = n := by omega
+        calc n / 10 * (10 ^ ds.length * 10)
+              + (n % 10 * 10 ^ ds.length + parseNatChars ds)
+            = ((n / 10) * 10 + n % 10) * 10 ^ ds.length
+              + parseNatChars ds := by
+              rw [Nat.mul_comm (10 ^ ds.length) 10, ← Nat.mul_assoc,
+                ← Nat.add_assoc, ← Nat.add_mul]
+          _ = n * 10 ^ ds.length + parseNatChars ds := by rw [hdm]
+      · intro c hc
+        cases hdig c hc with
+        | inl h => exact Or.inl h
+        | inr h =>
+          cases h with
+          | head => exact Or.inl (digitVal_digitChar_base (by omega)).2
+          | tail _ h => exact Or.inr h
+
+private theorem toDigitsCore_ne_nil (fuel n : Nat) {ds : List Char}
+    (hds : ds ≠ []) : Nat.toDigitsCore 10 fuel n ds ≠ [] := by
+  induction fuel generalizing n ds with
+  | zero => exact hds
+  | succ fuel ih =>
+    unfold Nat.toDigitsCore
+    simp only []
+    split
+    · intro h; cases h
+    · exact ih (n / 10) (by intro h; cases h)
+
+private theorem lt_ten_pow_succ (n : Nat) : n < 10 ^ (n + 1) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Nat.pow_succ]
+    omega
+
+private theorem parseNatChars_toString_base (n : Nat) :
+    parseNatChars (toString n).toList = n
+    ∧ (toString n).toList.all isDigitC = true
+    ∧ (toString n).toList ≠ [] := by
+  have h := toDigitsCore_parse (n + 1) n [] (lt_ten_pow_succ n)
+  have hlist : (toString n).toList = Nat.toDigitsCore 10 (n + 1) n [] := rfl
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hlist, h.1]; simp [parseNatChars]
+  · rw [hlist, List.all_eq_true]
+    intro c hc
+    cases h.2 c hc with
+    | inl hd => exact hd
+    | inr hd => cases hd
+  · rw [hlist]
+    unfold Nat.toDigitsCore
+    simp only []
+    split
+    · intro h; cases h
+    · exact toDigitsCore_ne_nil n (n / 10) (by intro h; cases h)
+
+private theorem takeDigits_all_digit {cs : List Char}
+    (h : cs.all isDigitC = true) : takeDigits cs = (cs, []) := by
+  induction cs with
+  | nil => rfl
+  | cons c rest ih =>
+    have hc : isDigitC c = true :=
+      List.all_eq_true.mp h c (List.mem_cons_self c rest)
+    have hr : rest.all isDigitC = true :=
+      List.all_eq_true.mpr (fun x hx =>
+        List.all_eq_true.mp h x (List.mem_cons_of_mem c hx))
+    unfold takeDigits
+    rw [if_pos hc]
+    simp only []
+    rw [ih hr]
+
+private theorem coeffOfChars_all_digit {cs : List Char}
+    (h : cs.all isDigitC = true) (hne : cs ≠ []) :
+    coeffOfChars cs = (Exact.ofNat (parseNatChars cs), []) := by
+  cases cs with
+  | nil => exact absurd rfl hne
+  | cons c rest =>
+    have hc : isDigitC c = true :=
+      List.all_eq_true.mp h c (List.mem_cons_self c rest)
+    unfold coeffOfChars
+    simp only []
+    rw [if_pos hc, takeDigits_all_digit h]
+
+private theorem coeffOfChars_not_digit {c : Char} {rest : List Char}
+    (hc : isDigitC c = false) :
+    coeffOfChars (c :: rest) = (Exact.one, c :: rest) := by
+  unfold coeffOfChars
+  simp only []
+  rw [if_neg (by simp [hc])]
+
+private theorem parseFactorCoeff_nat (sign : Int) {n : Nat} (hn : 0 < n) :
+    parseFactor.parseFactorCoeff sign (toString n).toList
+      = some ⟨Dimension.zero, (Exact.ofNat n).powInt sign,
+          Exact.zero, .linear, "", "1"⟩ := by
+  obtain ⟨hparse, hall, hne⟩ := parseNatChars_toString_base n
+  unfold parseFactor.parseFactorCoeff
+  simp only []
+  rw [coeffOfChars_all_digit hall hne, hparse]
+  simp [takeCode, takeCodeIn, parseExponent, Exact.isZero, Exact.ofNat]
+  omega
+
+private theorem tenAtom_none_of_all_digit {cs : List Char}
+    (h : cs.all isDigitC = true) :
+    (match cs with
+     | '1' :: '0' :: '*' :: rest => some rest
+     | '1' :: '0' :: '^' :: rest => some rest
+     | _ => none) = none := by
+  split
+  · rename_i rest
+    have hstar : isDigitC '*' = true :=
+      List.all_eq_true.mp h '*'
+        (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
+          (List.mem_cons_self _ _)))
+    simp [isDigitC] at hstar
+  · rename_i rest
+    have hcaret : isDigitC '^' = true :=
+      List.all_eq_true.mp h '^'
+        (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
+          (List.mem_cons_self _ _)))
+    simp [isDigitC] at hcaret
+  · rfl
+
+/-- Rendered positive integer re-parses as a dimensionless
+    factor: `toString n` at sign `sign` (the coefficient
+    pieces `p` and, under `/`, `q` of a rendered `p/q`). The
+    number-ten atom reading never fires: every character is a
+    digit, so the third character is not `*` or `^`. -/
+theorem parsesFactor_nat (sign : Int) {n : Nat} (hn : 0 < n) :
+    ParsesFactor sign (toString n).toList
+      ⟨Dimension.zero, (Exact.ofNat n).powInt sign,
+          Exact.zero, .linear, "", "1"⟩ := by
+  obtain ⟨_, hall, _⟩ := parseNatChars_toString_base n
+  unfold ParsesFactor parseFactor
+  simp only []
+  rw [tenAtom_none_of_all_digit hall]
+  exact parseFactorCoeff_nat sign hn
+
+/-- Rendered naturals are nonempty digit strings: the
+    character-level fact strip/split composition needs about
+    coefficient and exponent renderings. -/
+theorem toString_nat_chars (n : Nat) :
+    (toString n).toList.all (fun c => '0' ≤ c && c ≤ '9') = true
+      ∧ (toString n).toList ≠ [] :=
+  ⟨(parseNatChars_toString_base n).2.1, (parseNatChars_toString_base n).2.2⟩
+
+private theorem parseExponent_toString_nat (n : Nat) :
+    parseExponent (toString n).toList = some (n : Int) := by
+  obtain ⟨hparse, hall, hne⟩ := parseNatChars_toString_base n
+  cases hlist : (toString n).toList with
+  | nil => exact absurd hlist hne
+  | cons c rest =>
+    have hc : isDigitC c = true :=
+      List.all_eq_true.mp hall c (by rw [hlist]; exact List.mem_cons_self c rest)
+    unfold parseExponent
+    split
+    · rename_i heq; cases heq
+    · rename_i ds heq
+      have : c = '+' := by
+        have := congrArg List.head? heq
+        simp at this
+        exact this
+      subst this
+      simp [isDigitC] at hc
+    · rename_i ds heq
+      have : c = '-' := by
+        have := congrArg List.head? heq
+        simp at this
+        exact this
+      subst this
+      simp [isDigitC] at hc
+    · rename_i ds heq
+      rw [if_pos]
+      · rw [← hlist, hparse]
+      · have hall' : (c :: rest).all isDigitC = true := hlist ▸ hall
+        simp [hall']
+
+private theorem parseExponent_rendered {e : Int} (he : e ≠ 0) :
+    parseExponent (if e = 1 then [] else (toString e).toList)
+      = some e := by
+  by_cases h1 : e = 1
+  · rw [if_pos h1, h1]
+    rfl
+  · rw [if_neg h1]
+    by_cases hpos : 0 < e
+    · have hstr : toString e = toString e.natAbs := by
+        match e, hpos with
+        | .ofNat n, _ => rfl
+      rw [hstr, parseExponent_toString_nat]
+      congr 1
+      omega
+    · have hneg : e < 0 := by omega
+      have hstr : toString e = "-" ++ toString e.natAbs := by
+        match e, hneg with
+        | .negSucc n, _ => rfl
+      obtain ⟨hparse, hall, hne⟩ := parseNatChars_toString_base e.natAbs
+      rw [hstr]
+      show parseExponent ('-' :: (toString e.natAbs).toList) = some e
+      simp only [parseExponent]
+      rw [if_pos (by
+        rw [hall]
+        exact match (toString e.natAbs).toList, hne with
+          | _ :: _, _ => rfl), hparse]
+      congr 1
+      omega
+
+private theorem takeCodeIn_zero_append {code suffix : List Char}
+    (hcode : ∀ c ∈ code, isCodeChar c = true ∧ c ≠ '[' ∧ c ≠ ']')
+    (hsuf : takeCodeIn 0 suffix = ([], suffix)) :
+    takeCodeIn 0 (code ++ suffix) = (code, suffix) := by
+  induction code with
+  | nil => exact hsuf
+  | cons c rest ih =>
+    have hc := hcode c (List.mem_cons_self c rest)
+    have hr : ∀ x ∈ rest, isCodeChar x = true ∧ x ≠ '[' ∧ x ≠ ']' :=
+      fun x hx => hcode x (List.mem_cons_of_mem c hx)
+    show takeCodeIn 0 (c :: (rest ++ suffix)) = (c :: rest, suffix)
+    unfold takeCodeIn
+    rw [if_pos (by simp [hc.1])]
+    simp only []
+    have hdepth : (if c = '[' then 0 + 1
+        else if c = ']' && 0 > 0 then 0 - 1 else 0) = 0 := by
+      rw [if_neg hc.2.1]
+      simp
+    rw [hdepth, ih hr]
+
+private theorem isCodeChar_of_isDigitC {c : Char} (h : isDigitC c = true) :
+    isCodeChar c = false := by
+  unfold isDigitC at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨h1, h2⟩ := h
+  have h1' : '0' ≤ c := of_decide_eq_true h1
+  have h2' : c ≤ '9' := of_decide_eq_true h2
+  have hv : c.val.toNat ≤ 57 := h2'
+  unfold isCodeChar
+  simp [Char.isAlpha, Char.isUpper, Char.isLower]
+  refine ⟨⟨⟨⟨⟨⟨fun hle => ?_, fun hle => ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+  · have h65 : 65 ≤ c.val.toNat := hle; omega
+  · have h97 : 97 ≤ c.val.toNat := hle; omega
+  · intro hc; subst hc; exact absurd h2' (by decide)
+  · intro hc; subst hc; exact absurd h2' (by decide)
+  · intro hc; subst hc; exact absurd h1' (by decide)
+  · intro hc; subst hc; exact absurd h1' (by decide)
+  · intro hc; subst hc; exact absurd h2' (by decide)
+
+private theorem takeCode_rendered_suffix {code : List Char} {e : Int}
+    (hcode : ∀ c ∈ code, isCodeChar c = true ∧ c ≠ '[' ∧ c ≠ ']') :
+    takeCode (code ++ (if e = 1 then [] else (toString e).toList))
+      = (code, if e = 1 then [] else (toString e).toList) := by
+  unfold takeCode
+  apply takeCodeIn_zero_append hcode
+  by_cases h1 : e = 1
+  · rw [if_pos h1]
+    rfl
+  · rw [if_neg h1]
+    by_cases hpos : 0 ≤ e
+    · have hstr : toString e = toString e.natAbs := by
+        match e, hpos with
+        | .ofNat n, _ => rfl
+      obtain ⟨_, hall, hne⟩ := parseNatChars_toString_base e.natAbs
+      cases hlist : (toString e).toList with
+      | nil =>
+        rw [hstr] at hlist
+        exact absurd hlist hne
+      | cons c rest =>
+        have hc : isDigitC c = true :=
+          List.all_eq_true.mp hall c (by
+            rw [← hstr, hlist]; exact List.mem_cons_self c rest)
+        unfold takeCodeIn
+        rw [if_neg (by simp [isCodeChar_of_isDigitC hc])]
+    · have hneg : e < 0 := by omega
+      have hstr : toString e = "-" ++ toString e.natAbs := by
+        match e, hneg with
+        | .negSucc n, _ => rfl
+      rw [hstr]
+      show takeCodeIn 0 ('-' :: (toString e.natAbs).toList)
+        = ([], '-' :: (toString e.natAbs).toList)
+      unfold takeCodeIn
+      rw [if_neg (by decide)]
+
+private theorem isDigitC_false_of_isAlpha {c : Char} (h : c.isAlpha = true) :
+    isDigitC c = false := by
+  by_cases hd : isDigitC c = true
+  · have hcode := isCodeChar_of_isDigitC hd
+    unfold isCodeChar at hcode
+    simp [h] at hcode
+  · simp at hd
+    exact hd
+
+private theorem alpha_codeChar {c : Char} (h : c.isAlpha = true) :
+    isCodeChar c = true ∧ c ≠ '[' ∧ c ≠ ']' := by
+  refine ⟨by simp [isCodeChar, h], ?_, ?_⟩
+  · intro hc; subst hc; simp at h
+  · intro hc; subst hc; simp at h
+
+private theorem tenAtom_none_of_head_ne_one {c : Char} {rest : List Char}
+    (hc : c ≠ '1') :
+    (match c :: rest with
+     | '1' :: '0' :: '*' :: r => some r
+     | '1' :: '0' :: '^' :: r => some r
+     | _ => none) = none := by
+  split
+  · rename_i r heq
+    exfalso
+    apply hc
+    have hhead := congrArg List.head? heq
+    simp at hhead
+    exact hhead
+  · rename_i r heq
+    exfalso
+    apply hc
+    have hhead := congrArg List.head? heq
+    simp at hhead
+    exact hhead
+  · rfl
+
+/-- Rendered linear code at a nonzero exponent re-parses:
+    `code` (all letters, so no coefficient or number-ten
+    reading) followed by the exponent suffix (`""` at 1,
+    `toString e` otherwise, sign included) parses to the
+    looked-up unit scaled by `e`, coefficient 1. -/
+theorem parsesFactor_code_exp {code : String} {u : UnitDef} {e : Int}
+    (halpha : ∀ c ∈ code.toList, c.isAlpha = true)
+    (hne : code ≠ "")
+    (hlookup : lookupUnitChars code.toList = some u)
+    (hkind : u.kind = .linear)
+    (he : e ≠ 0) :
+    ParsesFactor 1 (code ++ (if e = 1 then "" else toString e)).toList
+      ⟨u.dim.scale e, Exact.one.mul (u.factor.powInt e),
+          Exact.zero, .linear, u.family,
+          code ++ (if e = 1 then "" else toString e)⟩ := by
+  have hchars : (code ++ (if e = 1 then "" else toString e)).toList
+      = code.toList ++ (if e = 1 then [] else (toString e).toList) := by
+    by_cases h1 : e = 1 <;> simp [h1]
+  have hcode_ne : code.toList ≠ [] := by
+    intro h
+    apply hne
+    have : String.mk code.toList = String.mk [] := by rw [h]
+    simpa using this
+  obtain ⟨c, rest, hcode_list⟩ :
+      ∃ c rest, code.toList = c :: rest := by
+    cases h : code.toList with
+    | nil => exact absurd h hcode_ne
+    | cons c rest => exact ⟨c, rest, rfl⟩
+  have hc_alpha : c.isAlpha = true :=
+    halpha c (by rw [hcode_list]; exact List.mem_cons_self c rest)
+  have hc_ne_one : c ≠ '1' := by
+    intro hc
+    subst hc
+    simp at hc_alpha
+  rw [hchars]
+  unfold ParsesFactor parseFactor
+  simp only []
+  have hten : (match code.toList ++
+        (if e = 1 then [] else (toString e).toList) with
+      | '1' :: '0' :: '*' :: r => some r
+      | '1' :: '0' :: '^' :: r => some r
+      | _ => none) = none := by
+    rw [hcode_list]
+    show (match c :: (rest ++
+          (if e = 1 then [] else (toString e).toList)) with
+        | '1' :: '0' :: '*' :: r => some r
+        | '1' :: '0' :: '^' :: r => some r
+        | _ => none) = none
+    exact tenAtom_none_of_head_ne_one hc_ne_one
+  rw [hten]
+  unfold parseFactor.parseFactorCoeff
+  simp only []
+  have hcoeff : coeffOfChars (code.toList ++
+        (if e = 1 then [] else (toString e).toList))
+      = (Exact.one, code.toList ++
+          (if e = 1 then [] else (toString e).toList)) := by
+    rw [hcode_list]
+    show coeffOfChars (c :: (rest ++
+          (if e = 1 then [] else (toString e).toList)))
+        = (Exact.one, c :: (rest ++
+            (if e = 1 then [] else (toString e).toList)))
+    exact coeffOfChars_not_digit (isDigitC_false_of_isAlpha hc_alpha)
+  rw [hcoeff, takeCode_rendered_suffix
+    (fun x hx => alpha_codeChar (halpha x hx)),
+    parseExponent_rendered he, hlookup]
+  have hdata : code.data ≠ [] := hcode_ne
+  simp [hkind, hdata, Exact.isZero, Exact.one]
+
+
+/-! ## Generic composition lemmas for canonical assembly
+
+The canonical renderer (Steward.UCUMCanonical) joins a
+coefficient segment, SI base factors and at most one
+annotation into one string; re-parsing that string composes
+the pieces proved above. This section is the generic half of
+that composition, stated without reference to the renderer:
+factor lists append, a rendered signed-factor string never
+trips the decimal-coefficient fence, the whole-string exact
+lookup is settled for rendered shapes, annotations extracted
+by the parser are clean, and a stripped signed-factor string
+whose factors parse linearly re-parses through `parseUnit`
+to the folds over those factors. -/
+
+/-- Factor lists compose by append: coefficient pieces then
+    base factors parse as one signed factor list. -/
+theorem ParsesFactors_append {xs ys : List (Int × List Char)}
+    {fs gs : List ParsedFactor}
+    (hxs : ParsesFactors xs fs) (hys : ParsesFactors ys gs) :
+    ParsesFactors (xs ++ ys) (fs ++ gs) := by
+  induction xs generalizing fs with
+  | nil =>
+    cases fs with
+    | nil => exact hys
+    | cons f fs => exact False.elim hxs
+  | cons x rest ih =>
+    obtain ⟨sign, cs⟩ := x
+    cases fs with
+    | nil => exact False.elim hxs
+    | cons f fs =>
+      have h' : ParsesFactor sign cs f ∧ ParsesFactors rest fs :=
+        hxs
+      exact ⟨h'.1, ih h'.2⟩
+
+/-- A simple factor character — letter, digit, or the `-` of a
+    rendered exponent — is none of the grammar characters the
+    strip/split/decimal scans treat specially. -/
+private theorem simple_char_ne {c : Char}
+    (h : c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9') ∨ c = '-') :
+    c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '[' ∧ c ≠ ']' ∧ c ≠ '(' ∧ c ≠ ')' := by
+  rcases h with h | h | h
+  · refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+      intro hc <;> subst hc <;> simp at h
+  · obtain ⟨h1, h2⟩ := h
+    refine ⟨fun hc => absurd (hc ▸ h1) (by decide),
+      fun hc => absurd (hc ▸ h1) (by decide),
+      fun hc => absurd (hc ▸ h2) (by decide),
+      fun hc => absurd (hc ▸ h2) (by decide),
+      fun hc => absurd (hc ▸ h1) (by decide),
+      fun hc => absurd (hc ▸ h1) (by decide)⟩
+  · subst h
+    exact ⟨by decide, by decide, by decide, by decide, by decide,
+      by decide⟩
+
+private theorem isDigitC_iff {c : Char} :
+    isDigitC c = true ↔ '0' ≤ c ∧ c ≤ '9' := by
+  simp [isDigitC]
+
+/-- One decimal-scan step: a non-bracket character not followed
+    by `.` is simply dropped. -/
+private theorem hasDecimalCoeff_cons_of_snd_ne_dot
+    {c d : Char} {t : List Char}
+    (hc1 : c ≠ '[') (hc2 : c ≠ ']') (hd : d ≠ '.') :
+    hasDecimalCoeff (c :: d :: t) 0 = hasDecimalCoeff (d :: t) 0 := by
+  simp [hasDecimalCoeff, hc1, hc2, hd]
+
+private theorem hasDecimalCoeff_singleton {c : Char}
+    (hc1 : c ≠ '[') (hc2 : c ≠ ']') :
+    hasDecimalCoeff [c] 0 = false := by
+  simp [hasDecimalCoeff, hc1, hc2]
+
+/-- A simple character list (no `.`, no brackets) never trips
+    the decimal-coefficient fence. -/
+private theorem hasDecimalCoeff_simple (cs : List Char)
+    (hcs : ∀ c ∈ cs, c ≠ '.' ∧ c ≠ '[' ∧ c ≠ ']') :
+    hasDecimalCoeff cs 0 = false := by
+  induction cs with
+  | nil => rfl
+  | cons c cs ih =>
+    have hc := hcs c (List.mem_cons_self c cs)
+    have hcs' : ∀ x ∈ cs, x ≠ '.' ∧ x ≠ '[' ∧ x ≠ ']' :=
+      fun x hx => hcs x (List.mem_cons_of_mem c hx)
+    cases cs with
+    | nil => exact hasDecimalCoeff_singleton hc.2.1 hc.2.2
+    | cons d cs =>
+      have hd := hcs' d (List.mem_cons_self d cs)
+      rw [hasDecimalCoeff_cons_of_snd_ne_dot hc.2.1 hc.2.2 hd.1]
+      exact ih hcs'
+
+/-- `takeDigits` consumes exactly an all-digit block followed
+    by a non-digit head (a separator) or nothing. -/
+private theorem takeDigits_append_of_all_digit
+    {ds u : List Char}
+    (hds : ∀ c ∈ ds, isDigitC c = true)
+    (hu : u = [] ∨ ∃ s u', u = s :: u' ∧ isDigitC s = false) :
+    takeDigits (ds ++ u) = (ds, u) := by
+  induction ds with
+  | nil =>
+    cases hu with
+    | inl h => rw [h]; rfl
+    | inr h =>
+      obtain ⟨s, u', rfl, hs⟩ := h
+      show takeDigits (s :: u') = ([], s :: u')
+      unfold takeDigits
+      rw [if_neg (by simp [hs])]
+  | cons c ds ih =>
+    have hc : isDigitC c = true := hds c (List.mem_cons_self c ds)
+    have hds' : ∀ x ∈ ds, isDigitC x = true :=
+      fun x hx => hds x (List.mem_cons_of_mem c hx)
+    show takeDigits (c :: (ds ++ u)) = (c :: ds, u)
+    unfold takeDigits
+    rw [if_pos hc]
+    simp only []
+    rw [ih hds']
+
+/-- Scanning one simple factor and its separator: the decimal
+    fence sees through to the remaining factors. The only
+    trigger shape — digit, `.`, digit run, code character —
+    is excluded by `hrest`: a digit-led remainder begins with
+    an all-digit block (a coefficient piece) followed by a
+    separator or the end, never a code character. -/
+private theorem hasDecimalCoeff_append_sep
+    {rest : List Char} {sep : Char}
+    (hsep : sep = '.' ∨ sep = '/')
+    (hrest_head : ∀ b t, rest = b :: t →
+      b ≠ '.' ∧ b ≠ '[' ∧ b ≠ ']')
+    (hrest : ∀ b t, rest = b :: t → '0' ≤ b ∧ b ≤ '9' →
+      ∃ ds u, rest = ds ++ u ∧ ds ≠ []
+        ∧ (∀ c ∈ ds, '0' ≤ c ∧ c ≤ '9')
+        ∧ (u = [] ∨ ∃ s u', u = s :: u' ∧ (s = '.' ∨ s = '/'))) :
+    ∀ {cs : List Char}, cs ≠ []
+      → (∀ c ∈ cs, c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9')
+          ∨ c = '-')
+      → hasDecimalCoeff (cs ++ sep :: rest) 0
+          = hasDecimalCoeff rest 0 := by
+  intro cs
+  induction cs with
+  | nil => intro hne; exact absurd rfl hne
+  | cons c cs ih =>
+    intro _ hcs
+    have hc := hcs c (List.mem_cons_self c cs)
+    have hcne := simple_char_ne hc
+    cases cs with
+    | nil =>
+      -- One factor character `c`, then the separator.
+      show hasDecimalCoeff (c :: sep :: rest) 0
+        = hasDecimalCoeff rest 0
+      rcases hsep with rfl | rfl
+      · -- Separator `.`: the trigger shape, or fall through.
+        by_cases hdig : isDigitC c = true
+        · cases rest with
+          | nil =>
+            simp [hasDecimalCoeff, hdig, hcne.2.2.1, hcne.2.2.2.1]
+          | cons b t =>
+            by_cases hb : isDigitC b = true
+            · obtain ⟨ds, u, hrest_eq, _hds_ne, hds, hu⟩ :=
+                hrest b t rfl (isDigitC_iff.mp hb)
+              have htake : takeDigits (b :: t) = (ds, u) := by
+                rw [hrest_eq]
+                apply takeDigits_append_of_all_digit
+                  (fun x hx => isDigitC_iff.mpr (hds x hx))
+                cases hu with
+                | inl h => exact Or.inl h
+                | inr h =>
+                  obtain ⟨s, u', hs_eq, hs⟩ := h
+                  refine Or.inr ⟨s, u', hs_eq, ?_⟩
+                  rcases hs with rfl | rfl <;> decide
+              have hrest_false : u = []
+                  → hasDecimalCoeff (b :: t) 0 = false := by
+                intro hu0
+                rw [hrest_eq, hu0, List.append_nil]
+                exact hasDecimalCoeff_simple ds (fun x hx =>
+                  let hd := hds x hx
+                  ⟨fun h => absurd (h ▸ hd.1) (by decide),
+                    fun h => absurd (h ▸ hd.2) (by decide),
+                    fun h => absurd (h ▸ hd.2) (by decide)⟩)
+              simp [hasDecimalCoeff, hdig, hb, htake,
+                hcne.2.2.1, hcne.2.2.2.1]
+              cases hu with
+              | inl h =>
+                rw [h]
+                simp [hrest_false h]
+              | inr h =>
+                obtain ⟨s, u', rfl, hs⟩ := h
+                rcases hs with rfl | rfl <;>
+                  simp [show isCodeChar '.' = false from by decide,
+                    show isCodeChar '/' = false from by decide]
+            · have hb' : isDigitC b = false := by
+                cases h : isDigitC b with
+                | false => rfl
+                | true => exact absurd h hb
+              simp [hasDecimalCoeff, hdig, hb',
+                hcne.2.2.1, hcne.2.2.2.1]
+        · -- `c` not a digit: scan restarts at the `.`, which is
+          -- then dropped (the next character is not `.`).
+          have hdig' : isDigitC c = false := by
+            cases h : isDigitC c with
+            | false => rfl
+            | true => exact absurd h hdig
+          have hstep : hasDecimalCoeff (c :: '.' :: rest) 0
+              = hasDecimalCoeff ('.' :: rest) 0 := by
+            cases rest with
+            | nil =>
+              simp [hasDecimalCoeff, hdig', hcne.2.2.1,
+                hcne.2.2.2.1]
+            | cons b t =>
+              simp [hasDecimalCoeff, hdig', hcne.2.2.1,
+                hcne.2.2.2.1]
+          rw [hstep]
+          cases rest with
+          | nil => rfl
+          | cons b t =>
+            exact hasDecimalCoeff_cons_of_snd_ne_dot
+              (by decide) (by decide) (hrest_head b t rfl).1
+      · -- Separator `/` never triggers; drop `c`, then `/`.
+        rw [hasDecimalCoeff_cons_of_snd_ne_dot
+          hcne.2.2.1 hcne.2.2.2.1 (by decide)]
+        cases rest with
+        | nil => simp [hasDecimalCoeff]
+        | cons b t =>
+          exact hasDecimalCoeff_cons_of_snd_ne_dot
+            (by decide) (by decide) (hrest_head b t rfl).1
+    | cons d cs =>
+      have hd := hcs d (by simp)
+      have hdne := simple_char_ne hd
+      show hasDecimalCoeff (c :: d :: (cs ++ sep :: rest)) 0
+        = hasDecimalCoeff rest 0
+      rw [hasDecimalCoeff_cons_of_snd_ne_dot
+        hcne.2.2.1 hcne.2.2.2.1 hdne.1]
+      exact ih (by simp)
+        (fun x hx => hcs x (List.mem_cons_of_mem c hx))
+
+/-- A rendered signed-factor string never trips the
+    decimal-coefficient fence, when every factor is simple
+    (letters, digits, `-`) and either all digits (a
+    coefficient piece or the unity) or letter-led (a base
+    factor). The fence's trigger — digit `.` digit-run code
+    character — would need a digit-led factor containing a
+    letter, which the hypotheses exclude; signs are
+    irrelevant, so no sign hypothesis is needed. -/
+theorem hasDecimalCoeff_signedFactorChars
+    {xs : List (Int × List Char)}
+    (hxs : ∀ x ∈ xs, x.2 ≠ []
+      ∧ (∀ c ∈ x.2, c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9')
+          ∨ c = '-')
+      ∧ ((∀ c ∈ x.2, '0' ≤ c ∧ c ≤ '9')
+          ∨ ∃ c rest, x.2 = c :: rest ∧ c.isAlpha = true)) :
+    hasDecimalCoeff (signedFactorChars xs) 0 = false := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih =>
+    obtain ⟨xsign, cs⟩ := x
+    have hx := hxs (xsign, cs) (by simp)
+    have hrest : ∀ y ∈ rest, y.2 ≠ []
+        ∧ (∀ c ∈ y.2, c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9')
+            ∨ c = '-')
+        ∧ ((∀ c ∈ y.2, '0' ≤ c ∧ c ≤ '9')
+            ∨ ∃ c rest, y.2 = c :: rest ∧ c.isAlpha = true) :=
+      fun y hy => hxs y (List.mem_cons_of_mem _ hy)
+    cases rest with
+    | nil =>
+      simp only [signedFactorChars, List.foldr_nil,
+        List.append_nil]
+      exact hasDecimalCoeff_simple cs (fun c hc =>
+        let h := simple_char_ne (hx.2.1 c hc)
+        ⟨h.1, h.2.2.1, h.2.2.2.1⟩)
+    | cons y rest =>
+      obtain ⟨ysign, ycs⟩ := y
+      have hy := hxs (ysign, ycs) (by simp)
+      have hrender : signedFactorChars
+            ((xsign, cs) :: (ysign, ycs) :: rest) =
+          cs ++ (if ysign = -1 then '/' else '.') ::
+            signedFactorChars ((ysign, ycs) :: rest) := by
+        simp [signedFactorChars, List.append_assoc]
+      rw [hrender]
+      have hsep : (if ysign = -1 then '/' else '.') = '.'
+          ∨ (if ysign = -1 then '/' else '.') = '/' := by
+        split <;> simp_all
+      have hhead : ∀ b t,
+          signedFactorChars ((ysign, ycs) :: rest) = b :: t →
+          b ≠ '.' ∧ b ≠ '[' ∧ b ≠ ']' := by
+        intro b t hb
+        -- The head character is the head of `ycs`.
+        obtain ⟨d, dcs, hycs⟩ : ∃ d dcs, ycs = d :: dcs := by
+          cases h : ycs with
+          | nil => exact absurd h hy.1
+          | cons d dcs => exact ⟨d, dcs, rfl⟩
+        have hsig : signedFactorChars ((ysign, ycs) :: rest)
+            = d :: (dcs ++ rest.foldr
+                (fun (sign, cs) acc =>
+                  (if sign = -1 then '/' else '.') :: cs ++ acc)
+                []) := by
+          simp [signedFactorChars, hycs]
+        rw [hsig] at hb
+        injection hb with hb _
+        have hd := simple_char_ne (hy.2.1 d (by
+          rw [hycs]; exact List.mem_cons_self d dcs))
+        rw [← hb]
+        exact ⟨hd.1, hd.2.2.1, hd.2.2.2.1⟩
+      have hdig_rest : ∀ b t,
+          signedFactorChars ((ysign, ycs) :: rest) = b :: t →
+          '0' ≤ b ∧ b ≤ '9' →
+          ∃ ds u, signedFactorChars ((ysign, ycs) :: rest)
+              = ds ++ u ∧ ds ≠ []
+            ∧ (∀ c ∈ ds, '0' ≤ c ∧ c ≤ '9')
+            ∧ (u = [] ∨ ∃ s u', u = s :: u'
+                ∧ (s = '.' ∨ s = '/')) := by
+        intro b t hb hbdig
+        -- A digit head forces the all-digit case for `ycs`:
+        -- the letter-led case has a letter head.
+        have hycs_digit : ∀ c ∈ ycs, '0' ≤ c ∧ c ≤ '9' := by
+          cases hy.2.2 with
+          | inl h => exact h
+          | inr h =>
+            obtain ⟨d, dcs, hycs, hdalpha⟩ := h
+            exfalso
+            have hycs' : ycs = d :: dcs := hycs
+            have hsig : signedFactorChars ((ysign, ycs) :: rest)
+                = d :: (dcs ++ rest.foldr
+                    (fun (sign, cs) acc =>
+                      (if sign = -1 then '/' else '.')
+                        :: cs ++ acc) []) := by
+              simp [signedFactorChars, hycs']
+            rw [hsig] at hb
+            injection hb with hb _
+            rw [hb] at hdalpha
+            have := isDigitC_false_of_isAlpha hdalpha
+            rw [isDigitC_iff.mpr hbdig] at this
+            cases this
+        cases rest with
+        | nil =>
+          refine ⟨ycs, [], ?_, hy.1, hycs_digit, Or.inl rfl⟩
+          simp [signedFactorChars]
+        | cons z rest =>
+          obtain ⟨zsign, zcs⟩ := z
+          refine ⟨ycs,
+            (if zsign = -1 then '/' else '.') ::
+              signedFactorChars ((zsign, zcs) :: rest), ?_,
+            hy.1, hycs_digit, Or.inr ⟨_, _, rfl, ?_⟩⟩
+          · simp [signedFactorChars, List.append_assoc]
+          · split <;> simp_all
+      rw [hasDecimalCoeff_append_sep hsep hhead hdig_rest
+        hx.1 hx.2.1]
+      exact ih hrest
+
+set_option maxRecDepth 10000 in
+/-- Finite check, declared denominator: every entry of
+    `unitTable`. The only codes containing `.` or `/` are
+    bracketed spellings (`B[10.nV]`, `[m/s2/Hz^(1/2)]`), so a
+    bracket-free rendered string containing a separator is
+    never a whole-string exact atom. -/
+private theorem unitTable_dot_slash_bracketed :
+    unitTable.all (fun u =>
+      (!u.code.toList.contains '.' && !u.code.toList.contains '/')
+        || u.code.toList.contains '[') = true := by
+  decide
+
+/-- A bracket-free string over letters, digits, `-`, `.`, `/`
+    containing a separator is not an exact atom: multi-factor
+    rendered strings always take the compound route in
+    `parseUnit`. -/
+theorem lookupExact_none_of_separator {clean : List Char}
+    (hchars : ∀ c ∈ clean, c.isAlpha = true
+      ∨ ('0' ≤ c ∧ c ≤ '9') ∨ c = '-' ∨ c = '.' ∨ c = '/')
+    (hsep : '.' ∈ clean ∨ '/' ∈ clean) :
+    lookupExact (String.mk clean) = none := by
+  cases h : lookupExact (String.mk clean) with
+  | none => rfl
+  | some u =>
+    exfalso
+    have hfind : unitTable.find?
+        (fun u => u.code = String.mk clean) = some u := h
+    have hmem : u ∈ unitTable :=
+      List.mem_of_find?_eq_some hfind
+    have hcode : u.code = String.mk clean := by
+      have hsome := List.find?_some hfind
+      simpa using hsome
+    have hcode_list : u.code.toList = clean := by
+      rw [hcode]; rfl
+    have hall := List.all_eq_true.mp
+      unitTable_dot_slash_bracketed u hmem
+    simp only [Bool.or_eq_true, Bool.and_eq_true,
+      Bool.not_eq_true] at hall
+    cases hall with
+    | inl hno =>
+      cases hsep with
+      | inl hdot =>
+        have hcontains : u.code.toList.contains '.' = true :=
+          List.elem_iff.mpr (hcode_list ▸ hdot)
+        rw [hcontains] at hno
+        exact absurd hno.1 (by decide)
+      | inr hslash =>
+        have hcontains : u.code.toList.contains '/' = true :=
+          List.elem_iff.mpr (hcode_list ▸ hslash)
+        rw [hcontains] at hno
+        exact absurd hno.2 (by decide)
+    | inr hbracket =>
+      have hmem_bracket : '[' ∈ clean := by
+        have hmem : '[' ∈ u.code.toList :=
+          List.elem_iff.mp hbracket
+        rwa [hcode_list] at hmem
+      have hchar := hchars '[' hmem_bracket
+      rcases hchar with h | h | h | h | h
+      · simp at h
+      · exact absurd h.2 (by decide)
+      · exact absurd h (by decide)
+      · exact absurd h (by decide)
+      · exact absurd h (by decide)
+
+set_option maxRecDepth 10000 in
+/-- Finite check, declared denominator: every entry of
+    `unitTable`. The only all-digit code is the unity `1`
+    (`10*` and `10^` are not all-digit). -/
+private theorem unitTable_all_digit_code :
+    unitTable.all (fun u =>
+      !(u.code.toList.all isDigitC) || u.code = "1") = true := by
+  decide
+
+/-- An all-digit rendered string other than the unity — a
+    lone coefficient piece — is not an exact atom. -/
+theorem lookupExact_none_of_all_digit {clean : List Char}
+    (hdigit : ∀ c ∈ clean, '0' ≤ c ∧ c ≤ '9')
+    (hne : clean ≠ ['1']) :
+    lookupExact (String.mk clean) = none := by
+  cases h : lookupExact (String.mk clean) with
+  | none => rfl
+  | some u =>
+    exfalso
+    have hfind : unitTable.find?
+        (fun u => u.code = String.mk clean) = some u := h
+    have hmem : u ∈ unitTable :=
+      List.mem_of_find?_eq_some hfind
+    have hcode : u.code = String.mk clean := by
+      have hsome := List.find?_some hfind
+      simpa using hsome
+    have hcode_list : u.code.toList = clean := by
+      rw [hcode]; rfl
+    have hall := List.all_eq_true.mp
+      unitTable_all_digit_code u hmem
+    simp only [Bool.or_eq_true, Bool.not_eq_true,
+      decide_eq_true_eq] at hall
+    cases hall with
+    | inl hnot =>
+      have hall_digit : u.code.toList.all isDigitC = true := by
+        rw [hcode_list, List.all_eq_true]
+        intro c hc
+        exact isDigitC_iff.mpr (hdigit c hc)
+      rw [hall_digit] at hnot
+      exact absurd hnot (by decide)
+    | inr hone =>
+      apply hne
+      have : clean = "1".toList := by
+        rw [← hcode_list, hone]
+      exact this
+
+set_option maxRecDepth 10000 in
+/-- `kg` is a prefix reading (`k` on `g`), not a table atom:
+    a lone rendered `kg` factor takes the compound route.
+    Finite check over the whole table. -/
+theorem lookupExact_kg_none : lookupExact "kg" = none := by
+  have h : (lookupExact "kg").isNone = true := by decide
+  cases hlookup : lookupExact "kg" with
+  | none => rfl
+  | some u => simp [hlookup] at h
+
+/-- Annotation extraction invariant: every character the
+    strip scan collects into the annotation either was already
+    collected, was in the current annotation buffer, or occurs
+    in the unscanned input; and collected characters are never
+    braces, provided the incoming buffers are brace-free. The
+    inserted unity `1` goes to the clean output, never the
+    annotation. -/
+private theorem stripAnnotations_ann_spec :
+    ∀ (cs : List Char) (depth : Nat) (inAnn : Bool)
+      (annCur acc ann cur : List Char) (compAnn prevClose : Bool)
+      {clean annOut : List Char},
+      stripAnnotations cs depth inAnn annCur acc ann cur
+          compAnn prevClose = some (clean, annOut)
+      → (∀ c ∈ ann, c ≠ '{' ∧ c ≠ '}')
+      → (∀ c ∈ annCur, c ≠ '{' ∧ c ≠ '}')
+      → (∀ c ∈ annOut, c ∈ ann ∨ c ∈ annCur ∨ c ∈ cs)
+        ∧ ∀ c ∈ annOut, c ≠ '{' ∧ c ≠ '}' := by
+  intro cs
+  induction cs with
+  | nil =>
+    intro depth inAnn annCur acc ann cur compAnn prevClose
+      clean annOut h hann _hannCur
+    simp only [stripAnnotations] at h
+    split at h
+    · cases h
+    · injection h with h
+      injection h with _ hannOut
+      subst hannOut
+      exact ⟨fun c hc => Or.inl hc, hann⟩
+  | cons c cs ih =>
+    intro depth inAnn annCur acc ann cur compAnn prevClose
+      clean annOut h hann hannCur
+    cases inAnn with
+    | true =>
+      simp only [stripAnnotations] at h
+      by_cases hc : c = '}'
+      · rw [if_pos hc] at h
+        by_cases hempty : annCur.isEmpty = true
+        · rw [if_pos hempty] at h
+          cases h
+        · rw [if_neg hempty] at h
+          obtain ⟨hmem, hbrace⟩ := ih depth false [] acc
+            (ann ++ annCur.reverse) cur true true h
+            (by
+              intro x hx
+              rw [List.mem_append] at hx
+              cases hx with
+              | inl hx => exact hann x hx
+              | inr hx =>
+                exact hannCur x (List.mem_reverse.mp hx))
+            (by simp)
+          refine ⟨fun x hx => ?_, hbrace⟩
+          cases hmem x hx with
+          | inl hx =>
+            rw [List.mem_append] at hx
+            cases hx with
+            | inl hx => exact Or.inl hx
+            | inr hx =>
+              exact Or.inr (Or.inl (List.mem_reverse.mp hx))
+          | inr hx =>
+            cases hx with
+            | inl hx => cases hx
+            | inr hx => exact Or.inr (Or.inr (List.mem_cons_of_mem c hx))
+      · rw [if_neg hc] at h
+        by_cases hopen : c = '{'
+        · rw [if_pos hopen] at h
+          cases h
+        · rw [if_neg hopen] at h
+          obtain ⟨hmem, hbrace⟩ := ih depth true (c :: annCur)
+            acc ann cur compAnn false h hann
+            (by
+              intro x hx
+              cases hx with
+              | head => exact ⟨hopen, hc⟩
+              | tail _ hx => exact hannCur x hx)
+          refine ⟨fun x hx => ?_, hbrace⟩
+          cases hmem x hx with
+          | inl hx => exact Or.inl hx
+          | inr hx =>
+            cases hx with
+            | inl hx =>
+              cases hx with
+              | head => exact Or.inr (Or.inr (List.mem_cons_self c cs))
+              | tail _ hx => exact Or.inr (Or.inl hx)
+            | inr hx =>
+              exact Or.inr (Or.inr (List.mem_cons_of_mem c hx))
+    | false =>
+      simp only [stripAnnotations] at h
+      -- Every branch either fails, opens an annotation (the
+      -- buffer starts empty), or consumes `c` into the clean
+      -- output; in each surviving branch the invariant for
+      -- the tail gives the invariant for `c :: cs`.
+      split at h
+      · cases h
+      · split at h
+        · split at h
+          · cases h
+          · split at h
+            · obtain ⟨hmem, hbrace⟩ := ih depth true []
+                ('1' :: acc) ann ['1'] compAnn false h hann
+                (by simp)
+              refine ⟨fun x hx => ?_, hbrace⟩
+              cases hmem x hx with
+              | inl hx => exact Or.inl hx
+              | inr hx =>
+                cases hx with
+                | inl hx => cases hx
+                | inr hx =>
+                  exact Or.inr (Or.inr (List.mem_cons_of_mem c hx))
+            · split at h
+              · cases h
+              · obtain ⟨hmem, hbrace⟩ := ih depth true [] acc
+                  ann cur compAnn false h hann (by simp)
+                refine ⟨fun x hx => ?_, hbrace⟩
+                cases hmem x hx with
+                | inl hx => exact Or.inl hx
+                | inr hx =>
+                  cases hx with
+                  | inl hx => cases hx
+                  | inr hx =>
+                    exact Or.inr (Or.inr
+                      (List.mem_cons_of_mem c hx))
+        · split at h
+          · cases h
+          · split at h
+            · cases h
+            · split at h
+              · cases h
+              · obtain ⟨hmem, hbrace⟩ := ih _ false annCur
+                  (c :: acc) ann _ _ false h hann hannCur
+                refine ⟨fun x hx => ?_, hbrace⟩
+                cases hmem x hx with
+                | inl hx => exact Or.inl hx
+                | inr hx =>
+                  cases hx with
+                  | inl hx => exact Or.inr (Or.inl hx)
+                  | inr hx =>
+                    exact Or.inr (Or.inr
+                      (List.mem_cons_of_mem c hx))
+
+/-- The annotation a successful parse carries is clean:
+    printable ASCII (so no space), no braces. This is what
+    rendering it back inside `{...}` needs. -/
+theorem parseUnit_annotation_chars {expr : String}
+    {u : ParsedUnit} (h : parseUnit expr = some u) :
+    ∀ c ∈ u.annotation.toList,
+      33 ≤ c.toNat ∧ c.toNat ≤ 126 ∧ c ≠ '{' ∧ c ≠ '}' := by
+  unfold parseUnit at h
+  split at h
+  · cases h
+  · rename_i hprint
+    have hprint' : ∀ c ∈ expr.toList,
+        33 ≤ c.toNat ∧ c.toNat ≤ 126 := by
+      have hall : expr.toList.all
+          (fun c => 33 ≤ c.toNat && c.toNat ≤ 126) = true := by
+        simpa using hprint
+      intro c hc
+      have := List.all_eq_true.mp hall c hc
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at this
+      exact this
+    split at h
+    · cases h
+    · rename_i clean ann hstrip
+      have hann := stripAnnotations_ann_spec expr.toList 0
+        false [] [] [] [] false false hstrip (by simp) (by simp)
+      have hann_chars : ∀ c ∈ ann,
+          33 ≤ c.toNat ∧ c.toNat ≤ 126 ∧ c ≠ '{' ∧ c ≠ '}' := by
+        intro c hc
+        have hmem : c ∈ expr.toList := by
+          cases hann.1 c hc with
+          | inl hmem => cases hmem
+          | inr hmem =>
+            cases hmem with
+            | inl hmem => cases hmem
+            | inr hmem => exact hmem
+        exact ⟨(hprint' c hmem).1, (hprint' c hmem).2,
+          hann.2 c hc⟩
+      split at h
+      · cases h
+      · split at h
+        · injection h with h
+          subst h
+          intro c hc
+          exact hann_chars c hc
+        · split at h
+          · cases h
+          · split at h
+            · cases h
+            · simp only [] at h
+              split at h
+              · cases h
+              · injection h with h
+                subst h
+                intro c hc
+                exact hann_chars c hc
+
+/-- A rendered signed-factor list is nonempty when its head
+    factor is. -/
+private theorem signedFactorChars_ne_nil
+    {xs : List (Int × List Char)} (hne : xs ≠ [])
+    (hxs : ∀ x ∈ xs, x.2 ≠ []) :
+    signedFactorChars xs ≠ [] := by
+  cases xs with
+  | nil => exact absurd rfl hne
+  | cons x rest =>
+    obtain ⟨sign, cs⟩ := x
+    have hcs : cs ≠ [] := hxs (sign, cs) (by simp)
+    simp only [signedFactorChars]
+    cases cs with
+    | nil => exact absurd rfl hcs
+    | cons c cs => simp
+
+/-- The offset fold over zero-offset factors is zero. -/
+private theorem foldl_add_offset_zero (fs : List ParsedFactor)
+    (h : ∀ f ∈ fs, f.offset = Exact.zero) :
+    fs.foldl (fun a f => a.add f.offset) Exact.zero
+      = Exact.zero := by
+  have hgen : ∀ (fs : List ParsedFactor) (acc : Exact),
+      (∀ f ∈ fs, f.offset = Exact.zero) → acc = Exact.zero →
+      fs.foldl (fun a f => a.add f.offset) acc = Exact.zero := by
+    intro fs
+    induction fs with
+    | nil => intro acc _ hacc; exact hacc
+    | cons f rest ih =>
+      intro acc hfs hacc
+      simp only [List.foldl_cons]
+      apply ih
+      · intro g hg
+        exact hfs g (List.mem_cons_of_mem f hg)
+      · rw [hacc, hfs f (List.mem_cons_self f rest)]
+        rfl
+  exact hgen fs Exact.zero h rfl
+
+/-- Composition: an expression that strips to a rendered
+    signed-factor string (head sign `+1`, simple nonempty
+    factors) whose factors parse to linear zero-offset factors
+    re-parses through `parseUnit` to the folds over those
+    factors, carrying the stripped annotation. The
+    whole-string exact route is unified by `hexact`: either
+    the rendered string is not an exact atom (the compound
+    route, factor fold on the nose), or it is one whose
+    fields already match the folds (the singleton cases
+    `1`, `A`, `K`, `cd`, `m`, `mol`, `s`), in which case the
+    factor is cross-equal to the fold. The decimal fence is a
+    hypothesis here; `hasDecimalCoeff_signedFactorChars`
+    discharges it for rendered shapes, and
+    `lookupExact_none_of_separator` /
+    `lookupExact_none_of_all_digit` / `lookupExact_kg_none`
+    discharge the first disjunct of `hexact` outside the
+    exact singletons. -/
+theorem parseUnit_of_strip_signed {expr : String}
+    {xs : List (Int × List Char)} {fs : List ParsedFactor}
+    {annChars : List Char}
+    (hprint : expr.toList.all
+      (fun c => 33 ≤ c.toNat && c.toNat ≤ 126) = true)
+    (hstrip : stripAnnotations expr.toList 0 false [] [] [] []
+        false false
+      = some (signedFactorChars xs, annChars))
+    (hparse : ParsesFactors xs fs)
+    (hkind : ∀ f ∈ fs, f.kind = .linear)
+    (hoffset : ∀ f ∈ fs, f.offset = Exact.zero)
+    (hne : xs ≠ [])
+    (hhead : ∀ x rest, xs = x :: rest → x.1 = 1)
+    (hxs : ∀ x ∈ xs, (x.1 = 1 ∨ x.1 = -1) ∧ x.2 ≠ []
+      ∧ ∀ c ∈ x.2, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '(' ∧ c ≠ ')'
+        ∧ c ≠ '[' ∧ c ≠ ']')
+    (hdecimal : hasDecimalCoeff (signedFactorChars xs) 0
+      = false)
+    (hexact : lookupExact (String.mk (signedFactorChars xs))
+        = none
+      ∨ ∃ u0, lookupExact (String.mk (signedFactorChars xs))
+          = some u0
+        ∧ u0.dim = fs.foldl (fun d f => d.add f.dim)
+            Dimension.zero
+        ∧ u0.factor.crossEq
+            (fs.foldl (fun a f => a.mul f.factor) Exact.one)
+        ∧ u0.kind = .linear ∧ u0.family = ""
+        ∧ u0.offset = Exact.zero) :
+    ∃ u', parseUnit expr = some u'
+      ∧ u'.original = expr
+      ∧ u'.annotation = String.mk annChars
+      ∧ u'.dim = fs.foldl (fun d f => d.add f.dim)
+          Dimension.zero
+      ∧ u'.factor.crossEq
+          (fs.foldl (fun a f => a.mul f.factor) Exact.one)
+      ∧ u'.kind = .linear ∧ u'.family = ""
+      ∧ u'.offset = Exact.zero := by
+  have hclean_ne : signedFactorChars xs ≠ [] :=
+    signedFactorChars_ne_nil hne (fun x hx => (hxs x hx).2.1)
+  have hclean_empty : (signedFactorChars xs).isEmpty = false := by
+    cases h : signedFactorChars xs with
+    | nil => exact absurd h hclean_ne
+    | cons c cs => rfl
+  unfold parseUnit
+  rw [if_neg (by rw [hprint]; decide), hstrip]
+  simp only []
+  rw [if_neg (by simp [hclean_empty, hdecimal])]
+  cases hexact with
+  | inr hexact =>
+    obtain ⟨u0, hu0, hdim, hfactor, hkind0, hfamily0,
+      hoffset0⟩ := hexact
+    rw [hu0]
+    exact ⟨⟨expr, String.mk (signedFactorChars xs),
+        String.mk annChars, u0.dim, u0.factor, u0.offset,
+        u0.kind, u0.family⟩, rfl, rfl, rfl, hdim, hfactor,
+      hkind0, hfamily0, hoffset0⟩
+  | inl hnone =>
+    rw [hnone]
+    -- The head character is the head of the first factor,
+    -- never `/`, so splitting starts at sign `+1` and recovers
+    -- `xs` exactly.
+    have hsplit : (match signedFactorChars xs with
+        | '/' :: rest =>
+            splitFactorsP rest (-1) [] [] false 0 []
+        | _ => splitFactorsP (signedFactorChars xs) 1 [] []
+            false 0 []) = some xs := by
+      obtain ⟨x, rest, rfl⟩ : ∃ x rest, xs = x :: rest := by
+        cases xs with
+        | nil => exact absurd rfl hne
+        | cons x rest => exact ⟨x, rest, rfl⟩
+      obtain ⟨sign, cs⟩ := x
+      have hsign : sign = 1 := hhead (sign, cs) rest rfl
+      subst hsign
+      have hx := hxs (1, cs) (by simp)
+      obtain ⟨c, cs', rfl⟩ : ∃ c cs', cs = c :: cs' := by
+        cases cs with
+        | nil => exact absurd rfl hx.2.1
+        | cons c cs' => exact ⟨c, cs', rfl⟩
+      have hc : c ≠ '/' :=
+        (hx.2.2 c (List.mem_cons_self c cs')).2.1
+      have hsig : signedFactorChars ((1, c :: cs') :: rest)
+          = c :: (cs' ++ rest.foldr
+              (fun (sign, cs) acc =>
+                (if sign = -1 then '/' else '.') :: cs ++ acc)
+              []) := by
+        simp [signedFactorChars]
+      rw [hsig]
+      have hmatch : (match c :: (cs' ++ rest.foldr
+            (fun (sign, cs) acc =>
+              (if sign = -1 then '/' else '.') :: cs ++ acc)
+            []) with
+          | '/' :: rest =>
+              splitFactorsP rest (-1) [] [] false 0 []
+          | _ => splitFactorsP (c :: (cs' ++ rest.foldr
+              (fun (sign, cs) acc =>
+                (if sign = -1 then '/' else '.') :: cs ++ acc)
+              [])) 1 [] [] false 0 [])
+          = splitFactorsP (signedFactorChars ((1, c :: cs')
+              :: rest)) 1 [] [] false 0 [] := by
+        rw [hsig]
+        split
+        · rename_i rest' hcons
+          exfalso
+          apply hc
+          have hhead' := congrArg List.head? hcons
+          simp at hhead'
+          exact hhead'
+        · rfl
+      rw [hmatch]
+      have h := splitFactorsP_signedFactorChars
+        ((1, c :: cs') :: rest) 1 [] (by simp)
+        (by
+          intro x rest' hcons
+          injection hcons with h1 _
+          rw [← h1])
+        hxs
+      simpa using h
+    rw [hsplit]
+    simp only []
+    rw [mapM_parseFactor_of_parsesFactors hparse]
+    simp only []
+    have hfenced : fs.filter (fun f => f.kind ≠ .linear)
+        = [] := by
+      rw [List.filter_eq_nil]
+      intro f hf
+      simp [hkind f hf]
+    have hspecials : fs.filter (fun f =>
+        f.kind = .affine || f.kind = .logarithmic
+          || f.kind = .special) = [] := by
+      rw [List.filter_eq_nil]
+      intro f hf
+      simp [hkind f hf]
+    exact ⟨⟨expr,
+        String.intercalate "."
+          (sortStrings (fs.map ParsedFactor.canonical)),
+        String.mk annChars,
+        fs.foldl (fun d f => d.add f.dim) Dimension.zero,
+        fs.foldl (fun a f => a.mul f.factor) Exact.one,
+        fs.foldl (fun a f => a.add f.offset) Exact.zero,
+        .linear, ""⟩, by
+        simp only [hspecials, hfenced]
+        simp [sortStrings, String.intercalate], rfl, rfl, rfl,
+      Exact.crossEq_refl _, rfl, rfl,
+      foldl_add_offset_zero fs hoffset⟩
+
+
+/-- The unity is an exact atom with zero dimension, factor
+    one, linear, no family, no offset: the lone-unity case of
+    the exact route in `parseUnit_of_strip_signed`. -/
+theorem lookupExact_one :
+    ∃ u0, lookupExact "1" = some u0
+      ∧ u0.dim = Dimension.zero ∧ u0.factor = Exact.one
+      ∧ u0.offset = Exact.zero ∧ u0.kind = .linear
+      ∧ u0.family = "" :=
+  ⟨_, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+set_option maxRecDepth 10000 in
+/-- Finite check, declared denominator: every entry of
+    `unitTable`. A code containing a digit is the unity, a
+    bracketed spelling, or a number-ten atom. -/
+private theorem unitTable_digit_code :
+    unitTable.all (fun u =>
+      !(u.code.toList.any isDigitC) || u.code = "1"
+        || u.code.toList.contains '['
+        || u.code.toList.contains '*'
+        || u.code.toList.contains '^') = true := by decide
+
+/-- A clean string containing a digit, not the unity, with no
+    bracket or number-ten spelling, is not an exact atom. -/
+theorem lookupExact_none_of_digit_clean {s : String}
+    (hdigit : ∃ c ∈ s.toList, '0' ≤ c ∧ c ≤ '9')
+    (hne : s ≠ "1")
+    (hclean : ∀ c ∈ s.toList, c ≠ '[' ∧ c ≠ '*' ∧ c ≠ '^') :
+    lookupExact s = none := by
+  cases h : lookupExact s with
+  | none => rfl
+  | some u =>
+    exfalso
+    have hfind : unitTable.find? (fun u => u.code = s)
+        = some u := h
+    have hmem : u ∈ unitTable :=
+      List.mem_of_find?_eq_some hfind
+    have hcode : u.code = s := by
+      have hsome := List.find?_some hfind
+      simpa using hsome
+    have hall := List.all_eq_true.mp unitTable_digit_code u hmem
+    simp only [Bool.or_eq_true, Bool.not_eq_true,
+      decide_eq_true_eq] at hall
+    rcases hall with (((hany | hone) | hbracket) | hstar)
+      | hcaret
+    · obtain ⟨c, hc, hcdigit⟩ := hdigit
+      have hmem_c : c ∈ u.code.toList := hcode ▸ hc
+      have htrue : u.code.toList.any isDigitC = true :=
+        List.any_eq_true.mpr
+          ⟨c, hmem_c, isDigitC_iff.mpr hcdigit⟩
+      rw [htrue] at hany
+      exact absurd hany (by decide)
+    · exact hne (hcode.symm.trans hone)
+    · have hmem_bracket : '[' ∈ s.toList := by
+        have hmem' : '[' ∈ u.code.toList :=
+          List.elem_iff.mp hbracket
+        rwa [hcode] at hmem'
+      exact (hclean '[' hmem_bracket).1 rfl
+    · have hmem_star : '*' ∈ s.toList := by
+        have hmem' : '*' ∈ u.code.toList :=
+          List.elem_iff.mp hstar
+        rwa [hcode] at hmem'
+      exact (hclean '*' hmem_star).2.1 rfl
+    · have hmem_caret : '^' ∈ s.toList := by
+        have hmem' : '^' ∈ u.code.toList :=
+          List.elem_iff.mp hcaret
+        rwa [hcode] at hmem'
+      exact (hclean '^' hmem_caret).2.2 rfl
+
+private theorem toString_int_chars (e : Int) :
+    ∀ c ∈ (toString e).toList,
+      ('0' ≤ c ∧ c ≤ '9') ∨ c = '-' := by
+  by_cases hpos : 0 ≤ e
+  · have hstr : toString e = toString e.natAbs := by
+      match e, hpos with
+      | .ofNat n, _ => rfl
+    rw [hstr]
+    intro c hc
+    left
+    have h := List.all_eq_true.mp
+      (toString_nat_chars e.natAbs).1 c hc
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+    exact h
+  · have hneg : e < 0 := by omega
+    have hstr : toString e = "-" ++ toString e.natAbs := by
+      match e, hneg with
+      | .negSucc n, _ => rfl
+    rw [hstr]
+    intro c hc
+    have hc' : c ∈ '-' :: (toString e.natAbs).toList := hc
+    cases hc' with
+    | head => exact Or.inr rfl
+    | tail _ hc =>
+      left
+      have h := List.all_eq_true.mp
+        (toString_nat_chars e.natAbs).1 c hc
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+      exact h
+
+private theorem toString_int_digit_mem (e : Int) :
+    ∃ c ∈ (toString e).toList, '0' ≤ c ∧ c ≤ '9' := by
+  by_cases hpos : 0 ≤ e
+  · have hstr : toString e = toString e.natAbs := by
+      match e, hpos with
+      | .ofNat n, _ => rfl
+    obtain ⟨hall, hne⟩ := toString_nat_chars e.natAbs
+    cases hlist : (toString e.natAbs).toList with
+    | nil => exact absurd hlist hne
+    | cons c rest =>
+      refine ⟨c, ?_, ?_⟩
+      · rw [hstr, hlist]
+        exact List.mem_cons_self c rest
+      · have h := List.all_eq_true.mp hall c (by
+          rw [hlist]; exact List.mem_cons_self c rest)
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+        exact h
+  · have hneg : e < 0 := by omega
+    have hstr : toString e = "-" ++ toString e.natAbs := by
+      match e, hneg with
+      | .negSucc n, _ => rfl
+    obtain ⟨hall, hne⟩ := toString_nat_chars e.natAbs
+    cases hlist : (toString e.natAbs).toList with
+    | nil => exact absurd hlist hne
+    | cons c rest =>
+      refine ⟨c, ?_, ?_⟩
+      · have hc' : c ∈ '-' :: (toString e.natAbs).toList := by
+          rw [hlist]
+          exact List.mem_cons_of_mem '-' (List.mem_cons_self c rest)
+        rw [hstr]
+        exact hc'
+      · have h := List.all_eq_true.mp hall c (by
+          rw [hlist]; exact List.mem_cons_self c rest)
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+        exact h
+
+/-- Exact-route discharge for a lone rendered base factor:
+    `code` at a nonzero exponent is either not an exact atom
+    (any exponent suffix, and `kg` itself), or it is the
+    exponent-1 atom for one of the six table bases, with
+    factor one, linear, no family, no offset, and the basis
+    dimension stated explicitly per code. Together with
+    `lookupExact_one` this discharges the `hexact` disjunction
+    of `parseUnit_of_strip_signed` for lone-factor renders. -/
+theorem lookupExact_rendered_base {code : String} {e : Int}
+    (hcode : code ∈ ["A", "K", "cd", "kg", "m", "mol", "s"])
+    (he : e ≠ 0) :
+    lookupExact (code ++ (if e = 1 then "" else toString e))
+        = none
+      ∨ e = 1 ∧ code ≠ "kg" ∧ ∃ u0,
+          lookupExact (code ++ (if e = 1 then "" else toString e))
+            = some u0
+          ∧ u0.kind = .linear ∧ u0.family = ""
+          ∧ u0.offset = Exact.zero ∧ u0.factor = Exact.one
+          ∧ ((code = "A" ∧ u0.dim = ⟨0, 0, 0, 1, 0, 0, 0⟩)
+            ∨ (code = "K" ∧ u0.dim = ⟨0, 0, 0, 0, 1, 0, 0⟩)
+            ∨ (code = "cd" ∧ u0.dim = ⟨0, 0, 0, 0, 0, 0, 1⟩)
+            ∨ (code = "m" ∧ u0.dim = ⟨1, 0, 0, 0, 0, 0, 0⟩)
+            ∨ (code = "mol" ∧ u0.dim = ⟨0, 0, 0, 0, 0, 1, 0⟩)
+            ∨ (code = "s" ∧ u0.dim = ⟨0, 0, 1, 0, 0, 0, 0⟩)) := by
+  have hcode_facts : code.toList ≠ []
+      ∧ ∀ c ∈ code.toList, c.isAlpha = true := by
+    simp only [List.mem_cons, List.mem_singleton,
+      List.not_mem_nil, or_false] at hcode
+    rcases hcode with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact ⟨by decide, by decide⟩
+  by_cases h1 : e = 1
+  · subst h1
+    rw [if_pos rfl]
+    simp only [String.append_empty]
+    simp only [List.mem_cons, List.mem_singleton,
+      List.not_mem_nil, or_false] at hcode
+    rcases hcode with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inr ⟨trivial, by decide, _, rfl, rfl, rfl, rfl, rfl,
+        Or.inl ⟨rfl, rfl⟩⟩
+    · exact Or.inr ⟨trivial, by decide, _, rfl, rfl, rfl, rfl, rfl,
+        Or.inr (Or.inl ⟨rfl, rfl⟩)⟩
+    · exact Or.inr ⟨trivial, by decide, _, rfl, rfl, rfl, rfl, rfl,
+        Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩))⟩
+    · exact Or.inl lookupExact_kg_none
+    · exact Or.inr ⟨trivial, by decide, _, rfl, rfl, rfl, rfl, rfl,
+        Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))⟩
+    · exact Or.inr ⟨trivial, by decide, _, rfl, rfl, rfl, rfl, rfl,
+        Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩))))⟩
+    · exact Or.inr ⟨trivial, by decide, _, rfl, rfl, rfl, rfl, rfl,
+        Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl⟩))))⟩
+  · rw [if_neg h1]
+    refine Or.inl (lookupExact_none_of_digit_clean ?_ ?_ ?_)
+    · obtain ⟨c, hc, hcdigit⟩ := toString_int_digit_mem e
+      refine ⟨c, ?_, hcdigit⟩
+      have happ : (code ++ toString e).toList
+          = code.toList ++ (toString e).toList := by simp
+      rw [happ]
+      exact List.mem_append_right code.toList hc
+    · intro hone
+      have hlen := congrArg String.length hone
+      simp only [String.length_append] at hlen
+      have hone_len : ("1" : String).length = 1 := rfl
+      have hcode_len : 0 < code.length := by
+        have hlen' : code.length = code.toList.length := rfl
+        rw [hlen']
+        cases hlist : code.toList with
+        | nil => exact absurd hlist hcode_facts.1
+        | cons c rest => simp [hlist]
+      have hsuffix_len : 0 < (toString e).length := by
+        obtain ⟨c, hc, -⟩ := toString_int_digit_mem e
+        have hlen' : (toString e).length
+            = (toString e).toList.length := rfl
+        rw [hlen']
+        cases hlist : (toString e).toList with
+        | nil => rw [hlist] at hc; cases hc
+        | cons d rest => simp [hlist]
+      omega
+    · intro c hc
+      have happ : (code ++ toString e).toList
+          = code.toList ++ (toString e).toList := by simp
+      rw [happ, List.mem_append] at hc
+      cases hc with
+      | inl hc =>
+        have halpha := hcode_facts.2 c hc
+        refine ⟨?_, ?_, ?_⟩ <;> intro hceq <;> subst hceq <;>
+          simp at halpha
+      | inr hc =>
+        cases toString_int_chars e c hc with
+        | inl hdigit =>
+          exact ⟨fun h => absurd (h ▸ hdigit.2) (by decide),
+            fun h => absurd (h ▸ hdigit.1) (by decide),
+            fun h => absurd (h ▸ hdigit.2) (by decide)⟩
+        | inr hminus =>
+          subst hminus
+          exact ⟨by decide, by decide, by decide⟩
+
+/-- Signed factor lists append at a factor boundary: the
+    joined render is the left render, the separator for the
+    next factor's sign, then the right render. -/
+theorem signedFactorChars_append_cons
+    {xs : List (Int × List Char)} {x : Int × List Char}
+    {ys : List (Int × List Char)} (hxs : xs ≠ []) :
+    signedFactorChars (xs ++ x :: ys)
+      = signedFactorChars xs
+        ++ (if x.1 = -1 then '/' else '.')
+          :: signedFactorChars (x :: ys) := by
+  induction xs with
+  | nil => exact absurd rfl hxs
+  | cons a rest ih =>
+    obtain ⟨asign, acs⟩ := a
+    obtain ⟨xsign, xcs⟩ := x
+    cases rest with
+    | nil =>
+      simp [signedFactorChars, List.append_assoc]
+    | cons b rest =>
+      obtain ⟨bsign, bcs⟩ := b
+      have h1 : signedFactorChars
+            ((asign, acs) :: (bsign, bcs)
+              :: (rest ++ (xsign, xcs) :: ys))
+          = acs ++ (if bsign = -1 then '/' else '.')
+            :: signedFactorChars
+              ((bsign, bcs) :: (rest ++ (xsign, xcs) :: ys)) := by
+        simp [signedFactorChars, List.append_assoc]
+      have h2 : signedFactorChars
+            ((asign, acs) :: (bsign, bcs) :: rest)
+          = acs ++ (if bsign = -1 then '/' else '.')
+            :: signedFactorChars ((bsign, bcs) :: rest) := by
+        simp [signedFactorChars, List.append_assoc]
+      show signedFactorChars
+          ((asign, acs) :: (bsign, bcs)
+            :: (rest ++ (xsign, xcs) :: ys)) = _
+      rw [h1, h2]
+      have hih := ih (by simp)
+      rw [show signedFactorChars
+            ((bsign, bcs) :: (rest ++ (xsign, xcs) :: ys))
+          = signedFactorChars ((bsign, bcs) :: rest)
+            ++ (if xsign = -1 then '/' else '.')
+              :: signedFactorChars ((xsign, xcs) :: ys) from hih]
+      simp [List.append_assoc]
+
+/-- The current component after scanning a simple component
+    (no operators) is that component reversed, on top of the
+    incoming component. -/
+private theorem compAfter_eq_reverse_append
+    {cs cur : List Char}
+    (hcs : ∀ c ∈ cs, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '(' ∧ c ≠ ')') :
+    compAfter cs cur = cs.reverse ++ cur := by
+  induction cs generalizing cur with
+  | nil => rfl
+  | cons c cs ih =>
+    have hc := hcs c (List.mem_cons_self c cs)
+    have hcs' : ∀ x ∈ cs,
+        x ≠ '.' ∧ x ≠ '/' ∧ x ≠ '(' ∧ x ≠ ')' :=
+      fun x hx => hcs x (List.mem_cons_of_mem c hx)
+    show compAfter cs
+        (if c = '.' || c = '/' || c = '(' || c = ')'
+          then [] else c :: cur)
+      = (c :: cs).reverse ++ cur
+    rw [if_neg (by simp [hc.1, hc.2.1, hc.2.2.1, hc.2.2.2]),
+      ih hcs']
+    simp [List.reverse_cons, List.append_assoc]
+
+/-- The annotation-placement digit condition, discharged
+    from the last component's shape without naming the
+    private component scan: a letter-led last component is
+    not all digits, and the unity component is `['1']`. -/
+private theorem compAfter_digit_of_last
+    {pre last : List Char}
+    (hcomp : compAfter pre [] = last.reverse)
+    (hlast : (∃ c rest, last = c :: rest ∧ c.isAlpha = true)
+      ∨ last = ['1']) :
+    (compAfter pre []).all isDigitC = true
+      → (compAfter pre []).reverse = ['1'] := by
+  intro hall
+  rw [hcomp] at hall ⊢
+  rw [List.reverse_reverse]
+  cases hlast with
+  | inr h => exact h
+  | inl h =>
+    obtain ⟨c, rest, rfl, hc⟩ := h
+    exfalso
+    have hmem : c ∈ (c :: rest).reverse := by simp
+    have hd := List.all_eq_true.mp hall c hmem
+    rw [isDigitC_false_of_isAlpha hc] at hd
+    cases hd
+
+/-- Strip a rendered string whose annotation rides on the
+    last (here only) component: `last` is simple and either
+    letter-led (a base factor) or the unity, the suffix is
+    empty or dot-led and simple. Public wrapper around
+    `stripAnnotations_rendered` with the component condition
+    discharged from `last`'s shape. -/
+theorem stripAnnotations_rendered_last
+    {last annChars suffix : List Char}
+    (hlast_ne : last ≠ [])
+    (hlast_simple : ∀ c ∈ last, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '('
+      ∧ c ≠ ')' ∧ c ≠ '[' ∧ c ≠ ']' ∧ c ≠ '{' ∧ c ≠ '}')
+    (hlast_head : (∃ c rest, last = c :: rest
+        ∧ c.isAlpha = true) ∨ last = ['1'])
+    (hann : annChars ≠ [])
+    (hannChars : ∀ c ∈ annChars, c ≠ '{' ∧ c ≠ '}')
+    (hsuffix : suffix = [] ∨ ∃ rest, suffix = '.' :: rest)
+    (hsuffixSimple : ∀ c ∈ suffix,
+      c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    stripAnnotations
+        (last ++ ('{' :: annChars ++ '}' :: suffix))
+        0 false [] [] [] [] false false =
+      some (last ++ suffix, annChars) := by
+  have hcomp : compAfter last [] = last.reverse := by
+    rw [compAfter_eq_reverse_append (fun c hc =>
+      let h := hlast_simple c hc
+      ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩), List.append_nil]
+  refine stripAnnotations_rendered last annChars suffix ?_
+    hann hannChars ?_ ?_ hsuffix hsuffixSimple
+  · intro c hc
+    have h := hlast_simple c hc
+    exact ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2,
+      h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+  · rw [hcomp]
+    cases last with
+    | nil => exact absurd rfl hlast_ne
+    | cons c rest => simp
+  · exact compAfter_digit_of_last hcomp hlast_head
+
+/-- Strip a rendered string whose annotation rides on a
+    last component after a dot: `prefix ++ '.' :: last`, with
+    `prefix` brace/bracket-free (separators allowed) and
+    `last` simple and letter-led or the unity. Covers a
+    coefficient segment followed by an annotated first base
+    factor, and a coefficient followed by the annotated
+    unity `1`. -/
+theorem stripAnnotations_rendered_dot_last
+    {pre last annChars suffix : List Char}
+    (hpre : ∀ c ∈ pre,
+      c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']')
+    (hlast_ne : last ≠ [])
+    (hlast_simple : ∀ c ∈ last, c ≠ '.' ∧ c ≠ '/' ∧ c ≠ '('
+      ∧ c ≠ ')' ∧ c ≠ '[' ∧ c ≠ ']' ∧ c ≠ '{' ∧ c ≠ '}')
+    (hlast_head : (∃ c rest, last = c :: rest
+        ∧ c.isAlpha = true) ∨ last = ['1'])
+    (hann : annChars ≠ [])
+    (hannChars : ∀ c ∈ annChars, c ≠ '{' ∧ c ≠ '}')
+    (hsuffix : suffix = [] ∨ ∃ rest, suffix = '.' :: rest)
+    (hsuffixSimple : ∀ c ∈ suffix,
+      c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    stripAnnotations
+        ((pre ++ '.' :: last)
+          ++ ('{' :: annChars ++ '}' :: suffix))
+        0 false [] [] [] [] false false =
+      some ((pre ++ '.' :: last) ++ suffix, annChars) := by
+  have hcomp : compAfter (pre ++ '.' :: last) []
+      = last.reverse := by
+    unfold compAfter
+    rw [List.foldl_append]
+    show compAfter last [] = last.reverse
+    rw [compAfter_eq_reverse_append (fun c hc =>
+      let h := hlast_simple c hc
+      ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩), List.append_nil]
+  refine stripAnnotations_rendered (pre ++ '.' :: last)
+    annChars suffix ?_ hann hannChars ?_ ?_ hsuffix
+    hsuffixSimple
+  · intro c hc
+    rw [List.mem_append] at hc
+    cases hc with
+    | inl hc => exact hpre c hc
+    | inr hc =>
+      cases hc with
+      | head => exact ⟨by decide, by decide, by decide, by decide⟩
+      | tail _ hc =>
+        have h := hlast_simple c hc
+        exact ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2,
+          h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+  · rw [hcomp]
+    cases last with
+    | nil => exact absurd rfl hlast_ne
+    | cons c rest => simp
+  · exact compAfter_digit_of_last hcomp hlast_head
+
+
+
+/-! ### Signed-factor string shape
+
+Character-level shape of a rendered signed-factor string,
+for the validity checks (no adjacent separators, head and
+last characters are factor characters) and the separator
+membership the exact-lookup discharge needs. Factor
+hypotheses are stated as nonempty factors with no separator
+characters; simple letter/digit/`-` factors satisfy them. -/
+
+
+private theorem mem_of_head?_eq_some {l : List Char} {c : Char}
+    (h : l.head? = some c) : c ∈ l := by
+  cases l with
+  | nil => cases h
+  | cons d rest =>
+    injection h with h
+    rw [h]
+    exact List.mem_cons_self c rest
+
+private theorem getLast?_append_of_ne_nil
+    (a b : List Char) (hb : b ≠ []) :
+    (a ++ b).getLast? = b.getLast? := by
+  induction a with
+  | nil => rfl
+  | cons c a ih =>
+    cases a with
+    | nil =>
+      cases b with
+      | nil => exact absurd rfl hb
+      | cons d b => exact List.getLast?_cons_cons
+    | cons d a =>
+      show (c :: d :: (a ++ b)).getLast? = b.getLast?
+      rw [List.getLast?_cons_cons]
+      exact ih
+
+/-- Every character of a rendered signed-factor string is a
+    factor character or a separator. -/
+theorem signedFactorChars_chars {xs : List (Int × List Char)}
+    {c : Char} (hc : c ∈ signedFactorChars xs) :
+    (∃ x ∈ xs, c ∈ x.2) ∨ c = '.' ∨ c = '/' := by
+  have hfoldr : ∀ (rest : List (Int × List Char)) (c : Char),
+      c ∈ rest.foldr (fun (sign, cs) acc =>
+        (if sign = -1 then '/' else '.') :: cs ++ acc) []
+      → (∃ x ∈ rest, c ∈ x.2) ∨ c = '.' ∨ c = '/' := by
+    intro rest
+    induction rest with
+    | nil => intro c hc; cases hc
+    | cons y rest ih =>
+      obtain ⟨ysign, ycs⟩ := y
+      intro c hc
+      have hc' : c ∈ (if ysign = -1 then '/' else '.')
+          :: ycs ++ rest.foldr (fun (sign, cs) acc =>
+            (if sign = -1 then '/' else '.') :: cs ++ acc)
+            [] := hc
+      cases hc' with
+      | head =>
+        by_cases hsign : ysign = -1
+        · rw [if_pos hsign]
+          exact Or.inr (Or.inr rfl)
+        · rw [if_neg hsign]
+          exact Or.inr (Or.inl rfl)
+      | tail _ hc' =>
+        cases List.mem_append.mp hc' with
+        | inl hc' =>
+          exact Or.inl ⟨(ysign, ycs), List.mem_cons_self _ _, hc'⟩
+        | inr hc' =>
+          cases ih c hc' with
+          | inl h =>
+            obtain ⟨x, hx, hcx⟩ := h
+            exact Or.inl ⟨x, List.mem_cons_of_mem _ hx, hcx⟩
+          | inr h => exact Or.inr h
+  cases xs with
+  | nil => cases hc
+  | cons x rest =>
+    obtain ⟨xsign, xcs⟩ := x
+    have hc' : c ∈ xcs ++ rest.foldr (fun (sign, cs) acc =>
+        (if sign = -1 then '/' else '.') :: cs ++ acc) [] := hc
+    rw [List.mem_append] at hc'
+    cases hc' with
+    | inl hc' =>
+      exact Or.inl ⟨(xsign, xcs), List.mem_cons_self _ _, hc'⟩
+    | inr hc' =>
+      cases hfoldr rest c hc' with
+      | inl h =>
+        obtain ⟨y, hy, hcy⟩ := h
+        exact Or.inl ⟨y, List.mem_cons_of_mem _ hy, hcy⟩
+      | inr h => exact Or.inr h
+
+/-- Two or more factors render with a separator between the
+    first two: `.` for a positive second sign, `/` for `-1`. -/
+theorem signedFactorChars_separator_mem_of_cons_cons
+    {x y : Int × List Char} {ys : List (Int × List Char)} :
+    '.' ∈ signedFactorChars (x :: y :: ys)
+      ∨ '/' ∈ signedFactorChars (x :: y :: ys) := by
+  obtain ⟨xsign, xcs⟩ := x
+  obtain ⟨ysign, ycs⟩ := y
+  have hrender : signedFactorChars
+        ((xsign, xcs) :: (ysign, ycs) :: ys) =
+      xcs ++ (if ysign = -1 then '/' else '.') ::
+        signedFactorChars ((ysign, ycs) :: ys) := by
+    simp [signedFactorChars, List.append_assoc]
+  rw [hrender]
+  by_cases hsign : ysign = -1
+  · rw [if_pos hsign]
+    exact Or.inr (List.mem_append_right xcs
+      (List.mem_cons_self '/' _))
+  · rw [if_neg hsign]
+    exact Or.inl (List.mem_append_right xcs
+      (List.mem_cons_self '.' _))
+
+/-- The head character of a rendered signed-factor string is
+    the head character of its first factor. -/
+theorem signedFactorChars_head?_cons
+    {x : Int × List Char} {rest : List (Int × List Char)}
+    (hx : x.2 ≠ []) :
+    (signedFactorChars (x :: rest)).head? = x.2.head? := by
+  obtain ⟨xsign, xcs⟩ := x
+  cases xcs with
+  | nil => exact absurd rfl hx
+  | cons c cs => simp [signedFactorChars]
+
+/-- The head character is a factor character, never a
+    separator. -/
+theorem signedFactorChars_head_ne_separator
+    {xs : List (Int × List Char)} (hne : xs ≠ [])
+    (hxs : ∀ x ∈ xs, x.2 ≠ []
+      ∧ ∀ c ∈ x.2, c ≠ '.' ∧ c ≠ '/')
+    {c : Char} (hc : (signedFactorChars xs).head? = some c) :
+    c ≠ '.' ∧ c ≠ '/' := by
+  obtain ⟨x, rest, rfl⟩ : ∃ x rest, xs = x :: rest := by
+    cases xs with
+    | nil => exact absurd rfl hne
+    | cons x rest => exact ⟨x, rest, rfl⟩
+  have hx := hxs x (List.mem_cons_self x rest)
+  rw [signedFactorChars_head?_cons hx.1] at hc
+  exact hx.2 c (mem_of_head?_eq_some hc)
+
+/-- The last character of a rendered signed-factor string
+    lies in some factor (the last one): separators are never
+    last, since every factor is nonempty. -/
+theorem signedFactorChars_getLast?_mem_factor
+    {xs : List (Int × List Char)}
+    (hxs : ∀ x ∈ xs, x.2 ≠ [])
+    {c : Char} (hc : (signedFactorChars xs).getLast? = some c) :
+    ∃ x ∈ xs, c ∈ x.2 := by
+  induction xs with
+  | nil => cases hc
+  | cons x rest ih =>
+    obtain ⟨xsign, xcs⟩ := x
+    have _hx : xcs ≠ [] := hxs (xsign, xcs) (by simp)
+    have hrest : ∀ y ∈ rest, y.2 ≠ [] :=
+      fun y hy => hxs y (List.mem_cons_of_mem _ hy)
+    cases rest with
+    | nil =>
+      refine ⟨(xsign, xcs), List.mem_cons_self _ _, ?_⟩
+      have hc' : (xcs ++ ([] : List Char)).getLast? = some c := hc
+      rw [List.append_nil] at hc'
+      exact List.mem_of_getLast?_eq_some hc'
+    | cons y rest =>
+      obtain ⟨ysign, ycs⟩ := y
+      have hrender : signedFactorChars
+            ((xsign, xcs) :: (ysign, ycs) :: rest) =
+          xcs ++ (if ysign = -1 then '/' else '.') ::
+            signedFactorChars ((ysign, ycs) :: rest) := by
+        simp [signedFactorChars, List.append_assoc]
+      rw [hrender] at hc
+      have htail_ne : ((if ysign = -1 then '/' else '.') ::
+          signedFactorChars ((ysign, ycs) :: rest)) ≠ [] := by
+        simp
+      rw [getLast?_append_of_ne_nil xcs _ htail_ne] at hc
+      have hsigned_ne : signedFactorChars ((ysign, ycs) :: rest)
+          ≠ [] :=
+        signedFactorChars_ne_nil (by simp) hrest
+      have hcons_last : ((if ysign = -1 then '/' else '.') ::
+            signedFactorChars ((ysign, ycs) :: rest)).getLast?
+          = (signedFactorChars ((ysign, ycs) :: rest)).getLast? := by
+        cases hsigned : signedFactorChars ((ysign, ycs) :: rest) with
+        | nil => exact absurd hsigned hsigned_ne
+        | cons d ds => exact List.getLast?_cons_cons
+      rw [hcons_last] at hc
+      obtain ⟨z, hz, hcz⟩ := ih hrest hc
+      exact ⟨z, List.mem_cons_of_mem _ hz, hcz⟩
+
+/-- The last character is a factor character, never a
+    separator. -/
+theorem signedFactorChars_getLast?_ne_separator
+    {xs : List (Int × List Char)}
+    (hxs : ∀ x ∈ xs, x.2 ≠ []
+      ∧ ∀ c ∈ x.2, c ≠ '.' ∧ c ≠ '/')
+    {c : Char} (hc : (signedFactorChars xs).getLast? = some c) :
+    c ≠ '.' ∧ c ≠ '/' := by
+  obtain ⟨x, hx, hcx⟩ := signedFactorChars_getLast?_mem_factor
+    (fun y hy => (hxs y hy).1) hc
+  exact (hxs x hx).2 c hcx
+
+/-- No adjacent separators in a character list, in
+    decomposition form. -/
+private def NoAdjSep (l : List Char) : Prop :=
+  ∀ pre a b ys, l = pre ++ a :: b :: ys
+    → ¬ ((a = '.' ∨ a = '/') ∧ (b = '.' ∨ b = '/'))
+
+private theorem noAdjSep_of_all_ne {l : List Char}
+    (hl : ∀ c ∈ l, c ≠ '.' ∧ c ≠ '/') : NoAdjSep l := by
+  intro pre a b ys h hsep
+  have ha : a ∈ l := by
+    rw [h]
+    exact List.mem_append_right pre (List.mem_cons_self a _)
+  cases hsep.1 with
+  | inl h1 => exact (hl a ha).1 h1
+  | inr h1 => exact (hl a ha).2 h1
+
+private theorem noAdjSep_cons_of_head_ne {sep : Char}
+    {l : List Char} (hl : NoAdjSep l)
+    (hhead : ∀ c, l.head? = some c → c ≠ '.' ∧ c ≠ '/') :
+    NoAdjSep (sep :: l) := by
+  intro pre a b ys h hsep
+  cases pre with
+  | nil =>
+    injection h with ha hb
+    have hb_head : l.head? = some b := by
+      rw [hb]
+      rfl
+    cases hsep.2 with
+    | inl h2 => exact (hhead b hb_head).1 h2
+    | inr h2 => exact (hhead b hb_head).2 h2
+  | cons p pre =>
+    injection h with _ htail
+    exact hl pre a b ys htail hsep
+
+private theorem noAdjSep_append_of_last_ne {l1 l2 : List Char}
+    (h1 : NoAdjSep l1) (h2 : NoAdjSep l2)
+    (hlast : ∀ c, l1.getLast? = some c → c ≠ '.' ∧ c ≠ '/') :
+    NoAdjSep (l1 ++ l2) := by
+  induction l1 with
+  | nil => exact h2
+  | cons c l1 ih =>
+    intro pre a b ys h hsep
+    cases pre with
+    | nil =>
+      injection h with ha hb
+      subst ha
+      cases l1 with
+      | nil =>
+        have hc_last : ([c] : List Char).getLast? = some c := rfl
+        cases hsep.1 with
+        | inl h1' => exact (hlast c hc_last).1 h1'
+        | inr h1' => exact (hlast c hc_last).2 h1'
+      | cons d l1 =>
+        have hb_eq : b = d := by
+          have hhead := congrArg List.head? hb
+          simp at hhead
+          exact hhead.symm
+        subst hb_eq
+        exact h1 [] c b l1 rfl hsep
+    | cons p pre =>
+      injection h with _ htail
+      have h1' : NoAdjSep l1 :=
+        fun pre' a' b' ys' h' => h1 (c :: pre') a' b' ys' (by
+          show c :: l1 = (c :: pre') ++ a' :: b' :: ys'
+          rw [h']
+          rfl)
+      have hlast' : ∀ d, l1.getLast? = some d
+          → d ≠ '.' ∧ d ≠ '/' := by
+        intro d hd
+        apply hlast d
+        cases hl1 : l1 with
+        | nil => rw [hl1] at hd; cases hd
+        | cons e l1' =>
+          rw [hl1] at hd
+          rw [List.getLast?_cons_cons]
+          exact hd
+      exact ih h1' hlast' pre a b ys htail hsep
+
+/-- A rendered signed-factor string has no adjacent
+    separators: separators sit between nonempty factors, so
+    each separator's neighbours are factor characters. -/
+theorem signedFactorChars_no_adjacent_separators
+    {xs : List (Int × List Char)}
+    (hxs : ∀ x ∈ xs, x.2 ≠ []
+      ∧ ∀ c ∈ x.2, c ≠ '.' ∧ c ≠ '/') :
+    ∀ pre a b ys, signedFactorChars xs = pre ++ a :: b :: ys
+      → ¬ ((a = '.' ∨ a = '/') ∧ (b = '.' ∨ b = '/')) := by
+  have hmain : ∀ xs : List (Int × List Char),
+      (∀ x ∈ xs, x.2 ≠ []
+        ∧ ∀ c ∈ x.2, c ≠ '.' ∧ c ≠ '/')
+      → NoAdjSep (signedFactorChars xs) := by
+    intro xs
+    induction xs with
+    | nil =>
+      intro _
+      exact noAdjSep_of_all_ne (by simp [signedFactorChars])
+    | cons x rest ih =>
+      intro hxs
+      obtain ⟨xsign, xcs⟩ := x
+      have hx := hxs (xsign, xcs) (by simp)
+      have hrest : ∀ y ∈ rest, y.2 ≠ []
+          ∧ ∀ c ∈ y.2, c ≠ '.' ∧ c ≠ '/' :=
+        fun y hy => hxs y (List.mem_cons_of_mem _ hy)
+      cases rest with
+      | nil =>
+        show NoAdjSep (xcs ++ [])
+        rw [List.append_nil]
+        exact noAdjSep_of_all_ne hx.2
+      | cons y rest =>
+        obtain ⟨ysign, ycs⟩ := y
+        have hrender : signedFactorChars
+              ((xsign, xcs) :: (ysign, ycs) :: rest) =
+            xcs ++ (if ysign = -1 then '/' else '.') ::
+              signedFactorChars ((ysign, ycs) :: rest) := by
+          simp [signedFactorChars, List.append_assoc]
+        rw [hrender]
+        apply noAdjSep_append_of_last_ne
+          (noAdjSep_of_all_ne hx.2)
+        · apply noAdjSep_cons_of_head_ne (ih hrest)
+          intro c hc
+          exact signedFactorChars_head_ne_separator (by simp)
+            hrest hc
+        · intro c hc
+          exact hx.2 c (List.mem_of_getLast?_eq_some hc)
+  exact hmain xs hxs
+
 
 /-! ## Quantities and conversion -/
 

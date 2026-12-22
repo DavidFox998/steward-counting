@@ -493,13 +493,39 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 21 0 R >>
 endobj
 23 0 obj
-<< /Length 721 >>
+<< /Length 4086 >>
 stream
 BT /F1 10.5 Tf 72.0 720.0 Td (unchanged\), canonical/round-trip/idempotent 228,186/228,186, and pure admission 228,186 with pure) Tj ET
 BT /F1 10.5 Tf 72.0 705.5 Td (idempotence \(canonicalFormPure canon = some canon\) 228,186/228,186. Pair-failure residual other = 0,) Tj ET
 BT /F1 10.5 Tf 72.0 691.0 Td (unchanged. The general pure idempotence theorem remains a target, stated against the locked) Tj ET
 BT /F1 10.5 Tf 72.0 676.5 Td (PureCanonicalSubclass socket in Steward.UCUMCanonical \(fenced kinds unconditional; linear only with) Tj ET
 BT /F1 10.5 Tf 72.0 662.0 Td (positive factor; semantic round-trip narrower, at most one annotation segment\). Measured, not Proved.) Tj ET
+BT /F2 12.5 Tf 72.0 632.5 Td (14. Pure idempotence proved) Tj ET
+BT /F1 10.5 Tf 72.0 613.5 Td (Added 2026-12-21. The general pure idempotence theorem is no longer a target:) Tj ET
+BT /F1 10.5 Tf 72.0 599.0 Td (canonicalFormPure_idempotent states that every expression whose pure canonical form exists canonicalizes to) Tj ET
+BT /F1 10.5 Tf 72.0 584.5 Td (itself, with no subclass restriction. The locked PureCanonicalSubclass statement is a corollary; factor positivity) Tj ET
+BT /F1 10.5 Tf 72.0 570.0 Td (for every parsed unit \(parseUnit_factor_positive, finite table and prefix checks plus the fold\) discharges the) Tj ET
+BT /F1 10.5 Tf 72.0 555.5 Td (subclass fence.) Tj ET
+BT /F1 10.5 Tf 72.0 534.0 Td (Proof shape, by kind. Fenced kinds \(affine, logarithmic, arbitrary, equivalent, special\) canonicalize to the) Tj ET
+BT /F1 10.5 Tf 72.0 519.5 Td (original string, which already validated and parsed. Linear kinds go through the render-parse inverse in five) Tj ET
+BT /F1 10.5 Tf 72.0 505.0 Td (pieces: normalize \(the gcd-normalized coefficient is cross-equal to the factor and positive; reduced fractions) Tj ET
+BT /F1 10.5 Tf 72.0 490.5 Td (are unique, so a cross-equal re-parse normalizes identically\), digit \(rendered numerals re-parse to themselves\),) Tj ET
+BT /F1 10.5 Tf 72.0 476.0 Td (coefficient \(the rendered p, p/q, omitted, or unity segment re-parses cross-equal at zero dimension\), base \(each) Tj ET
+BT /F1 10.5 Tf 72.0 461.5 Td (rendered base factor re-parses at its dimension component with factor cross-equal to one; kg carries) Tj ET
+BT /F1 10.5 Tf 72.0 447.0 Td (1000/1000\), and assembly \(the rendered string validates, strips to the signed factor list with the annotation) Tj ET
+BT /F1 10.5 Tf 72.0 432.5 Td (recovered, and re-parses to the same dimension and annotation with a cross-equal factor\). Annotation) Tj ET
+BT /F1 10.5 Tf 72.0 418.0 Td (placement on the first base factor, the dimensionless 1{ann} and p/q.1{ann} forms, and coefficient-plus-base) Tj ET
+BT /F1 10.5 Tf 72.0 403.5 Td (forms are separate cases; each is closed, none is sampled.) Tj ET
+BT /F1 10.5 Tf 72.0 382.0 Td (Verification: full build clean \(Steward, steward-receipt, ucum-compound\), axiom audit 229 theorems with no) Tj ET
+BT /F1 10.5 Tf 72.0 367.5 Td (sorryAx \(standard axioms only\), UCUMSmoke 50/7/6, Example runs, and the declared 272,382 universe) Tj ET
+BT /F1 10.5 Tf 72.0 353.0 Td (recounts unchanged: parse 228,186 \(83.77%\), pure admission and pure idempotence 228,186/228,186,) Tj ET
+BT /F1 10.5 Tf 72.0 338.5 Td (convert-to-self 169,378, pair-failure residual other = 0. The count is now a receipt beside the theorem, not the) Tj ET
+BT /F1 10.5 Tf 72.0 324.0 Td (evidence for it.) Tj ET
+BT /F1 10.5 Tf 72.0 302.5 Td (Printed limits, unchanged: semantic round-trip is narrower than string idempotence \(multiple annotation) Tj ET
+BT /F1 10.5 Tf 72.0 288.0 Td (segments concatenate into one grain; identity of the separate grains is not preserved or claimed\), the harness) Tj ET
+BT /F1 10.5 Tf 72.0 273.5 Td (still does not count kind/family preservation, compound angle dimension exponents remain fenced, and the) Tj ET
+BT /F1 10.5 Tf 72.0 259.0 Td (public-framing hold stands until David rules and Talitha's independent gate runs. Measured counts stay) Tj ET
+BT /F1 10.5 Tf 72.0 244.5 Td (Measured; this theorem is Proved.) Tj ET
 BT /F1 9 Tf 298.5 44 Td (- 9 -) Tj ET
 endstream
 endobj
@@ -532,9 +558,9 @@ xref
 0000040040 00000 n 
 0000045336 00000 n 
 0000045494 00000 n 
-0000046266 00000 n 
+0000049632 00000 n 
 trailer
 << /Size 25 /Root 1 0 R >>
 startxref
-46424
+49790
 %%EOF

@@ -21,10 +21,16 @@ function use the declared socket route (paper §11,
 
 ## Scrutiny list
 
-1. **Canonical general proof.** Round-trip/idempotence is a
-   Measured count over parsed sets (228,186/228,186), not a
-   theorem for all expressions. Prove or keep printing the
-   limit. Highest-value open proof.
+1. **Canonical general proof — CLOSED 2026-12-21.**
+   `canonicalFormPure_idempotent` is a theorem for every
+   admitted expression (fenced kinds return the original;
+   linear kinds via the render-parse inverse: normalize,
+   digit, coefficient, base, assembly), with the locked
+   subclass statement as corollary. Audit 229 theorems, no
+   sorryAx; recount unchanged 228,186/228,186 pure
+   idempotent. Semantic round-trip stays narrower (multiple
+   annotations concatenate; grain identity not claimed), and
+   harness kind/family counters remain a printed gap.
 2. **Expression coverage beyond the generated universe.**
    Atom 320/320 and compound 83.77% are denominator-bound.
    Real-world expression corpora (FHIR quantities in the wild,

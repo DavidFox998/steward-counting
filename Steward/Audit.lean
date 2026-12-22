@@ -232,3 +232,15 @@ import Steward
 #print axioms Steward.Measure.parseFactorCoeff_positive
 #print axioms Steward.Measure.parseFactor_positive
 #print axioms Steward.Measure.parseUnit_factor_positive
+#print axioms Steward.UCUMCanonical.normalizeExact_crossEq
+#print axioms Steward.UCUMCanonical.normalizeExact_pos
+#print axioms Steward.Measure.parseNatChars_toString
+#print axioms Steward.UCUMCanonical.coeffSegment_parse
+#print axioms Steward.UCUMCanonical.baseFactors_parse
+#print axioms Steward.Measure.stripAnnotations_rendered_last
+#print axioms Steward.Measure.stripAnnotations_rendered_dot_last
+#print axioms Steward.Measure.parseUnit_of_strip_signed
+#print axioms Steward.UCUM.validExpr_rendered
+#print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent_linear
+#print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent
+#print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent_subclass

@@ -373,6 +373,466 @@ theorem valid_annotation_text_is_not_grammar :
     validExpr "m{{x}}" = false := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
+/-! ## Rendered-string validation -/
+
+/-- A grammar-simple character: letter, digit, `-`, or a
+    factor separator. This is the character shape of rendered
+    coefficient segments (digits, `/`) and rendered base
+    factors (letter head, then letters/digits/`-`), joined by
+    `.`. -/
+private def SimpleChar (c : Char) : Prop :=
+  c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9') ∨ c = '-' ∨ c = '.' ∨ c = '/'
+
+private theorem SimpleChar.ne_special {c : Char} (h : SimpleChar c) :
+    c ≠ ' ' ∧ c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']'
+      ∧ c ≠ '(' ∧ c ≠ ')' := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro hc <;> subst hc <;>
+    rcases h with h | h | h | h | h
+  all_goals first
+    | exact absurd h (by decide)
+    | cases h
+
+private theorem grammarChars_simple (cs : List Char) (acc : List Char)
+    (h : ∀ c ∈ cs, c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    grammarChars cs false false false acc
+      = some (acc.reverse ++ cs) := by
+  induction cs generalizing acc with
+  | nil => rw [grammarChars.eq_1, List.append_nil]
+  | cons c rest ih =>
+    have hc := h c (List.mem_cons_self c rest)
+    have hrest : ∀ x ∈ rest, x ≠ '{' ∧ x ≠ '}' ∧ x ≠ '[' ∧ x ≠ ']' :=
+      fun x hx => h x (List.mem_cons_of_mem c hx)
+    have step : grammarChars (c :: rest) false false false acc
+        = grammarChars rest false false false (c :: acc) := by
+      rw [grammarChars.eq_6, if_neg hc.1, if_neg hc.2.1,
+        if_neg hc.2.2.1, if_neg hc.2.2.2]
+    rw [step, ih (c :: acc) hrest]
+    congr 1
+    rw [List.reverse_cons, List.append_assoc]
+    rfl
+
+private theorem grammarChars_annotation (ann : List Char)
+    (hann : ∀ c ∈ ann, c ≠ '{' ∧ c ≠ '}')
+    (hasText : Bool) (htext : hasText = true ∨ ann ≠ [])
+    (acc suffix : List Char) :
+    grammarChars (ann ++ '}' :: suffix) true false hasText acc
+      = grammarChars suffix false false false ('x' :: acc) := by
+  induction ann generalizing hasText with
+  | nil =>
+    cases htext with
+    | inl htext =>
+      subst htext
+      show grammarChars ('}' :: suffix) true false true acc = _
+      rw [grammarChars.eq_4, if_pos rfl, if_pos rfl]
+    | inr htext => exact absurd rfl htext
+  | cons c rest ih =>
+    have hc := hann c (List.mem_cons_self c rest)
+    have hrest : ∀ x ∈ rest, x ≠ '{' ∧ x ≠ '}' :=
+      fun x hx => hann x (List.mem_cons_of_mem c hx)
+    have step : grammarChars ((c :: rest) ++ '}' :: suffix)
+          true false hasText acc
+        = grammarChars (rest ++ '}' :: suffix) true false true acc := by
+      show grammarChars (c :: (rest ++ '}' :: suffix))
+          true false hasText acc = _
+      rw [grammarChars.eq_4, if_neg hc.2, if_neg hc.1]
+    rw [step]
+    exact ih hrest true (Or.inl rfl)
+
+private theorem grammarChars_append_simple (pre rest : List Char)
+    (acc : List Char)
+    (h : ∀ c ∈ pre, c ≠ '{' ∧ c ≠ '}' ∧ c ≠ '[' ∧ c ≠ ']') :
+    grammarChars (pre ++ rest) false false false acc
+      = grammarChars rest false false false (pre.reverse ++ acc) := by
+  induction pre generalizing acc with
+  | nil => rfl
+  | cons c pre ih =>
+    have hc := h c (List.mem_cons_self c pre)
+    have hrest : ∀ x ∈ pre, x ≠ '{' ∧ x ≠ '}' ∧ x ≠ '[' ∧ x ≠ ']' :=
+      fun x hx => h x (List.mem_cons_of_mem c hx)
+    have step : grammarChars ((c :: pre) ++ rest) false false false acc
+        = grammarChars (pre ++ rest) false false false (c :: acc) := by
+      show grammarChars (c :: (pre ++ rest)) false false false acc = _
+      rw [grammarChars.eq_6, if_neg hc.1, if_neg hc.2.1,
+        if_neg hc.2.2.1, if_neg hc.2.2.2]
+    rw [step, ih (c :: acc) hrest]
+    congr 1
+    rw [List.reverse_cons, List.append_assoc]
+    rfl
+
+private theorem balancedParens_of_no_parens (cs : List Char)
+    (h : ∀ c ∈ cs, c ≠ '(' ∧ c ≠ ')') :
+    balancedParens cs 0 = true := by
+  induction cs with
+  | nil => rfl
+  | cons c rest ih =>
+    have hc := h c (List.mem_cons_self c rest)
+    have hrest : ∀ x ∈ rest, x ≠ '(' ∧ x ≠ ')' :=
+      fun x hx => h x (List.mem_cons_of_mem c hx)
+    rw [balancedParens.eq_5 0 c rest (fun h => hc.1 h)
+      (fun h _ => hc.2 h) (fun _ h _ => hc.2 h)]
+    exact ih hrest
+
+-- Via the catch-all equation lemma: `simp [badPair]` and
+-- `split` on the literal patterns are far slower to elaborate.
+private theorem badPair_eq_false {a b : Char}
+    (ha : a ≠ '(' ∧ a ≠ ')' ∧ a ≠ '{' ∧ a ≠ '}')
+    (hb : b ≠ '(' ∧ b ≠ ')' ∧ b ≠ '{' ∧ b ≠ '}')
+    (hsep : ¬ ((a = '.' ∨ a = '/') ∧ (b = '.' ∨ b = '/'))) :
+    badPair a b = false :=
+  badPair.eq_12 a b
+    (fun h1 h2 => hsep ⟨Or.inl h1, Or.inl h2⟩)
+    (fun h1 h2 => hsep ⟨Or.inl h1, Or.inr h2⟩)
+    (fun h1 h2 => hsep ⟨Or.inr h1, Or.inl h2⟩)
+    (fun h1 h2 => hsep ⟨Or.inr h1, Or.inr h2⟩)
+    (fun h1 _ => ha.2.2.1 h1)
+    (fun h1 _ => ha.1 h1)
+    (fun h1 _ => ha.1 h1)
+    (fun h1 _ => ha.1 h1)
+    (fun _ h2 => hb.2.1 h2)
+    (fun _ h2 => hb.2.1 h2)
+    (fun h1 _ => ha.2.1 h1)
+
+private theorem badPair_x_right (a : Char) : badPair a 'x' = false :=
+  badPair.eq_12 a 'x'
+    (fun _ h2 => by cases h2) (fun _ h2 => by cases h2)
+    (fun _ h2 => by cases h2) (fun _ h2 => by cases h2)
+    (fun _ h2 => by cases h2) (fun _ h2 => by cases h2)
+    (fun _ h2 => by cases h2) (fun _ h2 => by cases h2)
+    (fun _ h2 => by cases h2) (fun _ h2 => by cases h2)
+    (fun _ h2 => by cases h2)
+
+private theorem noBadPairs_of_adjacent (cs : List Char)
+    (hchars : ∀ c ∈ cs, c ≠ '(' ∧ c ≠ ')' ∧ c ≠ '{' ∧ c ≠ '}')
+    (hpairs : ∀ (xs : List Char) (a b : Char) (ys : List Char),
+      cs = xs ++ a :: b :: ys →
+      ¬ ((a = '.' ∨ a = '/') ∧ (b = '.' ∨ b = '/'))) :
+    noBadPairs cs = true := by
+  induction cs with
+  | nil => rfl
+  | cons a rest ih =>
+    cases rest with
+    | nil => rfl
+    | cons b rest =>
+      have ha := hchars a (List.mem_cons_self a (b :: rest))
+      have hb := hchars b (List.mem_cons_of_mem a
+        (List.mem_cons_self b rest))
+      have hhead : badPair a b = false :=
+        badPair_eq_false ha hb (hpairs [] a b rest rfl)
+      have htail : noBadPairs (b :: rest) = true :=
+        ih (fun c hc => hchars c (List.mem_cons_of_mem a hc))
+          (fun xs x y ys h =>
+            hpairs (a :: xs) x y ys (by rw [h]; rfl))
+      show (!badPair a b && noBadPairs (b :: rest)) = true
+      rw [hhead, htail]
+      rfl
+
+private theorem getLast?_cons_of_ne_nil {a : Char} {l : List Char}
+    (h : l ≠ []) : (a :: l).getLast? = l.getLast? := by
+  cases l with
+  | nil => exact absurd rfl h
+  | cons b l =>
+    rw [List.getLast?_cons, List.getLast?_cons]
+    rfl
+
+private theorem getLast?_append_of_ne_nil {xs ys : List Char}
+    (h : ys ≠ []) : (xs ++ ys).getLast? = ys.getLast? := by
+  rw [List.getLast?_append]
+  cases ys with
+  | nil => exact absurd rfl h
+  | cons y ys =>
+    rw [List.getLast?_cons]
+    rfl
+
+private theorem noBadPairs_append {xs ys : List Char}
+    (hxs : noBadPairs xs = true) (hys : noBadPairs ys = true)
+    (hjunction : ∀ a b, xs.getLast? = some a → ys.head? = some b →
+      badPair a b = false) :
+    noBadPairs (xs ++ ys) = true := by
+  induction xs with
+  | nil => exact hys
+  | cons a xs ih =>
+    cases xs with
+    | nil =>
+      cases ys with
+      | nil => rfl
+      | cons b ys =>
+        have hhead : badPair a b = false :=
+          hjunction a b rfl rfl
+        show (!badPair a b && noBadPairs (b :: ys)) = true
+        rw [hhead]
+        exact hys
+    | cons a' xs =>
+      have h : (!badPair a a' && noBadPairs (a' :: xs)) = true := hxs
+      have hxs' : noBadPairs (a' :: xs) = true :=
+        ((Bool.and_eq_true_iff _ _).mp h).2
+      have hhead : (!badPair a a') = true :=
+        ((Bool.and_eq_true_iff _ _).mp h).1
+      have htail : noBadPairs ((a' :: xs) ++ ys) = true :=
+        ih hxs' (fun x y hx hy =>
+          hjunction x y (by
+            rw [getLast?_cons_of_ne_nil (by intro h; cases h)]
+            exact hx) hy)
+      show (!badPair a a' && noBadPairs ((a' :: xs) ++ ys)) = true
+      rw [hhead, htail]
+      rfl
+
+private theorem noBadPairs_cons_x {suffix : List Char}
+    (h : noBadPairs suffix = true) :
+    noBadPairs ('x' :: suffix) = true := by
+  cases suffix with
+  | nil => rfl
+  | cons b rest =>
+    show (!badPair 'x' b && noBadPairs (b :: rest)) = true
+    rw [show badPair 'x' b = false from rfl, h]
+    rfl
+
+private theorem validExpr_of_grammar {cs gs : List Char}
+    (hne : cs ≠ [])
+    (hspace : ∀ c ∈ cs, c ≠ ' ')
+    (hgrammar : grammarChars cs false false false [] = some gs)
+    (hbal : balancedParens gs 0 = true)
+    (hpairs : noBadPairs gs = true)
+    (hhead : ∀ c, gs.head? = some c → c ≠ '.')
+    (hlast : ∀ c, gs.getLast? = some c → c ≠ '.' ∧ c ≠ '/') :
+    validExpr (String.mk cs) = true := by
+  unfold validExpr
+  show (!cs.isEmpty && cs.all (fun c => c ≠ ' ')
+    && match grammarChars cs false false false [] with
+       | none => false
+       | some gs =>
+         balancedParens gs 0 && noBadPairs gs
+           && (match gs.head? with | some '.' => false | _ => true)
+           && okBoundary gs.getLast?) = true
+  have hempty : (!cs.isEmpty) = true := by
+    cases cs with
+    | nil => exact absurd rfl hne
+    | cons c rest => rfl
+  have hall : cs.all (fun c => c ≠ ' ') = true := by
+    rw [List.all_eq_true]
+    intro c hc
+    exact decide_eq_true (hspace c hc)
+  have hhead' : (match gs.head? with
+      | some '.' => false | _ => true) = true := by
+    cases h : gs.head? with
+    | none => rfl
+    | some c =>
+      have hc : c ≠ '.' := hhead c h
+      split
+      · rename_i heq
+        injection heq with heq
+        exact absurd heq hc
+      · rfl
+  have hlast' : okBoundary gs.getLast? = true := by
+    cases h : gs.getLast? with
+    | none => rfl
+    | some c =>
+      have hc := hlast c h
+      rw [okBoundary.eq_3 (some c)
+        (fun h' => hc.1 (Option.some.inj h'))
+        (fun h' => hc.2 (Option.some.inj h'))]
+  rw [hempty, hall, hgrammar]
+  dsimp only
+  rw [hbal, hpairs, hhead', hlast']
+  rfl
+
+/-- A rendered canonical string without annotation validates:
+    grammar-simple characters (letters, digits, `-`, `.`, `/`),
+    no leading `.`, no trailing separator, and no two adjacent
+    separators. This is the shape of a dot-joined list of
+    rendered coefficient/base factors. -/
+theorem validExpr_simple {cs : List Char}
+    (hne : cs ≠ [])
+    (hchars : ∀ c ∈ cs,
+      c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9')
+        ∨ c = '-' ∨ c = '.' ∨ c = '/')
+    (hhead : ∀ c, cs.head? = some c → c ≠ '.')
+    (hlast : ∀ c, cs.getLast? = some c → c ≠ '.' ∧ c ≠ '/')
+    (hpairs : ∀ (xs : List Char) (a b : Char) (ys : List Char),
+      cs = xs ++ a :: b :: ys →
+      ¬ ((a = '.' ∨ a = '/') ∧ (b = '.' ∨ b = '/'))) :
+    validExpr (String.mk cs) = true := by
+  have hsimple : ∀ c ∈ cs, SimpleChar c := hchars
+  refine validExpr_of_grammar hne
+    (fun c hc => (hsimple c hc).ne_special.1) ?_ ?_ ?_
+    hhead hlast
+  · have h := grammarChars_simple cs []
+      (fun c hc => ⟨(hsimple c hc).ne_special.2.1,
+        (hsimple c hc).ne_special.2.2.1,
+        (hsimple c hc).ne_special.2.2.2.1,
+        (hsimple c hc).ne_special.2.2.2.2.1⟩)
+    exact h
+  · exact balancedParens_of_no_parens cs
+      (fun c hc => ⟨(hsimple c hc).ne_special.2.2.2.2.2.1,
+        (hsimple c hc).ne_special.2.2.2.2.2.2⟩)
+  · exact noBadPairs_of_adjacent cs
+      (fun c hc => ⟨(hsimple c hc).ne_special.2.2.2.2.2.1,
+        (hsimple c hc).ne_special.2.2.2.2.2.2,
+        (hsimple c hc).ne_special.2.1,
+        (hsimple c hc).ne_special.2.2.1⟩) hpairs
+
+/-- A rendered canonical string with one annotation validates.
+    `pre` is the grammar-simple text before the annotation
+    (a base factor, `1`, a coefficient joined to the first
+    base factor, or a coefficient joined to `1`); `suffix` is
+    empty or a dot followed by the remaining dot-joined base
+    factors. The annotation is nonempty and contains no space
+    or braces (printable ASCII annotation text qualifies);
+    its other characters are not grammar and are not checked.
+    Adjacent separators are excluded in `pre ++ suffix`, the
+    grammar text with the annotation removed, whose last
+    character is also not a separator; `pre` does not start
+    with `.`. -/
+theorem validExpr_rendered {pre ann suffix : List Char}
+    (hpre_ne : pre ≠ [])
+    (hpre_chars : ∀ c ∈ pre,
+      c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9')
+        ∨ c = '-' ∨ c = '.' ∨ c = '/')
+    (hsuffix_chars : ∀ c ∈ suffix,
+      c.isAlpha = true ∨ ('0' ≤ c ∧ c ≤ '9')
+        ∨ c = '-' ∨ c = '.' ∨ c = '/')
+    (hpre_head : ∀ c, pre.head? = some c → c ≠ '.')
+    (hlast : ∀ c, (pre ++ suffix).getLast? = some c
+      → c ≠ '.' ∧ c ≠ '/')
+    (hsuffix : suffix = [] ∨ ∃ rest, suffix = '.' :: rest)
+    (hpairs : ∀ (xs : List Char) (a b : Char) (ys : List Char),
+      pre ++ suffix = xs ++ a :: b :: ys →
+      ¬ ((a = '.' ∨ a = '/') ∧ (b = '.' ∨ b = '/')))
+    (hann_ne : ann ≠ [])
+    (hann_chars : ∀ c ∈ ann, c ≠ ' ' ∧ c ≠ '{' ∧ c ≠ '}') :
+    validExpr (String.mk (pre ++ '{' :: (ann ++ '}' :: suffix)))
+      = true := by
+  have hpre_simple : ∀ c ∈ pre, SimpleChar c := hpre_chars
+  have hsuffix_simple : ∀ c ∈ suffix, SimpleChar c := hsuffix_chars
+  -- grammar characters: pre, placeholder x, suffix
+  have hgrammar : grammarChars (pre ++ '{' :: (ann ++ '}' :: suffix))
+        false false false []
+      = some (pre ++ 'x' :: suffix) := by
+    have h1 := grammarChars_append_simple pre
+      ('{' :: (ann ++ '}' :: suffix)) []
+      (fun c hc => ⟨(hpre_simple c hc).ne_special.2.1,
+        (hpre_simple c hc).ne_special.2.2.1,
+        (hpre_simple c hc).ne_special.2.2.2.1,
+        (hpre_simple c hc).ne_special.2.2.2.2.1⟩)
+    rw [h1]
+    rw [List.append_nil]
+    have h2 : grammarChars ('{' :: (ann ++ '}' :: suffix))
+          false false false pre.reverse
+        = grammarChars (ann ++ '}' :: suffix)
+          true false false pre.reverse := by
+      rw [grammarChars.eq_6, if_pos rfl]
+    rw [h2, grammarChars_annotation ann
+      (fun c hc => ⟨(hann_chars c hc).2.1, (hann_chars c hc).2.2⟩)
+      false (Or.inr hann_ne) pre.reverse suffix]
+    have h3 := grammarChars_simple suffix ('x' :: pre.reverse)
+      (fun c hc => ⟨(hsuffix_simple c hc).ne_special.2.1,
+        (hsuffix_simple c hc).ne_special.2.2.1,
+        (hsuffix_simple c hc).ne_special.2.2.2.1,
+        (hsuffix_simple c hc).ne_special.2.2.2.2.1⟩)
+    rw [h3]
+    congr 1
+    rw [List.reverse_cons, List.reverse_reverse, List.append_assoc]
+    rfl
+  refine validExpr_of_grammar ?_ ?_ hgrammar ?_ ?_ ?_ ?_
+  · intro h
+    apply hpre_ne
+    cases pre with
+    | nil => rfl
+    | cons c rest => cases h
+  · intro c hc
+    rw [List.mem_append] at hc
+    cases hc with
+    | inl hc => exact (hpre_simple c hc).ne_special.1
+    | inr hc =>
+      cases hc with
+      | head => decide
+      | tail _ hc =>
+        cases List.mem_append.mp hc with
+        | inl hc => exact (hann_chars c hc).1
+        | inr hc =>
+          cases hc with
+          | head => decide
+          | tail _ hc => exact (hsuffix_simple c hc).ne_special.1
+  · exact balancedParens_of_no_parens _
+      (fun c hc => by
+        rw [List.mem_append] at hc
+        cases hc with
+        | inl hc =>
+          exact ⟨(hpre_simple c hc).ne_special.2.2.2.2.2.1,
+            (hpre_simple c hc).ne_special.2.2.2.2.2.2⟩
+        | inr hc =>
+          cases hc with
+          | head => exact ⟨by decide, by decide⟩
+          | tail _ hc =>
+            exact ⟨(hsuffix_simple c hc).ne_special.2.2.2.2.2.1,
+              (hsuffix_simple c hc).ne_special.2.2.2.2.2.2⟩)
+  · -- no bad pairs in pre ++ 'x' :: suffix
+    have hpre_pairs : noBadPairs pre = true :=
+      noBadPairs_of_adjacent pre
+        (fun c hc => ⟨(hpre_simple c hc).ne_special.2.2.2.2.2.1,
+          (hpre_simple c hc).ne_special.2.2.2.2.2.2,
+          (hpre_simple c hc).ne_special.2.1,
+          (hpre_simple c hc).ne_special.2.2.1⟩)
+        (fun xs a b ys h =>
+          hpairs xs a b (ys ++ suffix) (by
+            rw [h, List.append_assoc]
+            rfl))
+    have hsuffix_pairs : noBadPairs suffix = true :=
+      noBadPairs_of_adjacent suffix
+        (fun c hc => ⟨(hsuffix_simple c hc).ne_special.2.2.2.2.2.1,
+          (hsuffix_simple c hc).ne_special.2.2.2.2.2.2,
+          (hsuffix_simple c hc).ne_special.2.1,
+          (hsuffix_simple c hc).ne_special.2.2.1⟩)
+        (fun xs a b ys h =>
+          hpairs (pre ++ xs) a b ys (by
+            rw [h, List.append_assoc]))
+    exact noBadPairs_append hpre_pairs
+      (noBadPairs_cons_x hsuffix_pairs)
+      (fun a b _ hb => by
+        injection hb with hb
+        rw [← hb]
+        exact badPair_x_right a)
+  · intro c hc
+    cases pre with
+    | nil => exact absurd rfl hpre_ne
+    | cons p rest =>
+      have hhead : (p :: rest).head? = some p := rfl
+      have hp : p ≠ '.' := hpre_head p hhead
+      have hc' : some p = some c := hc
+      injection hc' with hc
+      rw [← hc]
+      exact hp
+  · intro c hc
+    cases hsuffix with
+    | inl hsuffix =>
+      subst hsuffix
+      have hlast : (pre ++ ['x']).getLast? = some 'x' := by
+        rw [getLast?_append_of_ne_nil (by intro h; cases h)]
+        rfl
+      rw [hlast] at hc
+      injection hc with hc
+      rw [← hc]
+      exact ⟨by decide, by decide⟩
+    | inr hsuffix =>
+      obtain ⟨rest, hsuffix_eq⟩ := hsuffix
+      subst hsuffix_eq
+      have hrest_ne : rest ≠ [] := by
+        intro h
+        subst h
+        have hdot : (pre ++ ['.']).getLast? = some '.' := by
+          rw [getLast?_append_of_ne_nil (by intro h; cases h)]
+          rfl
+        exact (hlast '.' hdot).1 rfl
+      have hgs_last : (pre ++ 'x' :: '.' :: rest).getLast?
+          = rest.getLast? := by
+        rw [getLast?_append_of_ne_nil (by intro h; cases h),
+          getLast?_cons_of_ne_nil (by intro h; cases h),
+          getLast?_cons_of_ne_nil hrest_ne]
+      rw [hgs_last] at hc
+      apply hlast c
+      rw [getLast?_append_of_ne_nil (by intro h; cases h),
+        getLast?_cons_of_ne_nil hrest_ne]
+      exact hc
+
 def scaleOfParsed (u : ParsedUnit) : ScaleKind :=
   match u.kind with
   | .linear =>

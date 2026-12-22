@@ -30,11 +30,10 @@ public UCUM framing held until the accuracy gate clears.
 
 ## A. Accuracy scrutiny (before any public framing resumes)
 
-1. **Canonical general proof.** Round-trip/idempotence is a
-   measured count (228,186/228,186 parsed), not a theorem.
-   Prove `canonicalForm` re-parses to itself for all admitted
-   expressions, or print the exact admitted subclass it holds
-   for. Exit: theorem in audit set, no sorryAx.
+1. **Canonical general proof — DONE 2026-12-21.**
+   `canonicalFormPure_idempotent` proved for all admitted
+   expressions; subclass corollary in audit set (229
+   theorems, no sorryAx). Recount unchanged.
 2. **Real-world corpus denominator.** The 272,382 universe is
    generated; measure parse/convert rates over a declared
    real corpus (FHIR Observation units, LOINC example units

@@ -591,3 +591,51 @@ locked `PureCanonicalSubclass` socket in
 `Steward.UCUMCanonical` (fenced kinds unconditional; linear
 only with positive factor; semantic round-trip narrower, at
 most one annotation segment). Measured, not Proved.
+
+## 14. Pure idempotence proved
+
+Added 2026-12-21. The general pure idempotence theorem is no
+longer a target: `canonicalFormPure_idempotent` states that
+every expression whose pure canonical form exists
+canonicalizes to itself, with no subclass restriction. The
+locked `PureCanonicalSubclass` statement is a corollary;
+factor positivity for every parsed unit
+(`parseUnit_factor_positive`, finite table and prefix checks
+plus the fold) discharges the subclass fence.
+
+Proof shape, by kind. Fenced kinds (affine, logarithmic,
+arbitrary, equivalent, special) canonicalize to the original
+string, which already validated and parsed. Linear kinds go
+through the render-parse inverse in five pieces: normalize
+(the gcd-normalized coefficient is cross-equal to the factor
+and positive; reduced fractions are unique, so a cross-equal
+re-parse normalizes identically), digit (rendered numerals
+re-parse to themselves), coefficient (the rendered `p`, `p/q`,
+omitted, or unity segment re-parses cross-equal at zero
+dimension), base (each rendered base factor re-parses at its
+dimension component with factor cross-equal to one; `kg`
+carries 1000/1000), and assembly (the rendered string
+validates, strips to the signed factor list with the
+annotation recovered, and re-parses to the same dimension and
+annotation with a cross-equal factor). Annotation placement
+on the first base factor, the dimensionless `1{ann}` and
+`p/q.1{ann}` forms, and coefficient-plus-base forms are
+separate cases; each is closed, none is sampled.
+
+Verification: full build clean (Steward, steward-receipt,
+ucum-compound), axiom audit 229 theorems with no sorryAx
+(standard axioms only), UCUMSmoke 50/7/6, Example runs, and
+the declared 272,382 universe recounts unchanged: parse
+228,186 (83.77%), pure admission and pure idempotence
+228,186/228,186, convert-to-self 169,378, pair-failure
+residual other = 0. The count is now a receipt beside the
+theorem, not the evidence for it.
+
+Printed limits, unchanged: semantic round-trip is narrower
+than string idempotence (multiple annotation segments
+concatenate into one grain; identity of the separate grains
+is not preserved or claimed), the harness still does not
+count kind/family preservation, compound angle dimension
+exponents remain fenced, and the public-framing hold stands
+until David rules and Talitha's independent gate runs.
+Measured counts stay Measured; this theorem is Proved.
