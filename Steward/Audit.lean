@@ -224,3 +224,11 @@ import Steward
 #print axioms Steward.Measure.prefixTable_factors_positive
 #print axioms Steward.Measure.prefixTable_count
 #print axioms Steward.Measure.foldl_mul_factor_pos
+#print axioms Steward.Measure.factor_pos_of_mem_unitTable
+#print axioms Steward.Measure.factor_pos_of_mem_prefixTable
+#print axioms Steward.Measure.lookupExact_positive
+#print axioms Steward.Measure.findSome_prefix_positive
+#print axioms Steward.Measure.lookupUnitChars_positive
+#print axioms Steward.Measure.parseFactorCoeff_positive
+#print axioms Steward.Measure.parseFactor_positive
+#print axioms Steward.Measure.parseUnit_factor_positive

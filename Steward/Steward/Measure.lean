@@ -760,6 +760,72 @@ def lookupUnitChars (chars : List Char) : Option UnitDef :=
 def lookupUnit (code : String) : Option UnitDef :=
   lookupUnitChars code.toList
 
+theorem factor_pos_of_mem_unitTable {u : UnitDef}
+    (hu : u ∈ unitTable) :
+    0 < u.factor.num ∧ 0 < u.factor.den := by
+  have h := List.all_eq_true.mp unitTable_factors_positive u hu
+  simpa using h
+
+theorem factor_pos_of_mem_prefixTable {p : List Char × Exact}
+    (hp : p ∈ prefixTable) :
+    0 < p.2.num ∧ 0 < p.2.den := by
+  have h := List.all_eq_true.mp prefixTable_factors_positive p hp
+  simpa using h
+
+theorem lookupExact_positive {code : String} {u : UnitDef}
+    (h : lookupExact code = some u) :
+    0 < u.factor.num ∧ 0 < u.factor.den :=
+  factor_pos_of_mem_unitTable (List.mem_of_find?_eq_some h)
+
+theorem findSome_prefix_positive
+    (l : List (List Char × Exact))
+    (hl : ∀ p ∈ l, 0 < p.2.num ∧ 0 < p.2.den)
+    {chars : List Char} {u : UnitDef}
+    (h : l.findSome? (fun (p, f) =>
+      if hasPrefixChars p chars then
+        match lookupExact (String.mk (chars.drop p.length)) with
+        | some u =>
+          if (metricCodes.contains u.code
+              || specialScalingCodes.contains u.code)
+              && (!(p = ['K','i'] || p = ['M','i']
+                    || p = ['G','i'] || p = ['T','i'])
+                  || u.code = "bit" || u.code = "By"
+                  || u.code = "Bd") then
+            some ⟨String.mk chars, u.dim, f.mul u.factor,
+              u.offset, u.kind, u.family⟩
+          else none
+        | none => none
+      else none) = some u) :
+    0 < u.factor.num ∧ 0 < u.factor.den := by
+  obtain ⟨pf, hmem, hsome⟩ := List.exists_of_findSome?_eq_some h
+  obtain ⟨pc, fc⟩ := pf
+  simp only [] at hsome
+  split at hsome
+  · split at hsome
+    · rename_i v hv
+      split at hsome
+      · injection hsome with hsome
+        subst hsome
+        exact Exact.mul_pos
+          (hl (pc, fc) hmem).1
+          (lookupExact_positive hv).1
+          (hl (pc, fc) hmem).2
+          (lookupExact_positive hv).2
+      · cases hsome
+    · cases hsome
+  · cases hsome
+theorem lookupUnitChars_positive {chars : List Char} {u : UnitDef}
+    (h : lookupUnitChars chars = some u) :
+    0 < u.factor.num ∧ 0 < u.factor.den := by
+  unfold lookupUnitChars at h
+  split at h
+  · rename_i v hv
+    injection h with h
+    subst h
+    exact lookupExact_positive hv
+  · exact findSome_prefix_positive prefixTable
+      (fun p hp => factor_pos_of_mem_prefixTable hp) h
+
 /-! ## UCUM expression parser (declared subset) -/
 
 private def isDigitC (c : Char) : Bool := '0' ≤ c && c ≤ '9'
@@ -967,6 +1033,47 @@ theorem foldl_mul_factor_pos (fs : List ParsedFactor)
       (Exact.mul_pos hacc.1 (h f (List.mem_cons_self f rest)).1
         hacc.2 (h f (List.mem_cons_self f rest)).2)
 
+/-- Coefficient reading of one factor: `10*n` number-ten
+    coefficient, plain integer coefficient, or unity when no
+    digit leads. A bad `10*` spelling yields `Exact.zero`,
+    which the caller refuses. -/
+private def coeffOfChars (chars : List Char) : Exact × List Char :=
+  match chars with
+  | c :: _ =>
+    if isDigitC c then
+      let (ds, r) := takeDigits chars
+      match r with
+      | '*' :: r2 =>
+        let (es, r3) := takeDigits r2
+        if ds = ['1', '0'] && !es.isEmpty then
+          (Exact.ofNat (10 ^ (parseNatChars es)), r3)
+        else (Exact.zero, r)
+      | _ => (Exact.ofNat (parseNatChars ds), r)
+    else (Exact.one, chars)
+  | [] => (Exact.one, chars)
+
+private theorem coeffOfChars_spec (chars : List Char) :
+    (coeffOfChars chars).1 = Exact.zero ∨
+      (0 < (coeffOfChars chars).1.num
+        ∧ 0 < (coeffOfChars chars).1.den) := by
+  unfold coeffOfChars
+  simp only []
+  split
+  · rename_i c tail
+    split
+    · split
+      · split
+        · right
+          simp only [Exact.ofNat]
+          exact ⟨Int.ofNat_pos.mpr
+            (Nat.pos_pow_of_pos _ (by decide)), by decide⟩
+        · left; rfl
+      · by_cases hn : parseNatChars (takeDigits (c :: tail)).fst = 0
+        · left; simp [Exact.ofNat, Exact.zero, hn]
+        · right; simp [Exact.ofNat, Nat.pos_of_ne_zero hn]
+    · right; simp [Exact.one]
+  · right; simp [Exact.one]
+
 /-- Parse one factor: optional coefficient (`10*n` or integer),
     unit code, optional exponent. `sign` is +1 or -1 from `/`. -/
 private def parseFactor (sign : Int) (chars : List Char) :
@@ -999,23 +1106,10 @@ private def parseFactor (sign : Int) (chars : List Char) :
 where
   parseFactorCoeff (sign : Int) (chars : List Char) :
       Option ParsedFactor :=
-    let (coeff, rest) : Exact × List Char :=
-      match chars with
-      | c :: _ =>
-        if isDigitC c then
-          let (ds, r) := takeDigits chars
-          match r with
-          | '*' :: r2 =>
-            -- `*` is atom spelling (`10*`), not an operator:
-            -- only the number-ten coefficient `10*n` is admitted;
-            -- `2*3m` is refused, printed.
-            let (es, r3) := takeDigits r2
-            if ds = ['1', '0'] && !es.isEmpty then
-              (Exact.ofNat (10 ^ (parseNatChars es)), r3)
-            else (Exact.zero, r)
-          | _ => (Exact.ofNat (parseNatChars ds), r)
-        else (Exact.one, chars)
-      | [] => (Exact.one, chars)
+    -- `*` is atom spelling (`10*`), not an operator: only
+    -- the number-ten coefficient `10*n` is admitted; `2*3m`
+    -- is refused, printed (`coeffOfChars` yields zero there).
+    let (coeff, rest) : Exact × List Char := coeffOfChars chars
     let (codeChars, expChars) := takeCode rest
     match parseExponent expChars with
     | none => none
@@ -1055,6 +1149,93 @@ where
               else u.family,
               (String.mk codeChars) ++
                 (if e = 1 then "" else toString e)⟩
+
+theorem parseFactorCoeff_positive {sign : Int} {chars : List Char}
+    {f : ParsedFactor}
+    (h : parseFactor.parseFactorCoeff sign chars = some f) :
+    0 < f.factor.num ∧ 0 < f.factor.den := by
+  unfold parseFactor.parseFactorCoeff at h
+  simp only [] at h
+  split at h
+  · cases h
+  · rename_i exp _hexp
+    split at h
+    · cases h
+    · rename_i hzero
+      have hcoeffpos : 0 < (coeffOfChars chars).1.num
+          ∧ 0 < (coeffOfChars chars).1.den := by
+        have hspec := coeffOfChars_spec chars
+        cases hspec with
+        | inl hz =>
+          exfalso
+          exact hzero (by simp [hz, Exact.zero, Exact.isZero])
+        | inr hp => exact hp
+      split at h
+      · cases h
+      · split at h
+        · injection h with h
+          subst h
+          exact Exact.powInt_pos sign hcoeffpos.1 hcoeffpos.2
+        · split at h
+          · cases h
+          · rename_i u hu
+            split at h
+            · cases h
+            · split at h
+              · cases h
+              · injection h with h
+                subst h
+                exact Exact.mul_pos hcoeffpos.1
+                  (Exact.powInt_pos _
+                    (lookupUnitChars_positive hu).1
+                    (lookupUnitChars_positive hu).2).1
+                  hcoeffpos.2
+                  (Exact.powInt_pos _
+                    (lookupUnitChars_positive hu).1
+                    (lookupUnitChars_positive hu).2).2
+
+theorem parseFactor_positive {sign : Int} {chars : List Char}
+    {f : ParsedFactor}
+    (h : parseFactor sign chars = some f) :
+    0 < f.factor.num ∧ 0 < f.factor.den := by
+  unfold parseFactor at h
+  simp only [] at h
+  split at h
+  · split at h
+    · split at h
+      · cases h
+      · injection h with h
+        subst h
+        exact Exact.powInt_pos _ (by decide) (by decide)
+    · exact parseFactorCoeff_positive h
+  · exact parseFactorCoeff_positive h
+
+private theorem mem_of_mapM_parseFactor
+    {factors : List (Int × List Char)} {fs : List ParsedFactor}
+    {f : ParsedFactor}
+    (h : factors.mapM (fun (sign, cs) => parseFactor sign cs)
+      = some fs)
+    (hf : f ∈ fs) :
+    ∃ sign cs, parseFactor sign cs = some f := by
+  induction factors generalizing fs with
+  | nil =>
+    simp at h
+    subst h
+    cases hf
+  | cons hd tl ih =>
+    obtain ⟨sign, cs⟩ := hd
+    simp only [List.mapM_cons] at h
+    cases hhead : parseFactor sign cs with
+    | none => simp [hhead] at h
+    | some g =>
+      cases htail : tl.mapM (fun (sign, cs) => parseFactor sign cs) with
+      | none => simp [hhead, htail] at h
+      | some gs =>
+        simp [hhead, htail] at h
+        subst h
+        cases hf with
+        | head => exact ⟨sign, cs, hhead⟩
+        | tail _ hf => exact ih htail hf
 
 structure ParsedUnit where
   original : String
@@ -1174,6 +1355,38 @@ theorem parseUnit_original {expr : String} {u : ParsedUnit}
               split at h
               · cases h
               · injection h with h; subst h; rfl
+
+theorem parseUnit_factor_positive {expr : String} {u : ParsedUnit}
+    (h : parseUnit expr = some u) :
+    0 < u.factor.num ∧ 0 < u.factor.den := by
+  unfold parseUnit at h
+  split at h
+  · cases h
+  · split at h
+    · cases h
+    · split at h
+      · cases h
+      · split at h
+        · rename_i v hv
+          injection h with h
+          subst h
+          exact lookupExact_positive hv
+        · split at h
+          · cases h
+          · split at h
+            · cases h
+            · rename_i fs hmap
+              simp only [] at h
+              split at h
+              · cases h
+              · injection h with h
+                subst h
+                exact foldl_mul_factor_pos fs
+                  (fun f hf => by
+                    obtain ⟨sign, cs, hpf⟩ :=
+                      mem_of_mapM_parseFactor hmap hf
+                    exact parseFactor_positive hpf)
+                  ⟨by decide, by decide⟩
 
 /-! ## Quantities and conversion -/
 
