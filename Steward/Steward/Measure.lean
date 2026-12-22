@@ -1511,6 +1511,163 @@ theorem parseUnit_factor_positive {expr : String} {u : ParsedUnit}
                     exact parseFactor_positive hpf)
                   ⟨by decide, by decide⟩
 
+/-! ## Offset denominator positivity (Ring 1 support)
+
+Parsed offsets have positive denominators, like parsed
+factors: affine offsets are positive-denominator table
+entries, every other factor carries `Exact.zero`, and the
+compound offset is a fold of adds. This is the regime
+`crossEq_trans` and the convert composition law need. -/
+
+set_option maxRecDepth 10000 in
+/-- Finite check, declared denominator: every entry of
+    `unitTable`. -/
+theorem unitTable_offsets_den_positive :
+    unitTable.all (fun u => 0 < u.offset.den) = true := by decide
+
+theorem offset_den_pos_of_mem_unitTable {u : UnitDef}
+    (hu : u ∈ unitTable) : 0 < u.offset.den := by
+  have h := List.all_eq_true.mp unitTable_offsets_den_positive u hu
+  simpa using h
+
+theorem lookupExact_offset_den_pos {code : String} {u : UnitDef}
+    (h : lookupExact code = some u) : 0 < u.offset.den :=
+  offset_den_pos_of_mem_unitTable (List.mem_of_find?_eq_some h)
+
+theorem findSome_prefix_offset_den
+    (l : List (List Char × Exact))
+    {chars : List Char} {u : UnitDef}
+    (h : l.findSome? (fun (p, f) =>
+      if hasPrefixChars p chars then
+        match lookupExact (String.mk (chars.drop p.length)) with
+        | some u =>
+          if (metricCodes.contains u.code
+              || specialScalingCodes.contains u.code)
+              && (!(p = ['K','i'] || p = ['M','i']
+                    || p = ['G','i'] || p = ['T','i'])
+                  || u.code = "bit" || u.code = "By"
+                  || u.code = "Bd") then
+            some ⟨String.mk chars, u.dim, f.mul u.factor,
+              u.offset, u.kind, u.family⟩
+          else none
+        | none => none
+      else none) = some u) :
+    0 < u.offset.den := by
+  obtain ⟨pf, hmem, hsome⟩ := List.exists_of_findSome?_eq_some h
+  obtain ⟨pc, fc⟩ := pf
+  simp only [] at hsome
+  split at hsome
+  · split at hsome
+    · rename_i v hv
+      split at hsome
+      · injection hsome with hsome
+        subst hsome
+        show 0 < v.offset.den
+        exact lookupExact_offset_den_pos hv
+      · cases hsome
+    · cases hsome
+  · cases hsome
+
+theorem lookupUnitChars_offset_den_pos {chars : List Char}
+    {u : UnitDef} (h : lookupUnitChars chars = some u) :
+    0 < u.offset.den := by
+  unfold lookupUnitChars at h
+  split at h
+  · rename_i v hv
+    injection h with h
+    subst h
+    exact lookupExact_offset_den_pos hv
+  · exact findSome_prefix_offset_den prefixTable h
+
+theorem parseFactorCoeff_offset_den_pos {sign : Int}
+    {chars : List Char} {f : ParsedFactor}
+    (h : parseFactor.parseFactorCoeff sign chars = some f) :
+    0 < f.offset.den := by
+  unfold parseFactor.parseFactorCoeff at h
+  simp only [] at h
+  split at h
+  · cases h
+  · split at h
+    · cases h
+    · split at h
+      · cases h
+      · split at h
+        · injection h with h
+          subst h
+          exact Nat.zero_lt_one
+        · split at h
+          · cases h
+          · rename_i u hu
+            split at h
+            · cases h
+            · split at h
+              · cases h
+              · injection h with h
+                subst h
+                split
+                · exact lookupUnitChars_offset_den_pos hu
+                · exact Nat.zero_lt_one
+
+theorem parseFactor_offset_den_pos {sign : Int}
+    {chars : List Char} {f : ParsedFactor}
+    (h : parseFactor sign chars = some f) :
+    0 < f.offset.den := by
+  unfold parseFactor at h
+  simp only [] at h
+  split at h
+  · split at h
+    · split at h
+      · cases h
+      · injection h with h
+        subst h
+        exact Nat.zero_lt_one
+    · exact parseFactorCoeff_offset_den_pos h
+  · exact parseFactorCoeff_offset_den_pos h
+
+/-- A fold of adds over positive-denominator offsets stays
+    positive-denominator. -/
+theorem foldl_add_offset_den_pos (fs : List ParsedFactor)
+    (h : ∀ f ∈ fs, 0 < f.offset.den)
+    {acc : Exact} (hacc : 0 < acc.den) :
+    0 < (fs.foldl (fun a f => a.add f.offset) acc).den := by
+  induction fs generalizing acc with
+  | nil => exact hacc
+  | cons f rest ih =>
+    simp only [List.foldl_cons]
+    exact ih (fun g hg => h g (List.mem_cons_of_mem f hg))
+      (Nat.mul_pos hacc (h f (List.mem_cons_self f rest)))
+
+theorem parseUnit_offset_den_pos {expr : String} {u : ParsedUnit}
+    (h : parseUnit expr = some u) : 0 < u.offset.den := by
+  unfold parseUnit at h
+  split at h
+  · cases h
+  · split at h
+    · cases h
+    · split at h
+      · cases h
+      · split at h
+        · rename_i v hv
+          injection h with h
+          subst h
+          exact lookupExact_offset_den_pos hv
+        · split at h
+          · cases h
+          · split at h
+            · cases h
+            · rename_i fs hmap
+              simp only [] at h
+              split at h
+              · cases h
+              · injection h with h
+                subst h
+                exact foldl_add_offset_den_pos fs
+                  (fun f hf => by
+                    obtain ⟨sign, cs, hpf⟩ :=
+                      mem_of_mapM_parseFactor hmap hf
+                    exact parseFactor_offset_den_pos hpf)
+                  (by decide)
+
 /-! ## Render-parse assembly interface
 
 Generic lemmas for re-parsing a rendered signed-factor string
@@ -3999,6 +4156,912 @@ theorem convert_same (q : Quantity)
     convert q q.unit = some q := by
   unfold convert
   rcases hk with h | h <;> simp [h]
+
+
+/-! ## Ring 1: conversion / quantity algebra laws (2026-12-22)
+
+General laws, not examples. Declared grain: `Exact.crossEq` is
+the semantic equality; it degenerates when a denominator is 0
+(`⟨0,0⟩` is crossEq to everything), so cancellation and
+transitivity are stated in the positive regime parsed units
+supply (factor numerator and denominator positive, offset
+denominator positive — `parseUnit_factor_positive`,
+`parseUnit_offset_den_pos`). Failures printed: fenced kinds
+(logarithmic/arbitrary/special) still never convert, not even
+to themselves; the canonical shortcut returns the input
+quantity unchanged, so composition needs canonical coherence
+(see `convert_trans`). Measured examples stay examples; these
+are Proved, kernel-checked, no axiom/sorry/native_decide. -/
+
+theorem Exact.inv_of_pos_num {b : Exact} (hb : 0 < b.num) :
+    b.inv = ⟨(b.den : Int), b.num.natAbs⟩ := by
+  unfold Exact.inv
+  rw [if_pos (Int.le_of_lt hb)]
+
+theorem Exact.mul_comm_cross (a b : Exact) :
+    (a.mul b).crossEq (b.mul a) := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.mul_assoc_cross (a b c : Exact) :
+    ((a.mul b).mul c).crossEq (a.mul (b.mul c)) := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b; obtain ⟨cn, cd⟩ := c
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.add_comm_cross (a b : Exact) :
+    (a.add b).crossEq (b.add a) := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.add_assoc_cross (a b c : Exact) :
+    ((a.add b).add c).crossEq (a.add (b.add c)) := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b; obtain ⟨cn, cd⟩ := c
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.mul_add_cross (a b c : Exact) :
+    (a.mul (b.add c)).crossEq ((a.mul b).add (a.mul c)) := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b; obtain ⟨cn, cd⟩ := c
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.add_mul_cross (a b c : Exact) :
+    ((a.add b).mul c).crossEq ((a.mul c).add (b.mul c)) := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b; obtain ⟨cn, cd⟩ := c
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.zero_add_cross (a : Exact) :
+    (Exact.zero.add a).crossEq a := by
+  obtain ⟨an, ad⟩ := a
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.one_mul_cross (a : Exact) :
+    (Exact.one.mul a).crossEq a := by
+  obtain ⟨an, ad⟩ := a
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.mul_zero_cross (a : Exact) :
+    (a.mul Exact.zero).crossEq Exact.zero := by
+  obtain ⟨an, ad⟩ := a
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.zero_mul_cross (a : Exact) :
+    (Exact.zero.mul a).crossEq Exact.zero := by
+  obtain ⟨an, ad⟩ := a
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.neg_add_cancel_cross (a : Exact) :
+    (a.add a.neg).crossEq Exact.zero := by
+  obtain ⟨an, ad⟩ := a
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.sub_self_cross (a : Exact) :
+    (a.sub a).crossEq Exact.zero := by
+  obtain ⟨an, ad⟩ := a
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.sub_add_cancel_cross (a b : Exact) :
+    ((a.sub b).add b).crossEq a := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.add_sub_cancel_cross (a b : Exact) :
+    ((a.add b).sub b).crossEq a := by
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat]
+  try omega
+
+theorem Exact.neg_neg (a : Exact) : a.neg.neg = a := by
+  obtain ⟨an, ad⟩ := a
+  simp [Exact.neg]
+
+/-- Congruence of addition. `crossEq_mul` already exists;
+    this is its additive twin. No positivity needed: the
+    cleared identity is a consequence of the two hypotheses
+    as polynomial identities. -/
+theorem Exact.crossEq_add {a a' b b' : Exact}
+    (ha : a.crossEq a') (hb : b.crossEq b') :
+    (a.add b).crossEq (a'.add b') := by
+  unfold Exact.crossEq Exact.add at *
+  simp only [Int.ofNat_mul] at *
+  calc (a.num * (b.den : Int) + b.num * (a.den : Int))
+        * ((a'.den : Int) * (b'.den : Int))
+      = (a.num * (a'.den : Int)) * ((b.den : Int) * (b'.den : Int))
+        + (b.num * (b'.den : Int)) * ((a.den : Int) * (a'.den : Int)) := by
+        simp only [Int.add_mul, Int.mul_add]; ac_rfl
+    _ = (a'.num * (a.den : Int)) * ((b.den : Int) * (b'.den : Int))
+        + (b'.num * (b.den : Int)) * ((a.den : Int) * (a'.den : Int)) := by
+        rw [ha, hb]
+    _ = (a'.num * (b'.den : Int) + b'.num * (a'.den : Int))
+        * ((a.den : Int) * (b.den : Int)) := by
+        simp only [Int.add_mul, Int.mul_add]; ac_rfl
+
+theorem Exact.crossEq_neg {a b : Exact} (h : a.crossEq b) :
+    a.neg.crossEq b.neg := by
+  unfold Exact.crossEq Exact.neg at *
+  simp only [Int.neg_mul, Int.mul_neg] at *
+  try omega
+
+theorem Exact.crossEq_sub {a a' b b' : Exact}
+    (ha : a.crossEq a') (hb : b.crossEq b') :
+    (a.sub b).crossEq (a'.sub b') :=
+  Exact.crossEq_add ha (Exact.crossEq_neg hb)
+
+theorem Exact.crossEq_inv_of_pos {a b : Exact}
+    (h : a.crossEq b) (ha : 0 < a.num) (hb : 0 < b.num) :
+    a.inv.crossEq b.inv := by
+  rw [Exact.inv_of_pos_num ha, Exact.inv_of_pos_num hb]
+  unfold Exact.crossEq at *
+  simp only [Int.natAbs_of_nonneg (Int.le_of_lt ha),
+    Int.natAbs_of_nonneg (Int.le_of_lt hb),
+    Int.mul_assoc, Int.mul_left_comm, Int.mul_comm] at *
+  try omega
+
+theorem Exact.crossEq_div_of_pos {a a' b b' : Exact}
+    (ha : a.crossEq a') (hb : b.crossEq b')
+    (hbpos : 0 < b.num) (hb'pos : 0 < b'.num) :
+    (a.div b).crossEq (a'.div b') :=
+  Exact.crossEq_mul ha (Exact.crossEq_inv_of_pos hb hbpos hb'pos)
+
+theorem Exact.mul_inv_cancel_cross {a : Exact} (ha : 0 < a.num) :
+    (a.mul a.inv).crossEq Exact.one := by
+  rw [Exact.inv_of_pos_num ha]
+  obtain ⟨an, ad⟩ := a
+  simp only [] at ha
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt ha)]
+  try omega
+
+theorem Exact.inv_mul_cancel_cross {a : Exact} (ha : 0 < a.num) :
+    (a.inv.mul a).crossEq Exact.one := by
+  rw [Exact.inv_of_pos_num ha]
+  obtain ⟨an, ad⟩ := a
+  simp only [] at ha
+  simp only [Exact.crossEq, Exact.mul, Exact.one, Int.ofNat_mul,
+    Int.natAbs_of_nonneg (Int.le_of_lt ha),
+    Int.mul_assoc, Int.mul_left_comm, Int.mul_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul]
+  try omega
+
+theorem Exact.div_self_cross {a : Exact} (ha : 0 < a.num) :
+    (a.div a).crossEq Exact.one :=
+  Exact.mul_inv_cancel_cross ha
+
+theorem Exact.div_mul_cancel_cross (a : Exact) {b : Exact}
+    (hb : 0 < b.num) :
+    ((a.div b).mul b).crossEq a := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hb]
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b
+  simp only [] at hb
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt hb)]
+  try omega
+
+theorem Exact.mul_div_cancel_cross (a : Exact) {b : Exact}
+    (hb : 0 < b.num) :
+    ((a.mul b).div b).crossEq a := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hb]
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b
+  simp only [] at hb
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt hb)]
+  try omega
+
+theorem Exact.inv_inv_cross {a : Exact} (ha : 0 < a.num) :
+    a.inv.inv.crossEq a := by
+  rw [Exact.inv_of_pos_num ha]
+  unfold Exact.inv
+  rw [if_pos (Int.ofNat_nonneg a.den)]
+  obtain ⟨an, ad⟩ := a
+  simp only [] at ha
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt ha)]
+  try omega
+
+theorem Exact.div_div_cross (a : Exact) {b c : Exact}
+    (hb : 0 < b.num) (hc : 0 < c.num) :
+    ((a.div b).div c).crossEq (a.div (b.mul c)) := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hb, Exact.inv_of_pos_num hc,
+    Exact.inv_of_pos_num (Int.mul_pos hb hc)]
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b; obtain ⟨cn, cd⟩ := c
+  simp only [] at hb hc
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt hb),
+    Int.natAbs_of_nonneg (Int.le_of_lt hc),
+    Int.natAbs_of_nonneg (Int.le_of_lt (Int.mul_pos hb hc))]
+  try omega
+
+theorem Exact.mul_div_assoc_cross (a b : Exact) {c : Exact}
+    (hc : 0 < c.num) :
+    ((a.mul b).div c).crossEq (a.mul (b.div c)) := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hc]
+  obtain ⟨an, ad⟩ := a; obtain ⟨bn, bd⟩ := b; obtain ⟨cn, cd⟩ := c
+  simp only [] at hc
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt hc)]
+  try omega
+
+/-- Typed-convert refl at the Exact level: `v * (f/f) = v`. -/
+theorem Exact.mul_div_self_cross (v : Exact) {f : Exact}
+    (hf : 0 < f.num) :
+    (v.mul (f.div f)).crossEq v := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hf]
+  obtain ⟨vn, vd⟩ := v; obtain ⟨fn, fd⟩ := f
+  simp only [] at hf
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt hf)]
+  try omega
+
+/-- Typed-convert composition at the Exact level: sequential
+    factors compose, the middle factor cancels. -/
+theorem Exact.mul_div_mul_div_cross (v f₁ : Exact) {f₂ f₃ : Exact}
+    (hf₂ : 0 < f₂.num) (hf₃ : 0 < f₃.num) :
+    ((v.mul (f₁.div f₂)).mul (f₂.div f₃)).crossEq
+      (v.mul (f₁.div f₃)) := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hf₂, Exact.inv_of_pos_num hf₃]
+  obtain ⟨vn, vd⟩ := v; obtain ⟨a₁, d₁⟩ := f₁
+  obtain ⟨a₂, d₂⟩ := f₂; obtain ⟨a₃, d₃⟩ := f₃
+  simp only [] at hf₂ hf₃
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Int.ofNat_mul, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
+    Int.mul_assoc, Int.mul_left_comm, Int.mul_comm, Int.natAbs_of_nonneg (Int.le_of_lt hf₂), Int.natAbs_of_nonneg (Int.le_of_lt hf₃)]
+  try omega
+
+/-- Typed-convert round-trip at the Exact level. -/
+theorem Exact.mul_div_roundtrip_cross (v : Exact) {f₁ f₂ : Exact}
+    (hf₁ : 0 < f₁.num) (hf₂ : 0 < f₂.num) :
+    ((v.mul (f₁.div f₂)).mul (f₂.div f₁)).crossEq v := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hf₂, Exact.inv_of_pos_num hf₁]
+  obtain ⟨vn, vd⟩ := v; obtain ⟨a₁, d₁⟩ := f₁; obtain ⟨a₂, d₂⟩ := f₂
+  simp only [] at hf₁ hf₂
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Int.ofNat_mul, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
+    Int.mul_assoc, Int.mul_left_comm, Int.mul_comm, Int.natAbs_of_nonneg (Int.le_of_lt hf₁), Int.natAbs_of_nonneg (Int.le_of_lt hf₂)]
+  try omega
+
+/-- `(v * (f₁/f₂)) * f₂ = v * f₁`: typed convert preserves
+    value-times-factor (the typed `toBase`, offset zero). -/
+theorem Exact.mul_div_mul_cancel_cross (v f₁ : Exact) {f₂ : Exact}
+    (hf₂ : 0 < f₂.num) :
+    ((v.mul (f₁.div f₂)).mul f₂).crossEq (v.mul f₁) := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hf₂]
+  obtain ⟨vn, vd⟩ := v; obtain ⟨a₁, d₁⟩ := f₁; obtain ⟨a₂, d₂⟩ := f₂
+  simp only [] at hf₂
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Exact.zero, Exact.one, Int.ofNat_mul, Int.add_mul, Int.mul_add,
+    Int.neg_mul, Int.mul_neg, Int.mul_assoc, Int.mul_left_comm,
+    Int.mul_comm, Int.add_assoc, Int.add_left_comm, Int.add_comm,
+    Int.ofNat_one, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
+    Int.add_zero, Int.zero_add, Int.natAbs_ofNat,
+    Int.natAbs_of_nonneg (Int.le_of_lt hf₂)]
+  try omega
+
+/-- Affine convert preserves base value, Exact level:
+    `((x - o)/f) * f + o = x`. -/
+theorem Exact.sub_div_mul_add_cross (x o : Exact) {f : Exact}
+    (hf : 0 < f.num) :
+    (((x.sub o).div f).mul f |>.add o).crossEq x := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hf]
+  obtain ⟨xn, xd⟩ := x; obtain ⟨on, od⟩ := o; obtain ⟨fn, fd⟩ := f
+  simp only [] at hf
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Int.ofNat_mul, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
+    Int.mul_assoc, Int.mul_left_comm, Int.mul_comm, Int.natAbs_of_nonneg (Int.le_of_lt hf)]
+  try omega
+
+/-- Affine identity at the Exact level:
+    `((v*f + o) - o)/f = v`. -/
+theorem Exact.add_sub_div_cancel_cross (v o : Exact) {f : Exact}
+    (hf : 0 < f.num) :
+    (((v.mul f).add o).sub o |>.div f).crossEq v := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hf]
+  obtain ⟨vn, vd⟩ := v; obtain ⟨on, od⟩ := o; obtain ⟨fn, fd⟩ := f
+  simp only [] at hf
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Int.ofNat_mul, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
+    Int.mul_assoc, Int.mul_left_comm, Int.mul_comm, Int.natAbs_of_nonneg (Int.le_of_lt hf)]
+  try omega
+
+/-- Affine round-trip at the Exact level: convert by
+    `(f₁,o₁) → (f₂,o₂)` and back returns the value. -/
+theorem Exact.affine_convert_roundtrip_cross (v : Exact)
+    {f₁ o₁ f₂ o₂ : Exact} (hf₁ : 0 < f₁.num) (hf₂ : 0 < f₂.num) :
+    (v.mul f₁ |>.add o₁ |>.sub o₂ |>.div f₂ |>.mul f₂ |>.add o₂
+      |>.sub o₁ |>.div f₁).crossEq v := by
+  unfold Exact.div
+  rw [Exact.inv_of_pos_num hf₂, Exact.inv_of_pos_num hf₁]
+  obtain ⟨vn, vd⟩ := v; obtain ⟨a₁, d₁⟩ := f₁; obtain ⟨b₁, e₁⟩ := o₁
+  obtain ⟨a₂, d₂⟩ := f₂; obtain ⟨b₂, e₂⟩ := o₂
+  simp only [] at hf₁ hf₂
+  simp only [Exact.crossEq, Exact.sub, Exact.neg, Exact.add, Exact.mul,
+    Int.ofNat_mul, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
+    Int.mul_assoc, Int.mul_left_comm, Int.mul_comm, Int.natAbs_of_nonneg (Int.le_of_lt hf₁), Int.natAbs_of_nonneg (Int.le_of_lt hf₂)]
+  try omega
+
+/-! ### Denominator positivity (the `crossEq_trans` regime) -/
+
+theorem Exact.add_den_pos {a b : Exact}
+    (ha : 0 < a.den) (hb : 0 < b.den) : 0 < (a.add b).den :=
+  Nat.mul_pos ha hb
+
+theorem Exact.sub_den_pos {a b : Exact}
+    (ha : 0 < a.den) (hb : 0 < b.den) : 0 < (a.sub b).den :=
+  Nat.mul_pos ha hb
+
+theorem Exact.mul_den_pos {a b : Exact}
+    (ha : 0 < a.den) (hb : 0 < b.den) : 0 < (a.mul b).den :=
+  Nat.mul_pos ha hb
+
+theorem Exact.neg_den_pos {a : Exact} (ha : 0 < a.den) :
+    0 < a.neg.den := ha
+
+theorem Exact.inv_den_pos {a : Exact} (ha : a.num ≠ 0) :
+    0 < a.inv.den := by
+  unfold Exact.inv
+  split <;> exact Int.natAbs_pos.mpr ha
+
+theorem Exact.div_den_pos {a b : Exact}
+    (ha : 0 < a.den) (hb : b.num ≠ 0) : 0 < (a.div b).den :=
+  Nat.mul_pos ha (Exact.inv_den_pos hb)
+
+theorem Quantity.toBase_den_pos {q : Quantity}
+    (hv : 0 < q.value.den) (hf : 0 < q.unit.factor.den)
+    (ho : 0 < q.unit.offset.den) : 0 < q.toBase.den :=
+  Exact.add_den_pos (Exact.mul_den_pos hv hf) ho
+
+/-! ### Convert laws -/
+
+/-- What a successful convert means, in full: dimensions
+    agree, neither side is fenced (logarithmic / arbitrary /
+    special), an equivalent side forces both sides equivalent
+    in the same family, and the result is either the input
+    unchanged (canonical shortcut) or the affine formula
+    against the target. Every convert law below is a
+    corollary of this characterization. -/
+theorem convert_success_cases {q : Quantity} {target : ParsedUnit}
+    {q' : Quantity} (h : convert q target = some q') :
+    q.unit.dim = target.dim
+    ∧ q.unit.kind ≠ .logarithmic ∧ q.unit.kind ≠ .arbitrary
+      ∧ q.unit.kind ≠ .special
+    ∧ target.kind ≠ .logarithmic ∧ target.kind ≠ .arbitrary
+      ∧ target.kind ≠ .special
+    ∧ ((q.unit.kind = .equivalent ∨ target.kind = .equivalent) →
+        q.unit.kind = .equivalent ∧ target.kind = .equivalent
+          ∧ q.unit.family = target.family)
+    ∧ ((q' = q ∧ target.canonical = q.unit.canonical)
+        ∨ (q' = ⟨(q.toBase.sub target.offset).div target.factor,
+              target⟩
+            ∧ target.canonical ≠ q.unit.canonical)) := by
+  unfold convert at h
+  split at h
+  · cases h
+  · rename_i hdim
+    split at h
+    · cases h
+    · rename_i hfence
+      split at h
+      · cases h
+      · rename_i hequiv
+        have hdim' : q.unit.dim = target.dim := by
+          by_cases hc : q.unit.dim = target.dim
+          · exact hc
+          · exact absurd hc hdim
+        simp only [Bool.or_eq_true, Bool.and_eq_true,
+          Bool.not_eq_true, decide_eq_true_eq, not_or, not_and]
+          at hfence hequiv
+        obtain ⟨⟨⟨⟨⟨hf1, hf2⟩, hf3⟩, hf4⟩, hf5⟩, hf6⟩ := hfence
+        have hequiv' : (q.unit.kind = .equivalent
+              ∨ target.kind = .equivalent) →
+            q.unit.kind = .equivalent
+              ∧ target.kind = .equivalent
+              ∧ q.unit.family = target.family := by
+          intro hor
+          have h := hequiv hor
+          by_cases h1 : q.unit.kind = .equivalent
+          · by_cases h2 : target.kind = .equivalent
+            · refine ⟨h1, h2, ?_⟩
+              by_cases h3 : q.unit.family = target.family
+              · exact h3
+              · simp [h1, h2, h3] at h
+            · simp [h1, h2] at h
+          · cases hor with
+            | inl hk => exact absurd hk h1
+            | inr hk => simp [h1, hk] at h
+        refine ⟨hdim', hf1, hf2, hf3, hf4, hf5, hf6, hequiv', ?_⟩
+        split at h
+        · rename_i hcanon
+          injection h with h
+          exact Or.inl ⟨h.symm, hcanon⟩
+        · rename_i hcanon
+          injection h with h
+          exact Or.inr ⟨h.symm, hcanon⟩
+
+theorem convert_unit_mem {q : Quantity} {target : ParsedUnit}
+    {q' : Quantity} (h : convert q target = some q') :
+    q'.unit = q.unit ∨ q'.unit = target := by
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨rfl, -⟩ | ⟨rfl, -⟩
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+/-- The result unit always carries the target's canonical
+    form — in the shortcut branch because the canonicals
+    already agreed. This is what makes canonical coherence
+    the exact hypothesis composition needs. -/
+theorem convert_unit_canonical {q : Quantity} {target : ParsedUnit}
+    {q' : Quantity} (h : convert q target = some q') :
+    q'.unit.canonical = target.canonical := by
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨rfl, hc⟩ | ⟨rfl, -⟩
+  · exact hc.symm
+  · rfl
+
+/-- Identity, extended: `convert_same` covered linear and
+    affine; equivalent units also convert to themselves
+    (same family, trivially). Fenced kinds do not — printed
+    failure, by design: `[IU]` to `[IU]` is `none`. -/
+theorem convert_same_convertible (q : Quantity)
+    (hk : q.unit.kind = .linear ∨ q.unit.kind = .affine
+      ∨ q.unit.kind = .equivalent) :
+    convert q q.unit = some q := by
+  unfold convert
+  rcases hk with h | h | h <;> simp [h]
+
+/-- Canonical shortcut, stated plainly: same canonical form
+    (with dimension, fence and family conditions met) returns
+    the input quantity itself — unit unchanged, not the
+    target unit. Hand-built units whose canonical form lies
+    about factor/offset therefore do not compose; see
+    `convert_trans`. -/
+theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
+    (hdim : q.unit.dim = target.dim)
+    (hqk : q.unit.kind ≠ .logarithmic ∧ q.unit.kind ≠ .arbitrary
+      ∧ q.unit.kind ≠ .special)
+    (htk : target.kind ≠ .logarithmic ∧ target.kind ≠ .arbitrary
+      ∧ target.kind ≠ .special)
+    (hequiv : (q.unit.kind = .equivalent
+        ∨ target.kind = .equivalent) →
+      q.unit.kind = .equivalent ∧ target.kind = .equivalent
+        ∧ q.unit.family = target.family)
+    (hcanon : target.canonical = q.unit.canonical) :
+    convert q target = some q := by
+  unfold convert
+  rw [if_neg (by simp [hdim]),
+    if_neg (by simp [hqk.1, hqk.2.1, hqk.2.2, htk.1, htk.2.1, htk.2.2]),
+    if_neg (by
+      by_cases h1 : q.unit.kind = .equivalent
+      · by_cases h2 : target.kind = .equivalent
+        · simp [h1, h2, (hequiv (Or.inl h1)).2.2]
+        · exact False.elim (h2 (hequiv (Or.inl h1)).2.1)
+      · by_cases h2 : target.kind = .equivalent
+        · exact False.elim (h1 (hequiv (Or.inr h2)).1)
+        · simp [h1, h2]),
+    if_pos hcanon]
+
+/-- Convert preserves base value: `q'.toBase` is crossEq
+    `q.toBase`, affine offsets included. Only the target
+    factor's positivity is needed (the inverse branch);
+    parsed targets supply it. -/
+theorem convert_toBase_crossEq {q : Quantity} {target : ParsedUnit}
+    {q' : Quantity} (h : convert q target = some q')
+    (hf : 0 < target.factor.num) :
+    q'.toBase.crossEq q.toBase := by
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨hq', -⟩ | ⟨hq', -⟩
+  · rw [hq']; exact Exact.crossEq_refl _
+  · rw [hq']
+    show (((q.toBase.sub target.offset).div target.factor).mul
+        target.factor |>.add target.offset).crossEq q.toBase
+    exact Exact.sub_div_mul_add_cross q.toBase target.offset hf
+
+/-- Value characterization of a successful convert, uniform
+    across both branches: the result value is what its own
+    unit's factor/offset make of the input base value. -/
+theorem convert_value_toBase_crossEq {q : Quantity}
+    {target : ParsedUnit} {q' : Quantity}
+    (h : convert q target = some q')
+    (hfq : 0 < q.unit.factor.num) :
+    q'.value.crossEq
+      ((q.toBase.sub q'.unit.offset).div q'.unit.factor) := by
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨hq', -⟩ | ⟨hq', -⟩
+  · rw [hq']
+    show q.value.crossEq
+      (((q.value.mul q.unit.factor).add q.unit.offset).sub
+        q.unit.offset |>.div q.unit.factor)
+    exact Exact.crossEq_symm
+      (Exact.add_sub_div_cancel_cross q.value q.unit.offset hfq)
+  · rw [hq']; exact Exact.crossEq_refl _
+
+theorem convert_value_den_pos {q : Quantity} {target : ParsedUnit}
+    {q' : Quantity} (h : convert q target = some q')
+    (hv : 0 < q.value.den) (hfq : 0 < q.unit.factor.den)
+    (hoq : 0 < q.unit.offset.den) (hft : 0 < target.factor.num)
+    (hot : 0 < target.offset.den) :
+    0 < q'.value.den := by
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨hq', -⟩ | ⟨hq', -⟩
+  · rw [hq']; exact hv
+  · rw [hq']
+    exact Exact.div_den_pos
+      (Exact.sub_den_pos (Quantity.toBase_den_pos hv hfq hoq) hot)
+      (Int.ne_of_gt hft)
+
+theorem convert_toBase_den_pos {q : Quantity} {target : ParsedUnit}
+    {q' : Quantity} (h : convert q target = some q')
+    (hv : 0 < q.value.den) (hfq : 0 < q.unit.factor.den)
+    (hoq : 0 < q.unit.offset.den) (hft : 0 < target.factor.num)
+    (hftd : 0 < target.factor.den) (hot : 0 < target.offset.den) :
+    0 < q'.toBase.den := by
+  rcases (convert_success_cases h).2.2.2.2.2.2.2.2 with ⟨hq', -⟩ | ⟨hq', -⟩
+  · rw [hq']; exact Quantity.toBase_den_pos hv hfq hoq
+  · rw [hq']
+    exact Quantity.toBase_den_pos
+      (Exact.div_den_pos
+        (Exact.sub_den_pos (Quantity.toBase_den_pos hv hfq hoq) hot)
+        (Int.ne_of_gt hft)) hftd hot
+
+/-- Round-trip: converting there and back succeeds and
+    returns a value crossEq to the original, affine and
+    equivalent-family units included. The returned unit is
+    `q.unit` in the formula branch; in the shortcut branch
+    the quantity never changed. Value equality is crossEq,
+    not syntactic — denominators are not normalized. -/
+theorem convert_roundtrip {q : Quantity} {target : ParsedUnit}
+    {q' : Quantity} (h : convert q target = some q')
+    (hfq : 0 < q.unit.factor.num) (hft : 0 < target.factor.num) :
+    ∃ q'', convert q' q.unit = some q''
+      ∧ q''.value.crossEq q.value := by
+  have hcases := convert_success_cases h
+  rcases hcases.2.2.2.2.2.2.2.2 with ⟨hq', -⟩ | ⟨hq', hcanon⟩
+  · have hk : q.unit.kind = .linear ∨ q.unit.kind = .affine
+        ∨ q.unit.kind = .equivalent := by
+      cases hk : q.unit.kind with
+      | linear => exact Or.inl rfl
+      | affine => exact Or.inr (Or.inl rfl)
+      | equivalent => exact Or.inr (Or.inr rfl)
+      | logarithmic => exact absurd hk hcases.2.1
+      | arbitrary => exact absurd hk hcases.2.2.1
+      | special => exact absurd hk hcases.2.2.2.1
+    rw [hq']
+    exact ⟨q, convert_same_convertible q hk, Exact.crossEq_refl _⟩
+  · rw [hq']
+    refine ⟨⟨((⟨(q.toBase.sub target.offset).div target.factor,
+        target⟩ : Quantity).toBase.sub q.unit.offset).div
+        q.unit.factor, q.unit⟩, ?_, ?_⟩
+    · unfold convert
+      rw [if_neg (by simp [hcases.1.symm]),
+        if_neg (by simp [hcases.2.2.2.2.1, hcases.2.2.2.2.2.1,
+          hcases.2.2.2.2.2.2.1, hcases.2.1, hcases.2.2.1,
+          hcases.2.2.2.1]),
+        if_neg (by
+          have heq := hcases.2.2.2.2.2.2.2.1
+          by_cases h1 : target.kind = .equivalent
+          · by_cases h2 : q.unit.kind = .equivalent
+            · simp [h1, h2, (heq (Or.inr h1)).2.2.symm]
+            · exact False.elim (h2 (heq (Or.inr h1)).1)
+          · by_cases h2 : q.unit.kind = .equivalent
+            · exact False.elim (h1 (heq (Or.inl h2)).2.1)
+            · simp [h1, h2]),
+        if_neg (by
+          intro hc
+          exact hcanon hc.symm)]
+    · show (q.value.mul q.unit.factor |>.add q.unit.offset
+          |>.sub target.offset |>.div target.factor
+          |>.mul target.factor |>.add target.offset
+          |>.sub q.unit.offset |>.div q.unit.factor).crossEq q.value
+      exact Exact.affine_convert_roundtrip_cross q.value hfq hft
+
+/-- Composition / transitivity: converting `q → t₁ → t₂`
+    agrees (crossEq) with converting `q → t₂` directly, and
+    the direct conversion succeeds. The coherence hypothesis
+    is exact, not decoration: the canonical shortcut returns
+    the input unchanged, so a hand-built unit whose canonical
+    form agrees with another's while its factor/offset
+    differ breaks composition. Parsed units are expected
+    coherent — canonical form determines factor/offset — but
+    that parser theorem is not proved here; printed limit,
+    next ring. When the three canonical forms are pairwise
+    distinct the hypothesis is vacuous. Denominator
+    positivity is the `crossEq_trans` regime; parsed units
+    supply it. -/
+theorem convert_trans {q : Quantity} {t₁ t₂ : ParsedUnit}
+    {q₁ q₂ : Quantity}
+    (h₁ : convert q t₁ = some q₁) (h₂ : convert q₁ t₂ = some q₂)
+    (hfq : 0 < q.unit.factor.num) (hf₁ : 0 < t₁.factor.num)
+    (hf₂ : 0 < t₂.factor.num)
+    (hv : 0 < q.value.den) (hfqd : 0 < q.unit.factor.den)
+    (hoqd : 0 < q.unit.offset.den) (hf₁d : 0 < t₁.factor.den)
+    (ho₁d : 0 < t₁.offset.den) (ho₂d : 0 < t₂.offset.den)
+    (hcoh : ∀ u v : ParsedUnit,
+      (u = q.unit ∨ u = t₁ ∨ u = t₂) →
+      (v = q.unit ∨ v = t₁ ∨ v = t₂) →
+      u.canonical = v.canonical →
+      u.factor = v.factor ∧ u.offset = v.offset) :
+    ∃ q₂', convert q t₂ = some q₂'
+      ∧ q₂.value.crossEq q₂'.value := by
+  have hc₁ := convert_success_cases h₁
+  have hc₂ := convert_success_cases h₂
+  have hq₁mem : q₁.unit = q.unit ∨ q₁.unit = t₁ :=
+    convert_unit_mem h₁
+  have hq₁dim : q₁.unit.dim = q.unit.dim := by
+    rcases hq₁mem with h | h
+    · rw [h]
+    · rw [h]; exact hc₁.1.symm
+  have hq₁fac : 0 < q₁.unit.factor.num := by
+    rcases hq₁mem with h | h
+    · rw [h]; exact hfq
+    · rw [h]; exact hf₁
+  -- The direct conversion succeeds: dimension, fences and
+  -- the equivalent family all compose.
+  have hequiv_direct : (q.unit.kind = .equivalent
+        ∨ t₂.kind = .equivalent) →
+      q.unit.kind = .equivalent ∧ t₂.kind = .equivalent
+        ∧ q.unit.family = t₂.family := by
+    intro hor
+    cases hor with
+    | inl hk =>
+      have h1 := hc₁.2.2.2.2.2.2.2.1 (Or.inl hk)
+      have hq₁eq : q₁.unit.kind = .equivalent
+          ∧ q₁.unit.family = q.unit.family := by
+        rcases hq₁mem with h | h
+        · rw [h]; exact ⟨hk, rfl⟩
+        · rw [h]; exact ⟨h1.2.1, h1.2.2.symm⟩
+      have h2 := hc₂.2.2.2.2.2.2.2.1 (Or.inl hq₁eq.1)
+      exact ⟨hk, h2.2.1, hq₁eq.2.symm.trans h2.2.2⟩
+    | inr hk =>
+      have h2 := hc₂.2.2.2.2.2.2.2.1 (Or.inr hk)
+      rcases hq₁mem with h | h
+      · rw [h] at h2; exact ⟨h2.1, hk, h2.2.2⟩
+      · rw [h] at h2
+        have h1 := hc₁.2.2.2.2.2.2.2.1 (Or.inr h2.1)
+        exact ⟨h1.1, hk, h1.2.2.trans h2.2.2⟩
+  have hdirect_ne : convert q t₂ ≠ none := by
+    unfold convert
+    rw [if_neg (by
+          intro hc
+          exact hc (hq₁dim.symm.trans hc₂.1)),
+      if_neg (by simp [hc₁.2.1, hc₁.2.2.1, hc₁.2.2.2.1,
+        hc₂.2.2.2.2.1, hc₂.2.2.2.2.2.1, hc₂.2.2.2.2.2.2.1]),
+      if_neg (by
+        by_cases h1 : q.unit.kind = .equivalent
+        · by_cases h2 : t₂.kind = .equivalent
+          · simp [h1, h2, (hequiv_direct (Or.inl h1)).2.2]
+          · exact False.elim (h2 (hequiv_direct (Or.inl h1)).2.1)
+        · by_cases h2 : t₂.kind = .equivalent
+          · exact False.elim (h1 (hequiv_direct (Or.inr h2)).1)
+          · simp [h1, h2])]
+    split <;> simp
+  obtain ⟨q₂', hdirect⟩ : ∃ q₂', convert q t₂ = some q₂' := by
+    cases hd : convert q t₂ with
+    | none => exact absurd hd hdirect_ne
+    | some q₂' => exact ⟨q₂', rfl⟩
+  refine ⟨q₂', hdirect, ?_⟩
+  -- Both results carry t₂'s canonical form; coherence then
+  -- identifies their factor/offset.
+  have hq₂mem : q₂.unit = q.unit ∨ q₂.unit = t₁ ∨ q₂.unit = t₂ := by
+    rcases convert_unit_mem h₂ with h | h
+    · rcases hq₁mem with h' | h'
+      · exact Or.inl (h.trans h')
+      · exact Or.inr (Or.inl (h.trans h'))
+    · exact Or.inr (Or.inr h)
+  have hq₂'mem : q₂'.unit = q.unit ∨ q₂'.unit = t₁
+      ∨ q₂'.unit = t₂ := by
+    rcases convert_unit_mem hdirect with h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inr h)
+  have hcoh' := hcoh q₂.unit q₂'.unit hq₂mem hq₂'mem
+    ((convert_unit_canonical h₂).trans
+      (convert_unit_canonical hdirect).symm)
+  have hf₂u : 0 < q₂.unit.factor.num := by
+    rcases hq₂mem with h | h | h
+    · rw [h]; exact hfq
+    · rw [h]; exact hf₁
+    · rw [h]; exact hf₂
+  have ho₂u : 0 < q₂.unit.offset.den := by
+    rcases hq₂mem with h | h | h
+    · rw [h]; exact hoqd
+    · rw [h]; exact ho₁d
+    · rw [h]; exact ho₂d
+  have hchar₂ := convert_value_toBase_crossEq h₂ hq₁fac
+  have hchar' := convert_value_toBase_crossEq hdirect hfq
+  rw [← hcoh'.1, ← hcoh'.2] at hchar'
+  have hmiddle : ((q₁.toBase.sub q₂.unit.offset).div
+        q₂.unit.factor).crossEq
+      ((q.toBase.sub q₂.unit.offset).div q₂.unit.factor) :=
+    Exact.crossEq_div_of_pos
+      (Exact.crossEq_sub (convert_toBase_crossEq h₁ hf₁)
+        (Exact.crossEq_refl _))
+      (Exact.crossEq_refl _) hf₂u hf₂u
+  have hAden : 0 < ((q₁.toBase.sub q₂.unit.offset).div
+      q₂.unit.factor).den :=
+    Exact.div_den_pos
+      (Exact.sub_den_pos
+        (convert_toBase_den_pos h₁ hv hfqd hoqd hf₁ hf₁d ho₁d)
+        ho₂u)
+      (Int.ne_of_gt hf₂u)
+  have hBden : 0 < ((q.toBase.sub q₂.unit.offset).div
+      q₂.unit.factor).den :=
+    Exact.div_den_pos
+      (Exact.sub_den_pos
+        (Quantity.toBase_den_pos hv hfqd hoqd) ho₂u)
+      (Int.ne_of_gt hf₂u)
+  exact Exact.crossEq_trans
+    (Exact.crossEq_trans hchar₂ hmiddle hAden)
+    (Exact.crossEq_symm hchar') hBden
+
+/-! ### Parsed-unit corollaries
+
+Positivity hypotheses discharged by the parser:
+`parseUnit_factor_positive` and `parseUnit_offset_den_pos`.
+The value denominator remains the caller's (magnitudes are
+supplied, not parsed, at this layer). -/
+
+theorem convert_toBase_crossEq_of_parsed {q : Quantity}
+    {target : ParsedUnit} {q' : Quantity} {expr : String}
+    (h : convert q target = some q')
+    (ht : parseUnit expr = some target) :
+    q'.toBase.crossEq q.toBase :=
+  convert_toBase_crossEq h (parseUnit_factor_positive ht).1
+
+theorem convert_roundtrip_of_parsed {q : Quantity}
+    {target : ParsedUnit} {q' : Quantity}
+    {exprq exprt : String}
+    (h : convert q target = some q')
+    (hq : parseUnit exprq = some q.unit)
+    (ht : parseUnit exprt = some target) :
+    ∃ q'', convert q' q.unit = some q''
+      ∧ q''.value.crossEq q.value :=
+  convert_roundtrip h (parseUnit_factor_positive hq).1
+    (parseUnit_factor_positive ht).1
+
+theorem convert_trans_of_parsed {q : Quantity}
+    {t₁ t₂ : ParsedUnit} {q₁ q₂ : Quantity}
+    {exprq expr₁ expr₂ : String}
+    (h₁ : convert q t₁ = some q₁) (h₂ : convert q₁ t₂ = some q₂)
+    (hq : parseUnit exprq = some q.unit)
+    (ht₁ : parseUnit expr₁ = some t₁)
+    (ht₂ : parseUnit expr₂ = some t₂)
+    (hv : 0 < q.value.den)
+    (hcoh : ∀ u v : ParsedUnit,
+      (u = q.unit ∨ u = t₁ ∨ u = t₂) →
+      (v = q.unit ∨ v = t₁ ∨ v = t₂) →
+      u.canonical = v.canonical →
+      u.factor = v.factor ∧ u.offset = v.offset) :
+    ∃ q₂', convert q t₂ = some q₂'
+      ∧ q₂.value.crossEq q₂'.value :=
+  convert_trans h₁ h₂
+    (parseUnit_factor_positive hq).1
+    (parseUnit_factor_positive ht₁).1
+    (parseUnit_factor_positive ht₂).1
+    hv
+    (parseUnit_factor_positive hq).2
+    (parseUnit_offset_den_pos hq)
+    (parseUnit_factor_positive ht₁).2
+    (parseUnit_offset_den_pos ht₁)
+    (parseUnit_offset_den_pos ht₂)
+    hcoh
 
 /-! ## Conformance examples (kernel-decided)
 

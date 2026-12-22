@@ -223,6 +223,70 @@ theorem convert_trans_value {γ : Type u} {u₁ u₂ u₃ : UnitExpr γ}
     (convert (w.trans v) q).value =
       q.value.mul (w.f₁.div v.f₂) := rfl
 
+/-! ## Ring 1: typed convert laws (2026-12-22)
+
+General laws for the grain-indexed convert. The witness
+only guarantees the target factor numerator is nonzero;
+cancellation is stated in the positive regime parsed units
+supply (`parseUnit_factor_positive` through `scaleOfParsed`).
+Value equality is `Exact.crossEq`, not syntactic. -/
+
+/-- The middle factor of two composable witnesses is the
+    same: both are the middle unit's scale factor. Without
+    this, sequential conversion would not cancel. -/
+theorem Commensurate.middle_factor_eq {γ : Type u}
+    {u₁ u₂ u₃ : UnitExpr γ}
+    (w : Commensurate u₁ u₂) (v : Commensurate u₂ u₃) :
+    w.f₂ = v.f₁ := by
+  rcases w.h_lin₂ with h | h <;> rcases v.h_lin₁ with h' | h' <;>
+    rw [h] at h'
+  · injection h' with h''
+  · cases h'
+  · cases h'
+  · injection h' with h''
+
+/-- Identity: converting by the refl witness returns a
+    crossEq value. -/
+theorem convert_refl_crossEq {γ : Type u} (u : UnitExpr γ)
+    (f : Exact) (h : u.scale = ScaleKind.linear f ∨
+      u.scale = ScaleKind.linearAmount f)
+    (hnz : f.num ≠ 0) (hf : 0 < f.num) (q : Quantity u) :
+    (convert (Commensurate.refl u f h hnz) q).value.crossEq
+      q.value :=
+  Exact.mul_div_self_cross q.value hf
+
+/-- Round-trip: convert there and back by the symm witness
+    returns a crossEq value. -/
+theorem convert_roundtrip_crossEq {γ : Type u}
+    {u₁ u₂ : UnitExpr γ} (w : Commensurate u₁ u₂)
+    (hnz : w.f₁.num ≠ 0) (hf₁ : 0 < w.f₁.num)
+    (hf₂ : 0 < w.f₂.num) (q : Quantity u₁) :
+    (convert (w.symm hnz) (convert w q)).value.crossEq q.value :=
+  Exact.mul_div_roundtrip_cross q.value hf₁ hf₂
+
+/-- Composition: sequential conversion equals the composed
+    witness conversion, crossEq at the value. The middle
+    factor cancels by `Commensurate.middle_factor_eq`. -/
+theorem convert_trans_sequential_crossEq {γ : Type u}
+    {u₁ u₂ u₃ : UnitExpr γ}
+    (w : Commensurate u₁ u₂) (v : Commensurate u₂ u₃)
+    (hf₂ : 0 < w.f₂.num) (hf₃ : 0 < v.f₂.num) (q : Quantity u₁) :
+    (convert v (convert w q)).value.crossEq
+      (convert (w.trans v) q).value := by
+  show ((q.value.mul (w.f₁.div w.f₂)).mul (v.f₁.div v.f₂)).crossEq
+    (q.value.mul (w.f₁.div v.f₂))
+  rw [← Commensurate.middle_factor_eq w v]
+  exact Exact.mul_div_mul_div_cross q.value w.f₁ hf₂ hf₃
+
+/-- Typed base-value preservation (offset zero at this
+    layer): value-times-target-factor is crossEq
+    value-times-source-factor. -/
+theorem convert_value_mul_factor_crossEq {γ : Type u}
+    {u₁ u₂ : UnitExpr γ} (w : Commensurate u₁ u₂)
+    (hf₂ : 0 < w.f₂.num) (q : Quantity u₁) :
+    ((convert w q).value.mul w.f₂).crossEq (q.value.mul w.f₁) :=
+  Exact.mul_div_mul_cancel_cross q.value w.f₁ hf₂
+
 /-! ## Measure grains -/
 
 /-- Domain grains: continuous physical measurement versus the
