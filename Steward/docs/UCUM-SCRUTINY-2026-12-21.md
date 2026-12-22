@@ -50,11 +50,18 @@ function use the declared socket route (paper §11,
    printed lossy bridge. Receipts:
    `angle_family_fence_decision`, `angle_dimvec_fence`.
    Reprice: declared exact-pi socket only.
-4. **Special-function sockets.** `Steward.SpecialSocket` is
-   new: audit the completeness gate (pin canonical, source
-   genuinely special, target parses), domain refusal, and
-   Measured labelling. No socket may compound a special unit
-   or bundle proprietary tables.
+4. **Special-function sockets — AUDITED 2026-12-22.**
+   Completeness decomposition proved generally
+   (`complete_source_special`, `complete_target_parses`,
+   `complete_pin_canonical`), receipt provenance proved
+   (`apply_some_complete`: success implies complete, output
+   is exactly declared `eval`, fields are declared
+   provenance), eval-`none` refusal proved, arbitrary/
+   equivalent sources and unparseable target refused by
+   decide. Printed limit: `eval` is caller-declared; kernel
+   verifies provenance/refusal plumbing, never function
+   truth; domain is declared text plus eval refusal, no
+   separate domain predicate. No bundled tables.
 5. **Essence pin freshness.** Pinned essence v2.3
    (2026-12-08, SHA-256 950c302a…). `main` moves; re-pin and
    recount on a declared cadence, never silently.
@@ -71,10 +78,12 @@ function use the declared socket route (paper §11,
    annotations; now every nonempty annotation is its own
    grain, matching both maps. Receipt:
    `annotation_grain_sync`.
-9. **Kernel-opaque String operations.** `startsWith`, `trim`,
-   `toLower`, `splitOn`, append do not reduce in the kernel;
-   canonicalSourcePin was runtime-only until 2026-12-21.
-   Grep new code for these before claiming kernel-decided.
+9. **Kernel-opaque String operations — SWEPT 2026-12-22.**
+   Grep of Steward/, tools/, examples/ for
+   startsWith/trim/toLower/splitOn: library hits are comments
+   only (char-list implementations); sole code hit is
+   `line.trim` in tools/ReceiptCLI.lean (runtime CLI input
+   handling, no kernel-decided claim). Re-grep on new code.
 10. **Batch schemas.** steward-measure/time/geo/geojson/cf/
     cf-time v1: exact keys, exit 2 outranks 1, Measured locked.
     Schema changes are versioned, never edited in place.

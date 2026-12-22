@@ -329,3 +329,11 @@ import Steward
 #print axioms Steward.UCUM.convert_roundtrip_crossEq
 #print axioms Steward.UCUM.convert_trans_sequential_crossEq
 #print axioms Steward.UCUM.convert_value_mul_factor_crossEq
+#print axioms Steward.SpecialSocket.complete_source_special
+#print axioms Steward.SpecialSocket.complete_target_parses
+#print axioms Steward.SpecialSocket.complete_pin_canonical
+#print axioms Steward.SpecialSocket.apply_some_complete
+#print axioms Steward.SpecialSocket.apply_eval_none_refused
+#print axioms Steward.SpecialSocket.arbitrary_unit_not_socketed
+#print axioms Steward.SpecialSocket.equivalent_unit_not_socketed
+#print axioms Steward.SpecialSocket.unparseable_target_not_socketed

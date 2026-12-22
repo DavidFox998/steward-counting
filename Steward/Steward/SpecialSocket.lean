@@ -144,4 +144,84 @@ theorem unpinned_socket_refused :
     apply { syntheticSocket with sourcePin := "" } ⟨7, 1⟩ = none := by
   decide
 
+/-! ## Socket audit (2026-12-22, scrutiny item 4)
+
+Completeness decomposition and receipt provenance, proved
+generally (not only on the synthetic fixture): a successful
+application implies the declaration was complete, the source
+unit genuinely special, the target parseable, the pin
+canonical, and the receipt fields are exactly the declared
+provenance with output exactly `eval` of the input. Printed
+limit: `eval` itself is caller-declared; the kernel verifies
+provenance and refusal plumbing, never the function's truth.
+Domain is declared text plus `eval` returning `none` outside
+it; no separate domain predicate is checked. -/
+
+theorem complete_source_special {s : Socket}
+    (h : complete s = true) :
+    ∃ u, parseUnit s.unitCode = some u ∧
+      isSpecialKind u.kind = true := by
+  unfold complete at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨⟨⟨⟨⟨-, -⟩, -⟩, -⟩, hsrc⟩, -⟩ := h
+  cases hu : parseUnit s.unitCode with
+  | none => simp [hu] at hsrc
+  | some u => exact ⟨u, rfl, by simpa [hu] using hsrc⟩
+
+theorem complete_target_parses {s : Socket}
+    (h : complete s = true) :
+    (parseUnit s.targetCode).isSome = true := by
+  unfold complete at h
+  simp only [Bool.and_eq_true] at h
+  exact h.2
+
+theorem complete_pin_canonical {s : Socket}
+    (h : complete s = true) :
+    ReceiptJson.canonicalSourcePin s.sourcePin = true := by
+  unfold complete at h
+  simp only [Bool.and_eq_true] at h
+  exact h.1.1.2
+
+theorem apply_some_complete {s : Socket} {value : Exact}
+    {r : Receipt} (h : apply s value = some r) :
+    complete s = true ∧ s.eval value = some r.output ∧
+      r.socketId = s.id ∧ r.unitCode = s.unitCode ∧
+      r.targetCode = s.targetCode ∧ r.declarer = s.declarer ∧
+      r.sourcePin = s.sourcePin ∧ r.input = value := by
+  unfold apply at h
+  split at h
+  · rename_i hc
+    cases he : s.eval value with
+    | none => simp [he] at h
+    | some out =>
+        rw [he] at h
+        have h2 : r = ⟨s.id, s.unitCode, s.targetCode, s.declarer,
+            s.sourcePin, value, out, .measured⟩ :=
+          by simpa using h.symm
+        subst h2
+        exact ⟨hc, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · simp at h
+
+theorem apply_eval_none_refused {s : Socket} {value : Exact}
+    (h : s.eval value = none) : apply s value = none := by
+  unfold apply
+  split
+  · simp [h]
+  · rfl
+
+/-- Arbitrary and equivalent sources are refused too: only
+    affine/logarithmic/special kinds are socketable. -/
+theorem arbitrary_unit_not_socketed :
+    complete { syntheticSocket with unitCode := "[IU]" } = false := by
+  decide
+
+theorem equivalent_unit_not_socketed :
+    complete { syntheticSocket with unitCode := "mEq" } = false := by
+  decide
+
+theorem unparseable_target_not_socketed :
+    complete { syntheticSocket with targetCode := "Cel/s" } = false := by
+  decide
+
+
 end Steward.SpecialSocket
