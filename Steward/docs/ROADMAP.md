@@ -10,7 +10,7 @@ builds clean, and is audited. Failures print beside passes at every step.
   DOI 10.5281/zenodo.25501297 (concept 25467837); foundation paper
   DOI 10.5281/zenodo.25501446. DOI follow-up commit `117163e1`.
 - 30/30 modules, Lean v4.12.0, zero dependencies, 98 audited theorems,
-  no custom axioms. StewardBench 54 tasks / max 216 (adapters + pipeline + geo
+  no custom axioms. StewardBench 57 tasks / max 228 (adapters + pipeline + geo
   categories added 2026-12-21). Audit set 199 theorems.
 - Already built: Core, Corpus, Census, Receipt, ReceiptJson (strict schema,
   canonical `sha256:<64 hex>` pins), pure-Lean SHA-256, Measure (exact
@@ -150,8 +150,11 @@ regression coverage as it lands.
   derived from UCUM (parameter must equal it), datumShift is a
   declared offset socket (pin names the transform), and
   windowAggregate / nonzero timescaleShift are refused in v1
-  printed (no sample set / timestamp field to verify against)
-  until schema v2. Full remaining ledger:
+  printed (no sample set / timestamp field to verify against).
+  Schema v2 landed 2026-12-22: timestamped samples,
+  multi-parent windowAggregate (parents are the sample nodes,
+  fold recomputed), socket-verified timescaleShift TAI/UTC/GPS;
+  ledger docs/PIPELINE-V2-2026-12-22.md. Full remaining ledger:
   docs/EQUIPMENT-LIST-2026-12-21.md.
 - Build: ContextLock (timescale + duration grain + leap pin; CRS +
   vertical datum + datum pin; UnitExpr γ) required to combine, difference,
@@ -161,7 +164,7 @@ regression coverage as it lands.
 - Laws to prove: frame-lock preservation under composition; windowed
   aggregation requires uniform lock + si_second stride; claim-label
   monotonicity (any Measured/Cited leaf ⇒ pipeline never Proved).
-- Schema: `steward-pipeline-v1` JSONL; validate-batch verifies parent
+- Schema: `steward-pipeline-v1`/`v2` JSONL; validate-batch verifies parent
   hash linkage across lines (0 clean / 1 broken lock or label / 2 schema).
 - Exit proof: coastal gauge example end-to-end (Geo + Time + UCUM →
   signed receipt chain); mid-window datum shift refused.

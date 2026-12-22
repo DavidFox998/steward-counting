@@ -70,7 +70,7 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  54-task AI-eval ledger (max 216, automatic fail zeroes the run)
+  57-task AI-eval ledger (max 228, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
@@ -102,11 +102,16 @@ Attribution form required on redistribution: root `NOTICE`.
 - `Steward.Pipeline` — ContextLock frame (timescale/grain/leap
   pin + CRS/datum/datum pin + UCUM code/grain), claim-join
   monotonicity, window-fold uniform-lock law, and the
-  steward-pipeline-v1 hash-chained DAG verified across lines
-  by `validate-batch` (tamper exit 2, broken link/frame drift
-  exit 1; unitConvert factor derived, never caller-asserted;
-  windowAggregate/nonzero timescaleShift refused in v1,
-  printed). `build_pipeline_chain` in `scripts/steward_gate.py`.
+  steward-pipeline-v1/v2 hash-chained DAG verified across
+  lines by `validate-batch` (tamper exit 2, broken link/frame
+  drift exit 1; unitConvert factor derived, never
+  caller-asserted; v1 refuses windowAggregate/nonzero
+  timescaleShift printed, v2 carries timestamped samples —
+  multi-parent window fold recomputed under one identical
+  ContextLock, timescaleShift socket-verified TAI/UTC/GPS).
+  `build_pipeline_chain` / `build_pipeline_chain_v2` /
+  `build_window_aggregate_node` in `scripts/steward_gate.py`;
+  ledger `docs/PIPELINE-V2-2026-12-22.md`.
   Remaining build ledger: `docs/EQUIPMENT-LIST-2026-12-21.md`.
 - `docs/FOUNDATION-PAPER-DRAFT.md` — draft, not minted/submitted.
 

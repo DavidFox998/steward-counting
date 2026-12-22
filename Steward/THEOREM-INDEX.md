@@ -72,7 +72,7 @@ Audit: `lake env lean Audit.lean` — no axioms except
   gate ledger, receipt valid, DOI 25460530.
 - `Steward.AddressGraph` — declared edges, well-formedness,
   reachability transitivity, nomination ≠ identity.
-- `Steward.Benchmark` — StewardBench 54 tasks, max score 216,
+- `Steward.Benchmark` — StewardBench 57 tasks, max score 228,
   automatic-fail zero (task and run level), ids unique.
 - `Steward.Sha256` — pure-Lean FIPS 180-4; NIST vectors pass by
   evaluation (Measured, not stated as theorems);
@@ -114,8 +114,13 @@ Audit: `lake env lean Audit.lean` — no axioms except
 - `Steward.Pipeline` — `claim_join_measured`, `claim_join_comm`,
   `compose_preserves_locks`, `windowFold_requires_uniform_lock`,
   `pipeline_claim_monotone`, `westport_tide_pipeline_check`,
-  `beats_lock_grain_is_beats`; steward-pipeline-v1 hash chain
-  verified in Batch (Measured by evaluation). Audit set 348 theorems
+  `beats_lock_grain_is_beats`,
+  `windowFoldTimestamped_requires_uniform_lock`,
+  `window_fold_timestamped_sum`,
+  `window_fold_timestamped_refusals`,
+  `timescale_shift_socket_verified`; steward-pipeline-v1/v2
+  hash chains verified in Batch (Measured by evaluation).
+  Audit set 352 theorems
   (2026-12-22), no sorryAx.
 - `Steward.UCUM` / `Steward.UCUMCanonical` —
   `valid_annotation_text_is_not_grammar`,

@@ -4,7 +4,8 @@
   Schemas: steward-measure-v1, steward-time-v1, steward-geo-v1,
   steward-geo-shift-v1 (declared datum socket),
   steward-geojson-v1, steward-cf-v1, steward-cf-time-v1,
-  steward-pipeline-v1 (hash-chained; chain state threads
+  steward-pipeline-v1 and steward-pipeline-v2 (hash-chained;
+  chain state threads
   through the batch stream). Strict throughout: exact key
   sets, no duplicates, no unknown fields, no coercions, exact
   rational magnitude strings ("95/1", never floats), canonical
@@ -42,6 +43,11 @@
   recounted from geometry the receipt does not carry; bare
   MSL is accepted as a declared datum label, its station/epoch
   ambiguity named in Steward.Geo, not resolved here; exact
+  Pipeline v2 (2026-12-22) adds the ninth schema,
+  steward-pipeline-v2: timestamped samples, multi-parent
+  windowAggregate over carried samples, socket-verified
+  nonzero timescaleShift; ledger
+  docs/PIPELINE-V2-2026-12-22.md. Exact
   magnitudes admit several exact spellings (95, 95/1, 190/2)
   compared by cross-multiplication — canonical spelling is
   required of pins, not magnitudes.
@@ -555,6 +561,9 @@ def checkLineState (state : Pipeline.ChainState)
     | some "steward-cf-time-v1" => (checkCfTime fields, state)
     | some "steward-pipeline-v1" =>
         let (v, state') := Pipeline.checkNode state fields
+        (pipelineVerdict v, state')
+    | some "steward-pipeline-v2" =>
+        let (v, state') := Pipeline.checkNodeV2 state fields
         (pipelineVerdict v, state')
     | some other =>
         (.schemaError s!"unknown schema {other}", state)

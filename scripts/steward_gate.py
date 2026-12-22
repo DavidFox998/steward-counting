@@ -4,7 +4,7 @@
 Emits strict JSONL receipts (steward-measure-v1, steward-time-v1,
 steward-geo-v1, steward-geo-shift-v1, steward-geojson-v1,
  steward-cf-v1,
-steward-cf-time-v1, steward-pipeline-v1 hash chains) and validates
+steward-cf-time-v1, steward-pipeline-v1/v2 hash chains) and validates
 them through `steward-receipt validate-batch -` with deterministic
 exit codes: 0 pass, 1 semantic failure, 2 schema/parse error.
 
@@ -964,6 +964,364 @@ def build_pipeline_chain(*, initial_node_id, source_pin,
         prev_hash = built["receiptHash"]
         curr_mag, curr_lock = next_mag, next_lock
     return chain
+
+
+
+# ------------------------------------------------------------------
+# Pipeline chains v2 (steward-pipeline-v2): timestamped samples,
+# multi-parent windowAggregate, socket-verified timescaleShift
+# ------------------------------------------------------------------
+
+def _require_int(name, value):
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an int, not {type(value).__name__}")
+    return value
+
+
+def make_timestamp(*, mjd_day, second_of_day):
+    """Timestamp reading: MJD day + exact second-of-day in the
+    lock's timescale. [86400, 86401) spells a UTC leap second;
+    only a socket-verified timescaleShift may carry it — ingest
+    and window samples require [0, 86400), enforced by the gate
+    and by build_window_aggregate_node."""
+    _require_int("mjd_day", mjd_day)
+    sod = Fraction(exact_str(second_of_day))
+    if sod < 0 or sod >= 86401:
+        raise ValueError(
+            "second_of_day outside [0, 86401): no reading spells that")
+    return {"mjdDay": str(mjd_day),
+            "secondOfDay": exact_str(sod)}
+
+
+_INT_STR_RE = re.compile(r"-?(?:0|[1-9]\d*)")
+
+
+def _parse_int_str(name, value):
+    if not isinstance(value, str) or not _INT_STR_RE.fullmatch(value) \
+            or value == "-0":
+        raise ValueError(f"{name} must be a canonical integer string")
+    return int(value)
+
+
+def _validate_timestamp(ts):
+    if not isinstance(ts, dict) or set(ts) != {"mjdDay", "secondOfDay"}:
+        raise ValueError(
+            "timestamp must have exactly {mjdDay, secondOfDay}")
+    return make_timestamp(
+        mjd_day=_parse_int_str("mjdDay", ts["mjdDay"]),
+        second_of_day=ts["secondOfDay"])
+
+
+def make_leap_socket(*, entries, source_pin, declared_by, source):
+    """Caller-declared leap-second socket, carried in the node:
+    entries are (effectiveMjdDay, taiMinusUtc) pairs, strictly
+    increasing by day, stepping by exactly one second. No table
+    is bundled; the pin names the source bytes, the gate verifies
+    arithmetic against these carried entries, not their truth."""
+    normalized = []
+    for entry in entries:
+        if isinstance(entry, dict):
+            if set(entry) != {"effectiveMjdDay", "taiMinusUtc"}:
+                raise ValueError(
+                    "leap entry must have exactly "
+                    "{effectiveMjdDay, taiMinusUtc}")
+            day = _parse_int_str(
+                "effectiveMjdDay", entry["effectiveMjdDay"])
+            offset = _parse_int_str(
+                "taiMinusUtc", entry["taiMinusUtc"])
+        else:
+            day, offset = entry
+            _require_int("effectiveMjdDay", day)
+            _require_int("taiMinusUtc", offset)
+        normalized.append({"effectiveMjdDay": str(day),
+                           "taiMinusUtc": str(offset)})
+    if not normalized:
+        raise ValueError("leap socket entries must be nonempty")
+    days = [int(e["effectiveMjdDay"]) for e in normalized]
+    offsets = [int(e["taiMinusUtc"]) for e in normalized]
+    if any(b <= a for a, b in zip(days, days[1:])):
+        raise ValueError("leap entries must increase by effective day")
+    if any(abs(b - a) != 1 for a, b in zip(offsets, offsets[1:])):
+        raise ValueError("leap offsets must step by exactly one second")
+    return {
+        "entries": normalized,
+        "sourcePin": validate_pin_format(source_pin),
+        "declaredBy": _require_declared("declared_by", declared_by),
+        "source": _require_declared("source", source),
+    }
+
+
+def _validate_leap_socket(sock):
+    if not isinstance(sock, dict) or set(sock) != {
+            "entries", "sourcePin", "declaredBy", "source"}:
+        raise ValueError(
+            "leapSocket must have exactly "
+            "{entries, sourcePin, declaredBy, source}")
+    if not isinstance(sock["entries"], list):
+        raise ValueError("leapSocket entries must be a list")
+    return make_leap_socket(
+        entries=sock["entries"], source_pin=sock["sourcePin"],
+        declared_by=sock["declaredBy"], source=sock["source"])
+
+
+def _timestamp_label(ts):
+    return Fraction(int(ts["mjdDay"]) * 86400) + Fraction(
+        ts["secondOfDay"])
+
+
+def _leap_offset_at(entries, day):
+    offset = None
+    for e in entries:
+        if int(e["effectiveMjdDay"]) <= day:
+            offset = int(e["taiMinusUtc"])
+    return offset
+
+
+def _timestamp_to_tai(timescale, ts, sock):
+    day = int(ts["mjdDay"])
+    sod = Fraction(ts["secondOfDay"])
+    if timescale == "TAI":
+        if sod >= 86400:
+            raise ValueError("TAI second-of-day must be ordinary")
+        return _timestamp_label(ts)
+    if timescale == "GPS":
+        if sod >= 86400:
+            raise ValueError("GPS second-of-day must be ordinary")
+        return _timestamp_label(ts) + 19
+    if timescale == "UTC":
+        offset = _leap_offset_at(sock["entries"], day)
+        if offset is None:
+            raise ValueError(
+                "UTC timestamp outside leap socket coverage")
+        if sod >= 86400 and _leap_offset_at(
+                sock["entries"], day + 1) != offset + 1:
+            raise ValueError(
+                "leap second label not proved by the socket")
+        return Fraction(day * 86400 + offset) + sod
+    raise ValueError(
+        f"timescaleShift is TAI/UTC/GPS only, not {timescale!r}: "
+        "MJD underlying scale is undeclared and calendar/CF "
+        "labels are not SI instants")
+
+
+def _decompose_label(label):
+    day = label.numerator // (label.denominator * 86400)
+    return make_timestamp(
+        mjd_day=day, second_of_day=label - day * 86400)
+
+
+def _tai_to_timestamp(timescale, tai, sock):
+    if timescale == "TAI":
+        return _decompose_label(tai)
+    if timescale == "GPS":
+        return _decompose_label(tai - 19)
+    if timescale == "UTC":
+        candidates = []
+        for e in sock["entries"]:
+            candidates.append(_decompose_label(
+                tai - int(e["taiMinusUtc"])))
+            day = int(e["effectiveMjdDay"]) - 1
+            sod = tai - (day * 86400 + int(e["taiMinusUtc"]) - 1)
+            if 86400 <= sod < 86401:
+                candidates.append(make_timestamp(
+                    mjd_day=day, second_of_day=sod))
+        for cand in candidates:
+            try:
+                if _timestamp_to_tai("UTC", cand, sock) == tai:
+                    return cand
+            except ValueError:
+                continue
+        raise ValueError(
+            "TAI instant outside leap socket coverage")
+    raise ValueError(
+        f"timescaleShift is TAI/UTC/GPS only, not {timescale!r}")
+
+
+def convert_timestamp(*, from_timescale, to_timescale, timestamp,
+                      leap_socket):
+    """Same instant, relabelled TAI/UTC/GPS through the carried
+    socket. Returns (output_timestamp, parameter) where
+    parameter is the derived label delta — computed here and
+    recomputed by the Lean gate, never caller-asserted."""
+    sock = _validate_leap_socket(leap_socket)
+    ts = _validate_timestamp(timestamp)
+    if from_timescale == to_timescale:
+        raise ValueError("timescaleShift must change the timescale")
+    tai = _timestamp_to_tai(from_timescale, ts, sock)
+    out = _tai_to_timestamp(to_timescale, tai, sock)
+    return out, _timestamp_label(out) - _timestamp_label(ts)
+
+
+def _pipeline_v2_node(node_id, parents, kind, parameter,
+                      bridge_pin, in_mag, in_ts, in_lock,
+                      out_mag, out_ts, out_lock,
+                      samples=None, leap_socket=None):
+    unsigned = {
+        "schema": "steward-pipeline-v2",
+        "nodeId": node_id,
+        "parentHashes": parents,
+        "claimLabel": "Measured",
+        "op": {"kind": kind,
+               "parameter": exact_str(parameter),
+               "bridgePin": validate_pin_format(bridge_pin)},
+        "input": {"magnitude": exact_str(in_mag),
+                  "timestamp": in_ts, "lock": in_lock},
+        "output": {"magnitude": exact_str(out_mag),
+                   "timestamp": out_ts, "lock": out_lock},
+        "samples": samples if samples is not None else [],
+        "leapSocket": leap_socket,
+    }
+    return {**unsigned,
+            "receiptHash": compute_node_hash(unsigned)}
+
+
+def build_pipeline_chain_v2(*, initial_node_id, source_pin,
+                            initial_mag, initial_timestamp,
+                            initial_lock, steps):
+    """Linear steward-pipeline-v2 chain: timestamped ingest,
+    then unitConvert / datumShift (timestamp preserved) /
+    timescaleShift steps. A timescaleShift step carries
+    leap_socket; its output timestamp and parameter are derived
+    through the socket (a supplied parameter must equal the
+    derived label delta), and bridge_pin defaults to the socket
+    sourcePin, which must become the output leapTablePin.
+    windowAggregate is multi-parent: build_window_aggregate_node.
+    """
+    validate_pin_format(source_pin)
+    if not initial_node_id:
+        raise ValueError("initial_node_id must be declared")
+    curr_mag = Fraction(exact_str(initial_mag))
+    curr_ts = _validate_timestamp(initial_timestamp)
+    if Fraction(curr_ts["secondOfDay"]) >= 86400:
+        raise ValueError(
+            "ingest timestamp must be ordinary [0, 86400); a leap "
+            "label needs a socket-verified timescaleShift")
+    curr_lock = _validate_context_lock(initial_lock)
+    seen_ids = {initial_node_id}
+    ingest = _pipeline_v2_node(
+        initial_node_id, [source_pin], "ingest", 1, source_pin,
+        curr_mag, curr_ts, curr_lock, curr_mag, curr_ts, curr_lock)
+    chain = [ingest]
+    prev_hash = ingest["receiptHash"]
+    for step in steps:
+        op_kind = step["op_kind"]
+        node_id = step["node_id"]
+        if op_kind not in ALLOWED_STEP_OPS or op_kind == "ingest":
+            raise ValueError(f"Invalid step op_kind: {op_kind!r}")
+        if op_kind == "windowAggregate":
+            raise ValueError(
+                "windowAggregate is multi-parent in v2: use "
+                "build_window_aggregate_node over the sample nodes")
+        if not node_id or node_id in seen_ids:
+            raise ValueError(f"Duplicate/empty node_id: {node_id!r}")
+        seen_ids.add(node_id)
+        next_lock = _validate_context_lock(step["output_lock"])
+        leap_socket = None
+        next_ts = curr_ts
+        if op_kind == "unitConvert":
+            parameter = Fraction(exact_str(step["parameter"]))
+            bridge_pin = step.get("bridge_pin", source_pin)
+            if next_lock["unitGrain"] != curr_lock["unitGrain"]:
+                raise ValueError(
+                    "unitConvert cannot change unit grain: "
+                    f"{curr_lock['unitGrain']!r} -> "
+                    f"{next_lock['unitGrain']!r} would erase or "
+                    "invent an annotation grain")
+            if parameter == 0:
+                raise ValueError(
+                    "unitConvert scale factor cannot be zero")
+            next_mag = curr_mag * parameter
+        elif op_kind == "datumShift":
+            parameter = Fraction(exact_str(step["parameter"]))
+            bridge_pin = step.get("bridge_pin", source_pin)
+            next_mag = curr_mag + parameter
+        else:  # timescaleShift
+            if "leap_socket" not in step:
+                raise ValueError(
+                    "timescaleShift requires leap_socket: a pin "
+                    "alone verifies nothing")
+            leap_socket = _validate_leap_socket(step["leap_socket"])
+            bridge_pin = step.get(
+                "bridge_pin", leap_socket["sourcePin"])
+            if bridge_pin != leap_socket["sourcePin"] or \
+                    bridge_pin != next_lock["leapTablePin"]:
+                raise ValueError(
+                    "timescaleShift bridge_pin must be the socket "
+                    "sourcePin and the output leapTablePin")
+            next_ts, parameter = convert_timestamp(
+                from_timescale=curr_lock["timescale"],
+                to_timescale=next_lock["timescale"],
+                timestamp=curr_ts, leap_socket=leap_socket)
+            if "parameter" in step and Fraction(
+                    exact_str(step["parameter"])) != parameter:
+                raise ValueError(
+                    "timescaleShift parameter is derived, not "
+                    f"asserted: label delta is {parameter}")
+            next_mag = curr_mag
+        built = _pipeline_v2_node(
+            node_id, [prev_hash], op_kind, parameter, bridge_pin,
+            curr_mag, curr_ts, curr_lock,
+            next_mag, next_ts, next_lock,
+            leap_socket=leap_socket)
+        chain.append(built)
+        prev_hash = built["receiptHash"]
+        curr_mag, curr_ts, curr_lock = next_mag, next_ts, next_lock
+    return chain
+
+
+def build_window_aggregate_node(*, node_id, parent_nodes, root_pin):
+    """Multi-parent windowAggregate node: parents are exactly the
+    carried sample nodes, in order. Samples are copied from the
+    parents' outputs (the gate re-checks the copy against the
+    chain), must share one identical ContextLock and strictly
+    increasing ordinary timestamps; output is the exact sum at
+    the last sample's timestamp, parameter the sample count,
+    bridgePin the common root pin. Append after every parent."""
+    validate_pin_format(root_pin)
+    if not node_id:
+        raise ValueError("node_id must be declared")
+    parents = list(parent_nodes)
+    if not parents:
+        raise ValueError("windowAggregate over zero samples refused")
+    hashes = []
+    samples = []
+    for node in parents:
+        if not isinstance(node, dict) or \
+                node.get("schema") != "steward-pipeline-v2":
+            raise ValueError(
+                "window parents must be steward-pipeline-v2 nodes")
+        hashes.append(validate_pin_format(node["receiptHash"]))
+        out = node["output"]
+        samples.append({
+            "magnitude": exact_str(out["magnitude"]),
+            "timestamp": _validate_timestamp(out["timestamp"]),
+            "lock": _validate_context_lock(out["lock"]),
+        })
+    if len(set(hashes)) != len(hashes):
+        raise ValueError(
+            "window parents must be distinct; a sample counted "
+            "twice is not a window")
+    lock = samples[0]["lock"]
+    if any(s["lock"] != lock for s in samples):
+        raise ValueError(
+            "window samples do not all carry one identical "
+            "ContextLock")
+    labels = [_timestamp_label(s["timestamp"]) for s in samples]
+    if any(Fraction(s["timestamp"]["secondOfDay"]) >= 86400
+           for s in samples):
+        raise ValueError(
+            "window samples require ordinary timestamps")
+    if any(b <= a for a, b in zip(labels, labels[1:])):
+        raise ValueError(
+            "window sample timestamps must strictly increase")
+    total = sum((Fraction(s["magnitude"]) for s in samples),
+                Fraction(0))
+    return _pipeline_v2_node(
+        node_id, hashes, "windowAggregate", len(samples), root_pin,
+        Fraction(samples[0]["magnitude"]), samples[0]["timestamp"],
+        lock, total, samples[-1]["timestamp"], lock,
+        samples=samples)
+
 
 
 def _check_json_value(value, path="receipt"):

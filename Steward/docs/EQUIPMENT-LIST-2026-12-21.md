@@ -100,12 +100,15 @@ public UCUM framing held until the accuracy gate clears.
 
 ## C. Pipeline v2 and adapter depth
 
-16. **steward-pipeline-v2 schema.** Timestamped samples
-    (nonzero timescaleShift verifiable), windowAggregate with
-    the sample set carried (fold recomputed by the gate),
-    multi-parent nodes with declared join semantics, signed
-    receipts (key identity as declared socket, never bundled
-    keys). v1 refusals stay printed until v2 lands.
+16. **steward-pipeline-v2 schema — LANDED 2026-12-22.**
+    Timestamped samples, nonzero timescaleShift socket-verified
+    (TAI/UTC/GPS, leap socket carried), windowAggregate with
+    the sample set carried and parents exactly the sample
+    nodes (fold recomputed by the gate), multi-parent join
+    semantics declared in docs/PIPELINE-V2-2026-12-22.md.
+    Remaining: signed receipts (key identity as declared
+    socket, never bundled keys); window sum-only, uniform
+    stride not required. v1 refusals stay printed in v1.
 17. **GeoJSON depth — PARTLY LANDED 2026-12-22.** Geometry-type
     validation (declared subset, Polygon ring closure, Multi*
     nesting, position arity, junk refused), foreign-member

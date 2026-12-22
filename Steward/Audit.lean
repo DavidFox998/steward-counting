@@ -183,6 +183,10 @@ import Steward
 #print axioms Steward.Pipeline.pipeline_claim_monotone
 #print axioms Steward.Pipeline.westport_tide_pipeline_check
 #print axioms Steward.Pipeline.beats_lock_grain_is_beats
+#print axioms Steward.Pipeline.windowFoldTimestamped_requires_uniform_lock
+#print axioms Steward.Pipeline.window_fold_timestamped_sum
+#print axioms Steward.Pipeline.window_fold_timestamped_refusals
+#print axioms Steward.Pipeline.timescale_shift_socket_verified
 
 #print axioms Steward.Geo.crs_parse_code_roundtrip
 #print axioms Steward.Geo.epsg_order_is_not_geojson_order

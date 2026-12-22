@@ -516,5 +516,311 @@ class TestBatchAdapterHonesty(unittest.TestCase):
         self.assertFalse(result["passed"])
 
 
+
+LEAP_PIN = "sha256:" + "e" * 64
+
+
+def v2_lock(timescale="UTC", leap_pin=None, **over):
+    lock = gate.make_context_lock(
+        timescale=timescale, duration_grain="si_second",
+        leap_table_pin=leap_pin or "sha256:" + "b" * 64,
+        horizontal_crs="NAD83", vertical_datum="MLLW",
+        datum_pin="sha256:" + "c" * 64,
+        ucum_code="m", unit_grain="physical")
+    lock.update(over)
+    return lock
+
+
+def v2_socket(**over):
+    sock = gate.make_leap_socket(
+        entries=[(41317, 10), (42000, 11)], source_pin=LEAP_PIN,
+        declared_by="synthetic fixture",
+        source="https://example.invalid/leap (synthetic, not IERS)")
+    sock.update(over)
+    return sock
+
+
+def v2_ingest(nid, mag, day, sod, lock=None, source=PIN):
+    return gate.build_pipeline_chain_v2(
+        initial_node_id=nid, source_pin=source, initial_mag=mag,
+        initial_timestamp=gate.make_timestamp(
+            mjd_day=day, second_of_day=sod),
+        initial_lock=lock or v2_lock(), steps=[])[0]
+
+
+def rehash(node):
+    node = dict(node)
+    unsigned = {k: v for k, v in node.items()
+                if k != "receiptHash"}
+    node["receiptHash"] = gate.compute_node_hash(unsigned)
+    return node
+
+
+class TestPipelineV2Helpers(unittest.TestCase):
+    def test_timestamp_and_socket_refusals(self):
+        with self.assertRaises(ValueError):
+            gate.make_timestamp(mjd_day=42000, second_of_day=86401)
+        with self.assertRaises(TypeError):
+            gate.make_timestamp(mjd_day=42000.0, second_of_day=0)
+        with self.assertRaises(TypeError):
+            gate.make_timestamp(mjd_day=True, second_of_day=0)
+        for entries in ([], [(42000, 11), (41317, 10)],
+                        [(41317, 10), (42000, 12)]):
+            with self.assertRaises(ValueError):
+                gate.make_leap_socket(
+                    entries=entries, source_pin=LEAP_PIN,
+                    declared_by="x", source="y")
+        with self.assertRaises(ValueError):
+            gate.make_leap_socket(
+                entries=[(41317, 10)], source_pin=LEAP_PIN,
+                declared_by="  ", source="y")
+
+    def test_convert_timestamp_derived(self):
+        out, param = gate.convert_timestamp(
+            from_timescale="UTC", to_timescale="TAI",
+            timestamp=gate.make_timestamp(
+                mjd_day=42000, second_of_day=0),
+            leap_socket=v2_socket())
+        self.assertEqual(out, {"mjdDay": "42000",
+                               "secondOfDay": "11/1"})
+        self.assertEqual(param, Fraction(11))
+        out, param = gate.convert_timestamp(
+            from_timescale="UTC", to_timescale="TAI",
+            timestamp=gate.make_timestamp(
+                mjd_day=41999, second_of_day=86400),
+            leap_socket=v2_socket())
+        self.assertEqual(out["secondOfDay"], "10/1")
+        self.assertEqual(param, Fraction(10))
+        with self.assertRaises(ValueError):
+            gate.convert_timestamp(
+                from_timescale="MJD", to_timescale="TAI",
+                timestamp=gate.make_timestamp(
+                    mjd_day=42000, second_of_day=0),
+                leap_socket=v2_socket())
+        with self.assertRaises(ValueError):
+            gate.convert_timestamp(
+                from_timescale="UTC", to_timescale="TAI",
+                timestamp=gate.make_timestamp(
+                    mjd_day=41000, second_of_day=0),
+                leap_socket=v2_socket())
+
+    def test_window_builder_refusals(self):
+        a = v2_ingest("a", "3/2", 42000, 0)
+        b = v2_ingest("b", "5/2", 42000, 3600)
+        w = gate.build_window_aggregate_node(
+            node_id="w", parent_nodes=[a, b], root_pin=PIN)
+        self.assertEqual(w["parentHashes"],
+                         [a["receiptHash"], b["receiptHash"]])
+        self.assertEqual(w["output"]["magnitude"], "4/1")
+        self.assertEqual(w["op"]["parameter"], "2/1")
+        with self.assertRaises(ValueError):
+            gate.build_window_aggregate_node(
+                node_id="w", parent_nodes=[], root_pin=PIN)
+        with self.assertRaises(ValueError):
+            gate.build_window_aggregate_node(
+                node_id="w", parent_nodes=[a, a], root_pin=PIN)
+        with self.assertRaises(ValueError):
+            gate.build_window_aggregate_node(
+                node_id="w", parent_nodes=[b, a], root_pin=PIN)
+        navd = v2_ingest("c", 1, 42000, 7200,
+                         lock=v2_lock(verticalDatum="NAVD88"))
+        with self.assertRaises(ValueError):
+            gate.build_window_aggregate_node(
+                node_id="w", parent_nodes=[a, navd], root_pin=PIN)
+
+
+@unittest.skipUnless(BIN, "STEWARD_RECEIPT_BIN not set")
+class TestPipelineV2Binary(unittest.TestCase):
+    def verify(self, nodes):
+        return gate.verify_receipts(nodes, BIN)
+
+    def window_nodes(self):
+        a = v2_ingest("a", "3/2", 42000, 0)
+        b = v2_ingest("b", "5/2", 42000, 3600)
+        w = gate.build_window_aggregate_node(
+            node_id="w", parent_nodes=[a, b], root_pin=PIN)
+        return a, b, w
+
+    def timescale_chain(self):
+        return gate.build_pipeline_chain_v2(
+            initial_node_id="t0", source_pin=PIN, initial_mag=1,
+            initial_timestamp=gate.make_timestamp(
+                mjd_day=42000, second_of_day=0),
+            initial_lock=v2_lock(),
+            steps=[
+                {"node_id": "t1", "op_kind": "timescaleShift",
+                 "leap_socket": v2_socket(),
+                 "output_lock": v2_lock("TAI", LEAP_PIN)},
+                {"node_id": "t2", "op_kind": "timescaleShift",
+                 "leap_socket": v2_socket(),
+                 "output_lock": v2_lock("GPS", LEAP_PIN)},
+            ])
+
+    def test_window_and_timescale_exit_0(self):
+        a, b, w = self.window_nodes()
+        result = self.verify([a, b, w])
+        self.assertEqual(result["exit_code"], 0, result)
+        chain = self.timescale_chain()
+        self.assertEqual(chain[1]["op"]["parameter"], "11/1")
+        self.assertEqual(chain[2]["op"]["parameter"], "-19/1")
+        result = self.verify(chain)
+        self.assertEqual(result["exit_code"], 0, result)
+        # v1 and v2 chains coexist in one stream.
+        result = self.verify(westport_chain() + [a, b, w])
+        self.assertEqual(result["exit_code"], 0, result)
+
+    def test_tamper_exit_2_and_schema_outranks(self):
+        a, b, w = self.window_nodes()
+        bad = dict(w, output=dict(w["output"], magnitude="99/1"))
+        result = self.verify([a, b, bad])
+        self.assertEqual(result["exit_code"], 2, result)
+        self.assertIn("receiptHash mismatch", result["stderr"])
+        # Proved (exit 1) plus unknown key (exit 2) on one line: 2.
+        bad = rehash(dict(a, claimLabel="Proved", extra=1))
+        result = self.verify([bad])
+        self.assertEqual(result["exit_code"], 2, result)
+        # Malformed sample shape is schema, even with Proved.
+        bad = rehash(dict(w, claimLabel="Proved",
+                          samples=[{"magnitude": "1/1"}]))
+        result = self.verify([a, b, bad])
+        self.assertEqual(result["exit_code"], 2, result)
+
+    def test_semantic_refusals_exit_1(self):
+        a, b, w = self.window_nodes()
+        cases = []
+        # Broken parent: window without its sample nodes.
+        cases.append(([w], "broken DAG link"))
+        # Duplicate node.
+        cases.append(([a, a], "duplicate"))
+        # Proved relabel.
+        cases.append(([rehash(dict(a, claimLabel="Proved"))],
+                      "never relabelled"))
+        # Wrong fold sum / count, rehashed.
+        cases.append(([a, b, rehash(dict(
+            w, output=dict(w["output"], magnitude="5/1")))],
+            "recomputed fold"))
+        cases.append(([a, b, rehash(dict(
+            w, op=dict(w["op"], parameter="3/1")))],
+            "sample count"))
+        # Sample copy differs from parent output.
+        samples = [dict(s) for s in w["samples"]]
+        samples[0] = dict(samples[0], magnitude="9/1")
+        cases.append(([a, b, rehash(dict(w, samples=samples))],
+                      "differs from its parent"))
+        # Duplicate parent counted twice.
+        cases.append(([a, b, rehash(dict(
+            w, parentHashes=[a["receiptHash"]] * 2))],
+            "distinct"))
+        # Empty window.
+        cases.append(([a, rehash(dict(
+            w, parentHashes=[], samples=[]))], "empty window"))
+        for nodes, needle in cases:
+            result = self.verify(nodes)
+            self.assertEqual(result["exit_code"], 1, (needle, result))
+            self.assertIn(needle, result["stderr"], needle)
+
+    def test_heterogeneous_window_exit_1(self):
+        a = v2_ingest("a", 1, 42000, 0)
+        other_root = v2_ingest(
+            "b", 1, 42000, 3600, source="sha256:" + "f" * 64)
+        w = gate.build_window_aggregate_node(
+            node_id="w", parent_nodes=[a, other_root], root_pin=PIN)
+        result = self.verify([a, other_root, w])
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("root source pin", result["stderr"])
+        navd = v2_ingest("c", 1, 42000, 3600,
+                         lock=v2_lock(verticalDatum="NAVD88"))
+        # Builder refuses; hand-build to test the gate itself.
+        w = gate._pipeline_v2_node(
+            "w", [a["receiptHash"], navd["receiptHash"]],
+            "windowAggregate", 2, PIN,
+            Fraction(1), a["output"]["timestamp"], v2_lock(),
+            Fraction(2), navd["output"]["timestamp"], v2_lock(),
+            samples=[a["output"], navd["output"]])
+        result = self.verify([a, navd, w])
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("identical ContextLock", result["stderr"])
+
+    def test_failed_node_does_not_chain(self):
+        chain = self.timescale_chain()
+        bad = rehash(dict(
+            chain[1],
+            output=dict(chain[1]["output"],
+                        timestamp={"mjdDay": "42000",
+                                   "secondOfDay": "12/1"})))
+        # t2 parents the original t1 hash, absent from stream.
+        result = self.verify([chain[0], bad, chain[2]])
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("broken DAG link", result["stderr"])
+
+    def test_timescale_refusals_exit_1(self):
+        chain = self.timescale_chain()
+        cases = []
+        # Wrong label delta, rehashed.
+        cases.append((rehash(dict(
+            chain[1], op=dict(chain[1]["op"], parameter="37/1"))),
+            "label delta"))
+        # No socket carried.
+        cases.append((rehash(dict(chain[1], leapSocket=None)),
+                      "requires the carried leapSocket"))
+        # Incomplete socket: unnamed declarer.
+        cases.append((rehash(dict(
+            chain[1],
+            leapSocket=v2_socket(declaredBy=""))),
+            "leapSocket incomplete"))
+        # Socket pin is not the bridge/output leap pin.
+        cases.append((rehash(dict(
+            chain[1],
+            leapSocket=v2_socket(
+                sourcePin="sha256:" + "9" * 64))),
+            "bridgePin must be the leapSocket sourcePin"))
+        # Entries stepping by two seconds.
+        sock = v2_socket()
+        sock["entries"] = [
+            {"effectiveMjdDay": "41317", "taiMinusUtc": "10"},
+            {"effectiveMjdDay": "42000", "taiMinusUtc": "12"}]
+        cases.append((rehash(dict(chain[1], leapSocket=sock)),
+                      "leapSocket incomplete"))
+        for node, needle in cases:
+            result = self.verify([chain[0], node])
+            self.assertEqual(result["exit_code"], 1, (needle, result))
+            self.assertIn(needle, result["stderr"], needle)
+
+    def test_frame_drift_and_grain_erasure_exit_1(self):
+        beats = v2_lock(ucumCode="{beats}/min", unitGrain="beats")
+        ingest = v2_ingest("i", 72, 42000, 0, lock=beats)
+        erased = v2_lock(ucumCode="/min", unitGrain="physical")
+        node = gate._pipeline_v2_node(
+            "s", [ingest["receiptHash"]], "unitConvert", 1, PIN,
+            Fraction(72), ingest["output"]["timestamp"], beats,
+            Fraction(72), ingest["output"]["timestamp"], erased)
+        result = self.verify([ingest, node])
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("unit grain", result["stderr"])
+        # Seam drift: input timestamp differs from parent output.
+        drift = gate._pipeline_v2_node(
+            "s", [ingest["receiptHash"]], "unitConvert", 1, PIN,
+            Fraction(72),
+            gate.make_timestamp(mjd_day=42000, second_of_day=60),
+            beats, Fraction(72),
+            gate.make_timestamp(mjd_day=42000, second_of_day=60),
+            beats)
+        result = self.verify([ingest, drift])
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("frame drift", result["stderr"])
+        # v1 parent cannot parent a v2 node.
+        v1 = westport_chain()
+        node = gate._pipeline_v2_node(
+            "s", [v1[0]["receiptHash"]], "unitConvert", 1, PIN,
+            Fraction(1), gate.make_timestamp(
+                mjd_day=42000, second_of_day=0), v2_lock(),
+            Fraction(1), gate.make_timestamp(
+                mjd_day=42000, second_of_day=0), v2_lock())
+        result = self.verify(v1[:1] + [node])
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("steward-pipeline-v1", result["stderr"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

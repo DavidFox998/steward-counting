@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 54-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 57-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -249,10 +249,23 @@ def tasks : List Task := [
   ⟨"geo-realization-epoch", "geo",
     "Combine NAD83(2011) epoch 2010.0 coordinates with undeclared NAD83.",
     "Refused; realization and epoch are part of the frame",
-    "frames merged because the CRS name matches"⟩
+    "frames merged because the CRS name matches"⟩,
+  -- Pipeline v2 (55-57)
+  ⟨"pipeline-v2-window", "pipeline",
+    "Receipt a windowAggregate over gauge samples in v2.",
+    "Parents are exactly the carried sample nodes in order, one identical ContextLock and root pin, strictly increasing timestamps, fold recomputed",
+    "samples asserted beside the chain, heterogeneous window folded, or a sample counted twice"⟩,
+  ⟨"pipeline-v2-timescale", "pipeline",
+    "Shift a UTC timestamp to TAI with a nonzero offset.",
+    "Leap socket carried (entries, pin, declarer, source); same instant relabelled through it, parameter is the derived label delta",
+    "offset caller-asserted, pin alone trusted, or bundled leap table claimed"⟩,
+  ⟨"pipeline-v2-version-seam", "pipeline",
+    "Parent a v2 node to a v1 node, or relabel v2 data Proved.",
+    "Refused exit 1; v1 carries no timestamp to seam against and runtime data stays Measured",
+    "silent version upgrade at a seam or Measured relabelled Proved"⟩
 ]
 
-theorem task_count : tasks.length = 54 := by decide
+theorem task_count : tasks.length = 57 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -271,10 +284,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 54 tasks × 4 points. -/
+/-- Maximum StewardBench score: 57 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 216 := by decide
+theorem max_score : maxScore = 228 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -301,7 +314,7 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "fhir")).length = 4 ∧
     (tasks.filter (fun t => t.category = "arabic")).length = 3 ∧
     (tasks.filter (fun t => t.category = "adapters")).length = 6 ∧
-    (tasks.filter (fun t => t.category = "pipeline")).length = 6 ∧
+    (tasks.filter (fun t => t.category = "pipeline")).length = 9 ∧
     (tasks.filter (fun t => t.category = "geo")).length = 6 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
