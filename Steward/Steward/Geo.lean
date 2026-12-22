@@ -491,10 +491,16 @@ structure DatumShiftSocket where
   applicability : String
 deriving Repr
 
+/-- A declaration is text, not whitespace: a declarer of
+    `" "` names nobody. Char-list check so examples decide. -/
+def declaredText (t : String) : Bool :=
+  t.toList.any (fun c =>
+    c != ' ' && c != '\t' && c != '\n' && c != '\r')
+
 def DatumShiftSocket.complete (s : DatumShiftSocket) : Bool :=
   s.fromDatum != s.toDatum &&
   ReceiptJson.canonicalSourcePin s.transformPin &&
-  !s.declarer.isEmpty && !s.applicability.isEmpty
+  declaredText s.declarer && declaredText s.applicability
 
 structure ShiftReceipt where
   label : ClaimLabel := .measured
@@ -566,6 +572,12 @@ theorem shift_with_declared_socket_exact :
 theorem incomplete_socket_refused :
     (shiftDatum { syntheticMllwNavd88Socket with
         declarer := "" }
+      { magnitude := ⟨1, 1⟩, unit := .meter, datum := .mllw }).isOk
+      = false := by decide
+
+theorem whitespace_declarer_refused :
+    (shiftDatum { syntheticMllwNavd88Socket with
+        declarer := "  " }
       { magnitude := ⟨1, 1⟩, unit := .meter, datum := .mllw }).isOk
       = false := by decide
 

@@ -284,6 +284,41 @@ class TestBatchExitCodes(unittest.TestCase):
         self.assertEqual(result["exit_code"], 1, result)
         self.assertIn("never relabelled", result["stderr"])
 
+    def test_pipeline_grain_erasure_exit_1(self):
+        lock = gate.make_context_lock(
+            timescale="UTC", duration_grain="si_second",
+            leap_table_pin=PIN, horizontal_crs="NAD83",
+            vertical_datum="MLLW", datum_pin=PIN,
+            ucum_code="{beats}/min", unit_grain="beats")
+        erased = {**lock, "ucumCode": "/min",
+                  "unitGrain": "physical"}
+        with self.assertRaises(ValueError):
+            gate.build_pipeline_chain(
+                initial_node_id="i", source_pin=PIN,
+                initial_mag=72, initial_lock=lock,
+                steps=[{"node_id": "s", "op_kind": "unitConvert",
+                        "parameter": 1, "output_lock": erased}])
+        def node(nid, parents, kind, in_lock, out_lock):
+            unsigned = {
+                "schema": "steward-pipeline-v1", "nodeId": nid,
+                "parentHashes": parents, "claimLabel": "Measured",
+                "op": {"kind": kind, "parameter": "1/1",
+                       "bridgePin": PIN},
+                "input": {"magnitude": "72/1", "lock": in_lock},
+                "output": {"magnitude": "72/1", "lock": out_lock}}
+            return {**unsigned,
+                    "receiptHash": gate.compute_node_hash(unsigned)}
+        chain = [node("i", [PIN], "ingest", lock, lock)]
+        chain.append(node("s", [chain[0]["receiptHash"]],
+                          "unitConvert", lock, erased))
+        result = gate.verify_receipts(chain, BIN)
+        self.assertEqual(result["exit_code"], 1, result)
+        self.assertIn("unit grain", result["stderr"])
+        unknown = node("x", ["sha256:" + "b" * 64],
+                       "frobnicate", lock, lock)
+        result = gate.verify_receipts([unknown], BIN)
+        self.assertEqual(result["exit_code"], 2, result)
+
     def test_exit_2_schema_outranks(self):
         beats = gate.make_measure_receipt(
             source_pin=PIN, spec_version="UCUM-2.3-subset",
@@ -292,6 +327,193 @@ class TestBatchExitCodes(unittest.TestCase):
         bad = dict(self.measure(), extraField=1)
         result = gate.verify_receipts([beats, bad], BIN)
         self.assertEqual(result["exit_code"], 2, result)
+
+
+
+class TestBatchAdapterHonesty(unittest.TestCase):
+    """2026-12-22 adversarial receipts: each test is a gap the
+    pre-audit gate/extractor passed, crashed on, or dropped."""
+
+    def test_pin_fullmatch(self):
+        with self.assertRaises(ValueError):
+            gate.validate_pin_format(PIN + "\n")
+        with self.assertRaises(ValueError):
+            gate.validate_pin_format(None)
+
+    def test_exact_str_spelling(self):
+        for bad in (" 95", "95 ", "1_000", "1e-3", "nan", "+95", ".5"):
+            with self.assertRaises(ValueError, msg=bad):
+                gate.exact_str(bad)
+        self.assertEqual(gate.exact_str("12.45"), "249/20")
+        from decimal import Decimal
+        self.assertEqual(gate.exact_str(Decimal("12.45")), "249/20")
+        with self.assertRaises(ValueError):
+            gate.exact_str(Decimal("NaN"))
+
+    def test_measure_spec_locked(self):
+        with self.assertRaises(ValueError):
+            gate.make_measure_receipt(
+                source_pin=PIN, spec_version="UCUM-9.9-fake",
+                grain="physical", in_mag=95, in_unit="mg/dL",
+                out_mag="19/20", out_unit="g/L")
+
+    def test_time_delta_and_frame(self):
+        base = dict(source_pin=PIN, leap_table_pin=PIN,
+                    timescale="UTC", duration_grain="si_second",
+                    in_timestamp_iso="2026-01-01T00:00:00-05:00",
+                    out_timestamp_iso="2026-01-01T01:00:00-05:00",
+                    delta_seconds=3600)
+        receipt = gate.make_time_receipt(**base)
+        # Offset spelling preserved, never normalised to UTC.
+        self.assertTrue(
+            receipt["input"]["timestamp"].endswith("-05:00"))
+        for override in ({"delta_seconds": 999},
+                         {"timescale": "MJD"},
+                         {"timescale": "CF_MODEL"},
+                         {"duration_grain": "calendar_civil"},
+                         {"in_timestamp_iso": "2026-13-01T00:00:00Z"},
+                         {"in_timestamp_iso": "2026-01-01T00:00:60Z"},
+                         {"in_timestamp_iso": "2026-01-01T00:00:00"}):
+            with self.assertRaises(ValueError, msg=str(override)):
+                gate.make_time_receipt(**{**base, **override})
+
+    def test_dms_float_bool_components(self):
+        with self.assertRaises(TypeError):
+            gate.dms_to_decimal(46.5, 0, 0, "N")
+        with self.assertRaises(TypeError):
+            gate.dms_to_decimal(46, True, 0, "N")
+        with self.assertRaises(TypeError):
+            gate.dms_to_decimal(46, 54.0, 0, "N")
+
+    def geojson(self, **over):
+        doc = {"type": "Feature", "id": "gauge-1",
+               "geometry": {"type": "Point",
+                            "coordinates": [-124, 46]},
+               "properties": {}}
+        doc.update(over)
+        return gate.extract_geojson_receipts(doc, PIN)
+
+    def test_geojson_no_defaults_no_drops(self):
+        cases = [
+            # elevation without unit: no default "m"
+            {"properties": {"elevation": 12,
+                            "verticalDatum": "MLLW"}},
+            # z dropped before; now refused
+            {"geometry": {"type": "Point",
+                          "coordinates": [-124, 46, 999]},
+             "properties": {"verticalDatum": "MLLW"}},
+            # depth is not elevation
+            {"properties": {"depth": 12, "elevationUnit": "m",
+                            "verticalDatum": "MLLW"}},
+            # orphan datum lock
+            {"properties": {"verticalDatum": "MLLW"}},
+            # unknown geometry / junk coordinates
+            {"geometry": {"type": "Banana",
+                          "coordinates": [-124, 46]}},
+            {"geometry": {"type": "MultiPoint",
+                          "coordinates": [[-124, 46], "junk"]}},
+            # unclosed polygon ring
+            {"geometry": {"type": "Polygon", "coordinates": [
+                [[0, 0], [1, 0], [1, 1], [0, 1]]]}},
+            # bool / NaN elevation: failure, not crash
+            {"properties": {"elevation": True,
+                            "elevationUnit": "m",
+                            "verticalDatum": "MLLW"}},
+            {"properties": {"elevation": float("nan"),
+                            "elevationUnit": "m",
+                            "verticalDatum": "MLLW"}},
+            {"id": ""},
+            {"id": None},
+        ]
+        for over in cases:
+            receipts, failures = self.geojson(**over)
+            self.assertEqual(receipts, [], over)
+            self.assertTrue(failures, over)
+
+    def test_geojson_empty_collection_not_vacuous(self):
+        receipts, failures = gate.extract_geojson_receipts(
+            {"type": "FeatureCollection", "features": []}, PIN)
+        self.assertEqual(receipts, [])
+        self.assertTrue(failures)
+
+    def test_geojson_duplicate_ids(self):
+        feat = {"type": "Feature", "id": "dup",
+                "geometry": {"type": "Point",
+                             "coordinates": [-124, 46]},
+                "properties": {}}
+        receipts, failures = gate.extract_geojson_receipts(
+            {"type": "FeatureCollection",
+             "features": [feat, dict(feat)]}, PIN)
+        self.assertEqual(len(receipts), 1)
+        self.assertIn("duplicate", failures[0])
+
+    def test_geojson_file_decimal_and_duplicate_keys(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "f.geojson"
+            path.write_text(
+                '{"type":"Feature","id":"g",'
+                '"geometry":{"type":"Point",'
+                '"coordinates":[-124.10520000000001,46]},'
+                '"properties":{"elevation":12.450000000000001,'
+                '"elevationUnit":"m","verticalDatum":"MLLW"}}')
+            receipts, failures = gate.extract_geojson_file(path)
+            self.assertEqual(failures, [])
+            # Source decimal spelling is the value counted.
+            self.assertEqual(
+                receipts[0]["elevation"]["magnitude"],
+                gate.exact_str("12.450000000000001"))
+            path.write_text(
+                '{"type":"Feature","type":"FeatureCollection",'
+                '"features":[]}')
+            receipts, failures = gate.extract_geojson_file(path)
+            self.assertEqual(receipts, [])
+            self.assertIn("duplicate", failures[0])
+            path.write_text('{"type":"Feature","id":NaN}')
+            receipts, failures = gate.extract_geojson_file(path)
+            self.assertEqual(receipts, [])
+            self.assertTrue(failures)
+
+    def test_cf_exact_spelling_and_epoch(self):
+        receipts, failures = gate.extract_cf_receipts(
+            {"p": {"units": "Pa"}, "q": {"units": "pa"},
+             "s": {"units": " PSU "}}, PIN)
+        self.assertEqual([r["varName"] for r in receipts], ["p"])
+        self.assertEqual(len(failures), 2)
+        for meta in (
+                {"t": {"units": "hours since 1970-13-45",
+                       "calendar": "standard"}},
+                {"t": {"units": "days since 2000-01-31",
+                       "calendar": "360_day"}},
+                {"t": {"units": "days since 2001-02-29",
+                       "calendar": "noleap"}},
+                {"t": {"units": "hours since 1970-01-01",
+                       "calendar": "STANDARD"}},
+                {"": {"units": "psu"}},
+                {"x": {"units": 3}},
+                {"x": {"units": "psu", "calendar": "standard"}}):
+            receipts, failures = gate.extract_cf_receipts(meta, PIN)
+            self.assertEqual(receipts, [], meta)
+            self.assertTrue(failures, meta)
+        receipts, failures = gate.extract_cf_receipts(
+            {"t": {"units": "days since 2000-02-30",
+                   "calendar": "360_day"}}, PIN)
+        self.assertEqual(failures, [])
+        self.assertEqual(receipts[0]["calendarGrain"],
+                         "synthetic_360_day")
+
+    def test_serialize_and_hash_refuse_float_bool(self):
+        with self.assertRaises(TypeError):
+            gate.serialize_jsonl([{"x": float("nan")}])
+        with self.assertRaises(TypeError):
+            gate.serialize_jsonl([{"x": True}])
+        with self.assertRaises(TypeError):
+            gate.compute_node_hash({"x": 1.5})
+
+    def test_verify_empty_batch_exit_2(self):
+        result = gate.verify_receipts([], BIN or "unused")
+        self.assertEqual(result["exit_code"], 2)
+        self.assertFalse(result["passed"])
 
 
 if __name__ == "__main__":

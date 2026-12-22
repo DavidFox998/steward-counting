@@ -13,10 +13,23 @@
   refuse. Transform first, under a declared socket, then receipt
   the WGS84 result.
 
-  Elevation/depth properties require an explicit verticalDatum
+  Elevation properties require an explicit verticalDatum
   and a UCUM length unit; a bare height scalar is refused.
-  Position z values likewise require the datum lock.
+  Position z values are refused outright in schema v1: the
+  receipt cannot carry them (RFC 7946 z is metres above the
+  WGS84 ellipsoid, a different frame from an elevation
+  property), and dropping them silently was the pre-audit
+  behaviour. Depth is likewise not elevation and is refused
+  by the Python extractor, never sign-flipped into a receipt.
   Zero dependencies, no axiom, no sorry. Failures printed.
+
+  Batch/adapter honesty audit 2026-12-22: an empty featureId,
+  a legacy CRS name without its flag, and a non-canonical
+  datumBridgePin were previously ignored/dropped; all refuse
+  now. `RawFeature` field defaults are caller declarations —
+  omitting `hasLegacyCrs` declares its absence, and this gate
+  cannot see source bytes the caller did not declare; the
+  source pin binds those bytes for whoever re-extracts.
 -/
 import Steward.Measure
 import Steward.ReceiptJson
@@ -83,6 +96,10 @@ inductive Failure where
   | unknownVerticalDatum (datumStr : String)
   | unsupportedElevationUnit (unitStr : String)
   | emptyGeometry (featureId : String)
+  | emptyFeatureId
+  | legacyCrsNameWithoutFlag (crsName : String)
+  | invalidBridgePin (featureId : String)
+  | zNotCarried (featureId : String)
 deriving Repr
 
 def Failure.describe : Failure → String
@@ -105,6 +122,14 @@ def Failure.describe : Failure → String
       s!"elevation unit '{u}' outside declared subset (m, [ft_i], [ft_us])"
   | .emptyGeometry fid =>
       s!"feature '{fid}' contains zero coordinate positions"
+  | .emptyFeatureId =>
+      "featureId must be declared nonempty; no id is invented"
+  | .legacyCrsNameWithoutFlag crs =>
+      s!"legacy CRS name '{crs}' declared without its flag; refused, not dropped"
+  | .invalidBridgePin fid =>
+      s!"feature '{fid}' datumBridgePin is not canonical sha256:<64 lowercase hex>"
+  | .zNotCarried fid =>
+      s!"feature '{fid}' carries position z, which steward-geojson-v1 cannot carry; refused, not dropped"
 
 structure FeatureReceipt where
   schema : String := "steward-geojson-v1"
@@ -154,17 +179,23 @@ def verifyElevationProp (fid : String) (ep : RawElevationProp) :
     WGS84 bounds, datum lock on elevation and on any z. -/
 def verifyFeature (feat : RawFeature) :
     Except Failure FeatureReceipt := do
+  if feat.featureId.isEmpty then
+    .error .emptyFeatureId
   if !ReceiptJson.canonicalSourcePin feat.sourcePin then
     .error (.invalidSourcePin feat.featureId)
+  if let some bridgePin := feat.datumBridgePin? then
+    if !ReceiptJson.canonicalSourcePin bridgePin then
+      .error (.invalidBridgePin feat.featureId)
   if feat.hasLegacyCrs then
     .error (.legacyCrsForbidden
       (feat.legacyCrsName?.getD "unspecified-crs")
       feat.datumBridgePin?.isSome)
+  if let some crsName := feat.legacyCrsName? then
+    .error (.legacyCrsNameWithoutFlag crsName)
   if feat.positions.isEmpty then
     .error (.emptyGeometry feat.featureId)
-  if feat.positions.any (fun p => p.z?.isSome) &&
-      feat.elevationProp?.isNone then
-    .error (.missingVerticalDatum feat.featureId)
+  if feat.positions.any (fun p => p.z?.isSome) then
+    .error (.zNotCarried feat.featureId)
   let vPositions ← verifyPositionsAux 0 feat.positions
   let vElev? ← match feat.elevationProp? with
     | none => .ok none
@@ -232,6 +263,36 @@ theorem out_of_bounds_refused :
     (verifyFeature {
       featureId := "bad-01", sourcePin := fixturePin,
       positions := [{ lon := ⟨-181, 1⟩, lat := ⟨46, 1⟩ }] }).isOk
+      = false := by decide
+
+theorem z_with_datum_still_refused_not_dropped :
+    (verifyFeature {
+      featureId := "gauge-westport-01", sourcePin := fixturePin,
+      positions := [{ lon := ⟨-124, 1⟩, lat := ⟨46, 1⟩,
+                      z? := some ⟨999, 1⟩ }],
+      elevationProp? := some
+        { magnitude := ⟨1245, 100⟩, unitStr := "[ft_i]",
+          verticalDatum? := some "MLLW" } }).isOk = false := by
+  decide
+
+theorem empty_feature_id_refused :
+    (verifyFeature {
+      featureId := "", sourcePin := fixturePin,
+      positions := [{ lon := ⟨-124, 1⟩, lat := ⟨46, 1⟩ }] }).isOk
+      = false := by decide
+
+theorem legacy_name_without_flag_refused :
+    (verifyFeature {
+      featureId := "wa-spn-01", sourcePin := fixturePin,
+      legacyCrsName? := some "urn:ogc:def:crs:EPSG::2285",
+      positions := [{ lon := ⟨-124, 1⟩, lat := ⟨46, 1⟩ }] }).isOk
+      = false := by decide
+
+theorem garbage_bridge_pin_refused :
+    (verifyFeature {
+      featureId := "wa-spn-01", sourcePin := fixturePin,
+      datumBridgePin? := some "not-a-pin",
+      positions := [{ lon := ⟨-124, 1⟩, lat := ⟨46, 1⟩ }] }).isOk
       = false := by decide
 
 end Steward.Adapter.GeoJSON

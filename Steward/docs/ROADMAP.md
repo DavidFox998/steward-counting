@@ -181,8 +181,10 @@ regression coverage as it lands.
   bare 1e-3 not psu). Uniform-stride verification still open.
 - GeoJSON (RFC 7946): exact rational coordinate parsing (NaN/Infinity
   refused), lon/lat bounds in kernel, explicit verticalDatum + UCUM unit
-  required for elevation properties, legacy `crs` member trapped unless a
-  datumTransformPin socket is declared; one Measured receipt per Feature.
+  required for elevation properties, legacy `crs` member refused even
+  with a datumBridgePin (a pin names a transform, it does not perform
+  one); one Measured receipt per Feature. Batch/adapter honesty audit
+  2026-12-22: `docs/BATCH-ADAPTER-HONESTY-2026-12-22.md`.
 - CF (NetCDF/Zarr headers): UDUNITS→UCUM deterministic mappings
   ("m s-1"→"m/s", "degree_Celsius"→"Cel", "degrees_north"→"deg",
   psu fenced); ambiguous strings ("level", "sigma", bare "count")

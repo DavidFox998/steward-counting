@@ -13,8 +13,20 @@
   Measure.Exact; `1e-3` is NOT mapped to {psu} — a dimensionless
   1e-3 is not necessarily practical salinity, and guessing it
   would erase exactly the grain this adapter protects; epoch
-  strings must carry an ISO date prefix, not merely be nonempty;
+  strings must be valid dates in their own calendar grain;
   source pins must be canonical. Zero dependencies, no axiom.
+
+  Batch/adapter honesty audit 2026-12-22: UDUNITS, calendar and
+  time-unit spellings are exact declared spellings, never
+  lower-cased or trimmed into acceptance. The previous
+  lower-casing lookup made every mixed-case table row (`Pa`,
+  `hPa`, `W m-2`, `degree_Celsius`, `degC`, `K`) unreachable
+  while accepting ` PSU `; `cf_table_rows_reachable` now pins
+  every row. Epochs are validated calendar-aware: 360_day
+  February has 30 days and no month has 31, noleap has no
+  Feb 29, all_leap always does, Gregorian follows its leap
+  rule. A date prefix alone (`1970-13-45garbage`) no longer
+  passes. Measured, never Proved.
 -/
 import Steward.Measure
 import Steward.ReceiptJson
@@ -44,7 +56,7 @@ inductive CalendarGrain where
 deriving DecidableEq, Repr
 
 def CalendarGrain.parse? (raw : String) : Option CalendarGrain :=
-  match lowerTrim raw with
+  match raw with
   | "standard" | "gregorian" | "proleptic_gregorian" =>
       some .realWorldGregorian
   | "365_day" | "noleap" => some .syntheticNoLeap
@@ -66,7 +78,7 @@ inductive CfTimeUnit where
 deriving DecidableEq, Repr
 
 def CfTimeUnit.parse? (raw : String) : Option CfTimeUnit :=
-  match lowerTrim raw with
+  match raw with
   | "seconds" | "second" | "sec" | "s" => some .second
   | "minutes" | "minute" | "min" => some .minute
   | "hours" | "hour" | "hr" | "h" => some .hour
@@ -127,7 +139,7 @@ def udunitsTable : List UdunitsMapping := [
 ]
 
 def lookupUdunits? (raw : String) : Option UdunitsMapping :=
-  udunitsTable.find? (fun m => m.udunitsCode == lowerTrim raw)
+  udunitsTable.find? (fun m => m.udunitsCode == raw)
 
 inductive Failure where
   | malformedTimeAxis (rawUnits : String)
@@ -137,6 +149,7 @@ inductive Failure where
   | calendarGrainMismatch (leftCal rightCal : CalendarGrain)
   | unmappedUdunits (rawUnits : String)
   | invalidSourcePin (varName : String)
+  | emptyVarName
 deriving DecidableEq, Repr
 
 def Failure.describe : Failure → String
@@ -145,7 +158,7 @@ def Failure.describe : Failure → String
   | .unsupportedTimeUnit u =>
       s!"CF time step unit '{u}' outside declared subset (seconds, minutes, hours, days)"
   | .malformedEpoch e =>
-      s!"CF epoch '{e}' lacks an ISO YYYY-MM-DD date prefix"
+      s!"CF epoch '{e}' is not a valid date/time in its calendar grain"
   | .unknownCalendar c =>
       s!"unrecognized CF calendar '{c}' (standard, proleptic_gregorian, 365_day/noleap, 360_day, 366_day/all_leap)"
   | .calendarGrainMismatch c1 c2 =>
@@ -154,6 +167,8 @@ def Failure.describe : Failure → String
       s!"UDUNITS string '{u}' outside declared CF->UCUM subset; refused, not guessed"
   | .invalidSourcePin v =>
       s!"variable '{v}' sourcePin is not canonical sha256:<64 lowercase hex>"
+  | .emptyVarName =>
+      "CF variable name must be declared nonempty"
 
 /-- Split on the first " since " delimiter, char-list based so
     kernel examples decide. -/
@@ -167,7 +182,7 @@ def splitOnSince (s : String) : Option (String × String) :=
             String.mk (cs.drop delim.length))
         else go rest (cs.head! :: acc)
   match go s.toList [] with
-  | some (u, e) => some (lowerTrim u, trimOnly e)
+  | some (u, e) => some (u, e)
   | none => none
 
 /-- ISO date prefix YYYY-MM-DD with digits and dashes in place. -/
@@ -178,6 +193,158 @@ def hasIsoDatePrefix (s : String) : Bool :=
   [0, 1, 2, 3, 5, 6, 8, 9].all
     (fun i => (cs.get? i).any (fun c => '0' ≤ c && c ≤ '9'))
 
+/-! ## Calendar-aware epoch and ISO timestamp validation
+
+    Char-list parsers so conformance examples kernel-decide.
+    `hasIsoDatePrefix` above is retained as a weak prefix check
+    for compatibility; no gate path uses it any more. -/
+
+private def digitVal? (c : Char) : Option Nat :=
+  if '0' ≤ c && c ≤ '9' then some (c.toNat - 48) else none
+
+private def parseFixedNat : Nat → List Char →
+    Option (Nat × List Char)
+  | 0, cs => some (0, cs)
+  | n + 1, c :: rest => do
+      let d ← digitVal? c
+      let (v, rest') ← parseFixedNat n rest
+      return (d * 10 ^ n + v, rest')
+  | _ + 1, [] => none
+
+/-- Days in a month under a calendar grain. Synthetic calendars
+    are not Gregorian with a different label: their month
+    lengths are part of the grain. -/
+def daysInMonth (cal : CalendarGrain) (year month : Nat) : Nat :=
+  match cal, month with
+  | .synthetic360Day, _ => 30
+  | .syntheticNoLeap, 2 => 28
+  | .syntheticAllLeap, 2 => 29
+  | .realWorldGregorian, 2 =>
+      if (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+      then 29 else 28
+  | _, 1 => 31
+  | _, 3 => 31
+  | _, 4 => 30
+  | _, 5 => 31
+  | _, 6 => 30
+  | _, 7 => 31
+  | _, 8 => 31
+  | _, 9 => 30
+  | _, 10 => 31
+  | _, 11 => 30
+  | _, 12 => 31
+  | _, _ => 0
+
+def validDate (cal : CalendarGrain) (year month day : Nat) : Bool :=
+  1 ≤ month && month ≤ 12 && 1 ≤ day &&
+  day ≤ daysInMonth cal year month
+
+private def parseDateParts (cs : List Char) :
+    Option (Nat × Nat × Nat × List Char) := do
+  let (year, cs) ← parseFixedNat 4 cs
+  let cs ← match cs with | '-' :: rest => some rest | _ => none
+  let (month, cs) ← parseFixedNat 2 cs
+  let cs ← match cs with | '-' :: rest => some rest | _ => none
+  let (day, cs) ← parseFixedNat 2 cs
+  return (year, month, day, cs)
+
+private def parseTimeParts (cs : List Char) :
+    Option (Nat × Nat × Nat × List Char) := do
+  let (hour, cs) ← parseFixedNat 2 cs
+  let cs ← match cs with | ':' :: rest => some rest | _ => none
+  let (minute, cs) ← parseFixedNat 2 cs
+  let cs ← match cs with | ':' :: rest => some rest | _ => none
+  let (second, cs) ← parseFixedNat 2 cs
+  if hour < 24 && minute < 60 && second < 60 then
+    return (hour, minute, second, cs)
+  else none
+
+/-- Optional `.digits` fraction as an exact rational. -/
+private def parseFraction (cs : List Char) :
+    Option (Exact × List Char) :=
+  match cs with
+  | '.' :: rest =>
+      let digits := rest.takeWhile (fun c => '0' ≤ c && c ≤ '9')
+      if digits.isEmpty then none
+      else
+        let num : Nat := digits.foldl
+          (fun acc c => acc * 10 + (c.toNat - 48)) 0
+        some (⟨(num : Int), 10 ^ digits.length⟩,
+          rest.drop digits.length)
+  | _ => some (Exact.zero, cs)
+
+/-- Offset designator `Z` or `±HH:MM` as signed seconds east. -/
+private def parseOffset (cs : List Char) :
+    Option (Int × List Char) :=
+  match cs with
+  | 'Z' :: rest => some (0, rest)
+  | sign :: rest =>
+      if sign == '+' || sign == '-' then do
+        let (hour, rest) ← parseFixedNat 2 rest
+        let rest ← match rest with
+          | ':' :: r => some r | _ => none
+        let (minute, rest) ← parseFixedNat 2 rest
+        if hour < 24 && minute < 60 then
+          let secs : Int := (hour * 3600 + minute * 60 : Nat)
+          return (if sign == '-' then -secs else secs, rest)
+        else none
+      else none
+  | [] => none
+
+/-- A CF epoch is a valid date in its calendar grain, optionally
+    with `T`/space time, fraction, and offset. Nothing may trail
+    it: `1970-01-01garbage` and `1970-13-45` refuse. -/
+def validCfEpoch (cal : CalendarGrain) (epoch : String) : Bool :=
+  match parseDateParts epoch.toList with
+  | none => false
+  | some (year, month, day, rest) =>
+      validDate cal year month day &&
+      match rest with
+      | [] => true
+      | sep :: timeChars =>
+          (sep == 'T' || sep == ' ') &&
+          match parseTimeParts timeChars with
+          | none => false
+          | some (_, _, _, afterTime) =>
+              match parseFraction afterTime with
+              | none => false
+              | some (_, afterFrac) =>
+                  afterFrac.isEmpty ||
+                  (match parseOffset afterFrac with
+                   | some (_, []) => true
+                   | _ => false)
+
+/-- Days from civil date (Hinnant's algorithm), proleptic
+    Gregorian, exact integer arithmetic. -/
+private def daysFromCivil (year : Int) (month day : Nat) : Int :=
+  let y := if month ≤ 2 then year - 1 else year
+  let era := y / 400
+  let yoe := y - era * 400
+  let mp : Int := ((month + 9) % 12 : Nat)
+  let doy := (153 * mp + 2) / 5 + (day : Int) - 1
+  let doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
+  era * 146097 + doe - 719468
+
+/-- Strict ISO timestamp for steward-time-v1:
+    `YYYY-MM-DDTHH:MM:SS[.fraction](Z|±HH:MM)`, a valid
+    Gregorian date/time (leap second :60 refused — no leap
+    table is bundled to verify it), returning exact civil
+    seconds since 1970-01-01T00:00:00Z. Negative offsets are
+    valid frames and parse; garbage suffixes refuse. -/
+def isoTimestampSeconds? (s : String) : Option Exact := do
+  let (year, month, day, rest) ← parseDateParts s.toList
+  if !validDate .realWorldGregorian year month day then none else
+  let timeChars ← match rest with
+    | 'T' :: r => some r | _ => none
+  let (hour, minute, second, afterTime) ← parseTimeParts timeChars
+  let (fraction, afterFrac) ← parseFraction afterTime
+  let (offset, afterOffset) ← parseOffset afterFrac
+  if !afterOffset.isEmpty then none else
+  let days := daysFromCivil (year : Int) month day
+  let secs : Int := days * 86400 + (hour * 3600 + minute * 60 +
+    second : Nat) - offset
+  return (⟨secs, 1⟩ : Exact).add fraction
+
 def parseCfTimeAxis (unitsAttr calendarAttr : String) :
     Except Failure CfTimeAxis := do
   let cal ← match CalendarGrain.parse? calendarAttr with
@@ -186,7 +353,7 @@ def parseCfTimeAxis (unitsAttr calendarAttr : String) :
   let (uStr, epochStr) ← match splitOnSince unitsAttr with
     | some pair => .ok pair
     | none => .error (.malformedTimeAxis unitsAttr)
-  if !hasIsoDatePrefix epochStr then
+  if !validCfEpoch cal epochStr then
     .error (.malformedEpoch epochStr)
   let stepUnit ← match CfTimeUnit.parse? uStr with
     | some u => .ok u
@@ -197,6 +364,10 @@ def parseCfTimeAxis (unitsAttr calendarAttr : String) :
 structure AlignedCfCalendars (ax₁ ax₂ : CfTimeAxis) where
   same_grain : ax₁.calendarGrain = ax₂.calendarGrain
 
+/-- Calendar-grain alignment only: step unit and epoch may
+    still differ, and differencing axes needs those declared
+    too. This witness never claims the axes are commensurate
+    beyond their grain. -/
 def checkCalendarAlignment (ax₁ ax₂ : CfTimeAxis) :
     Except Failure (AlignedCfCalendars ax₁ ax₂) :=
   if h : ax₁.calendarGrain = ax₂.calendarGrain then
@@ -217,6 +388,8 @@ deriving Repr
 
 def verifyVariable (varName sourcePin udunitsAttr : String) :
     Except Failure VariableReceipt := do
+  if varName.isEmpty then
+    .error .emptyVarName
   if !ReceiptJson.canonicalSourcePin sourcePin then
     .error (.invalidSourcePin varName)
   match lookupUdunits? udunitsAttr with
@@ -267,5 +440,43 @@ theorem malformed_epoch_refused :
 theorem cf_mappings_parse_ucum :
     udunitsTable.all (fun m => (parseUnit m.ucumCode).isSome)
       = true := by decide
+
+theorem cf_table_rows_reachable :
+    udunitsTable.all (fun m => lookupUdunits? m.udunitsCode = some m)
+      = true := by decide
+
+theorem cf_mixed_case_rows_reachable :
+    (verifyVariable "pressure" fixturePin "Pa").isOk = true ∧
+    (verifyVariable "t" fixturePin "degree_Celsius").isOk = true ∧
+    (verifyVariable "p" fixturePin "pa").isOk = false ∧
+    (verifyVariable "s" fixturePin " PSU ").isOk = false := by
+  decide
+
+theorem cf_epoch_calendar_aware :
+    validCfEpoch .synthetic360Day "2000-02-30" = true ∧
+    validCfEpoch .synthetic360Day "2000-01-31" = false ∧
+    validCfEpoch .syntheticNoLeap "2001-02-29" = false ∧
+    validCfEpoch .syntheticAllLeap "2001-02-29" = true ∧
+    validCfEpoch .realWorldGregorian "2000-02-29" = true ∧
+    validCfEpoch .realWorldGregorian "1900-02-29" = false ∧
+    validCfEpoch .realWorldGregorian "1970-13-45garbage" = false := by
+  decide
+
+theorem cf_calendar_spelling_exact :
+    (parseCfTimeAxis "hours since 1970-01-01" "STANDARD").isOk
+      = false ∧
+    (parseCfTimeAxis "Hours since 1970-01-01" "standard").isOk
+      = false := by decide
+
+theorem iso_timestamp_strict :
+    isoTimestampSeconds? "1970-01-01T00:00:00Z" =
+      some ⟨0, 1⟩ ∧
+    isoTimestampSeconds? "1970-01-01T01:00:00+01:00" =
+      some ⟨0, 1⟩ ∧
+    isoTimestampSeconds? "1969-12-31T19:00:00-05:00" =
+      some ⟨0, 1⟩ ∧
+    isoTimestampSeconds? "2026-13-45T99:99:99+garbage" = none ∧
+    isoTimestampSeconds? "2026-01-01T00:00:60Z" = none ∧
+    isoTimestampSeconds? "2026-01-01+" = none := by decide
 
 end Steward.Adapter.CF

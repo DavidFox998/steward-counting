@@ -9,22 +9,33 @@ them through `steward-receipt validate-batch -` with deterministic
 exit codes: 0 pass, 1 semantic failure, 2 schema/parse error.
 
 Discipline, same as the Lean side:
-- magnitudes are exact rational strings ("95/1"); floats are
-  rejected at entry — pass int, str, or Fraction. GeoJSON
-  coordinates arrive as JSON numbers; the extractor converts
-  them through their decimal spelling (Fraction(str(v))), never
-  through binary float arithmetic, and says so.
-- pins are canonical sha256:<64 lowercase hex>.
+- magnitudes are exact rational strings ("95/1"); floats and
+  bools are rejected at entry — pass int, exact str, Fraction,
+  or Decimal. GeoJSON files are parsed with Decimal so the
+  source decimal spelling is the value counted; a float already
+  in memory converts through its shortest decimal spelling
+  (Fraction(str(v))), never binary float arithmetic, and the
+  source pin binds the exact bytes either way.
+- pins are canonical sha256:<64 lowercase hex> (full match;
+  a trailing newline is not a pin).
 - claimLabel is locked to "Measured": runtime validation is
   never Proved.
 - failures are printed/collected beside passes, never dropped:
-  extractors return failures explicitly.
+  extractors return failures explicitly, refuse what schema v1
+  cannot carry (GeoJSON z/depth/bbox, empty collections), and
+  never invent defaults (no default elevation unit, feature id,
+  calendar, or timescale grain). The caller must surface the
+  failures list; verify_receipts alone does not know about it.
+  Batch/adapter honesty audit: Steward/docs/
+  BATCH-ADAPTER-HONESTY-2026-12-22.md.
 
 Standard library only. Apache-2.0.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime
+from decimal import Decimal
+import math
 from fractions import Fraction
 import hashlib
 import json
@@ -34,8 +45,14 @@ import subprocess
 import sys
 from typing import Iterable, Union
 
-ExactInput = Union[int, str, Fraction]
-SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+ExactInput = Union[int, str, Fraction, Decimal]
+SHA256_RE = re.compile(r"sha256:[0-9a-f]{64}")
+# Exact magnitude spellings accepted at entry: integer, fraction,
+# or finite decimal. No whitespace, underscores, scientific
+# notation, nan/inf: spelling is declared, never repaired.
+EXACT_STR_RE = re.compile(
+    r"-?(?:\d+/\d+|\d+\.\d+|\d+)")
+MEASURE_SPEC_VERSION = "UCUM-2.3-subset"
 
 ALLOWED_TIMESCALES = {
     "TAI", "UTC", "GPS", "MJD", "ISO8601_CALENDAR", "CF_MODEL"}
@@ -77,13 +94,40 @@ CF_CALENDARS = {
 
 
 def exact_str(val: ExactInput) -> str:
-    """int/str/Fraction -> 'num/den'. Floats are forbidden."""
+    """int/exact-str/Fraction/Decimal -> 'num/den'.
+
+    Floats and bools are forbidden: a float magnitude has
+    already lost its decimal spelling, and True is not 1.
+    Strings must be an exact spelling (integer, a/b, or finite
+    decimal); Fraction's lenient grammar (whitespace,
+    underscores, 1e-3) is not accepted silently.
+    """
     if isinstance(val, (float, bool)):
         raise TypeError(
             "Floats (and bools) are forbidden in Steward "
-            "receipts; pass int, str, or Fraction.")
-    f = Fraction(val)
+            "receipts; pass int, str, Fraction, or Decimal.")
+    if isinstance(val, str):
+        if not EXACT_STR_RE.fullmatch(val):
+            raise ValueError(
+                f"magnitude string is not an exact spelling: {val!r}")
+        f = Fraction(val)
+    elif isinstance(val, Decimal):
+        if not val.is_finite():
+            raise ValueError(f"non-finite Decimal magnitude: {val!r}")
+        f = Fraction(val)
+    elif isinstance(val, (int, Fraction)):
+        f = Fraction(val)
+    else:
+        raise TypeError(
+            f"magnitude must be int, str, Fraction, or Decimal: "
+            f"{type(val).__name__}")
     return f"{f.numerator}/{f.denominator}"
+
+
+def _require_declared(name, value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{name} must be a declared nonempty string")
+    return value
 
 
 def sha256_pin(path: Union[str, Path]) -> str:
@@ -92,7 +136,7 @@ def sha256_pin(path: Union[str, Path]) -> str:
 
 
 def validate_pin_format(pin: str) -> str:
-    if not SHA256_RE.match(pin):
+    if not isinstance(pin, str) or not SHA256_RE.fullmatch(pin):
         raise ValueError(
             f"Invalid pin format (sha256:<64 lowercase hex>): {pin!r}")
     return pin
@@ -100,6 +144,16 @@ def validate_pin_format(pin: str) -> str:
 
 def make_measure_receipt(*, source_pin, spec_version, grain,
                          in_mag, in_unit, out_mag, out_unit):
+    # The gate implements exactly one declared subset; a receipt
+    # claiming another spec version would be mislabelled, so the
+    # builder refuses it here and the Lean gate refuses it there.
+    if spec_version != MEASURE_SPEC_VERSION:
+        raise ValueError(
+            f"spec_version must be {MEASURE_SPEC_VERSION!r}, "
+            f"not {spec_version!r}")
+    _require_declared("grain", grain)
+    _require_declared("in_unit", in_unit)
+    _require_declared("out_unit", out_unit)
     return {
         "schema": "steward-measure-v1",
         "claimLabel": "Measured",
@@ -111,23 +165,81 @@ def make_measure_receipt(*, source_pin, spec_version, grain,
     }
 
 
+# steward-time-v1 carries ISO timestamps, so its timescale set is
+# narrower than a Pipeline ContextLock: MJD is an epoch/day count
+# whose underlying scale is undeclared, and CF_MODEL synthetic
+# calendars belong to steward-cf-time-v1, not to ISO timestamps.
+TIME_V1_GRAINS = {
+    "TAI": "si_second",
+    "UTC": "si_second",
+    "GPS": "si_second",
+    "ISO8601_CALENDAR": "calendar_civil",
+}
+# Strict ISO timestamp: YYYY-MM-DDTHH:MM:SS[.fraction](Z|+HH:MM|-HH:MM).
+# Fractional seconds at most microsecond precision here (the Lean
+# gate admits any exact fraction); leap second :60 is refused —
+# no leap table is bundled to verify it against.
+ISO_TIMESTAMP_RE = re.compile(
+    r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})"
+    r"(?:\.(\d{1,6}))?(Z|[+-]\d{2}:\d{2})")
+
+
+def _parse_iso_timestamp(value):
+    """Strict ISO timestamp -> aware datetime, or ValueError.
+
+    The spelling is preserved by callers: an offset is a declared
+    frame, never silently normalised to UTC.
+    """
+    if not isinstance(value, str):
+        raise ValueError(f"timestamp must be a string: {value!r}")
+    m = ISO_TIMESTAMP_RE.fullmatch(value)
+    if not m:
+        raise ValueError(
+            "timestamp must be YYYY-MM-DDTHH:MM:SS[.fraction] "
+            f"with explicit Z or +/-HH:MM offset: {value!r}")
+    year, month, day, hour, minute, second = (
+        int(m.group(i)) for i in range(1, 7))
+    if second > 59:
+        raise ValueError(
+            "leap second :60 refused in steward-time-v1: no leap "
+            "table is bundled to verify it")
+    offset = m.group(8)
+    if offset != "Z":
+        off_h, off_m = int(offset[1:3]), int(offset[4:6])
+        if off_h > 23 or off_m > 59:
+            raise ValueError(f"timestamp offset out of range: {value!r}")
+    # datetime validates the Gregorian date/time ranges exactly.
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
 def make_time_receipt(*, source_pin, leap_table_pin, timescale,
                       duration_grain, in_timestamp_iso,
                       out_timestamp_iso, delta_seconds):
-    if timescale not in ALLOWED_TIMESCALES:
-        raise ValueError(f"Unsupported timescale {timescale!r}")
-    if duration_grain not in {"si_second", "calendar_civil"}:
+    if timescale not in TIME_V1_GRAINS:
         raise ValueError(
-            "duration_grain must be 'si_second' or 'calendar_civil'")
-    dt_in = datetime.fromisoformat(
-        in_timestamp_iso.replace("Z", "+00:00"))
-    dt_out = datetime.fromisoformat(
-        out_timestamp_iso.replace("Z", "+00:00"))
-    if dt_in.tzinfo is None or dt_out.tzinfo is None:
+            f"timescale {timescale!r} not carried by "
+            "steward-time-v1 (TAI/UTC/GPS/ISO8601_CALENDAR; MJD "
+            "underlying scale undeclared, CF_MODEL belongs to "
+            "steward-cf-time-v1)")
+    if TIME_V1_GRAINS[timescale] != duration_grain:
         raise ValueError(
-            "ISO-8601 timestamps must carry an explicit offset.")
-    fmt = lambda dt: dt.astimezone(timezone.utc).isoformat() \
-        .replace("+00:00", "Z")
+            f"timescale {timescale!r} carries grain "
+            f"{TIME_V1_GRAINS[timescale]!r}, not {duration_grain!r}: "
+            "calendar durations are not SI seconds")
+    dt_in = _parse_iso_timestamp(in_timestamp_iso)
+    dt_out = _parse_iso_timestamp(out_timestamp_iso)
+    # Civil elapsed seconds between the declared readings. For
+    # UTC across a leap-second insertion the SI elapsed differs;
+    # the leap table is pinned, not bundled, so that correction
+    # is a declared socket limit, printed in the honesty doc —
+    # the gate verifies this civil delta exactly, nothing more.
+    elapsed = dt_out - dt_in
+    civil = Fraction(elapsed.days * 86400 + elapsed.seconds) + \
+        Fraction(elapsed.microseconds, 1000000)
+    if Fraction(exact_str(delta_seconds)) != civil:
+        raise ValueError(
+            f"delta_seconds {delta_seconds!r} is not the civil "
+            f"elapsed {civil} between the timestamps")
     return {
         "schema": "steward-time-v1",
         "claimLabel": "Measured",
@@ -135,8 +247,8 @@ def make_time_receipt(*, source_pin, leap_table_pin, timescale,
         "leapTablePin": validate_pin_format(leap_table_pin),
         "timescale": timescale,
         "grain": duration_grain,
-        "input": {"timestamp": fmt(dt_in)},
-        "output": {"timestamp": fmt(dt_out)},
+        "input": {"timestamp": in_timestamp_iso},
+        "output": {"timestamp": out_timestamp_iso},
         "deltaSeconds": exact_str(delta_seconds),
     }
 
@@ -150,6 +262,11 @@ def make_geo_elevation_receipt(*, source_pin, datum_transform_pin,
     for d in (in_vertical_datum, out_vertical_datum):
         if d not in ALLOWED_VERTICAL_DATUMS:
             raise ValueError(f"Undeclared vertical datum {d!r}")
+    for u in (in_unit, out_unit):
+        if u not in ELEVATION_FACTORS:
+            raise ValueError(
+                f"Undeclared elevation unit {u!r} "
+                "(declared subset m, [ft_i], [ft_us])")
     return {
         "schema": "steward-geo-v1",
         "claimLabel": "Measured",
@@ -174,9 +291,8 @@ def make_geo_shift_receipt(*, source_pin, transform_pin, declarer,
     """steward-geo-shift-v1: datum shift through a declared
     socket. Declarer and applicability are mandatory; a pin
     alone does not name who trusted which transform where."""
-    if not declarer or not applicability:
-        raise ValueError(
-            "datum shift socket requires declarer and applicability")
+    _require_declared("declarer", declarer)
+    _require_declared("applicability", applicability)
     if in_vertical_datum == out_vertical_datum:
         raise ValueError("datum shift within one datum is not a shift")
     for d in (in_vertical_datum, out_vertical_datum):
@@ -205,9 +321,15 @@ def dms_to_decimal(degrees, minutes, seconds, hemisphere):
     N/S/E/W; minutes and seconds must be < 60."""
     if hemisphere not in {"N", "S", "E", "W"}:
         raise ValueError(f"hemisphere must be N/S/E/W: {hemisphere!r}")
-    if isinstance(seconds, (float, bool)):
-        raise TypeError("floats forbidden; pass int, str, or Fraction")
-    sec = Fraction(seconds)
+    for name, component in (("degrees", degrees),
+                            ("minutes", minutes)):
+        if isinstance(component, bool) or \
+                not isinstance(component, int):
+            raise TypeError(
+                f"DMS {name} must be an int, not "
+                f"{type(component).__name__}: floats/bools are "
+                "forbidden at entry")
+    sec = Fraction(exact_str(seconds))
     if not (0 <= minutes < 60) or not (0 <= sec < 60):
         raise ValueError("DMS minutes and seconds must be < 60")
     limit = 90 if hemisphere in {"N", "S"} else 180
@@ -222,9 +344,7 @@ def decimal_to_dms(value, hemisphere):
     Sign must agree with the declared hemisphere."""
     if hemisphere not in {"N", "S", "E", "W"}:
         raise ValueError(f"hemisphere must be N/S/E/W: {hemisphere!r}")
-    if isinstance(value, (float, bool)):
-        raise TypeError("floats forbidden; pass int, str, or Fraction")
-    x = Fraction(value)
+    x = Fraction(exact_str(value))
     if (hemisphere in {"S", "W"} and x > 0) or \
             (hemisphere in {"N", "E"} and x < 0):
         raise ValueError("decimal sign disagrees with hemisphere")
@@ -239,9 +359,7 @@ def decimal_to_dms(value, hemisphere):
 def wrap_longitude(value):
     """Explicit wrap into [-180, 180). Named operation; the
     gate itself refuses unwrapped longitudes."""
-    if isinstance(value, (float, bool)):
-        raise TypeError("floats forbidden; pass int, str, or Fraction")
-    x = Fraction(value)
+    x = Fraction(exact_str(value))
     turns = (x + 180) // 360
     return x - 360 * turns
 
@@ -250,116 +368,269 @@ def wrap_longitude(value):
 # GeoJSON extractor (RFC 7946)
 # ------------------------------------------------------------------
 
-def _positions(coords):
-    """Yield [lon, lat] / [lon, lat, z] positions from nested
-    GeoJSON coordinate arrays."""
-    if (isinstance(coords, list) and len(coords) >= 2
-            and all(isinstance(c, (int, float))
-                    and not isinstance(c, bool) for c in coords[:2])):
-        yield coords
-    elif isinstance(coords, list):
-        for part in coords:
-            yield from _positions(part)
+# Geometry types schema v1 can count positions for. A
+# GeometryCollection carries nested geometries the receipt
+# cannot name, so it is refused printed, not flattened silently.
+GEOJSON_GEOMETRY_DEPTH = {
+    "Point": 0,
+    "MultiPoint": 1,
+    "LineString": 1,
+    "MultiLineString": 2,
+    "Polygon": 2,
+    "MultiPolygon": 3,
+}
 
 
 def _decimal_fraction(value) -> Fraction:
-    """JSON number -> Fraction through its decimal spelling.
-    Declared conversion: 12.45 means 1245/100, not the binary
-    float nearest to it."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    """JSON number -> exact Fraction, or ValueError.
+
+    Decimal (from extract_geojson_file) and int are exact as
+    spelled. A float already in memory converts through its
+    shortest decimal spelling, declared in the module docstring.
+    Bool, str, NaN and Infinity are not JSON numbers here.
+    """
+    if isinstance(value, bool) or \
+            not isinstance(value, (int, float, Decimal)):
         raise ValueError(f"coordinate is not a JSON number: {value!r}")
-    return Fraction(str(value))
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError(f"coordinate is not finite: {value!r}")
+    if isinstance(value, Decimal) and not value.is_finite():
+        raise ValueError(f"coordinate is not finite: {value!r}")
+    return Fraction(str(value)) if isinstance(value, float) \
+        else Fraction(value)
+
+
+def _check_position(pos):
+    """One position -> (lon, lat) Fractions, or a failure string.
+
+    Schema v1 carries no z: a third element is refused printed
+    rather than dropped (RFC 7946 z is metres above the WGS84
+    ellipsoid, a different datum frame from any elevation
+    property). Extra elements are likewise refused.
+    """
+    if not isinstance(pos, list) or len(pos) not in (2, 3):
+        return f"position is not a [lon, lat] array: {pos!r}"
+    if len(pos) == 3:
+        return ("position carries a z element, which "
+                "steward-geojson-v1 cannot carry; refused, not "
+                "dropped (declare an elevation property with "
+                "unit and verticalDatum instead)")
+    try:
+        lon, lat = _decimal_fraction(pos[0]), _decimal_fraction(pos[1])
+    except ValueError as exc:
+        return str(exc)
+    if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+        return f"coordinate [{pos[0]}, {pos[1]}] out of bounds"
+    return (lon, lat)
+
+
+def _check_coordinates(geom_type, coords):
+    """Validate nested coordinates for a declared geometry type.
+
+    Returns (point_count, failure_or_None). Junk elements,
+    empty arrays, unclosed Polygon rings and short LineStrings
+    are failures, never skipped.
+    """
+    depth = GEOJSON_GEOMETRY_DEPTH[geom_type]
+    if depth == 0:
+        checked = _check_position(coords)
+        return (0, checked) if isinstance(checked, str) else (1, None)
+    if not isinstance(coords, list) or not coords:
+        return 0, f"{geom_type} coordinates must be a nonempty array"
+    if geom_type == "LineString" and len(coords) < 2:
+        return 0, "LineString carries fewer than two positions"
+    total = 0
+    for part in coords:
+        if depth == 1:
+            checked = _check_position(part)
+            if isinstance(checked, str):
+                return 0, checked
+            total += 1
+        else:
+            # Polygon/MultiLineString parts are rings/lines;
+            # MultiPolygon parts are polygons of rings.
+            sub_type = "Polygon" if geom_type == "MultiPolygon" \
+                else "LineString"
+            if geom_type == "Polygon":
+                if not isinstance(part, list) or len(part) < 4:
+                    return 0, "Polygon ring carries fewer than four positions"
+                if part[0] != part[-1]:
+                    return 0, "Polygon ring is not closed (first != last position)"
+            count, failure = _check_coordinates(sub_type, part)
+            if failure:
+                return 0, failure
+            total += count
+    return total, None
 
 
 def extract_geojson_receipts(document, source_pin):
     """Feature / FeatureCollection -> (receipts, failures).
 
-    Legacy `crs` members, unlabelled elevation/z, out-of-bounds
-    coordinates and unsupported units land in failures with the
-    feature id named; nothing is silently repaired or dropped.
-    Elevation properties read: elevation (or depth), elevationUnit
-    (default "m"), verticalDatum (mandatory with elevation/z).
+    Strict extractor, same discipline as the Lean gate: legacy
+    `crs` members, missing/duplicate/empty feature ids, unknown
+    geometry types, junk coordinates, z elements, depth, bbox,
+    unlabelled elevation and unsupported units land in failures
+    with the feature named; nothing is silently repaired,
+    defaulted, or dropped. Elevation requires all three of
+    elevation, elevationUnit (no default "m"), and
+    verticalDatum; an orphan unit/datum without elevation is a
+    failure, not a dropped lock. Foreign members other than
+    crs/bbox are not receipted — the source pin binds the exact
+    bytes they came from, printed as a limit in the honesty doc.
     """
     validate_pin_format(source_pin)
+    if not isinstance(document, dict):
+        return [], [f"not a GeoJSON object: {type(document).__name__}"]
     if document.get("type") == "FeatureCollection":
-        features = document.get("features", [])
+        features = document.get("features")
+        if not isinstance(features, list) or not features:
+            return [], ["FeatureCollection carries no features; "
+                        "an empty collection is not a vacuous pass"]
     elif document.get("type") == "Feature":
         features = [document]
     else:
         return [], [f"not a GeoJSON Feature/FeatureCollection: "
                     f"{document.get('type')!r}"]
-    receipts, failures = [], []
     if "crs" in document:
-        failures.append(
-            "legacy pre-RFC-7946 'crs' member at collection level "
-            "refused; transform to WGS84 first")
-        return [], failures
+        return [], ["legacy pre-RFC-7946 'crs' member at collection "
+                    "level refused; transform to WGS84 first"]
+    if "bbox" in document:
+        return [], ["collection 'bbox' is not carried by "
+                    "steward-geojson-v1; refused, not dropped"]
+    receipts, failures = [], []
+    seen_ids = set()
     for i, feat in enumerate(features):
-        fid = str(feat.get("id", f"feature-{i}"))
-        props = feat.get("properties") or {}
-        geom = feat.get("geometry") or {}
+        if not isinstance(feat, dict) or feat.get("type") != "Feature":
+            failures.append(f"feature[{i}]: not a GeoJSON Feature object")
+            continue
+        fid = feat.get("id")
+        if not isinstance(fid, str) or not fid.strip():
+            failures.append(
+                f"feature[{i}]: id must be a declared nonempty "
+                "string; no id is invented")
+            continue
+        if fid in seen_ids:
+            failures.append(f"{fid}: duplicate feature id")
+            continue
+        seen_ids.add(fid)
+        props = feat.get("properties")
+        if props is None:
+            props = {}
+        geom = feat.get("geometry")
+        if not isinstance(props, dict):
+            failures.append(f"{fid}: properties must be an object or null")
+            continue
+        if not isinstance(geom, dict):
+            failures.append(f"{fid}: geometry must be an object")
+            continue
         if "crs" in feat or "crs" in geom:
             failures.append(
                 f"{fid}: legacy 'crs' member refused; a pin names "
                 "a transform, it does not perform one")
             continue
-        positions = list(_positions(geom.get("coordinates", [])))
-        if not positions:
-            failures.append(f"{fid}: zero coordinate positions")
+        if "bbox" in feat or "bbox" in geom:
+            failures.append(
+                f"{fid}: 'bbox' is not carried by "
+                "steward-geojson-v1; refused, not dropped")
             continue
-        bad = None
-        has_z = False
-        for lon, lat, *rest in positions:
-            lo, la = _decimal_fraction(lon), _decimal_fraction(lat)
-            if not (-180 <= lo <= 180 and -90 <= la <= 90):
-                bad = f"{fid}: coordinate [{lon}, {lat}] out of bounds"
-                break
-            if rest:
-                has_z = True
-        if bad:
-            failures.append(bad)
+        geom_type = geom.get("type")
+        if geom_type not in GEOJSON_GEOMETRY_DEPTH:
+            failures.append(
+                f"{fid}: geometry type {geom_type!r} outside the "
+                "declared v1 subset (Point, MultiPoint, "
+                "LineString, MultiLineString, Polygon, "
+                "MultiPolygon; GeometryCollection refused)")
+            continue
+        point_count, failure = _check_coordinates(
+            geom_type, geom.get("coordinates"))
+        if failure:
+            failures.append(f"{fid}: {failure}")
+            continue
+        if "depth" in props:
+            failures.append(
+                f"{fid}: depth is not elevation; "
+                "steward-geojson-v1 carries elevation only, "
+                "refused, not sign-flipped or dropped")
             continue
         elevation = None
-        raw_elev = props.get("elevation", props.get("depth"))
-        datum = props.get("verticalDatum")
-        if raw_elev is not None or has_z:
-            if datum is None:
+        if "elevation" in props:
+            unit = props.get("elevationUnit")
+            datum = props.get("verticalDatum")
+            if unit is None or datum is None:
                 failures.append(
-                    f"{fid}: elevation/z without verticalDatum lock")
+                    f"{fid}: elevation requires explicit "
+                    "elevationUnit and verticalDatum; no unit "
+                    "or datum is defaulted")
                 continue
             if datum not in ALLOWED_VERTICAL_DATUMS:
                 failures.append(f"{fid}: unknown verticalDatum {datum!r}")
                 continue
-        if raw_elev is not None:
-            unit = props.get("elevationUnit", "m")
             if unit not in ELEVATION_FACTORS:
                 failures.append(
                     f"{fid}: elevation unit {unit!r} outside "
                     "declared subset (m, [ft_i], [ft_us])")
                 continue
-            mag = _decimal_fraction(raw_elev)
+            try:
+                mag = _decimal_fraction(props["elevation"])
+            except ValueError as exc:
+                failures.append(f"{fid}: elevation {exc}")
+                continue
             elevation = {
                 "magnitude": exact_str(mag),
                 "unit": unit,
                 "verticalDatum": datum,
                 "meters": exact_str(mag * ELEVATION_FACTORS[unit]),
             }
+        elif "elevationUnit" in props or "verticalDatum" in props:
+            failures.append(
+                f"{fid}: elevationUnit/verticalDatum without an "
+                "elevation is an orphan lock; refused, not dropped")
+            continue
         receipts.append({
             "schema": "steward-geojson-v1",
             "claimLabel": "Measured",
             "featureId": fid,
             "sourcePin": source_pin,
             "horizontalCrs": "EPSG:4326",
-            "pointCount": len(positions),
+            "pointCount": point_count,
             "elevation": elevation,
         })
     return receipts, failures
 
 
 def extract_geojson_file(path):
-    """Pin is the SHA-256 of the exact file bytes counted."""
+    """Pin is the SHA-256 of the exact file bytes counted.
+
+    Numbers parse as Decimal, so the decimal spelling in the
+    file is the value receipted. Duplicate object keys and
+    NaN/Infinity constants are failures, never last-wins or
+    silently coerced.
+    """
     path = Path(path)
-    document = json.loads(path.read_text(encoding="utf-8"))
+    duplicates = []
+
+    def no_duplicates(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                duplicates.append(key)
+            obj[key] = value
+        return obj
+
+    def no_constants(name):
+        raise ValueError(f"non-JSON constant {name} refused")
+
+    try:
+        document = json.loads(
+            path.read_text(encoding="utf-8"),
+            parse_float=Decimal,
+            object_pairs_hook=no_duplicates,
+            parse_constant=no_constants)
+    except (ValueError, UnicodeDecodeError) as exc:
+        return [], [f"GeoJSON file does not parse strictly: {exc}"]
+    if duplicates:
+        return [], [f"duplicate JSON object keys refused: "
+                    f"{sorted(set(duplicates))}"]
     return extract_geojson_receipts(document, sha256_pin(path))
 
 
@@ -367,53 +638,110 @@ def extract_geojson_file(path):
 # CF metadata extractor
 # ------------------------------------------------------------------
 
+CF_TIME_UNITS = {
+    "seconds": "s", "second": "s", "sec": "s", "s": "s",
+    "minutes": "min", "minute": "min", "min": "min",
+    "hours": "h", "hour": "h", "hr": "h", "h": "h",
+    "days": "d", "day": "d", "d": "d",
+}
+CF_CALENDAR_GRAINS = {
+    "standard": "real_world_gregorian",
+    "gregorian": "real_world_gregorian",
+    "proleptic_gregorian": "real_world_gregorian",
+    "365_day": "synthetic_365_noleap",
+    "noleap": "synthetic_365_noleap",
+    "360_day": "synthetic_360_day",
+    "366_day": "synthetic_366_all_leap",
+    "all_leap": "synthetic_366_all_leap",
+}
+# CF epoch: a calendar date, optionally with a time of day and
+# offset. Validity is calendar-aware (360_day February has 30
+# days and no month has 31; noleap has no Feb 29; all_leap
+# always does) — the same rule the Lean gate applies.
+CF_EPOCH_RE = re.compile(
+    r"(\d{4})-(\d{2})-(\d{2})"
+    r"(?:[T ](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?"
+    r"(?:Z|[+-]\d{2}:\d{2})?)?")
+
+
+def _cf_epoch_valid(epoch, calendar):
+    m = CF_EPOCH_RE.fullmatch(epoch) if isinstance(epoch, str) else None
+    if not m:
+        return False
+    year, month, day = (int(m.group(i)) for i in range(1, 4))
+    if not 1 <= month <= 12:
+        return False
+    grain = CF_CALENDAR_GRAINS[calendar]
+    if grain == "synthetic_360_day":
+        days_in_month = 30
+    elif month == 2:
+        if grain == "synthetic_365_noleap":
+            days_in_month = 28
+        elif grain == "synthetic_366_all_leap":
+            days_in_month = 29
+        else:
+            leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+            days_in_month = 29 if leap else 28
+    else:
+        days_in_month = [31, 28, 31, 30, 31, 30,
+                         31, 31, 30, 31, 30, 31][month - 1]
+    if not 1 <= day <= days_in_month:
+        return False
+    if m.group(4) is not None:
+        hour, minute, second = (int(m.group(i)) for i in range(4, 7))
+        if hour > 23 or minute > 59 or second > 59:
+            return False
+    return True
+
+
 def extract_cf_receipts(metadata, source_pin):
     """CF variable headers -> (receipts, failures).
 
     metadata: {varName: {"units": ..., "calendar": ...}} as a
-    Python loader (xarray/netCDF4) would dump them. Time axes
-    ("<unit> since <epoch>") validate calendar grain and epoch
-    shape; other variables map through the declared UDUNITS
-    table. Unmapped/ambiguous units fail printed. Bare "1e-3"
-    is not salinity until declared so.
+    Python loader (xarray/netCDF4) would dump them. Spellings
+    are exact: UDUNITS and calendar names are case-sensitive
+    declared subsets, never lower-cased, trimmed, or repaired
+    ("Pa" maps, "pa"/" PSU " refuse). Time axes
+    ("<unit> since <epoch>") validate calendar grain and a
+    calendar-aware epoch; other variables map through the
+    declared UDUNITS table. Unmapped/ambiguous units fail
+    printed. Bare "1e-3" is not salinity until declared so.
+    Attributes other than units/calendar (standard_name etc.)
+    are not receipted; the source pin binds the header dump.
     """
     validate_pin_format(source_pin)
+    if not isinstance(metadata, dict):
+        return [], [f"CF metadata must be an object: "
+                    f"{type(metadata).__name__}"]
     receipts, failures = [], []
     for var, attrs in metadata.items():
-        units = (attrs or {}).get("units", "")
+        if not isinstance(var, str) or not var.strip():
+            failures.append("CF variable name must be declared nonempty")
+            continue
+        if not isinstance(attrs, dict):
+            failures.append(f"{var}: CF attributes must be an object")
+            continue
+        units = attrs.get("units")
+        if not isinstance(units, str) or not units:
+            failures.append(f"{var}: CF units must be a declared string")
+            continue
         if " since " in units:
-            calendar = (attrs or {}).get("calendar", "")
+            calendar = attrs.get("calendar")
             unit_part, _, epoch = units.partition(" since ")
-            if calendar.strip().lower() not in CF_CALENDARS:
+            if calendar not in CF_CALENDAR_GRAINS:
                 failures.append(
-                    f"{var}: unknown CF calendar {calendar!r}")
+                    f"{var}: unknown CF calendar {calendar!r} "
+                    "(exact declared spelling required)")
                 continue
-            if unit_part.strip().lower() not in {
-                    "seconds", "second", "sec", "s", "minutes",
-                    "minute", "min", "hours", "hour", "hr", "h",
-                    "days", "day", "d"}:
+            if unit_part not in CF_TIME_UNITS:
                 failures.append(
                     f"{var}: unsupported CF time unit {unit_part!r}")
                 continue
-            if not re.match(r"^\d{4}-\d{2}-\d{2}", epoch.strip()):
+            if not _cf_epoch_valid(epoch, calendar):
                 failures.append(
-                    f"{var}: epoch {epoch!r} lacks ISO date prefix")
+                    f"{var}: epoch {epoch!r} is not a valid "
+                    f"{calendar} calendar date/time")
                 continue
-            step = {"seconds": "s", "second": "s", "sec": "s",
-                    "s": "s", "minutes": "min", "minute": "min",
-                    "min": "min", "hours": "h", "hour": "h",
-                    "hr": "h", "h": "h", "days": "d", "day": "d",
-                    "d": "d"}[unit_part.strip().lower()]
-            grain = {
-                "standard": "real_world_gregorian",
-                "gregorian": "real_world_gregorian",
-                "proleptic_gregorian": "real_world_gregorian",
-                "365_day": "synthetic_365_noleap",
-                "noleap": "synthetic_365_noleap",
-                "360_day": "synthetic_360_day",
-                "366_day": "synthetic_366_all_leap",
-                "all_leap": "synthetic_366_all_leap",
-            }[calendar.strip().lower()]
             receipts.append({
                 "schema": "steward-cf-time-v1",
                 "claimLabel": "Measured",
@@ -421,12 +749,17 @@ def extract_cf_receipts(metadata, source_pin):
                 "sourcePin": source_pin,
                 "units": units,
                 "calendar": calendar,
-                "stepUnit": step,
-                "epoch": epoch.strip(),
-                "calendarGrain": grain,
+                "stepUnit": CF_TIME_UNITS[unit_part],
+                "epoch": epoch,
+                "calendarGrain": CF_CALENDAR_GRAINS[calendar],
             })
             continue
-        mapping = CF_UDUNITS_TABLE.get(units.strip())
+        if "calendar" in attrs:
+            failures.append(
+                f"{var}: calendar attribute on a non-time "
+                "variable is an orphan lock; refused, not dropped")
+            continue
+        mapping = CF_UDUNITS_TABLE.get(units)
         if mapping is None:
             failures.append(
                 f"{var}: UDUNITS {units!r} outside declared "
@@ -438,13 +771,12 @@ def extract_cf_receipts(metadata, source_pin):
             "claimLabel": "Measured",
             "varName": var,
             "sourcePin": source_pin,
-            "udunitsRaw": units.strip(),
+            "udunitsRaw": units,
             "ucumCode": code,
             "grain": grain,
             "scaleKind": kind,
         })
     return receipts, failures
-
 
 
 # ------------------------------------------------------------------
@@ -526,8 +858,11 @@ def compute_node_hash(unsigned_node):
     the node without receiptHash. The Lean gate recomputes
     this byte-identically (Steward.ReceiptJson.canonicalEncode
     + Steward.Sha256); a mismatch is exit 2."""
+    if not isinstance(unsigned_node, dict):
+        raise TypeError("hash the unsigned node object")
     if "receiptHash" in unsigned_node:
         raise ValueError("hash the unsigned node, without receiptHash")
+    _check_json_value(unsigned_node, "node")
     canonical = json.dumps(
         unsigned_node, separators=(",", ":"), sort_keys=True)
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -602,6 +937,12 @@ def build_pipeline_chain(*, initial_node_id, source_pin,
         bridge_pin = step.get("bridge_pin", source_pin)
         next_lock = _validate_context_lock(step["output_lock"])
         if op_kind == "unitConvert":
+            if next_lock["unitGrain"] != curr_lock["unitGrain"]:
+                raise ValueError(
+                    "unitConvert cannot change unit grain: "
+                    f"{curr_lock['unitGrain']!r} -> "
+                    f"{next_lock['unitGrain']!r} would erase or "
+                    "invent an annotation grain")
             if parameter == 0:
                 raise ValueError(
                     "unitConvert scale factor cannot be zero")
@@ -625,20 +966,69 @@ def build_pipeline_chain(*, initial_node_id, source_pin,
     return chain
 
 
+def _check_json_value(value, path="receipt"):
+    """Refuse values strict JSON receipts cannot carry.
+
+    Floats (including NaN/Infinity, which json.dumps would emit
+    as invalid JSON), bools, non-string keys, and arbitrary
+    objects never enter a receipt line or a receipt hash.
+    Integers are the only JSON numbers admitted (pointCount).
+    """
+    if value is None or isinstance(value, str):
+        return
+    if isinstance(value, bool) or isinstance(value, float):
+        raise TypeError(
+            f"{path}: float/bool values are forbidden in "
+            "Steward receipts")
+    if isinstance(value, int):
+        return
+    if isinstance(value, list):
+        for i, item in enumerate(value):
+            _check_json_value(item, f"{path}[{i}]")
+        return
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if not isinstance(key, str):
+                raise TypeError(f"{path}: object keys must be strings")
+            _check_json_value(item, f"{path}.{key}")
+        return
+    raise TypeError(
+        f"{path}: {type(value).__name__} is not a strict JSON value")
+
+
 def serialize_jsonl(receipts: Iterable[dict]) -> str:
-    return "\n".join(
-        json.dumps(r, separators=(",", ":"), sort_keys=True)
-        for r in receipts)
+    lines = []
+    for receipt in receipts:
+        _check_json_value(receipt)
+        lines.append(json.dumps(
+            receipt, separators=(",", ":"), sort_keys=True,
+            allow_nan=False))
+    return "\n".join(lines)
 
 
 def verify_receipts(receipts,
                     bin_path="./.lake/build/bin/steward-receipt"):
-    """Stream receipts to `steward-receipt validate-batch -`."""
+    """Stream receipts to `steward-receipt validate-batch -`.
+
+    An empty receipt list is a schema error (exit 2), never a
+    vacuous pass; a missing binary is likewise exit 2 printed,
+    not a crash.
+    """
+    receipts = list(receipts)
+    if not receipts:
+        return {"passed": False, "exit_code": 2, "stdout": "",
+                "stderr": "ERROR code=2 reason=empty batch: "
+                          "zero receipts evaluated"}
     payload = serialize_jsonl(receipts)
-    proc = subprocess.run(
-        [bin_path, "validate-batch", "-"],
-        input=payload + ("\n" if payload else ""),
-        text=True, capture_output=True, check=False)
+    try:
+        proc = subprocess.run(
+            [bin_path, "validate-batch", "-"],
+            input=payload + "\n",
+            text=True, capture_output=True, check=False)
+    except OSError as exc:
+        return {"passed": False, "exit_code": 2, "stdout": "",
+                "stderr": f"ERROR code=2 reason=cannot run "
+                          f"{bin_path}: {exc}"}
     return {
         "passed": proc.returncode == 0,
         "exit_code": proc.returncode,

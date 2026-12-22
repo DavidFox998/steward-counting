@@ -106,9 +106,13 @@ public UCUM framing held until the accuracy gate clears.
     multi-parent nodes with declared join semantics, signed
     receipts (key identity as declared socket, never bundled
     keys). v1 refusals stay printed until v2 lands.
-17. **GeoJSON depth.** Geometry-type validation (Polygon ring
-    closure, Multi* nesting), position arity rules, foreign
-    member policy declared; extractor parity tests.
+17. **GeoJSON depth — PARTLY LANDED 2026-12-22.** Geometry-type
+    validation (declared subset, Polygon ring closure, Multi*
+    nesting, position arity, junk refused), foreign-member
+    policy declared (crs/bbox refused, others pinned not
+    receipted), extractor parity tests. Remaining: full
+    RFC 7946 geometry semantics beyond position counting.
+    Ledger: `docs/BATCH-ADAPTER-HONESTY-2026-12-22.md`.
 18. **CF depth.** standard_name table as caller socket,
     grid_mapping / bounds / cell_methods receipts, uniform-
     stride verification of time axes, UDUNITS table growth

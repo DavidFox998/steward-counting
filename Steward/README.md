@@ -92,9 +92,13 @@ Attribution form required on redistribution: root `NOTICE`.
   `steward-geo-shift-v1` receipts verify in `validate-batch`.
 - `Steward.Adapter.GeoJSON` / `Steward.Adapter.CF` — RFC 7946
   datum-locked features (legacy `crs` refused even with a bridge
-  pin) and CF calendar-grain/UDUNITS→UCUM headers (bare `1e-3`
-  is not psu). `Steward.Batch` validates their JSONL receipts;
+  pin; z/depth refused, not dropped) and CF calendar-grain/
+  UDUNITS→UCUM headers (bare `1e-3` is not psu; exact spellings,
+  calendar-aware epochs). `Steward.Batch` validates their JSONL
+  receipts (annotation grain on both sides of a conversion;
+  schema exit 2 outranks semantic exit 1 within a line);
   `scripts/steward_gate.py` extracts them from Python pipelines.
+  Audit ledger: `docs/BATCH-ADAPTER-HONESTY-2026-12-22.md`.
 - `Steward.Pipeline` — ContextLock frame (timescale/grain/leap
   pin + CRS/datum/datum pin + UCUM code/grain), claim-join
   monotonicity, window-fold uniform-lock law, and the

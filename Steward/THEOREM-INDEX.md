@@ -86,9 +86,12 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `synthetic_socket_complete`, `special_compound_not_socketed`,
   `apply_label_measured`.
 - `Steward.Adapter.GeoJSON` — `legacy_crs_pin_not_transform`,
-  `valid_mllw_gauge_verified`, `survey_foot_distinct`.
+  `valid_mllw_gauge_verified`, `survey_foot_distinct`,
+  `z_with_datum_still_refused_not_dropped` (2026-12-22).
 - `Steward.Adapter.CF` — `calendar_360day_fenced_from_gregorian`,
-  `bare_1e3_not_psu`, `cf_mappings_parse_ucum`.
+  `bare_1e3_not_psu`, `cf_mappings_parse_ucum`,
+  `cf_table_rows_reachable`, `cf_epoch_calendar_aware`,
+  `iso_timestamp_strict` (2026-12-22).
 - `Steward.Geo` — `survey_foot_distinct`,
   `survey_intl_ratio_exact`, `epsg_order_is_not_geojson_order`,
   `dms_decimal_roundtrip_example`,
@@ -102,13 +105,18 @@ Audit: `lake env lean Audit.lean` — no axioms except
   `batch_measure_pass`, `batch_beats_grain_refused`,
   `batch_relabel_semantic_fail`, `batch_geojson_pass`,
   `batch_cf_pass`, `batch_geo_shift_pass`,
-  `batch_geo_shift_no_declarer_refused`.
+  `batch_geo_shift_no_declarer_refused`, plus the 2026-12-22
+  honesty receipts (`batch_beats_erasure_refused`,
+  `batch_schema_outranks_label_same_line`,
+  `batch_time_wrong_delta_refused`, `batch_cf_pa_pass`,
+  `exit_code_empty_batch`; ledger
+  `docs/BATCH-ADAPTER-HONESTY-2026-12-22.md`).
 - `Steward.Pipeline` — `claim_join_measured`, `claim_join_comm`,
   `compose_preserves_locks`, `windowFold_requires_uniform_lock`,
   `pipeline_claim_monotone`, `westport_tide_pipeline_check`,
   `beats_lock_grain_is_beats`; steward-pipeline-v1 hash chain
-  verified in Batch (Measured by evaluation). Audit set 199
-  theorems, no sorryAx.
+  verified in Batch (Measured by evaluation). Audit set 348 theorems
+  (2026-12-22), no sorryAx.
 - `Steward.UCUM` / `Steward.UCUMCanonical` —
   `valid_annotation_text_is_not_grammar`,
   `canonical_pure_annotation_join_idempotent` (2026-12-21

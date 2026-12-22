@@ -92,13 +92,21 @@ function use the declared socket route (paper §11,
    only (char-list implementations); sole code hit is
    `line.trim` in tools/ReceiptCLI.lean (runtime CLI input
    handling, no kernel-decided claim). Re-grep on new code.
-10. **Batch schemas.** steward-measure/time/geo/geojson/cf/
-    cf-time v1: exact keys, exit 2 outranks 1, Measured locked.
-    Schema changes are versioned, never edited in place.
-11. **Adapter honesty.** GeoJSON legacy CRS refused even with
-    a bridge pin (pin ≠ transform); CF bare `1e-3` not psu;
-    elevation subset m/[ft_i]/[ft_us] only. Widening any of
-    these is a declared tranche with recount.
+10. **Batch schemas — AUDITED 2026-12-22.** All 8 batch
+    schemas: exact keys, exit 2 outranks 1 within a line and
+    across the batch, Measured locked, annotation grain on
+    both sides of a conversion, strict time/delta, exact CF
+    spellings, calendar-aware epochs, empty batch exit 2.
+    Ledger: `docs/BATCH-ADAPTER-HONESTY-2026-12-22.md`.
+    Schema changes are versioned, never edited in place;
+    this audit tightened v1 acceptance where v1 passed what
+    it claimed to refuse, failures printed.
+11. **Adapter honesty — AUDITED 2026-12-22.** GeoJSON legacy
+    CRS refused even with a bridge pin (pin ≠ transform);
+    CF bare `1e-3` not psu; elevation subset m/[ft_i]/[ft_us]
+    only; no extractor defaults, z/depth/bbox refused rather
+    than dropped, CF table rows all reachable. Widening any
+    of these is a declared tranche with recount.
 12. **Benchmark/doc counts.** StewardBench 42/max 168 and audit
     161 as of this push; every count sweep touches README,
     THEOREM-INDEX, DATASET-CARD, benchmark README, ROADMAP in

@@ -213,6 +213,11 @@ def unitConvertLock (lock : ContextLock) (targetUcum : String) :
 def stepUnitConvert (s : LockedSample) (targetUcum : String) :
     Except PipelineFailure LockedSample :=
   if !s.lock.valid then .error (.invalidLock "input")
+  else if grainOfUnit targetUcum != some s.lock.unitGrain then
+    -- Annotation grain is preserved: {beats}/min never converts
+    -- to /min, /min never gains {beats}, beats never becomes
+    -- cells. Measure.convertValue alone is annotation-blind.
+    .error (.conversionRefused s.lock.ucumCode targetUcum)
   else match unitConvertLock s.lock targetUcum,
       convertValue s.magnitude s.lock.ucumCode targetUcum with
     | some outLock, some converted =>
@@ -379,6 +384,18 @@ theorem westport_tide_pipeline_check :
     | .error _ => false) = true := by
   decide
 
+theorem beats_unit_convert_erasure_refused :
+    (stepUnitConvert
+      ⟨⟨72, 1⟩,
+        ⟨"UTC", "si_second",
+          "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "NAD83", "MLLW",
+          "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "{beats}/min", "beats"⟩,
+        .measured,
+        "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"⟩
+      "/min").isOk = false := by decide
+
 theorem beats_lock_grain_is_beats :
     grainOfUnit "{beats}/min" = some "beats" ∧
     grainOfUnit "/min" = some "physical" := by decide
@@ -536,15 +553,11 @@ def checkNode (state : ChainState)
     else if nodeHash fields != receiptHash then
       fail (.schemaError
         "receiptHash mismatch: canonical payload hash does not recompute (tamper or non-canonical encoding)")
-    else if label == "Proved" then
-      fail (.semanticFail
-        "claimLabel Proved: pipeline data is Measured, never relabelled")
-    else if label != "Measured" then
-      fail (.schemaError "claimLabel must be \"Measured\"")
-    else if state.seen.any (fun n =>
-        n.receiptHash == receiptHash || n.nodeId == nodeId) then
-      fail (.semanticFail
-        s!"duplicate nodeId or receiptHash {nodeId}")
+    -- Schema phase before semantic phase (2026-12-22 honesty
+    -- audit): op shape, field types, exact magnitudes, bridge
+    -- pin spelling and op-kind spelling are judged before the
+    -- Proved relabel and duplicate-node semantic failures, so
+    -- exit 2 is never masked by exit 1 on the same line.
     else if !exactKeys ["kind", "parameter", "bridgePin"] op then
       fail (.schemaError
         "op: exact {kind, parameter, bridgePin} required")
@@ -556,6 +569,18 @@ def checkNode (state : ChainState)
         some (inMag, inLock), some (outMag, outLock) =>
       if !ReceiptJson.canonicalSourcePin bridgePin then
         fail (.schemaError "bridgePin not canonical")
+      else if !["ingest", "unitConvert", "datumShift",
+          "timescaleShift", "windowAggregate"].contains kind then
+        fail (.schemaError s!"unknown pipeline op kind {kind}")
+      else if label != "Measured" && label != "Proved" then
+        fail (.schemaError "claimLabel must be \"Measured\"")
+      else if label == "Proved" then
+        fail (.semanticFail
+          "claimLabel Proved: pipeline data is Measured, never relabelled")
+      else if state.seen.any (fun n =>
+          n.receiptHash == receiptHash || n.nodeId == nodeId) then
+        fail (.semanticFail
+          s!"duplicate nodeId or receiptHash {nodeId}")
       else if !inLock.valid || !outLock.valid then
         fail (.semanticFail
           "ContextLock invalid: declared timescale/grain/CRS/datum, canonical pins, parseable UCUM code and matching grain required")
@@ -604,6 +629,12 @@ def checkNode (state : ChainState)
                       if bridgePin != parent.rootPin then
                         fail (.semanticFail
                           "unitConvert bridgePin must be the chain root source pin")
+                      else if inLock.unitGrain != outLock.unitGrain then
+                        -- Measure.convertValue is annotation-blind;
+                        -- the chain gate fences grain erasure /
+                        -- creation / swap here (2026-12-22).
+                        fail (.semanticFail
+                          s!"unitConvert cannot change unit grain {inLock.unitGrain} -> {outLock.unitGrain}: annotation grain is preserved, never erased")
                       else if !sameFrameExceptUnit
                           inLock outLock then
                         fail (.semanticFail
