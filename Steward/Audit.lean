@@ -221,3 +221,6 @@ import Steward
 #print axioms Steward.Measure.Exact.powNat_pos
 #print axioms Steward.Measure.Exact.powInt_pos
 #print axioms Steward.Measure.unitTable_factors_positive
+#print axioms Steward.Measure.prefixTable_factors_positive
+#print axioms Steward.Measure.prefixTable_count
+#print axioms Steward.Measure.foldl_mul_factor_pos

@@ -669,6 +669,14 @@ def prefixTable : List (List Char × Exact) := [
   (['y'], ⟨1, 1000000000000000000000000⟩)
 ]
 
+/-- Finite positivity check, declared denominator: all 24
+    prefix factors. -/
+theorem prefixTable_factors_positive :
+    prefixTable.all (fun p => 0 < p.2.num && 0 < p.2.den)
+      = true := by decide
+
+theorem prefixTable_count : prefixTable.length = 24 := by decide
+
 def lookupExact (code : String) : Option UnitDef :=
   unitTable.find? (fun u => u.code = code)
 
@@ -943,6 +951,21 @@ structure ParsedFactor where
   family : String
   canonical : String
 deriving Repr
+
+/-- A fold of positive factors over a positive accumulator
+    stays positive. -/
+theorem foldl_mul_factor_pos (fs : List ParsedFactor)
+    (h : ∀ f ∈ fs, 0 < f.factor.num ∧ 0 < f.factor.den)
+    {acc : Exact} (hacc : 0 < acc.num ∧ 0 < acc.den) :
+    0 < (fs.foldl (fun a f => a.mul f.factor) acc).num
+      ∧ 0 < (fs.foldl (fun a f => a.mul f.factor) acc).den := by
+  induction fs generalizing acc with
+  | nil => exact hacc
+  | cons f rest ih =>
+    simp only [List.foldl_cons]
+    exact ih (fun g hg => h g (List.mem_cons_of_mem f hg))
+      (Exact.mul_pos hacc.1 (h f (List.mem_cons_self f rest)).1
+        hacc.2 (h f (List.mem_cons_self f rest)).2)
 
 /-- Parse one factor: optional coefficient (`10*n` or integer),
     unit code, optional exponent. `sign` is +1 or -1 from `/`. -/
