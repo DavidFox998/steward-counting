@@ -5,8 +5,8 @@ and repaired.*
 
 *A short study note prepared 2026-12-20 by David Fox
 (Entangled Technologies) with Talitha.
-Final text — prepared under David Fox's ruling of 2026-12-20;
-returns for his exact-text ruling before any send. Nothing sent.*
+Final text as sent 2026-12-20, prepared under David Fox's ruling
+of that date. Placed in this repository 2026-12-22.*
 
 ---
 
