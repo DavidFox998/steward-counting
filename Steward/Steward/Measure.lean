@@ -112,6 +112,37 @@ theorem exact_mul_one_cross (a : Exact) :
 theorem exact_example : (⟨1, 2⟩ : Exact).add ⟨1, 3⟩ |>.crossEq ⟨5, 6⟩ := by
   decide
 
+theorem Exact.mul_pos {a b : Exact}
+    (ha : 0 < a.num) (hb : 0 < b.num)
+    (ha' : 0 < a.den) (hb' : 0 < b.den) :
+    0 < (a.mul b).num ∧ 0 < (a.mul b).den :=
+  ⟨Int.mul_pos ha hb, Nat.mul_pos ha' hb'⟩
+
+theorem Exact.inv_pos {a : Exact}
+    (ha : 0 < a.num) (ha' : 0 < a.den) :
+    0 < a.inv.num ∧ 0 < a.inv.den := by
+  unfold Exact.inv
+  rw [if_pos (Int.le_of_lt ha)]
+  exact ⟨Int.ofNat_pos.mpr ha', Int.natAbs_pos.mpr (Int.ne_of_gt ha)⟩
+
+theorem Exact.powNat_pos {a : Exact} (n : Nat)
+    (ha : 0 < a.num) (ha' : 0 < a.den) :
+    0 < (a.powNat n).num ∧ 0 < (a.powNat n).den := by
+  induction n with
+  | zero => exact ⟨by unfold Exact.powNat Exact.one; decide, by unfold Exact.powNat Exact.one; decide⟩
+  | succ n ih =>
+    unfold Exact.powNat
+    exact Exact.mul_pos ha ih.1 ha' ih.2
+
+theorem Exact.powInt_pos {a : Exact} (e : Int)
+    (ha : 0 < a.num) (ha' : 0 < a.den) :
+    0 < (a.powInt e).num ∧ 0 < (a.powInt e).den := by
+  unfold Exact.powInt
+  split
+  · exact Exact.powNat_pos _ ha ha'
+  · exact Exact.powNat_pos _
+      (Exact.inv_pos ha ha').1 (Exact.inv_pos ha ha').2
+
 /-- Exact magnitude spelling: `-?digits` or `-?digits/digits`,
     denominator positive. Decimals and floats are refused:
     exactness is declared at entry, never recovered. Shared by
@@ -607,6 +638,16 @@ def unitTable : List UnitDef := [
   lin "[Torr]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨20265, 152⟩,
   spec "bit_s" Dimension.zero
 ]
+
+
+set_option maxRecDepth 10000 in
+/-- Finite positivity check, declared denominator: every entry
+    of `unitTable`. No entry is exempt by kind; fenced kinds
+    carry `Exact.one` or a positive factor by construction,
+    and this check verifies that claim instead of trusting it. -/
+theorem unitTable_factors_positive :
+    unitTable.all (fun u => 0 < u.factor.num && 0 < u.factor.den)
+      = true := by decide
 
 /-- Metric prefixes (declared subset), exact powers of ten.
     Prefixes are char lists: `String.startsWith` does not reduce

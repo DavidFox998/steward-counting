@@ -216,3 +216,8 @@ import Steward
 #print axioms Steward.UCUMCanonical.canonical_pure_annotation_join_idempotent
 #print axioms Steward.Measure.parseUnit_original
 #print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent_fenced
+#print axioms Steward.Measure.Exact.mul_pos
+#print axioms Steward.Measure.Exact.inv_pos
+#print axioms Steward.Measure.Exact.powNat_pos
+#print axioms Steward.Measure.Exact.powInt_pos
+#print axioms Steward.Measure.unitTable_factors_positive
