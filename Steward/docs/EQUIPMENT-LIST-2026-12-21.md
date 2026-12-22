@@ -45,9 +45,15 @@ public UCUM framing held until the accuracy gate clears.
 4. **SpecialSocket audit.** Every contributed socket: pin,
    declarer, domain, refusal behaviour; compound fence stays
    untouched (Cel/s unparseable and unsocketable).
-5. **Essence-pin cadence.** Watch ucum-essence.xml revisions;
-   re-pin + recount on change; never bundle the table
-   (UCUM licence forbids derivative works).
+5. **Essence-pin cadence — DONE 2026-12-22.** Monthly
+   scheduled check + mandatory pre-release/mint/public-framing
+   and post-announcement checks; checker
+   `scripts/check_ucum_essence_pin.py` (0 match / 1 drift /
+   2 fetch failure, table never stored or bundled). Measured
+   2026-12-22: match (84,949 bytes, SHA-256 950c302a…,
+   v2.3 2026-12-08). Drift: freeze, re-measure, Talitha gate,
+   re-pin only on David's word. See
+   `Steward/docs/UCUM-ESSENCE-PIN-CADENCE.md`.
 6. **Annotation-grain sync.** One grain map across Measure,
    UCUM, FHIRUCUM, Pipeline (counted annotations vs substance
    annotations like {creatinine}); kernel theorem that the

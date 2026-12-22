@@ -87,10 +87,16 @@ aren't perfectly accurate."
    declared socket with named domain — never compound
    algebra. Design note + one demonstrator, or print the
    refusal as final.
-8. **Essence-pin cadence automation.** Watch ucum-essence
-   revisions; on change, re-pin, recount atoms + compound
-   universe, diff the ledger, relay. Never silent, never
-   bundle the table.
+8. **Essence-pin cadence automation — DONE 2026-12-22.**
+   Monthly scheduled check + mandatory pre-release/mint/
+   public-framing and post-announcement checks; checker
+   `scripts/check_ucum_essence_pin.py` (0 match / 1 drift /
+   2 fetch failure, table never stored or bundled). Measured
+   2026-12-22: match (84,949 bytes, SHA-256 950c302a…,
+   v2.3 2026-12-08). On drift: freeze claims, recount atoms +
+   compound universe, diff the ledger, Talitha gate, re-pin
+   only on David's word, relay. Never silent. See
+   `Steward/docs/UCUM-ESSENCE-PIN-CADENCE.md`.
 9. **Kernel-opaque String sweep.** Grep every conformance
    path for startsWith/trim/toLower/splitOn-class operations
    that do not reduce in the kernel; rewrite char-list

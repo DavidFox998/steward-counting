@@ -62,9 +62,17 @@ function use the declared socket route (paper §11,
    verifies provenance/refusal plumbing, never function
    truth; domain is declared text plus eval refusal, no
    separate domain predicate. No bundled tables.
-5. **Essence pin freshness.** Pinned essence v2.3
-   (2026-12-08, SHA-256 950c302a…). `main` moves; re-pin and
-   recount on a declared cadence, never silently.
+5. **Essence pin freshness — CADENCE LANDED 2026-12-22.**
+   Pinned essence v2.3 (2026-12-08, SHA-256 950c302a…).
+   Re-fetched 2026-12-22: 84,949 bytes, hash/version/
+   revision-date all equal to pin, match. Monthly scheduled
+   check plus mandatory checks before any release/mint/public
+   framing and after any UCUM version announcement; checker
+   `scripts/check_ucum_essence_pin.py` (exit 0 match /
+   1 drift / 2 fetch failure, table never stored). Drift
+   response: freeze claims, re-measure, Talitha gate, re-pin
+   only on David's word. Full text:
+   `docs/UCUM-ESSENCE-PIN-CADENCE.md`.
 6. **License fence.** Essence table not bundled/transcribed;
    definitions independent. Any expansion tranche re-checks
    UCUM License v1.2 §3(a) vs §1.3 interoperation before code.
