@@ -32,6 +32,10 @@
     canonical    canonicalOfParsed of the parse is defined
     roundtrip    canonical re-parses to same dimension,
                  annotation, and cross-equal factor
+    kindRoundtrip / familyRoundtrip
+                 canonical re-parses to same kind / same
+                 quantity-kind family (added 2026-12-22;
+                 previously a printed gap)
     idempotent   canonical of canonical = canonical
     convertSelf  convert 1·u to u succeeds (fenced kinds
                  refuse by design; that refusal is counted,
@@ -91,6 +95,8 @@ structure Counts where
   parsed : Nat := 0
   canonical : Nat := 0
   roundtrip : Nat := 0
+  kindRoundtrip : Nat := 0
+  familyRoundtrip : Nat := 0
   idempotent : Nat := 0
   convertSelf : Nat := 0
   pure : Nat := 0
@@ -124,6 +130,10 @@ def measureOne (c : Counts) (expr : String) : Counts :=
           && crossEqBool u.factor u₂.factor
         let idem := canonicalOfParsed u₂ = some canon
         { c with roundtrip := bump rt c.roundtrip,
+                 kindRoundtrip :=
+                   bump (u.kind = u₂.kind) c.kindRoundtrip,
+                 familyRoundtrip :=
+                   bump (u.family = u₂.family) c.familyRoundtrip,
                  idempotent := bump idem c.idempotent }
 
 def measure (exprs : List String) : Counts :=
@@ -139,6 +149,7 @@ def pct (n d : Nat) : String :=
 def line (name : String) (c : Counts) : String :=
   s!"{name}: total={c.total} parse={c.parsed} ({pct c.parsed c.total}) "
   ++ s!"canonical={c.canonical} roundtrip={c.roundtrip} "
+  ++ s!"kindRoundtrip={c.kindRoundtrip} familyRoundtrip={c.familyRoundtrip} "
   ++ s!"idempotent={c.idempotent} convertSelf={c.convertSelf} "
   ++ s!"pure={c.pure} pureIdem={c.pureIdem}"
 
@@ -295,6 +306,8 @@ def report : String :=
         parsed := acc.parsed + c.parsed,
         canonical := acc.canonical + c.canonical,
         roundtrip := acc.roundtrip + c.roundtrip,
+        kindRoundtrip := acc.kindRoundtrip + c.kindRoundtrip,
+        familyRoundtrip := acc.familyRoundtrip + c.familyRoundtrip,
         idempotent := acc.idempotent + c.idempotent,
         convertSelf := acc.convertSelf + c.convertSelf,
         pure := acc.pure + c.pure,

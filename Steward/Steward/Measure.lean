@@ -695,7 +695,8 @@ private def hasPrefixChars : List Char → List Char → Bool
     non-metric in this subset — customary and bracketed legacy
     atoms, calendar time (`min`, `h`, `d`), angle degrees,
     arbitrary units, constants — and a prefix on it is refused,
-    printed as `none` (`kmin`, `k[in_i]`, `k[IU]`), even where a
+    printed as `none` (`kmin`, `k[in_i]`; `k[IU]` parses —
+    `[IU]` is metric per the 2026-12-21 rules audit), even where a
     wider table might admit one: a refusal is a declared subset
     boundary, a false admission would be an error. -/
 def metricCodes : List String := [
@@ -4489,5 +4490,50 @@ theorem receipt_annotation_carried :
     ((parseUnit "mg{creatinine}/dL").map
       (fun u => (receiptOf u).annotation)) = some "creatinine" := by
   decide
+
+set_option maxRecDepth 10000 in
+/-- Metric-set recount receipt (2026-12-22): declared
+    denominator is `metricCodes` itself — 91 codes, no
+    duplicates, every one present in `unitTable`, and prefix
+    admission agrees at the printed boundary: `k[IU]` parses
+    (metric), `kmin`/`k[in_i]`/`Kim` refuse, `KiBy` parses.
+    Against pinned essence v2.3 the set is declared
+    independently (license fence); this receipt catches
+    internal drift, it does not transcribe the essence
+    metric column. -/
+theorem metric_set_recount :
+    metricCodes.length = 91
+    ∧ metricCodes.Nodup
+    ∧ metricCodes.all (fun c =>
+        unitTable.any (fun u => u.code = c)) = true
+    ∧ (parseUnit "k[IU]").isSome = true
+    ∧ (parseUnit "kmin").isNone = true
+    ∧ (parseUnit "k[in_i]").isNone = true
+    ∧ (parseUnit "Kim").isNone = true
+    ∧ (parseUnit "KiBy").isSome = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide⟩
+
+/-- Angle decision receipt (2026-12-22): keep the family
+    fence, do not carry rad in Measure.Dimension. Angle
+    atoms are equivalent-kind, dimensionless in SI, and
+    convert only within family (deg/gon exact); rad never
+    converts to plain 1 or to deg (no pi in exact rationals),
+    and compound angle keeps its family exponent
+    (`deg2` family `deg^2`, never `deg-1`). DimVec.rad stays
+    0 through `toDimVec` — printed lossy bridge, fence is
+    the semantics. Reprice condition: a declared exact-pi
+    socket would reopen rad↔deg, never silently. -/
+theorem angle_family_fence_decision :
+    ((parseUnit "rad").map ParsedUnit.family) = some "rad"
+    ∧ ((parseUnit "deg").map ParsedUnit.family) = some "deg"
+    ∧ ((parseUnit "deg2").map ParsedUnit.family) = some "deg^2"
+    ∧ convertValue ⟨1, 1⟩ "rad" "1" = none
+    ∧ convertValue ⟨1, 1⟩ "rad" "deg" = none
+    ∧ Exact.crossEq
+        ((convertValue ⟨10, 1⟩ "gon" "deg").getD Exact.zero)
+        ⟨9, 1⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
 
 end Steward.Measure

@@ -3330,4 +3330,57 @@ theorem canonical_idempotent_suite :
 
 theorem roundtrip_suite_count : roundtripSuite.length = 38 := by decide
 
+/-- Canonical parser soundness (2026-12-22): success means
+    valid expression, successful Measure parse, and a
+    defined canonical form of that parse — nothing else is
+    admitted. -/
+theorem canonicalFormPure_sound {expr c : String}
+    (h : canonicalFormPure expr = some c) :
+    Steward.UCUM.validExpr expr = true
+    ∧ ∃ u, Steward.Measure.parseUnit expr = some u
+      ∧ canonicalOfParsed u = some c := by
+  unfold canonicalFormPure at h
+  split at h
+  · rename_i hv
+    cases hp : Steward.Measure.parseUnit expr with
+    | none => simp [hp] at h
+    | some u =>
+      simp only [hp, Option.bind_some] at h
+      exact ⟨hv, u, rfl, h⟩
+  · cases h
+
+/-- Canonical parser completeness, declared-grammar
+    relative: valid + parses + canonical defined implies
+    pure canonical form succeeds with that value. With
+    soundness, admission is exactly the declared triple;
+    UCUM-wide completeness remains the coverage counts,
+    not this theorem. -/
+theorem canonicalFormPure_complete {expr c : String}
+    {u : Steward.Measure.ParsedUnit}
+    (hv : Steward.UCUM.validExpr expr = true)
+    (hp : Steward.Measure.parseUnit expr = some u)
+    (hc : canonicalOfParsed u = some c) :
+    canonicalFormPure expr = some c := by
+  unfold canonicalFormPure
+  rw [if_pos hv, hp]; exact hc
+
+/-- Admission equals the locked subclass: positivity is
+    discharged for every parse, so no admitted expression
+    sits outside `PureCanonicalSubclass`. -/
+theorem canonicalFormPure_admitted_iff_subclass
+    {expr c : String} :
+    canonicalFormPure expr = some c
+      ↔ PureCanonicalSubclass expr ∧
+        ∃ u, Steward.Measure.parseUnit expr = some u
+          ∧ canonicalOfParsed u = some c := by
+  constructor
+  · intro h
+    obtain ⟨hv, u, hp, hc⟩ := canonicalFormPure_sound h
+    exact ⟨⟨u, c, hv, hp, hc,
+      Or.inr (Steward.Measure.parseUnit_factor_positive hp)⟩,
+      u, hp, hc⟩
+  · rintro ⟨⟨u, c', hv, hp, hc', _⟩, u₂, hp₂, hc₂⟩
+    rw [hp] at hp₂; injection hp₂ with hp₂; subst hp₂
+    exact canonicalFormPure_complete hv hp hc₂
+
 end Steward.UCUMCanonical

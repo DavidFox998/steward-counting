@@ -30,15 +30,26 @@ function use the declared socket route (paper §11,
    sorryAx; recount unchanged 228,186/228,186 pure
    idempotent. Semantic round-trip stays narrower (multiple
    annotations concatenate; grain identity not claimed), and
-   harness kind/family counters remain a printed gap.
+   Harness kind/family counters added 2026-12-22:
+   kindRoundtrip = familyRoundtrip = 228,186/228,186.
+   Parser soundness/completeness stated and proved
+   2026-12-22 relative to the declared grammar
+   (`parseUnitExpr_sound/complete`,
+   `canonicalFormPure_sound/complete`,
+   admission = locked subclass); UCUM-wide completeness
+   remains coverage counts, not those theorems.
 2. **Expression coverage beyond the generated universe.**
    Atom 320/320 and compound 83.77% are denominator-bound.
    Real-world expression corpora (FHIR quantities in the wild,
    lab panels) are a different denominator; declare one before
    quoting coverage to anyone.
-3. **Compound angle DimVec.** `rad` exponents in compounds are
-   family-fenced, not carried as dimension exponents. Decide:
-   carry rad in DimVec or keep the fence, printed either way.
+3. **Compound angle DimVec — DECIDED 2026-12-22: keep the
+   fence.** Angle family exponent carried in family
+   (`deg2` = `deg^2`), rad never converts to 1/deg (no pi
+   in exact rationals), DimVec.rad stays 0 through the
+   printed lossy bridge. Receipts:
+   `angle_family_fence_decision`, `angle_dimvec_fence`.
+   Reprice: declared exact-pi socket only.
 4. **Special-function sockets.** `Steward.SpecialSocket` is
    new: audit the completeness gate (pin canonical, source
    genuinely special, target parses), domain refusal, and
@@ -50,13 +61,16 @@ function use the declared socket route (paper §11,
 6. **License fence.** Essence table not bundled/transcribed;
    definitions independent. Any expansion tranche re-checks
    UCUM License v1.2 §3(a) vs §1.3 interoperation before code.
-7. **Prefix/metric set drift.** Metric column corrections
-   changed counts twice. The declared metric set needs its own
-   recount receipt against the pinned essence.
-8. **Annotation grain unification.** MeasureGrain/ClinicalGrain
-   unified 2026-12-21; batch gate counted-annotation list
-   (beats/cells/verses/letters/tokens/psu) must stay in sync
-   with both, or the sync failure must print.
+7. **Prefix/metric set drift — recount receipt landed
+   2026-12-22** (`metric_set_recount`: 91 codes, nodup, all
+   in unitTable, boundary k[IU] in / kmin, k[in_i], Kim out /
+   KiBy in). Essence column not transcribed (license);
+   receipt catches internal drift.
+8. **Annotation grain unification — sync fixed 2026-12-22.**
+   Batch gate previously fell back to physical for unknown
+   annotations; now every nonempty annotation is its own
+   grain, matching both maps. Receipt:
+   `annotation_grain_sync`.
 9. **Kernel-opaque String operations.** `startsWith`, `trim`,
    `toLower`, `splitOn`, append do not reduce in the kernel;
    canonicalSourcePin was runtime-only until 2026-12-21.

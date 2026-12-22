@@ -24,6 +24,8 @@ import Steward.Geo
 import Steward.Adapter.GeoJSON
 import Steward.Adapter.CF
 import Steward.Pipeline
+import Steward.UCUM
+import Steward.FHIRUCUM
 
 namespace Steward.Batch
 
@@ -117,7 +119,7 @@ private def labelVerdict (fields : List (String × Json)) :
         "claimLabel Proved: runtime validation is Measured, never relabelled")
   | _ => some (.schemaError "claimLabel must be \"Measured\"")
 
-private def countedAnnotations : List String :=
+def countedAnnotations : List String :=
   ["beats", "cells", "verses", "letters", "tokens", "psu"]
 
 /-! ## steward-measure-v1 -/
@@ -146,10 +148,13 @@ private def checkMeasure (fields : List (String × Json)) :
         match parseExact inMag, parseExact outMag,
             parseUnit inUnit, parseUnit outUnit with
         | some iv, some ov, some iu, some _ =>
+          -- Annotation-grain sync (2026-12-22): every
+          -- nonempty annotation is its own grain, matching
+          -- MeasureGrain/ClinicalGrain; unknown annotations
+          -- no longer fall back to physical here.
           let expectedGrain :=
-            if countedAnnotations.contains iu.annotation then
-              iu.annotation
-            else "physical"
+            if iu.annotation.isEmpty then "physical"
+            else iu.annotation
           if grain != expectedGrain then
             .semanticFail
               s!"grain mismatch: declared {grain}, unit annotation requires {expectedGrain}"
@@ -523,5 +528,22 @@ theorem batch_geo_shift_no_declarer_refused :
 
 theorem batch_geo_shift_wrong_offset_refused :
     (checkLine "{\"schema\":\"steward-geo-shift-v1\",\"claimLabel\":\"Measured\",\"sourcePin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"transformPin\":\"sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"declarer\":\"synthetic fixture\",\"applicability\":\"synthetic fixture\",\"offsetMeters\":\"0/1\",\"input\":{\"magnitude\":\"1245/100\",\"unit\":\"[ft_i]\",\"verticalDatum\":\"MLLW\"},\"output\":{\"magnitude\":\"130607/50000\",\"unit\":\"m\",\"verticalDatum\":\"NAVD88\"}}").isOk = false := by decide
+
+/-- Annotation-grain sync receipt: every batch counted
+    annotation is a non-physical grain in both grain maps,
+    and an unknown annotation is its own counted grain in
+    both (batch gate now agrees: nonempty annotation =
+    its own grain, never physical fallback). -/
+theorem annotation_grain_sync :
+    countedAnnotations =
+      ["beats", "cells", "verses", "letters", "tokens", "psu"]
+    ∧ countedAnnotations.all (fun a =>
+        Steward.UCUM.grainOfAnnotation a ≠ Steward.UCUM.MeasureGrain.physical
+        && Steward.FHIRUCUM.grainOfAnnotation a ≠ Steward.FHIRUCUM.ClinicalGrain.physical)
+    ∧ Steward.UCUM.grainOfAnnotation "creatinine" =
+        Steward.UCUM.MeasureGrain.counted "creatinine"
+    ∧ Steward.FHIRUCUM.grainOfAnnotation "creatinine" =
+        Steward.FHIRUCUM.ClinicalGrain.counted "creatinine" := by
+  refine ⟨rfl, by decide, rfl, rfl⟩
 
 end Steward.Batch

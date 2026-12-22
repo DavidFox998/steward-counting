@@ -244,3 +244,12 @@ import Steward
 #print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent_linear
 #print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent
 #print axioms Steward.UCUMCanonical.canonicalFormPure_idempotent_subclass
+#print axioms Steward.Measure.metric_set_recount
+#print axioms Steward.Measure.angle_family_fence_decision
+#print axioms Steward.UCUM.parseUnitExpr_sound
+#print axioms Steward.UCUM.parseUnitExpr_complete
+#print axioms Steward.UCUM.angle_dimvec_fence
+#print axioms Steward.UCUMCanonical.canonicalFormPure_sound
+#print axioms Steward.UCUMCanonical.canonicalFormPure_complete
+#print axioms Steward.UCUMCanonical.canonicalFormPure_admitted_iff_subclass
+#print axioms Steward.Batch.annotation_grain_sync

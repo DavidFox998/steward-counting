@@ -1065,4 +1065,51 @@ theorem receipt_fenced_failure_printed :
     scaleFailures (.logarithmic "[pH]") =
       ["logarithmic unit: fenced, never converted"] := rfl
 
+/-- Parser soundness (2026-12-22): a successful typed parse
+    came from a valid expression whose Measure parse
+    succeeded, with grain exactly the annotation map. -/
+theorem parseUnitExpr_sound {expr : String}
+    {u : UnitExpr MeasureGrain}
+    (h : parseUnitExpr expr = some u) :
+    validExpr expr = true
+    ∧ ∃ v, Steward.Measure.parseUnit expr = some v
+      ∧ u.grain = grainOfAnnotation v.annotation
+      ∧ u.dim = toDimVec v.dim := by
+  unfold parseUnitExpr parseUnitExprWith at h
+  split at h
+  · rename_i hv
+    cases hp : Steward.Measure.parseUnit expr with
+    | none => simp [hp] at h
+    | some v =>
+      simp only [hp, Option.map_some] at h
+      injection h with h; subst h
+      exact ⟨hv, v, rfl, rfl, rfl⟩
+  · cases h
+
+/-- Parser completeness, relative to the declared grammar:
+    every valid expression Measure parses, the typed layer
+    parses. Completeness is against `validExpr` +
+    `Measure.parseUnit` as declared — not a claim about
+    all UCUM strings (atom/compound coverage counts are
+    the denominator-bound receipts for that). -/
+theorem parseUnitExpr_complete {expr : String}
+    {v : Steward.Measure.ParsedUnit}
+    (hv : validExpr expr = true)
+    (hp : Steward.Measure.parseUnit expr = some v) :
+    parseUnitExpr expr =
+      some (fromParsed (grainOfAnnotation v.annotation) v) := by
+  unfold parseUnitExpr parseUnitExprWith
+  rw [if_pos hv, hp]; rfl
+
+/-- Angle DimVec decision at the typed layer: rad parses
+    dimensionless with rad exponent 0 (fence semantics in
+    Measure family, see `angle_family_fence_decision`);
+    the DimVec rad field is not silently populated. -/
+theorem angle_dimvec_fence :
+    ((parseUnitExpr "rad").map UnitExpr.dim) =
+      some DimVec.dimensionless
+    ∧ ((parseUnitExpr "deg/s").map UnitExpr.dim) =
+      some { s := -1 } := by
+  refine ⟨by decide, by decide⟩
+
 end Steward.UCUM
