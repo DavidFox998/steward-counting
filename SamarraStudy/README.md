@@ -1,7 +1,7 @@
 # samarra-package-2026-12-20: the Samarra studies, assembled for the gate
 
-Built by Claude (1.1) on David's order of 2026-12-20. Nothing pushed, minted, or sent. The presentation package is not part of this
-package; it stays at David's gate.
+Built by Claude (1.1) on David's order of 2026-12-20. Gated by Talitha the same day (package SHA-256 ee82f18e…) and installed in this
+repository at commit f07904e4. The presentation package is not part of this package and remains unsent, at David's gate.
 
 ## Contents
 | file | what it is |
@@ -13,7 +13,7 @@ package; it stays at David's gate.
 | RANK2-ADDENDUM-N6-FOUND-IN-PROOFS.md | Continuation: n. 6 found in Herzfeld's corrected 1945 proofs (FSA.A.06 S-2, proof p. 277); the 1948 print merges proof entries 5 and 6 |
 | RANK1-CONTINUATION-ROUTES.md | Continuation: the routes tested for the 1923 spine, and the Photo File 19 caption route (a proposal) |
 | GATE-NOTE-2026-12-20.md | Talitha's correction |
-| evidence-internal/ | Smithsonian proof page images (pp. 276, 277, 278; crops of entries 5 and 6). Usage conditions apply: for the gate only, not for reproduction |
+| evidence-internal/ | Smithsonian proof page images (pp. 276, 277, 278; crops of entries 5 and 6) — the documentary source for the n. 6 finding. The images are the Smithsonian's (Freer|Sackler Archives, FSA.A.06) and are carried here as evidence; the Smithsonian's own delivery link is under "How to verify" |
 | SHA256SUMS | SHA-256 of every other file in the package |
 
 ## Not included (referenced by the notes, never received by the build seat)
