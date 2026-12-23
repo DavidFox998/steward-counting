@@ -101,7 +101,7 @@ aren't perfectly accurate."
    path for startsWith/trim/toLower/splitOn-class operations
    that do not reduce in the kernel; rewrite char-list
    wherever a theorem must decide. Exit: grep receipt in CI.
-10. **Fuzz/property harness.** Random UCUM expressions,
+10. **Fuzz/property harness — UCUM tranche DONE 2026-12-22** (seed 20261222 N=20,000 invariant failures 0; JSONL/pipeline mutations open). Random UCUM expressions,
     mutations of valid codes, JSONL mutations, pipeline-
     chain mutations against parser + gate; seeds and counts
     declared, failures printed with minimal reproducers.
@@ -133,7 +133,7 @@ aren't perfectly accurate."
     Ratio, Range, SampledData fences; Bundle transaction
     receipts; terminology socket demonstrator with a
     caller-supplied value set (nothing bundled).
-16. **Real-world corpus denominator.** Declared corpus of
+16. **Real-world corpus denominator — conformance tranche DONE 2026-12-22** (180 cases 180/180; wild denominator open). Declared corpus of
     FHIR Observation units / lab panels in the wild, licence
     terms honoured, provenance pinned; parse/convert/
     canonicalize rates as second denominator beside the

@@ -233,7 +233,8 @@ def stepUnitConvert (s : LockedSample) (targetUcum : String) :
   else if grainOfUnit targetUcum != some s.lock.unitGrain then
     -- Annotation grain is preserved: {beats}/min never converts
     -- to /min, /min never gains {beats}, beats never becomes
-    -- cells. Measure.convertValue alone is annotation-blind.
+    -- cells. Measure.convertValue alone was annotation-blind
+    -- (fenced in Measure.convert 2026-12-22).
     .error (.conversionRefused s.lock.ucumCode targetUcum)
   else match unitConvertLock s.lock targetUcum,
       convertValue s.magnitude s.lock.ucumCode targetUcum with
@@ -939,7 +940,7 @@ def checkNode (state : ChainState)
                         fail (.semanticFail
                           "unitConvert bridgePin must be the chain root source pin")
                       else if inLock.unitGrain != outLock.unitGrain then
-                        -- Measure.convertValue is annotation-blind;
+                        -- Measure.convertValue was annotation-blind;
                         -- the chain gate fences grain erasure /
                         -- creation / swap here (2026-12-22).
                         fail (.semanticFail

@@ -38,11 +38,14 @@ function use the declared socket route (paper §11,
    `canonicalFormPure_sound/complete`,
    admission = locked subclass); UCUM-wide completeness
    remains coverage counts, not those theorems.
-2. **Expression coverage beyond the generated universe.**
-   Atom 320/320 and compound 83.77% are denominator-bound.
-   Real-world expression corpora (FHIR quantities in the wild,
-   lab panels) are a different denominator; declare one before
-   quoting coverage to anyone.
+2. **Expression coverage beyond the generated universe —
+   conformance denominator landed 2026-12-22.** Authored
+   180-case expected-outcome corpus (lab/vitals/dosing/env/
+   grain/fence/grammar/prefix/coeff) 180/180 after fixing
+   Measure.convert grain erasure; seeded fuzz seed 20261222
+   N=20,000, admitted 11,535, invariant failures 0. Ledger:
+   `docs/UCUM-CONFORMANCE-FUZZ-2026-12-22.md`. Wild FHIR
+   traffic remains a different, unmeasured denominator.
 3. **Compound angle DimVec — DECIDED 2026-12-22: keep the
    fence.** Angle family exponent carried in family
    (`deg2` = `deg^2`), rad never converts to 1/deg (no pi
@@ -113,8 +116,10 @@ function use the declared socket route (paper §11,
     the same push (roadmap Step 10 rule).
 13. **Reservoir listing.** Not listed at 2026-12-21 10:03 PT
     check; recheck 2026-12-22. No listing claimed until seen.
-14. **Independent gate.** Talitha has not run build/audit on
-    the measurement modules; build log relayed. Her gate
-    before any public claim of the numbers.
+14. **Independent gate — PASS 2026-12-22.** Talitha, fresh
+    clone at 9b917620: build 37/37, census zero
+    sorry/native_decide, audit 352/352 no sorryAx, essence
+    pin match. Bench/Python not re-run by her. Distribution
+    still needs David's word per exact package/draft.
 15. **Mint/version discipline.** Post-v0.2.0 work is unminted;
     v0.3.0 tag/mint only on David's word, exact package.

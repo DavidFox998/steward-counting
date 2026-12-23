@@ -17,3 +17,8 @@ srcDir = "tools"
 name = "ucum-compound"
 root = "UCUMCompound"
 srcDir = "examples"
+
+[[lean_exe]]
+name = "ucum-conformance"
+root = "UCUMConformance"
+srcDir = "examples"

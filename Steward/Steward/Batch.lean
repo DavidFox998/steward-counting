@@ -30,8 +30,9 @@
   docs/BATCH-ADAPTER-HONESTY-2026-12-22.md). Headline fixes:
   annotation grain is checked on BOTH sides of a measure
   conversion ({beats}/min -> /min passed before, because
-  Measure.convertValue is annotation-blind and only the input
-  grain was checked); specVersion is locked to the subset this
+  Measure.convertValue was annotation-blind and only the input
+  grain was checked (fence moved into Measure.convert
+  itself 2026-12-22, conformance corpus)); specVersion is locked to the subset this
   gate implements; steward-time-v1 verifies strict ISO
   timestamps and the exact civil delta (any delta and garbage
   timestamps passed, valid negative offsets refused, before);
@@ -204,7 +205,7 @@ private def checkMeasure (fields : List (String × Json)) :
               -- Annotation grain on BOTH sides: every nonempty
               -- annotation is its own grain, and conversion
               -- neither erases, creates, nor swaps it.
-              -- Measure.convertValue is annotation-blind, so
+              -- Measure.convertValue was annotation-blind, so
               -- this fence is the gate's, printed.
               let inGrain :=
                 if iu.annotation.isEmpty then "physical"

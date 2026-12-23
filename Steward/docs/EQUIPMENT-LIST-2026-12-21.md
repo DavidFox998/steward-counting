@@ -34,7 +34,7 @@ public UCUM framing held until the accuracy gate clears.
    `canonicalFormPure_idempotent` proved for all admitted
    expressions; subclass corollary in audit set (229
    theorems, no sorryAx). Recount unchanged.
-2. **Real-world corpus denominator.** The 272,382 universe is
+2. **Real-world corpus denominator — conformance tranche DONE 2026-12-22** (180 authored expected-outcome cases 180/180, `docs/UCUM-CONFORMANCE-FUZZ-2026-12-22.md`; wild-traffic denominator still open). The 272,382 universe is
    generated; measure parse/convert rates over a declared
    real corpus (FHIR Observation units, LOINC example units
    under their licence terms, CF standard-name units) with
@@ -62,9 +62,9 @@ public UCUM framing held until the accuracy gate clears.
    that do not reduce in the kernel (startsWith class) in
    every conformance path; rewrite char-list where a theorem
    must decide.
-8. **Talitha independent gate.** Her build/audit run on her
+8. **Talitha independent gate — PASS 2026-12-22** at 9b917620 (build 37/37, audit 352/352). Her build/audit run on her
    side; result relayed before the hold lifts.
-9. **Fuzz/property harness.** Random UCUM expressions, JSONL
+9. **Fuzz/property harness — UCUM-expression tranche DONE 2026-12-22** (seed 20261222, N=20,000, invariant failures 0; JSONL/pipeline-chain mutations still open). Random UCUM expressions, JSONL
    mutations, pipeline-chain mutations against the gate;
    failures printed with seeds, counts declared.
 

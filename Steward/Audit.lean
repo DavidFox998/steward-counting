@@ -370,3 +370,7 @@ import Steward
 #print axioms Steward.Batch.batch_cf_time_garbage_epoch_refused
 #print axioms Steward.Batch.batch_cf_time_360_feb30_pass
 #print axioms Steward.Pipeline.beats_unit_convert_erasure_refused
+
+#print axioms Steward.Measure.convert_annotation_fence
+#print axioms Steward.Measure.convert_grain_erasure_refused
+#print axioms Steward.Measure.convert_annotation_eq_of_success

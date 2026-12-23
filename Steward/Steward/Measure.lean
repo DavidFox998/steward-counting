@@ -4120,9 +4120,15 @@ def Quantity.toBase (q : Quantity) : Exact :=
 /-- Convert, or `none`: dimension mismatch; a logarithmic or
     arbitrary unit on either side (fenced, never converted, even
     compounded); or an equivalent unit converting outside its
-    declared family (mEq/L never becomes mmol/L here). -/
+    declared family (mEq/L never becomes mmol/L here); or an
+    annotation/grain mismatch ({beats}/min never erases to
+    /min, /min never gains {beats}, {verses} never becomes
+    {letters} — conformance-corpus finding 2026-12-22: this
+    fence previously lived only in Batch/Pipeline/Python,
+    while Measure.convert alone was annotation-blind). -/
 def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
-  if q.unit.dim ≠ target.dim then none
+  if q.unit.annotation ≠ target.annotation then none
+  else if q.unit.dim ≠ target.dim then none
   else if q.unit.kind = .logarithmic || q.unit.kind = .arbitrary
       || q.unit.kind = .special
       || target.kind = .logarithmic || target.kind = .arbitrary
@@ -4143,6 +4149,20 @@ def convertValue (value : Exact) (fromCode toCode : String) :
     Option Exact :=
   ((quantity value fromCode).bind (fun q => convertTo q toCode)).map
     Quantity.value
+
+theorem convert_annotation_fence (q : Quantity)
+    (target : ParsedUnit)
+    (h : q.unit.annotation ≠ target.annotation) :
+    convert q target = none := by
+  simp [convert, h]
+
+theorem convert_grain_erasure_refused :
+    convertValue ⟨72, 1⟩ "{beats}/min" "/min" = none ∧
+    convertValue ⟨72, 1⟩ "/min" "{beats}/min" = none ∧
+    convertValue ⟨1, 1⟩ "{verses}" "{letters}" = none ∧
+    Exact.crossEq
+      ((convertValue ⟨72, 1⟩ "{beats}/min" "{beats}/h").getD
+        Exact.zero) ⟨4320, 1⟩ := by decide
 
 theorem convert_dim_mismatch (q : Quantity) (target : ParsedUnit)
     (h : q.unit.dim ≠ target.dim) : convert q target = none := by
@@ -4670,46 +4690,61 @@ theorem convert_success_cases {q : Quantity} {target : ParsedUnit}
   unfold convert at h
   split at h
   · cases h
-  · rename_i hdim
+  · rename_i hann
     split at h
     · cases h
-    · rename_i hfence
+    · rename_i hdim
       split at h
       · cases h
-      · rename_i hequiv
-        have hdim' : q.unit.dim = target.dim := by
-          by_cases hc : q.unit.dim = target.dim
-          · exact hc
-          · exact absurd hc hdim
-        simp only [Bool.or_eq_true, Bool.and_eq_true,
-          Bool.not_eq_true, decide_eq_true_eq, not_or, not_and]
-          at hfence hequiv
-        obtain ⟨⟨⟨⟨⟨hf1, hf2⟩, hf3⟩, hf4⟩, hf5⟩, hf6⟩ := hfence
-        have hequiv' : (q.unit.kind = .equivalent
-              ∨ target.kind = .equivalent) →
-            q.unit.kind = .equivalent
-              ∧ target.kind = .equivalent
-              ∧ q.unit.family = target.family := by
-          intro hor
-          have h := hequiv hor
-          by_cases h1 : q.unit.kind = .equivalent
-          · by_cases h2 : target.kind = .equivalent
-            · refine ⟨h1, h2, ?_⟩
-              by_cases h3 : q.unit.family = target.family
-              · exact h3
-              · simp [h1, h2, h3] at h
-            · simp [h1, h2] at h
-          · cases hor with
-            | inl hk => exact absurd hk h1
-            | inr hk => simp [h1, hk] at h
-        refine ⟨hdim', hf1, hf2, hf3, hf4, hf5, hf6, hequiv', ?_⟩
+      · rename_i hfence
         split at h
-        · rename_i hcanon
-          injection h with h
-          exact Or.inl ⟨h.symm, hcanon⟩
-        · rename_i hcanon
-          injection h with h
-          exact Or.inr ⟨h.symm, hcanon⟩
+        · cases h
+        · rename_i hequiv
+          have hdim' : q.unit.dim = target.dim := by
+            by_cases hc : q.unit.dim = target.dim
+            · exact hc
+            · exact absurd hc hdim
+          simp only [Bool.or_eq_true, Bool.and_eq_true,
+            Bool.not_eq_true, decide_eq_true_eq, not_or, not_and]
+            at hfence hequiv
+          obtain ⟨⟨⟨⟨⟨hf1, hf2⟩, hf3⟩, hf4⟩, hf5⟩, hf6⟩ := hfence
+          have hequiv' : (q.unit.kind = .equivalent
+                ∨ target.kind = .equivalent) →
+              q.unit.kind = .equivalent
+                ∧ target.kind = .equivalent
+                ∧ q.unit.family = target.family := by
+            intro hor
+            have h := hequiv hor
+            by_cases h1 : q.unit.kind = .equivalent
+            · by_cases h2 : target.kind = .equivalent
+              · refine ⟨h1, h2, ?_⟩
+                by_cases h3 : q.unit.family = target.family
+                · exact h3
+                · simp [h1, h2, h3] at h
+              · simp [h1, h2] at h
+            · cases hor with
+              | inl hk => exact absurd hk h1
+              | inr hk => simp [h1, hk] at h
+          refine ⟨hdim', hf1, hf2, hf3, hf4, hf5, hf6, hequiv', ?_⟩
+          split at h
+          · rename_i hcanon
+            injection h with h
+            exact Or.inl ⟨h.symm, hcanon⟩
+          · rename_i hcanon
+            injection h with h
+            exact Or.inr ⟨h.symm, hcanon⟩
+
+theorem convert_annotation_eq_of_success {q : Quantity}
+    {target : ParsedUnit} {q' : Quantity}
+    (h : convert q target = some q') :
+    q.unit.annotation = target.annotation := by
+  unfold convert at h
+  split at h
+  · cases h
+  · rename_i hann
+    by_cases hc : q.unit.annotation = target.annotation
+    · exact hc
+    · exact absurd hc hann
 
 theorem convert_unit_mem {q : Quantity} {target : ParsedUnit}
     {q' : Quantity} (h : convert q target = some q') :
@@ -4788,6 +4823,7 @@ theorem convert_same_convertible (q : Quantity)
     — unit unchanged, not the target unit. Canonical alone
     is not enough: `2m` and `m` share canonical `m`. -/
 theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
+    (hann : q.unit.annotation = target.annotation)
     (hdim : q.unit.dim = target.dim)
     (hqk : q.unit.kind ≠ .logarithmic ∧ q.unit.kind ≠ .arbitrary
       ∧ q.unit.kind ≠ .special)
@@ -4802,7 +4838,8 @@ theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
     (hoffset : target.offset = q.unit.offset) :
     convert q target = some q := by
   unfold convert
-  rw [if_neg (by simp [hdim]),
+  rw [if_neg (by simp [hann]),
+    if_neg (by simp [hdim]),
     if_neg (by simp [hqk.1, hqk.2.1, hqk.2.2, htk.1, htk.2.1, htk.2.2]),
     if_neg (by
       by_cases h1 : q.unit.kind = .equivalent
@@ -4903,7 +4940,9 @@ theorem convert_roundtrip {q : Quantity} {target : ParsedUnit}
         target⟩ : Quantity).toBase.sub q.unit.offset).div
         q.unit.factor, q.unit⟩, ?_, ?_⟩
     · unfold convert
-      rw [if_neg (by simp [hcases.1.symm]),
+      rw [if_neg (by
+            simp [(convert_annotation_eq_of_success h).symm]),
+        if_neg (by simp [hcases.1.symm]),
         if_neg (by simp [hcases.2.2.2.2.1, hcases.2.2.2.2.2.1,
           hcases.2.2.2.2.2.2.1, hcases.2.1, hcases.2.2.1,
           hcases.2.2.2.1]),
@@ -4983,6 +5022,14 @@ theorem convert_trans {q : Quantity} {t₁ t₂ : ParsedUnit}
   have hdirect_ne : convert q t₂ ≠ none := by
     unfold convert
     rw [if_neg (by
+          have ha₁ := convert_annotation_eq_of_success h₁
+          have ha₂ := convert_annotation_eq_of_success h₂
+          have hq₁ann : q₁.unit.annotation = q.unit.annotation := by
+            rcases hq₁mem with h | h
+            · rw [h]
+            · rw [h]; exact ha₁.symm
+          simp [hq₁ann.symm.trans ha₂]),
+      if_neg (by
           intro hc
           exact hc (hq₁dim.symm.trans hc₂.1)),
       if_neg (by simp [hc₁.2.1, hc₁.2.2.1, hc₁.2.2.2.1,
