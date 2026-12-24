@@ -1,0 +1,35 @@
+LAYOUT totals: {'title': 990, 'body': 77507, 'hist': 5388, 'note': 17936, 'sections': 165} apparatus 1221
+whole-unit canonical multiset disagreements: []
+per-kind canonical multiset disagreements: []
+kind count differences (hyphen tokenization): 21 sections 21
+  countdiff ('9.94A.030', 'body', 5445, 5446)
+  countdiff ('9.94A.506', 'body', 173, 174)
+  countdiff ('9.94A.515', 'body', 1912, 1914)
+  countdiff ('9.94A.533', 'body', 2736, 2738)
+  countdiff ('9.94A.535', 'body', 2053, 2054)
+  countdiff ('9.94A.603', 'body', 128, 129)
+  countdiff ('9.94A.637', 'body', 1304, 1306)
+  countdiff ('9.94A.6551', 'body', 948, 949)
+  countdiff ('9.94A.662', 'body', 408, 409)
+  countdiff ('9.94A.703', 'body', 867, 869)
+  countdiff ('9.94A.704', 'body', 979, 980)
+  countdiff ('9.94A.723', 'body', 48, 49)
+  countdiff ('9.94A.731', 'body', 267, 268)
+  countdiff ('9.94A.745', 'body', 5707, 5708)
+  countdiff ('9.94A.74505', 'note', 128, 129)
+  countdiff ('9.94A.750', 'note', 182, 183)
+  countdiff ('9.94A.7601', 'body', 153, 154)
+  countdiff ('9.94A.7605', 'body', 189, 191)
+  countdiff ('9.94A.7609', 'body', 323, 324)
+  countdiff ('9.94A.833', 'body', 162, 163)
+  countdiff ('9.94A.885', 'body', 394, 395)
+token-order differences (canonical sequence): ['9.94A.510', '9.94A.515', '9.94A.517', '9.94A.518', '9.94A.550']
+listed (default head): 165 printed governing: 165 listed-not-printed: [] printed-not-listed: []
+listed (layout head): 165 starts (layout): 165 sets equal to default listed: True starts order == listed order: True
+recomputed from census.json: {'apparatus': 1221, 'chapters': 1, 'sections': 165, 'title': 990, 'body': 77483, 'hist': 5388, 'note': 17934}
+parser grand totals:       {'title': 990, 'body': 77483, 'hist': 5388, 'note': 17934, 'sections': 165, 'chapters': 1, 'apparatus': 1221, 'superseded_sections': 0, 'superseded_title': 0, 'superseded_body': 0, 'superseded_hist': 0, 'superseded_note': 0}
+CONSERVATION default: total 105410 = furniture 2061 + front matter 0 + chapter headings 3 + apparatus 1221 + section labels 330 + title 990 + body 77483 + hist 5388 + note 17934 + superseded 0 = 105410; residual 0
+CONSERVATION layout: total 105436 = furniture 2061 + front matter 0 + chapter headings 3 + apparatus 1221 + section labels 330 + title 990 + body 77507 + hist 5388 + note 17936 = 105436; residual 0
+certification dates by chapter (layout footers vs census): agree
+  12/7/2026 1 9.94A
+chapter apparatus canonical multiset disagreements: []

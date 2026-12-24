@@ -1,0 +1,22 @@
+info: RCW994A: no previous manifest, creating one from scratch
+✔ [2/2] Built RCW994A.Core
+Build completed successfully.
+✔ [3/3] Built RCW994A.Ch.C9_94A_P1
+Build completed successfully.
+✔ [3/3] Built RCW994A.Ch.C9_94A_P2
+Build completed successfully.
+✔ [5/5] Built RCW994A.Ch.C9_94A
+Build completed successfully.
+✔ [6/6] Built RCW994A.Census.C9_94A_P1
+Build completed successfully.
+✔ [6/6] Built RCW994A.Census.C9_94A_P2
+Build completed successfully.
+✔ [8/8] Built RCW994A.Census.C9_94A
+Build completed successfully.
+✔ [9/9] Built RCW994A.Census
+Build completed successfully.
+✔ [6/6] Built RCW994A.Examples
+Build completed successfully.
+✔ [11/12] Built RCW994A
+Build completed successfully.
+build exit=0

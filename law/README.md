@@ -17,6 +17,9 @@ output. Each folder holds the gated package as shipped, its
 | Layer 1 | [Washington court rules (v3)](layer-1-court-rules/) | 3,336 | PASS 2026-12-22 |
 | Layer 1 | [Court rules token map](layer-1-court-rules-token-map/) | 4,110 | PASS 2026-12-23 |
 | Layer 2 | [RCW Title 9A](layer-2-title-9a/) | 2,068 | PASS 2026-12-23 |
+| Layer 2 | [RCW Title 9.94A](layer-2-title-9.94a/) | 735 | PASS 2026-12-24 |
 
-Layer 2 continues: Title 9.94A is pending its gate and is not yet
-placed.
+Layer 2 continues: Title 9.94A (Sentencing Reform Act of 1981) is
+placed — gate PASS 2026-12-24: 735 axiom-free theorems; 165
+sections; census body 77,483, titles 990, history 5,388, notes
+17,934, apparatus 1,221; pin `abb7cd44…`.
