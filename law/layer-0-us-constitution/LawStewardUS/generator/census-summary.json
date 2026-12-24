@@ -1,0 +1,423 @@
+{
+ "units": [
+  [
+   "Preamble",
+   "preamble",
+   52
+  ],
+  [
+   "Article I §1",
+   "art1_s1",
+   27
+  ],
+  [
+   "Article I §2",
+   "art1_s2",
+   295
+  ],
+  [
+   "Article I §3",
+   "art1_s3",
+   349
+  ],
+  [
+   "Article I §4",
+   "art1_s4",
+   76
+  ],
+  [
+   "Article I §5",
+   "art1_s5",
+   179
+  ],
+  [
+   "Article I §6",
+   "art1_s6",
+   146
+  ],
+  [
+   "Article I §7",
+   "art1_s7",
+   317
+  ],
+  [
+   "Article I §8",
+   "art1_s8",
+   431
+  ],
+  [
+   "Article I §9",
+   "art1_s9",
+   258
+  ],
+  [
+   "Article I §10",
+   "art1_s10",
+   188
+  ],
+  [
+   "Article II §1",
+   "art2_s1",
+   665
+  ],
+  [
+   "Article II §2",
+   "art2_s2",
+   225
+  ],
+  [
+   "Article II §3",
+   "art2_s3",
+   99
+  ],
+  [
+   "Article II §4",
+   "art2_s4",
+   33
+  ],
+  [
+   "Article III §1",
+   "art3_s1",
+   69
+  ],
+  [
+   "Article III §2",
+   "art3_s2",
+   218
+  ],
+  [
+   "Article III §3",
+   "art3_s3",
+   82
+  ],
+  [
+   "Article IV §1",
+   "art4_s1",
+   48
+  ],
+  [
+   "Article IV §2",
+   "art4_s2",
+   124
+  ],
+  [
+   "Article IV §3",
+   "art4_s3",
+   111
+  ],
+  [
+   "Article IV §4",
+   "art4_s4",
+   45
+  ],
+  [
+   "Article V",
+   "art5",
+   143
+  ],
+  [
+   "Article VI",
+   "art6",
+   154
+  ],
+  [
+   "Article VII",
+   "art7",
+   24
+  ],
+  [
+   "Amendment I",
+   "am1",
+   45
+  ],
+  [
+   "Amendment II",
+   "am2",
+   27
+  ],
+  [
+   "Amendment III",
+   "am3",
+   32
+  ],
+  [
+   "Amendment IV",
+   "am4",
+   54
+  ],
+  [
+   "Amendment V",
+   "am5",
+   108
+  ],
+  [
+   "Amendment VI",
+   "am6",
+   81
+  ],
+  [
+   "Amendment VII",
+   "am7",
+   50
+  ],
+  [
+   "Amendment VIII",
+   "am8",
+   16
+  ],
+  [
+   "Amendment IX",
+   "am9",
+   21
+  ],
+  [
+   "Amendment X",
+   "am10",
+   28
+  ],
+  [
+   "Amendment XI",
+   "am11",
+   43
+  ],
+  [
+   "Amendment XII",
+   "am12",
+   398
+  ],
+  [
+   "Amendment XIII §1",
+   "am13_s1",
+   34
+  ],
+  [
+   "Amendment XIII §2",
+   "am13_s2",
+   13
+  ],
+  [
+   "Amendment XIV §1",
+   "am14_s1",
+   82
+  ],
+  [
+   "Amendment XIV §2",
+   "am14_s2",
+   138
+  ],
+  [
+   "Amendment XIV §3",
+   "am14_s3",
+   112
+  ],
+  [
+   "Amendment XIV §4",
+   "am14_s4",
+   86
+  ],
+  [
+   "Amendment XIV §5",
+   "am14_s5",
+   17
+  ],
+  [
+   "Amendment XV §1",
+   "am15_s1",
+   36
+  ],
+  [
+   "Amendment XV §2",
+   "am15_s2",
+   14
+  ],
+  [
+   "Amendment XVI",
+   "am16",
+   30
+  ],
+  [
+   "Amendment XVII",
+   "am17",
+   134
+  ],
+  [
+   "Amendment XVIII §1",
+   "am18_s1",
+   46
+  ],
+  [
+   "Amendment XVIII §2",
+   "am18_s2",
+   19
+  ],
+  [
+   "Amendment XVIII §3",
+   "am18_s3",
+   47
+  ],
+  [
+   "Amendment XIX",
+   "am19",
+   39
+  ],
+  [
+   "Amendment XX §1",
+   "am20_s1",
+   61
+  ],
+  [
+   "Amendment XX §2",
+   "am20_s2",
+   34
+  ],
+  [
+   "Amendment XX §3",
+   "am20_s3",
+   130
+  ],
+  [
+   "Amendment XX §4",
+   "am20_s4",
+   70
+  ],
+  [
+   "Amendment XX §5",
+   "am20_s5",
+   21
+  ],
+  [
+   "Amendment XX §6",
+   "am20_s6",
+   37
+  ],
+  [
+   "Amendment XXI §1",
+   "am21_s1",
+   17
+  ],
+  [
+   "Amendment XXI §2",
+   "am21_s2",
+   33
+  ],
+  [
+   "Amendment XXI §3",
+   "am21_s3",
+   46
+  ],
+  [
+   "Amendment XXII §1",
+   "am22_s1",
+   123
+  ],
+  [
+   "Amendment XXII §2",
+   "am22_s2",
+   43
+  ],
+  [
+   "Amendment XXIII §1",
+   "am23_s1",
+   118
+  ],
+  [
+   "Amendment XXIII §2",
+   "am23_s2",
+   14
+  ],
+  [
+   "Amendment XXIV §1",
+   "am24_s1",
+   62
+  ],
+  [
+   "Amendment XXIV §2",
+   "am24_s2",
+   14
+  ],
+  [
+   "Amendment XXV §1",
+   "am25_s1",
+   24
+  ],
+  [
+   "Amendment XXV §2",
+   "am25_s2",
+   36
+  ],
+  [
+   "Amendment XXV §3",
+   "am25_s3",
+   64
+  ],
+  [
+   "Amendment XXV §4",
+   "am25_s4",
+   272
+  ],
+  [
+   "Amendment XXVI §1",
+   "am26_s1",
+   38
+  ],
+  [
+   "Amendment XXVI §2",
+   "am26_s2",
+   14
+  ],
+  [
+   "Amendment XXVII",
+   "am27",
+   24
+  ]
+ ],
+ "groups": {
+  "Preamble": 52,
+  "Article I": 2266,
+  "Article II": 1022,
+  "Article III": 369,
+  "Article IV": 328,
+  "Article V": 143,
+  "Article VI": 154,
+  "Article VII": 24,
+  "Amendment I": 45,
+  "Amendment II": 27,
+  "Amendment III": 32,
+  "Amendment IV": 54,
+  "Amendment V": 108,
+  "Amendment VI": 81,
+  "Amendment VII": 50,
+  "Amendment VIII": 16,
+  "Amendment IX": 21,
+  "Amendment X": 28,
+  "Amendment XI": 43,
+  "Amendment XII": 398,
+  "Amendment XIII": 47,
+  "Amendment XIV": 435,
+  "Amendment XV": 50,
+  "Amendment XVI": 30,
+  "Amendment XVII": 134,
+  "Amendment XVIII": 112,
+  "Amendment XIX": 39,
+  "Amendment XX": 353,
+  "Amendment XXI": 96,
+  "Amendment XXII": 166,
+  "Amendment XXIII": 132,
+  "Amendment XXIV": 76,
+  "Amendment XXV": 396,
+  "Amendment XXVI": 52,
+  "Amendment XXVII": 24
+ },
+ "preamble_and_articles": 4358,
+ "amendments": 3045,
+ "body": 7403,
+ "titles": 68,
+ "longest": [
+  "Article II §1",
+  665
+ ],
+ "shortest": [
+  "Amendment XIII §2",
+  13
+ ]
+}

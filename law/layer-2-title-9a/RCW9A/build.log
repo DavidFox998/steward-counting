@@ -1,0 +1,138 @@
+info: RCW9A: no previous manifest, creating one from scratch
+✔ [2/2] Built RCW9A.Core
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_04
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_08
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_12
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_16
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_20
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_28
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_32
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_36
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_40
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_42
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_44
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_46
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_48
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_49
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_50
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_52
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_56
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_58
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_60
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_61
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_64
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_68
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_72
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_76
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_80
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_82
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_83
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_84
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_86
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_88
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_90
+Build completed successfully.
+✔ [3/3] Built RCW9A.Ch.C9A_98
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_04
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_08
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_12
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_16
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_20
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_28
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_32
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_36
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_40
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_42
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_44
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_46
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_48
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_49
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_50
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_52
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_56
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_58
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_60
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_61
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_64
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_68
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_72
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_76
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_80
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_82
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_83
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_84
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_86
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_88
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_90
+Build completed successfully.
+✔ [4/4] Built RCW9A.Census.C9A_98
+Build completed successfully.
+✔ [67/67] Built RCW9A.Census
+Build completed successfully.
+✔ [6/6] Built RCW9A.Examples
+Build completed successfully.
+✔ [69/70] Built RCW9A
+Build completed successfully.
+build exit=0

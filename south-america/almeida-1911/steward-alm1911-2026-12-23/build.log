@@ -1,0 +1,292 @@
+{"acrostic": 132, "alt": 3667, "body": 705261, "books": 66, "chapters": 1189, "chronology": 1485, "front": 581, "heading": 13632, "parallels": 795, "superscription": 851, "title": 307, "verses": 31105, "xref": 103171}
+{"alt_callers": 1073, "italic_spans_all": 21066, "italic_spans_body": 19142, "n_acrostic": 132, "n_alt": 1073, "n_chronology": 385, "n_heading": 1921, "n_parallels": 219, "n_superscription": 116, "n_xref": 20287, "second_body": 705283, "second_italic": 19166, "second_notes": 21359, "second_s1": 2417, "second_s2": 334, "second_verses": 31104, "unit_callers": 4, "xref_callers": 20287}
+body_stream 24 verse_boundaries 34 notes 2 units 380
+written
+{"occurrences": 829882, "types": 61286, "by_kind": {"body": 705261, "title": 307, "heading": 13632, "chronology": 1485, "superscription": 851, "parallels": 795, "acrostic": 132, "xref": 103171, "alt": 3667, "front": 581}}
+ok {'body': 705261, 'title': 307, 'heading': 13632, 'chronology': 1485, 'superscription': 851, 'parallels': 795, 'acrostic': 132, 'xref': 103171, 'alt': 3667, 'front': 581, 'verses': 31105, 'chapters': 1189, 'books': 66}
+34674 theorems
+REGENERATION: all 143 derived files reproduced byte for byte
+info: override toolchain for '/home/claude/gate/ALM1911' set to 'v4120'
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+info: ALM1911: no previous manifest, creating one from scratch
+✔ [2/2] Built ALM1911.Core
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BGEN
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BEXO
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BLEV
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BNUM
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BDEU
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJOS
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJDG
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BRUT
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1SA
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2SA
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1KI
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2KI
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1CH
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2CH
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BEZR
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BNEH
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BEST
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJOB
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BPSA
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BPRO
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BECC
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BSNG
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BISA
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJER
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BLAM
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BEZK
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BDAN
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BHOS
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJOL
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BAMO
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BOBA
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJON
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BMIC
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BNAM
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BHAB
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BZEP
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BHAG
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BZEC
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BMAL
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BMAT
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BMRK
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BLUK
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJHN
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BACT
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BROM
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1CO
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2CO
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BGAL
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BEPH
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BPHP
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BCOL
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1TH
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2TH
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1TI
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2TI
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BTIT
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BPHM
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BHEB
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJAS
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1PE
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2PE
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B1JN
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B2JN
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.B3JN
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BJUD
+Build completed successfully.
+✔ [3/3] Built ALM1911.Data.BREV
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BGEN
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BEXO
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BLEV
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BNUM
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BDEU
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJOS
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJDG
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BRUT
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1SA
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2SA
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1KI
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2KI
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1CH
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2CH
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BEZR
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BNEH
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BEST
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJOB
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BPSA
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BPRO
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BECC
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BSNG
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BISA
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJER
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BLAM
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BEZK
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BDAN
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BHOS
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJOL
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BAMO
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BOBA
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJON
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BMIC
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BNAM
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BHAB
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BZEP
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BHAG
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BZEC
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BMAL
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BMAT
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BMRK
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BLUK
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJHN
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BACT
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BROM
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1CO
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2CO
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BGAL
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BEPH
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BPHP
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BCOL
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1TH
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2TH
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1TI
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2TI
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BTIT
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BPHM
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BHEB
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJAS
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1PE
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2PE
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B1JN
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B2JN
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.B3JN
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BJUD
+Build completed successfully.
+✔ [4/4] Built ALM1911.Census.BREV
+Build completed successfully.
+✔ [3/3] Built ALM1911.Front
+Build completed successfully.
+✔ [136/136] Built ALM1911.Census
+Build completed successfully.
+✔ [137/137] Built ALM1911.Witnesses
+Build completed successfully.
+✔ [137/137] Built ALM1911.Examples
+Build completed successfully.
+✔ [139/140] Built ALM1911
+Build completed successfully.
+BUILD: exit 0, 605s
+lines: 34674; not axiom-free: 0
+sorry in sources: 0 files
+sorry tokens in ALM1911/: 0
+GATE-EXIT 0

@@ -1,0 +1,8 @@
+{
+ "census_sha256": "fedd9ccc33236005297ec7fd454a1af1bf0622bb5ca061ca31924a0bc782b4a2",
+ "pin_sha256": "4d85f1cbfcb9789f10bf306e379e97ff150ea235249190a188b0c05923fd6f19",
+ "units": 74,
+ "distinct_tokens": 1569,
+ "occurrences": 7403,
+ "chunks": 40
+}

@@ -1,0 +1,26 @@
+import Rules.Core
+import Rules.CrR
+import Rules.CrRLJ
+import Rules.ER
+import Rules.JuCR
+import Rules.RAP
+import Rules.RALJ
+import Rules.IRLJ
+import Rules.GR
+import Rules.SuperiorCombined
+import Rules.SuperiorIndividual
+import Rules.DistrictCombined
+import Rules.Census.CrR
+import Rules.Census.CrRLJ
+import Rules.Census.ER
+import Rules.Census.JuCR
+import Rules.Census.RAP
+import Rules.Census.RALJ
+import Rules.Census.IRLJ
+import Rules.Census.GR
+import Rules.Census.SuperiorCombined
+import Rules.Census.SuperiorIndividual
+import Rules.Census.DistrictCombined
+import Rules.Census
+import Rules.Examples
+/-! Law Steward Layer 1: the Washington court rules (eight statewide sets) and the Thurston County local books, as Lean data with their census proved. See README.md. -/

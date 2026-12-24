@@ -1,0 +1,327 @@
+stream diffs 0
+verse diffs 21
+['NUM', (12, 16), 'only_in_A', 0]
+['NUM', (29, 40), 'only_in_A', 0]
+['1SA', (23, 29), 'only_in_A', 0]
+['2SA', (20, 25), 'tokens_differ', 18, 8]
+['2SA', (20, 26), 'tokens_differ', 0, 10]
+['2CH', (33, 25), 'only_in_A', 0]
+['JOB', (35, 15), 'tokens_differ', 24, 12]
+['JOB', (35, 16), 'tokens_differ', 0, 12]
+['JOB', (38, 39), 'only_in_A', 0]
+['JOB', (38, 40), 'only_in_A', 0]
+['JOB', (38, 41), 'only_in_A', 0]
+['JOB', (40, 20), 'only_in_A', 0]
+['JOB', (40, 21), 'only_in_A', 0]
+['JOB', (40, 22), 'only_in_A', 0]
+['JOB', (40, 23), 'only_in_A', 0]
+['JOB', (40, 24), 'only_in_A', 0]
+['HOS', (11, 12), 'only_in_A', 0]
+['JON', (1, 17), 'only_in_A', 0]
+['ACT', (19, 40), 'tokens_differ', 31, 24]
+['ACT', (19, 41), 'tokens_differ', 0, 7]
+['2CO', (13, 14), 'only_in_A', 0]
+{
+ "body": 703631,
+ "title": 87,
+ "verses": 31084,
+ "chapters": 1189,
+ "books": 66,
+ "supplied_spans_primary": 3501,
+ "supplied_spans_second": 3501,
+ "tokens_touching_supplied_primary": 4676,
+ "second_witness_tokens": 703631,
+ "second_witness_verses": 31087,
+ "second_witness_nonempty_verses": 31087,
+ "primary_markers": 31102
+}
+empty 15 boundary 3 [True, True, True] stream []
+title disagreements []
+verse gaps []
+written
+{"occurrences": 703631, "types": 53078, "hapax": 29191, "top": [["de", 44112], ["y", 35642], ["á", 19307], ["que", 19260], ["la", 18342], ["el", 16206], ["los", 16017], ["en", 15234], ["Y", 12563], ["su", 7772]]}
+ok {'body': 703631, 'title': 87, 'verses': 31084, 'chapters': 1189, 'books': 66}
+35096 theorems
+REGENERATION: all 143 derived files reproduced byte for byte
+info: override toolchain for '/home/claude/gate/RV1909' set to 'v4120'
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+info: RV1909: no previous manifest, creating one from scratch
+✔ [2/2] Built RV1909.Core
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BGEN
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BEXO
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BLEV
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BNUM
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BDEU
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJOS
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJDG
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BRUT
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1SA
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2SA
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1KI
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2KI
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1CH
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2CH
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BEZR
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BNEH
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BEST
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJOB
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BPSA
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BPRO
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BECC
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BSNG
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BISA
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJER
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BLAM
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BEZK
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BDAN
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BHOS
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJOL
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BAMO
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BOBA
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJON
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BMIC
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BNAM
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BHAB
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BZEP
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BHAG
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BZEC
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BMAL
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BMAT
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BMRK
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BLUK
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJHN
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BACT
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BROM
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1CO
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2CO
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BGAL
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BEPH
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BPHP
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BCOL
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1TH
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2TH
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1TI
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2TI
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BTIT
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BPHM
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BHEB
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJAS
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1PE
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2PE
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B1JN
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B2JN
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.B3JN
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BJUD
+Build completed successfully.
+✔ [3/3] Built RV1909.Data.BREV
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BGEN
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BEXO
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BLEV
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BNUM
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BDEU
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJOS
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJDG
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BRUT
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1SA
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2SA
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1KI
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2KI
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1CH
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2CH
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BEZR
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BNEH
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BEST
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJOB
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BPSA
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BPRO
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BECC
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BSNG
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BISA
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJER
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BLAM
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BEZK
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BDAN
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BHOS
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJOL
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BAMO
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BOBA
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJON
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BMIC
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BNAM
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BHAB
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BZEP
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BHAG
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BZEC
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BMAL
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BMAT
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BMRK
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BLUK
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJHN
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BACT
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BROM
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1CO
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2CO
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BGAL
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BEPH
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BPHP
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BCOL
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1TH
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2TH
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1TI
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2TI
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BTIT
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BPHM
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BHEB
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJAS
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1PE
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2PE
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B1JN
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B2JN
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.B3JN
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BJUD
+Build completed successfully.
+✔ [4/4] Built RV1909.Census.BREV
+Build completed successfully.
+✔ [135/135] Built RV1909.Census
+Build completed successfully.
+✔ [136/136] Built RV1909.Witnesses
+Build completed successfully.
+✔ [136/136] Built RV1909.Examples
+Build completed successfully.
+✔ [138/139] Built RV1909
+Build completed successfully.
+BUILD: exit 0, 559s
+lines: 35096; not axiom-free: 0
+sorry in sources: 0 files
+sorry tokens in RV1909/: 0
+GATE-EXIT 0

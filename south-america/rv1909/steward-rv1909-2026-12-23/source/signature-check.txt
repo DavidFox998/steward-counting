@@ -1,0 +1,102 @@
+# eBible signature check of source/spaRV1909_usfm.zip, run 2026-12-23 (gpg 2.4.4)
+$ gpg --import keys.asc   (the key shipped inside the zip)
+gpg: keybox '/tmp/tmp.QstaJKg5Je/pubring.kbx' created
+gpg: key 5F62009D93505F26: 3 signatures not checked due to missing keys
+gpg: /tmp/tmp.QstaJKg5Je/trustdb.gpg: trustdb created
+gpg: key 5F62009D93505F26: public key "World English Bible editors <editors@eBible.org>" imported
+gpg: Note: third-party key signatures using the SHA1 algorithm are rejected
+gpg: (use option "--allow-weak-key-signatures" to override)
+gpg: key 448FE0C717D747BB: 1 signature not checked due to a missing key
+gpg: key 448FE0C717D747BB: 1 bad signature
+gpg: key 448FE0C717D747BB: public key "Michael Paul Johnson <mpj@ebible.org>" imported
+gpg: key C86AD00573F2577E: 8 signatures not checked due to missing keys
+gpg: key C86AD00573F2577E: 8 bad signatures
+gpg: key C86AD00573F2577E: public key "Michael Paul Johnson <mpj@eBible.org>" imported
+gpg: key 9A7CC5FFC21DAA52: 2 bad signatures
+gpg: key 9A7CC5FFC21DAA52: public key "Kahunapule Michael Johnson <Michael_Paul_Johnson@sil.org>" imported
+gpg: key F3A27B316AF3BBEA: 1 bad signature
+gpg: key F3A27B316AF3BBEA: public key "PNG Scriptures webmaster <contact@pngscriptures.org>" imported
+gpg: key D5F12367498FC00C: 3 signatures not checked due to missing keys
+gpg: key D5F12367498FC00C: 5 bad signatures
+gpg: key D5F12367498FC00C: public key "Kahunapule Michael Paul Johnson (mljohnson.org) <Michael@eBible.org>" imported
+gpg: Total number processed: 7
+gpg:     skipped PGP-2 keys: 1
+gpg:               imported: 6
+gpg: no ultimately trusted keys found
+$ gpg --verify signature.txt.asc
+gpg: Signature made Mon Dec  7 17:14:38 2026 PST
+gpg:                using DSA key 54D714D76956DA6673DC1EEA5F62009D93505F26
+gpg:                issuer "editors@ebible.org"
+gpg: Good signature from "World English Bible editors <editors@eBible.org>" [unknown]
+gpg: WARNING: The key's User ID is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 54D7 14D7 6956 DA66 73DC  1EEA 5F62 009D 9350 5F26
+$ sha256sum -c (the 68 sums listed in signature.txt.asc)
+02-GENspaRV1909.usfm: OK
+03-EXOspaRV1909.usfm: OK
+04-LEVspaRV1909.usfm: OK
+05-NUMspaRV1909.usfm: OK
+06-DEUspaRV1909.usfm: OK
+07-JOSspaRV1909.usfm: OK
+08-JDGspaRV1909.usfm: OK
+09-RUTspaRV1909.usfm: OK
+10-1SAspaRV1909.usfm: OK
+11-2SAspaRV1909.usfm: OK
+12-1KIspaRV1909.usfm: OK
+13-2KIspaRV1909.usfm: OK
+14-1CHspaRV1909.usfm: OK
+15-2CHspaRV1909.usfm: OK
+16-EZRspaRV1909.usfm: OK
+17-NEHspaRV1909.usfm: OK
+18-ESTspaRV1909.usfm: OK
+19-JOBspaRV1909.usfm: OK
+20-PSAspaRV1909.usfm: OK
+21-PROspaRV1909.usfm: OK
+22-ECCspaRV1909.usfm: OK
+23-SNGspaRV1909.usfm: OK
+24-ISAspaRV1909.usfm: OK
+25-JERspaRV1909.usfm: OK
+26-LAMspaRV1909.usfm: OK
+27-EZKspaRV1909.usfm: OK
+28-DANspaRV1909.usfm: OK
+29-HOSspaRV1909.usfm: OK
+30-JOLspaRV1909.usfm: OK
+31-AMOspaRV1909.usfm: OK
+32-OBAspaRV1909.usfm: OK
+33-JONspaRV1909.usfm: OK
+34-MICspaRV1909.usfm: OK
+35-NAMspaRV1909.usfm: OK
+36-HABspaRV1909.usfm: OK
+37-ZEPspaRV1909.usfm: OK
+38-HAGspaRV1909.usfm: OK
+39-ZECspaRV1909.usfm: OK
+40-MALspaRV1909.usfm: OK
+70-MATspaRV1909.usfm: OK
+71-MRKspaRV1909.usfm: OK
+72-LUKspaRV1909.usfm: OK
+73-JHNspaRV1909.usfm: OK
+74-ACTspaRV1909.usfm: OK
+75-ROMspaRV1909.usfm: OK
+76-1COspaRV1909.usfm: OK
+77-2COspaRV1909.usfm: OK
+78-GALspaRV1909.usfm: OK
+79-EPHspaRV1909.usfm: OK
+80-PHPspaRV1909.usfm: OK
+81-COLspaRV1909.usfm: OK
+82-1THspaRV1909.usfm: OK
+83-2THspaRV1909.usfm: OK
+84-1TIspaRV1909.usfm: OK
+85-2TIspaRV1909.usfm: OK
+86-TITspaRV1909.usfm: OK
+87-PHMspaRV1909.usfm: OK
+88-HEBspaRV1909.usfm: OK
+89-JASspaRV1909.usfm: OK
+90-1PEspaRV1909.usfm: OK
+91-2PEspaRV1909.usfm: OK
+92-1JNspaRV1909.usfm: OK
+93-2JNspaRV1909.usfm: OK
+94-3JNspaRV1909.usfm: OK
+95-JUDspaRV1909.usfm: OK
+96-REVspaRV1909.usfm: OK
+copr.htm: OK
+latin.css: OK

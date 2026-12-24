@@ -1,0 +1,5483 @@
+{
+ "books": {
+  "CrR": {
+   "1.1": {
+    "title_words": 1,
+    "body_words": 68,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.2": {
+    "title_words": 3,
+    "body_words": 36,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.3": {
+    "title_words": 1,
+    "body_words": 53,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.4": {
+    "title_words": 3,
+    "body_words": 22,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.5": {
+    "title_words": 3,
+    "body_words": 4,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.1": {
+    "title_words": 5,
+    "body_words": 381,
+    "hist_words": 16,
+    "note_words": 41,
+    "agree_two_ways": true
+   },
+   "2.2": {
+    "title_words": 5,
+    "body_words": 1039,
+    "hist_words": 28,
+    "note_words": 4,
+    "agree_two_ways": true
+   },
+   "2.3": {
+    "title_words": 3,
+    "body_words": 743,
+    "hist_words": 22,
+    "note_words": 4,
+    "agree_two_ways": true
+   },
+   "3.1": {
+    "title_words": 6,
+    "body_words": 791,
+    "hist_words": 25,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "3.1 Stds": {
+    "title_words": 4,
+    "body_words": 3464,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2": {
+    "title_words": 3,
+    "body_words": 2223,
+    "hist_words": 37,
+    "note_words": 16,
+    "agree_two_ways": true
+   },
+   "3.2.1": {
+    "title_words": 4,
+    "body_words": 863,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2A": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2B": {
+    "title_words": 1,
+    "body_words": 21,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.3": {
+    "title_words": 3,
+    "body_words": 1964,
+    "hist_words": 37,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.4": {
+    "title_words": 4,
+    "body_words": 937,
+    "hist_words": 28,
+    "note_words": 9,
+    "agree_two_ways": true
+   },
+   "3.5": {
+    "title_words": 2,
+    "body_words": 388,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.6": {
+    "title_words": 4,
+    "body_words": 128,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.1": {
+    "title_words": 1,
+    "body_words": 528,
+    "hist_words": 13,
+    "note_words": 10,
+    "agree_two_ways": true
+   },
+   "4.2": {
+    "title_words": 1,
+    "body_words": 12923,
+    "hist_words": 110,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.3": {
+    "title_words": 5,
+    "body_words": 236,
+    "hist_words": 8,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.3.1": {
+    "title_words": 3,
+    "body_words": 368,
+    "hist_words": 21,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.4": {
+    "title_words": 5,
+    "body_words": 499,
+    "hist_words": 11,
+    "note_words": 3,
+    "agree_two_ways": true
+   },
+   "4.5": {
+    "title_words": 2,
+    "body_words": 1275,
+    "hist_words": 10,
+    "note_words": 5,
+    "agree_two_ways": true
+   },
+   "4.6": {
+    "title_words": 1,
+    "body_words": 303,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.7": {
+    "title_words": 1,
+    "body_words": 2598,
+    "hist_words": 25,
+    "note_words": 8,
+    "agree_two_ways": true
+   },
+   "4.8": {
+    "title_words": 1,
+    "body_words": 1247,
+    "hist_words": 10,
+    "note_words": 6,
+    "agree_two_ways": true
+   },
+   "4.9": {
+    "title_words": 2,
+    "body_words": 6,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.10": {
+    "title_words": 2,
+    "body_words": 283,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.1": {
+    "title_words": 3,
+    "body_words": 125,
+    "hist_words": 5,
+    "note_words": 9,
+    "agree_two_ways": true
+   },
+   "5.2": {
+    "title_words": 3,
+    "body_words": 138,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "6.1": {
+    "title_words": 7,
+    "body_words": 255,
+    "hist_words": 10,
+    "note_words": 3,
+    "agree_two_ways": true
+   },
+   "6.2": {
+    "title_words": 2,
+    "body_words": 113,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.3": {
+    "title_words": 3,
+    "body_words": 26,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.4": {
+    "title_words": 1,
+    "body_words": 503,
+    "hist_words": 13,
+    "note_words": 6,
+    "agree_two_ways": true
+   },
+   "6.5": {
+    "title_words": 2,
+    "body_words": 260,
+    "hist_words": 10,
+    "note_words": 3,
+    "agree_two_ways": true
+   },
+   "6.6": {
+    "title_words": 2,
+    "body_words": 29,
+    "hist_words": 5,
+    "note_words": 3,
+    "agree_two_ways": true
+   },
+   "6.7": {
+    "title_words": 3,
+    "body_words": 157,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.8": {
+    "title_words": 3,
+    "body_words": 93,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.9": {
+    "title_words": 5,
+    "body_words": 86,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.10": {
+    "title_words": 3,
+    "body_words": 27,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.11": {
+    "title_words": 2,
+    "body_words": 116,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.12": {
+    "title_words": 1,
+    "body_words": 250,
+    "hist_words": 19,
+    "note_words": 3,
+    "agree_two_ways": true
+   },
+   "6.13": {
+    "title_words": 5,
+    "body_words": 464,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.14": {
+    "title_words": 1,
+    "body_words": 110,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.15": {
+    "title_words": 3,
+    "body_words": 573,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.16": {
+    "title_words": 3,
+    "body_words": 2041,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.1": {
+    "title_words": 3,
+    "body_words": 247,
+    "hist_words": 16,
+    "note_words": 344,
+    "agree_two_ways": true
+   },
+   "7.2": {
+    "title_words": 1,
+    "body_words": 322,
+    "hist_words": 0,
+    "note_words": 201,
+    "agree_two_ways": true
+   },
+   "7.3": {
+    "title_words": 1,
+    "body_words": 98,
+    "hist_words": 10,
+    "note_words": 109,
+    "agree_two_ways": true
+   },
+   "7.4": {
+    "title_words": 3,
+    "body_words": 337,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.5": {
+    "title_words": 2,
+    "body_words": 410,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.6": {
+    "title_words": 1,
+    "body_words": 82,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.7": {
+    "title_words": 2,
+    "body_words": 6,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.8": {
+    "title_words": 5,
+    "body_words": 476,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.1": {
+    "title_words": 1,
+    "body_words": 11,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.2": {
+    "title_words": 1,
+    "body_words": 26,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.3": {
+    "title_words": 1,
+    "body_words": 528,
+    "hist_words": 16,
+    "note_words": 3,
+    "agree_two_ways": true
+   },
+   "8.4": {
+    "title_words": 6,
+    "body_words": 42,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.5": {
+    "title_words": 1,
+    "body_words": 38,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.6": {
+    "title_words": 2,
+    "body_words": 12,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.7": {
+    "title_words": 1,
+    "body_words": 11,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.8": {
+    "title_words": 1,
+    "body_words": 34,
+    "hist_words": 5,
+    "note_words": 3,
+    "agree_two_ways": true
+   },
+   "8.9": {
+    "title_words": 3,
+    "body_words": 87,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.10": {
+    "title_words": 3,
+    "body_words": 52,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  },
+  "CrRLJ": {
+   "1.1": {
+    "title_words": 1,
+    "body_words": 68,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.2": {
+    "title_words": 3,
+    "body_words": 36,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.3": {
+    "title_words": 1,
+    "body_words": 53,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.4": {
+    "title_words": 1,
+    "body_words": 102,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.5": {
+    "title_words": 3,
+    "body_words": 75,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.6": {
+    "title_words": 3,
+    "body_words": 63,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.7": {
+    "title_words": 3,
+    "body_words": 47,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.8": {
+    "title_words": 3,
+    "body_words": 22,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.1": {
+    "title_words": 3,
+    "body_words": 755,
+    "hist_words": 31,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.2": {
+    "title_words": 7,
+    "body_words": 1177,
+    "hist_words": 31,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.3": {
+    "title_words": 3,
+    "body_words": 974,
+    "hist_words": 19,
+    "note_words": 123,
+    "agree_two_ways": true
+   },
+   "2.4": {
+    "title_words": 3,
+    "body_words": 236,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.5": {
+    "title_words": 8,
+    "body_words": 71,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.1": {
+    "title_words": 6,
+    "body_words": 640,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.1 Stds": {
+    "title_words": 4,
+    "body_words": 3464,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2": {
+    "title_words": 3,
+    "body_words": 2383,
+    "hist_words": 67,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2.1": {
+    "title_words": 4,
+    "body_words": 1327,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.3": {
+    "title_words": 3,
+    "body_words": 2008,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.4": {
+    "title_words": 4,
+    "body_words": 285,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.5": {
+    "title_words": 2,
+    "body_words": 357,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.6": {
+    "title_words": 2,
+    "body_words": 101,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.1": {
+    "title_words": 1,
+    "body_words": 803,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.2": {
+    "title_words": 4,
+    "body_words": 11696,
+    "hist_words": 94,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.3": {
+    "title_words": 5,
+    "body_words": 271,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.3.1": {
+    "title_words": 3,
+    "body_words": 366,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.4": {
+    "title_words": 5,
+    "body_words": 472,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.5": {
+    "title_words": 2,
+    "body_words": 49,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.6": {
+    "title_words": 1,
+    "body_words": 301,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.7": {
+    "title_words": 1,
+    "body_words": 2605,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.8": {
+    "title_words": 1,
+    "body_words": 1335,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.9": {
+    "title_words": 1,
+    "body_words": 13,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.10": {
+    "title_words": 2,
+    "body_words": 283,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.1": {
+    "title_words": 3,
+    "body_words": 288,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.2": {
+    "title_words": 3,
+    "body_words": 246,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.3": {
+    "title_words": 6,
+    "body_words": 73,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.1.1": {
+    "title_words": 3,
+    "body_words": 208,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.1.2": {
+    "title_words": 4,
+    "body_words": 286,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.1.3": {
+    "title_words": 3,
+    "body_words": 233,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.2": {
+    "title_words": 2,
+    "body_words": 48,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.3": {
+    "title_words": 3,
+    "body_words": 26,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.4": {
+    "title_words": 1,
+    "body_words": 480,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.5": {
+    "title_words": 2,
+    "body_words": 130,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.6": {
+    "title_words": 2,
+    "body_words": 30,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.7": {
+    "title_words": 3,
+    "body_words": 159,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.8": {
+    "title_words": 3,
+    "body_words": 93,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.9": {
+    "title_words": 5,
+    "body_words": 87,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.10": {
+    "title_words": 4,
+    "body_words": 27,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.11": {
+    "title_words": 1,
+    "body_words": 116,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.12": {
+    "title_words": 1,
+    "body_words": 221,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.13": {
+    "title_words": 1,
+    "body_words": 2007,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.14": {
+    "title_words": 1,
+    "body_words": 165,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.15": {
+    "title_words": 3,
+    "body_words": 553,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.16": {
+    "title_words": 3,
+    "body_words": 1971,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.1": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.2": {
+    "title_words": 1,
+    "body_words": 400,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.3": {
+    "title_words": 1,
+    "body_words": 332,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.4": {
+    "title_words": 3,
+    "body_words": 314,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.5": {
+    "title_words": 2,
+    "body_words": 404,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.6": {
+    "title_words": 1,
+    "body_words": 356,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.7": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.8": {
+    "title_words": 5,
+    "body_words": 343,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.1": {
+    "title_words": 1,
+    "body_words": 244,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.2": {
+    "title_words": 1,
+    "body_words": 26,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.3": {
+    "title_words": 1,
+    "body_words": 528,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.4": {
+    "title_words": 6,
+    "body_words": 370,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.5": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.6": {
+    "title_words": 3,
+    "body_words": 14,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.7": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.8": {
+    "title_words": 1,
+    "body_words": 34,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.9": {
+    "title_words": 3,
+    "body_words": 265,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.10": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.11": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.12": {
+    "title_words": 3,
+    "body_words": 43,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.1": {
+    "title_words": 3,
+    "body_words": 485,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.2": {
+    "title_words": 5,
+    "body_words": 156,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.3": {
+    "title_words": 3,
+    "body_words": 313,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  },
+  "ER": {
+   "101": {
+    "title_words": 1,
+    "body_words": 23,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "102": {
+    "title_words": 3,
+    "body_words": 40,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "103": {
+    "title_words": 3,
+    "body_words": 209,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "104": {
+    "title_words": 2,
+    "body_words": 201,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "105": {
+    "title_words": 2,
+    "body_words": 43,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "106": {
+    "title_words": 6,
+    "body_words": 48,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "201": {
+    "title_words": 5,
+    "body_words": 162,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "301": {
+    "title_words": 8,
+    "body_words": 1,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "302": {
+    "title_words": 7,
+    "body_words": 3,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "401": {
+    "title_words": 4,
+    "body_words": 36,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "402": {
+    "title_words": 4,
+    "body_words": 44,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "403": {
+    "title_words": 8,
+    "body_words": 47,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "404": {
+    "title_words": 6,
+    "body_words": 191,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "405": {
+    "title_words": 4,
+    "body_words": 86,
+    "hist_words": 10,
+    "note_words": 2,
+    "agree_two_ways": true
+   },
+   "406": {
+    "title_words": 3,
+    "body_words": 51,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "407": {
+    "title_words": 3,
+    "body_words": 70,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "408": {
+    "title_words": 5,
+    "body_words": 134,
+    "hist_words": 10,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "409": {
+    "title_words": 6,
+    "body_words": 27,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "410": {
+    "title_words": 6,
+    "body_words": 210,
+    "hist_words": 10,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "411": {
+    "title_words": 2,
+    "body_words": 58,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "412": {
+    "title_words": 4,
+    "body_words": 258,
+    "hist_words": 10,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "413": {
+    "title_words": 2,
+    "body_words": 391,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "501": {
+    "title_words": 2,
+    "body_words": 151,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "502": {
+    "title_words": 5,
+    "body_words": 374,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "601": {
+    "title_words": 4,
+    "body_words": 18,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "602": {
+    "title_words": 4,
+    "body_words": 58,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "603": {
+    "title_words": 3,
+    "body_words": 40,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "604": {
+    "title_words": 1,
+    "body_words": 29,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "605": {
+    "title_words": 5,
+    "body_words": 26,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "606": {
+    "title_words": 5,
+    "body_words": 51,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "607": {
+    "title_words": 3,
+    "body_words": 17,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "608": {
+    "title_words": 7,
+    "body_words": 159,
+    "hist_words": 10,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "609": {
+    "title_words": 7,
+    "body_words": 432,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "610": {
+    "title_words": 4,
+    "body_words": 34,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "611": {
+    "title_words": 7,
+    "body_words": 155,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "612": {
+    "title_words": 5,
+    "body_words": 157,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "613": {
+    "title_words": 4,
+    "body_words": 126,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "614": {
+    "title_words": 7,
+    "body_words": 112,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "615": {
+    "title_words": 3,
+    "body_words": 91,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "701": {
+    "title_words": 5,
+    "body_words": 72,
+    "hist_words": 8,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "702": {
+    "title_words": 3,
+    "body_words": 48,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "703": {
+    "title_words": 6,
+    "body_words": 64,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "704": {
+    "title_words": 4,
+    "body_words": 28,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "705": {
+    "title_words": 8,
+    "body_words": 46,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "706": {
+    "title_words": 3,
+    "body_words": 267,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "801": {
+    "title_words": 1,
+    "body_words": 288,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "802": {
+    "title_words": 2,
+    "body_words": 17,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "803": {
+    "title_words": 4,
+    "body_words": 1148,
+    "hist_words": 8,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "804": {
+    "title_words": 4,
+    "body_words": 566,
+    "hist_words": 13,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "805": {
+    "title_words": 3,
+    "body_words": 30,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "806": {
+    "title_words": 6,
+    "body_words": 120,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "807": {
+    "title_words": 4,
+    "body_words": 4,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "901": {
+    "title_words": 5,
+    "body_words": 455,
+    "hist_words": 10,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "902": {
+    "title_words": 1,
+    "body_words": 575,
+    "hist_words": 11,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "903": {
+    "title_words": 4,
+    "body_words": 29,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "904": {
+    "title_words": 3,
+    "body_words": 677,
+    "hist_words": 16,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1001": {
+    "title_words": 1,
+    "body_words": 178,
+    "hist_words": 5,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1002": {
+    "title_words": 3,
+    "body_words": 39,
+    "hist_words": 0,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1003": {
+    "title_words": 3,
+    "body_words": 43,
+    "hist_words": 0,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1004": {
+    "title_words": 6,
+    "body_words": 134,
+    "hist_words": 0,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1005": {
+    "title_words": 2,
+    "body_words": 84,
+    "hist_words": 0,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1006": {
+    "title_words": 1,
+    "body_words": 59,
+    "hist_words": 0,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1007": {
+    "title_words": 6,
+    "body_words": 34,
+    "hist_words": 0,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1008": {
+    "title_words": 5,
+    "body_words": 106,
+    "hist_words": 0,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1101": {
+    "title_words": 3,
+    "body_words": 360,
+    "hist_words": 49,
+    "note_words": 7,
+    "agree_two_ways": true
+   },
+   "1102": {
+    "title_words": 1,
+    "body_words": 1,
+    "hist_words": 7,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1103": {
+    "title_words": 1,
+    "body_words": 18,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  },
+  "JuCR": {
+   "1.1": {
+    "title_words": 3,
+    "body_words": 9,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.2": {
+    "title_words": 4,
+    "body_words": 47,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.3": {
+    "title_words": 1,
+    "body_words": 58,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.4": {
+    "title_words": 4,
+    "body_words": 110,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.5": {
+    "title_words": 3,
+    "body_words": 163,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.6": {
+    "title_words": 5,
+    "body_words": 258,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.1": {
+    "title_words": 7,
+    "body_words": 214,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.2": {
+    "title_words": 8,
+    "body_words": 101,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.3": {
+    "title_words": 8,
+    "body_words": 212,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.4": {
+    "title_words": 5,
+    "body_words": 135,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.5": {
+    "title_words": 5,
+    "body_words": 38,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.1": {
+    "title_words": 5,
+    "body_words": 12,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2": {
+    "title_words": 4,
+    "body_words": 32,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.3": {
+    "title_words": 4,
+    "body_words": 209,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.4": {
+    "title_words": 6,
+    "body_words": 245,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.5": {
+    "title_words": 3,
+    "body_words": 31,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.6": {
+    "title_words": 3,
+    "body_words": 25,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.7": {
+    "title_words": 2,
+    "body_words": 106,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.8": {
+    "title_words": 2,
+    "body_words": 337,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.9": {
+    "title_words": 2,
+    "body_words": 109,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.10": {
+    "title_words": 3,
+    "body_words": 74,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.11": {
+    "title_words": 4,
+    "body_words": 168,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.1": {
+    "title_words": 5,
+    "body_words": 17,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.2": {
+    "title_words": 1,
+    "body_words": 73,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.3": {
+    "title_words": 4,
+    "body_words": 81,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.1": {
+    "title_words": 5,
+    "body_words": 19,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.2": {
+    "title_words": 1,
+    "body_words": 99,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.3": {
+    "title_words": 4,
+    "body_words": 102,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.4": {
+    "title_words": 4,
+    "body_words": 192,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.5": {
+    "title_words": 4,
+    "body_words": 21,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.6": {
+    "title_words": 2,
+    "body_words": 67,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.7": {
+    "title_words": 2,
+    "body_words": 60,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5A.1": {
+    "title_words": 5,
+    "body_words": 13,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5A.2": {
+    "title_words": 4,
+    "body_words": 96,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5A.3": {
+    "title_words": 4,
+    "body_words": 92,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5A.4": {
+    "title_words": 4,
+    "body_words": 18,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5A.5": {
+    "title_words": 2,
+    "body_words": 76,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5A.6": {
+    "title_words": 2,
+    "body_words": 60,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.1": {
+    "title_words": 3,
+    "body_words": 14,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.2": {
+    "title_words": 6,
+    "body_words": 112,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.3": {
+    "title_words": 5,
+    "body_words": 149,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.4": {
+    "title_words": 4,
+    "body_words": 1244,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.5": {
+    "title_words": 7,
+    "body_words": 6,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.6": {
+    "title_words": 4,
+    "body_words": 595,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.1": {
+    "title_words": 4,
+    "body_words": 14,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.2": {
+    "title_words": 1,
+    "body_words": 39,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.3": {
+    "title_words": 3,
+    "body_words": 616,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.4": {
+    "title_words": 2,
+    "body_words": 178,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.5": {
+    "title_words": 5,
+    "body_words": 802,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.6": {
+    "title_words": 3,
+    "body_words": 226,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.7": {
+    "title_words": 7,
+    "body_words": 3861,
+    "hist_words": 94,
+    "note_words": 0,
+    "agree_two_ways": false
+   },
+   "7.8": {
+    "title_words": 4,
+    "body_words": 1959,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.9": {
+    "title_words": 5,
+    "body_words": 86,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.10": {
+    "title_words": 6,
+    "body_words": 16,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.11": {
+    "title_words": 2,
+    "body_words": 187,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.12": {
+    "title_words": 2,
+    "body_words": 543,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.13": {
+    "title_words": 4,
+    "body_words": 24,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.14": {
+    "title_words": 4,
+    "body_words": 327,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.15": {
+    "title_words": 5,
+    "body_words": 917,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.16": {
+    "title_words": 4,
+    "body_words": 314,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.1": {
+    "title_words": 4,
+    "body_words": 91,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.2": {
+    "title_words": 4,
+    "body_words": 48,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.1": {
+    "title_words": 9,
+    "body_words": 35,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.2": {
+    "title_words": 6,
+    "body_words": 301,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.2 Stds": {
+    "title_words": 4,
+    "body_words": 3464,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.3": {
+    "title_words": 7,
+    "body_words": 257,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.1": {
+    "title_words": 4,
+    "body_words": 19,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.2": {
+    "title_words": 4,
+    "body_words": 67,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.3": {
+    "title_words": 5,
+    "body_words": 11,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.4": {
+    "title_words": 4,
+    "body_words": 11,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.5": {
+    "title_words": 6,
+    "body_words": 6,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.6": {
+    "title_words": 4,
+    "body_words": 6,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.7": {
+    "title_words": 4,
+    "body_words": 6,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.8": {
+    "title_words": 5,
+    "body_words": 6,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.9": {
+    "title_words": 4,
+    "body_words": 6,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.1": {
+    "title_words": 2,
+    "body_words": 17,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.2": {
+    "title_words": 3,
+    "body_words": 71,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.3": {
+    "title_words": 6,
+    "body_words": 292,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.21": {
+    "title_words": 5,
+    "body_words": 14,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.22": {
+    "title_words": 2,
+    "body_words": 20,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.23": {
+    "title_words": 5,
+    "body_words": 227,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.4-11.20": {
+    "title_words": 1,
+    "body_words": 5,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  },
+  "RAP": {
+   "1.1": {
+    "title_words": 3,
+    "body_words": 512,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.2": {
+    "title_words": 7,
+    "body_words": 260,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.1": {
+    "title_words": 7,
+    "body_words": 278,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.2": {
+    "title_words": 6,
+    "body_words": 844,
+    "hist_words": 46,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.3": {
+    "title_words": 8,
+    "body_words": 435,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.4": {
+    "title_words": 8,
+    "body_words": 574,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.5": {
+    "title_words": 7,
+    "body_words": 532,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.1": {
+    "title_words": 4,
+    "body_words": 11,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2": {
+    "title_words": 3,
+    "body_words": 404,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.3": {
+    "title_words": 3,
+    "body_words": 124,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.4": {
+    "title_words": 7,
+    "body_words": 158,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.1": {
+    "title_words": 10,
+    "body_words": 174,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.2": {
+    "title_words": 6,
+    "body_words": 570,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.3": {
+    "title_words": 7,
+    "body_words": 457,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.4": {
+    "title_words": 6,
+    "body_words": 106,
+    "hist_words": 21,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.1": {
+    "title_words": 7,
+    "body_words": 386,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.2": {
+    "title_words": 5,
+    "body_words": 575,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.3": {
+    "title_words": 3,
+    "body_words": 952,
+    "hist_words": 31,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.4": {
+    "title_words": 5,
+    "body_words": 286,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.5": {
+    "title_words": 6,
+    "body_words": 1034,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.1": {
+    "title_words": 6,
+    "body_words": 46,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.2": {
+    "title_words": 2,
+    "body_words": 269,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.3": {
+    "title_words": 8,
+    "body_words": 49,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.4": {
+    "title_words": 6,
+    "body_words": 4,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.1": {
+    "title_words": 7,
+    "body_words": 30,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.2": {
+    "title_words": 7,
+    "body_words": 777,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.3": {
+    "title_words": 4,
+    "body_words": 61,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.1": {
+    "title_words": 2,
+    "body_words": 1272,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.2": {
+    "title_words": 6,
+    "body_words": 129,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.3": {
+    "title_words": 7,
+    "body_words": 80,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.4": {
+    "title_words": 1,
+    "body_words": 219,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.5": {
+    "title_words": 5,
+    "body_words": 83,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.6": {
+    "title_words": 4,
+    "body_words": 42,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.1": {
+    "title_words": 5,
+    "body_words": 251,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.2": {
+    "title_words": 4,
+    "body_words": 1236,
+    "hist_words": 46,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.3": {
+    "title_words": 4,
+    "body_words": 115,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.4": {
+    "title_words": 4,
+    "body_words": 103,
+    "hist_words": 12,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.5": {
+    "title_words": 7,
+    "body_words": 623,
+    "hist_words": 43,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.6": {
+    "title_words": 6,
+    "body_words": 626,
+    "hist_words": 40,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.7": {
+    "title_words": 5,
+    "body_words": 283,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.8": {
+    "title_words": 5,
+    "body_words": 213,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.9": {
+    "title_words": 1,
+    "body_words": 5,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.10": {
+    "title_words": 4,
+    "body_words": 207,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.11": {
+    "title_words": 4,
+    "body_words": 148,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.12": {
+    "title_words": 7,
+    "body_words": 101,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.13": {
+    "title_words": 6,
+    "body_words": 19,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.14": {
+    "title_words": 9,
+    "body_words": 72,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.1": {
+    "title_words": 5,
+    "body_words": 359,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.2": {
+    "title_words": 4,
+    "body_words": 418,
+    "hist_words": 46,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.3": {
+    "title_words": 3,
+    "body_words": 701,
+    "hist_words": 37,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.4": {
+    "title_words": 7,
+    "body_words": 321,
+    "hist_words": 58,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.5": {
+    "title_words": 5,
+    "body_words": 177,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.6": {
+    "title_words": 3,
+    "body_words": 292,
+    "hist_words": 9,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.7": {
+    "title_words": 4,
+    "body_words": 97,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.8": {
+    "title_words": 2,
+    "body_words": 156,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.9": {
+    "title_words": 4,
+    "body_words": 482,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.10": {
+    "title_words": 6,
+    "body_words": 431,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.1": {
+    "title_words": 6,
+    "body_words": 27,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.2": {
+    "title_words": 5,
+    "body_words": 52,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.3": {
+    "title_words": 3,
+    "body_words": 71,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.4": {
+    "title_words": 8,
+    "body_words": 458,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.5": {
+    "title_words": 1,
+    "body_words": 5,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.6": {
+    "title_words": 1,
+    "body_words": 5,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.1": {
+    "title_words": 3,
+    "body_words": 81,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.2": {
+    "title_words": 3,
+    "body_words": 171,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.3": {
+    "title_words": 3,
+    "body_words": 442,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.4": {
+    "title_words": 5,
+    "body_words": 490,
+    "hist_words": 31,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.5": {
+    "title_words": 1,
+    "body_words": 481,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.6": {
+    "title_words": 7,
+    "body_words": 75,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.7": {
+    "title_words": 3,
+    "body_words": 253,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.8": {
+    "title_words": 6,
+    "body_words": 87,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.9": {
+    "title_words": 7,
+    "body_words": 136,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.1": {
+    "title_words": 4,
+    "body_words": 89,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.2": {
+    "title_words": 1,
+    "body_words": 5,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.3": {
+    "title_words": 7,
+    "body_words": 298,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.4": {
+    "title_words": 6,
+    "body_words": 1039,
+    "hist_words": 46,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.5": {
+    "title_words": 5,
+    "body_words": 339,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.5A": {
+    "title_words": 8,
+    "body_words": 143,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.6": {
+    "title_words": 3,
+    "body_words": 47,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13.7": {
+    "title_words": 5,
+    "body_words": 397,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14.1": {
+    "title_words": 2,
+    "body_words": 197,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14.2": {
+    "title_words": 5,
+    "body_words": 220,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14.3": {
+    "title_words": 4,
+    "body_words": 219,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14.4": {
+    "title_words": 2,
+    "body_words": 407,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14.5": {
+    "title_words": 4,
+    "body_words": 48,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14.6": {
+    "title_words": 3,
+    "body_words": 141,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15.1": {
+    "title_words": 5,
+    "body_words": 134,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15.2": {
+    "title_words": 5,
+    "body_words": 697,
+    "hist_words": 52,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15.3": {
+    "title_words": 6,
+    "body_words": 27,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15.4": {
+    "title_words": 8,
+    "body_words": 546,
+    "hist_words": 31,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15.5": {
+    "title_words": 7,
+    "body_words": 154,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15.6": {
+    "title_words": 4,
+    "body_words": 180,
+    "hist_words": 12,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.1": {
+    "title_words": 5,
+    "body_words": 228,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.2": {
+    "title_words": 5,
+    "body_words": 485,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.3": {
+    "title_words": 3,
+    "body_words": 132,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.4": {
+    "title_words": 5,
+    "body_words": 425,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.5": {
+    "title_words": 6,
+    "body_words": 147,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.6": {
+    "title_words": 3,
+    "body_words": 210,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.7": {
+    "title_words": 5,
+    "body_words": 611,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.8": {
+    "title_words": 5,
+    "body_words": 297,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.8.1": {
+    "title_words": 3,
+    "body_words": 141,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.9": {
+    "title_words": 5,
+    "body_words": 168,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.10": {
+    "title_words": 3,
+    "body_words": 140,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.11": {
+    "title_words": 5,
+    "body_words": 312,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.12": {
+    "title_words": 5,
+    "body_words": 243,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.13": {
+    "title_words": 3,
+    "body_words": 142,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.14": {
+    "title_words": 4,
+    "body_words": 167,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.15": {
+    "title_words": 4,
+    "body_words": 678,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.16": {
+    "title_words": 5,
+    "body_words": 365,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.17": {
+    "title_words": 3,
+    "body_words": 21,
+    "hist_words": 12,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.18": {
+    "title_words": 2,
+    "body_words": 659,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.19": {
+    "title_words": 8,
+    "body_words": 1,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.20": {
+    "title_words": 5,
+    "body_words": 6,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.21": {
+    "title_words": 5,
+    "body_words": 1,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.22": {
+    "title_words": 6,
+    "body_words": 1,
+    "hist_words": 18,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.23": {
+    "title_words": 7,
+    "body_words": 1,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.24": {
+    "title_words": 6,
+    "body_words": 1,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.25": {
+    "title_words": 6,
+    "body_words": 5,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.26": {
+    "title_words": 6,
+    "body_words": 1,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16.27": {
+    "title_words": 6,
+    "body_words": 6,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.1": {
+    "title_words": 1,
+    "body_words": 134,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.2": {
+    "title_words": 4,
+    "body_words": 179,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.3": {
+    "title_words": 3,
+    "body_words": 487,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.4": {
+    "title_words": 7,
+    "body_words": 824,
+    "hist_words": 40,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.5": {
+    "title_words": 4,
+    "body_words": 340,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.6": {
+    "title_words": 6,
+    "body_words": 101,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.7": {
+    "title_words": 7,
+    "body_words": 169,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17.8": {
+    "title_words": 1,
+    "body_words": 5,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.1": {
+    "title_words": 4,
+    "body_words": 761,
+    "hist_words": 31,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.2": {
+    "title_words": 4,
+    "body_words": 110,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.3": {
+    "title_words": 3,
+    "body_words": 482,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.4": {
+    "title_words": 3,
+    "body_words": 29,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.5": {
+    "title_words": 5,
+    "body_words": 281,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.6": {
+    "title_words": 3,
+    "body_words": 305,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.7": {
+    "title_words": 4,
+    "body_words": 80,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.8": {
+    "title_words": 9,
+    "body_words": 372,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.9": {
+    "title_words": 3,
+    "body_words": 403,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.10": {
+    "title_words": 1,
+    "body_words": 20,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.11": {
+    "title_words": 1,
+    "body_words": 5,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.12": {
+    "title_words": 3,
+    "body_words": 46,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.13": {
+    "title_words": 6,
+    "body_words": 365,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.13A": {
+    "title_words": 7,
+    "body_words": 1548,
+    "hist_words": 24,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.14": {
+    "title_words": 4,
+    "body_words": 789,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.15": {
+    "title_words": 5,
+    "body_words": 303,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.17": {
+    "title_words": 7,
+    "body_words": 736,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.18 - 18.20": {
+    "title_words": 1,
+    "body_words": 4,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.21": {
+    "title_words": 5,
+    "body_words": 15,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.22": {
+    "title_words": 4,
+    "body_words": 230,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.23": {
+    "title_words": 5,
+    "body_words": 135,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18.24": {
+    "title_words": 3,
+    "body_words": 26,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1": {
+    "title_words": 0,
+    "body_words": 169,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": false
+   },
+   "2": {
+    "title_words": 0,
+    "body_words": 172,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3": {
+    "title_words": 0,
+    "body_words": 574,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4": {
+    "title_words": 0,
+    "body_words": 182,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5": {
+    "title_words": 0,
+    "body_words": 125,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6": {
+    "title_words": 0,
+    "body_words": 865,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7": {
+    "title_words": 0,
+    "body_words": 15,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8": {
+    "title_words": 0,
+    "body_words": 9,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9": {
+    "title_words": 0,
+    "body_words": 326,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10": {
+    "title_words": 0,
+    "body_words": 194,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11": {
+    "title_words": 0,
+    "body_words": 241,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12": {
+    "title_words": 0,
+    "body_words": 290,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12A": {
+    "title_words": 0,
+    "body_words": 4,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13": {
+    "title_words": 0,
+    "body_words": 458,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": false
+   },
+   "14": {
+    "title_words": 0,
+    "body_words": 11,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15": {
+    "title_words": 0,
+    "body_words": 193,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15A": {
+    "title_words": 0,
+    "body_words": 215,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15B": {
+    "title_words": 0,
+    "body_words": 259,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15C": {
+    "title_words": 0,
+    "body_words": 248,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "15D": {
+    "title_words": 0,
+    "body_words": 130,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "16": {
+    "title_words": 0,
+    "body_words": 112,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "17": {
+    "title_words": 0,
+    "body_words": 1359,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18": {
+    "title_words": 0,
+    "body_words": 307,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "19": {
+    "title_words": 0,
+    "body_words": 152,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "20": {
+    "title_words": 0,
+    "body_words": 260,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "21": {
+    "title_words": 0,
+    "body_words": 649,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "22": {
+    "title_words": 0,
+    "body_words": 189,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "23": {
+    "title_words": 0,
+    "body_words": 145,
+    "hist_words": 8,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "24": {
+    "title_words": 0,
+    "body_words": 193,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "25": {
+    "title_words": 0,
+    "body_words": 105,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  },
+  "RALJ": {
+   "1.1": {
+    "title_words": 3,
+    "body_words": 304,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.2": {
+    "title_words": 5,
+    "body_words": 73,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.1": {
+    "title_words": 3,
+    "body_words": 40,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.2": {
+    "title_words": 4,
+    "body_words": 401,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.3": {
+    "title_words": 5,
+    "body_words": 120,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.4": {
+    "title_words": 5,
+    "body_words": 162,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.5": {
+    "title_words": 8,
+    "body_words": 296,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.6": {
+    "title_words": 5,
+    "body_words": 390,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.7": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.1": {
+    "title_words": 1,
+    "body_words": 0,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2": {
+    "title_words": 5,
+    "body_words": 130,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.1": {
+    "title_words": 5,
+    "body_words": 176,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.2": {
+    "title_words": 3,
+    "body_words": 106,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.3": {
+    "title_words": 5,
+    "body_words": 109,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.1": {
+    "title_words": 2,
+    "body_words": 119,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.2": {
+    "title_words": 7,
+    "body_words": 166,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.3": {
+    "title_words": 1,
+    "body_words": 78,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.4": {
+    "title_words": 6,
+    "body_words": 105,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.1": {
+    "title_words": 3,
+    "body_words": 112,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.2": {
+    "title_words": 5,
+    "body_words": 315,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.3": {
+    "title_words": 5,
+    "body_words": 46,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.3.1": {
+    "title_words": 4,
+    "body_words": 311,
+    "hist_words": 24,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.4": {
+    "title_words": 7,
+    "body_words": 105,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.1": {
+    "title_words": 1,
+    "body_words": 40,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.2": {
+    "title_words": 4,
+    "body_words": 165,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7.3": {
+    "title_words": 3,
+    "body_words": 181,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.1": {
+    "title_words": 4,
+    "body_words": 20,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.2": {
+    "title_words": 3,
+    "body_words": 14,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.3": {
+    "title_words": 6,
+    "body_words": 41,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8.4": {
+    "title_words": 4,
+    "body_words": 54,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.1": {
+    "title_words": 5,
+    "body_words": 249,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.2": {
+    "title_words": 7,
+    "body_words": 281,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9.3": {
+    "title_words": 1,
+    "body_words": 610,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.1": {
+    "title_words": 4,
+    "body_words": 121,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.2": {
+    "title_words": 3,
+    "body_words": 138,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10.3": {
+    "title_words": 5,
+    "body_words": 290,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.1": {
+    "title_words": 8,
+    "body_words": 45,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.2": {
+    "title_words": 4,
+    "body_words": 154,
+    "hist_words": 9,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.3": {
+    "title_words": 3,
+    "body_words": 26,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.4": {
+    "title_words": 6,
+    "body_words": 88,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.5": {
+    "title_words": 1,
+    "body_words": 12,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.6": {
+    "title_words": 6,
+    "body_words": 52,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.7": {
+    "title_words": 5,
+    "body_words": 519,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.8": {
+    "title_words": 3,
+    "body_words": 49,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.9": {
+    "title_words": 5,
+    "body_words": 24,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  },
+  "IRLJ": {
+   "1.1": {
+    "title_words": 5,
+    "body_words": 87,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.2": {
+    "title_words": 1,
+    "body_words": 310,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "1.3": {
+    "title_words": 3,
+    "body_words": 52,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.1": {
+    "title_words": 3,
+    "body_words": 363,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.2": {
+    "title_words": 4,
+    "body_words": 317,
+    "hist_words": 34,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.3": {
+    "title_words": 1,
+    "body_words": 53,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.4": {
+    "title_words": 3,
+    "body_words": 294,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.5": {
+    "title_words": 3,
+    "body_words": 57,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2.6": {
+    "title_words": 3,
+    "body_words": 915,
+    "hist_words": 38,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.1": {
+    "title_words": 3,
+    "body_words": 557,
+    "hist_words": 38,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.2": {
+    "title_words": 3,
+    "body_words": 110,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.3": {
+    "title_words": 4,
+    "body_words": 346,
+    "hist_words": 35,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.4": {
+    "title_words": 4,
+    "body_words": 204,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.5": {
+    "title_words": 3,
+    "body_words": 366,
+    "hist_words": 33,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.6": {
+    "title_words": 2,
+    "body_words": 118,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.1": {
+    "title_words": 5,
+    "body_words": 144,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4.2": {
+    "title_words": 7,
+    "body_words": 164,
+    "hist_words": 12,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.1": {
+    "title_words": 5,
+    "body_words": 57,
+    "hist_words": 9,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5.2": {
+    "title_words": 4,
+    "body_words": 79,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.1": {
+    "title_words": 1,
+    "body_words": 40,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.2": {
+    "title_words": 5,
+    "body_words": 2146,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.3": {
+    "title_words": 5,
+    "body_words": 20,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.4": {
+    "title_words": 2,
+    "body_words": 19,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.5": {
+    "title_words": 2,
+    "body_words": 36,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.6": {
+    "title_words": 7,
+    "body_words": 834,
+    "hist_words": 35,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6.7": {
+    "title_words": 6,
+    "body_words": 323,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  },
+  "GR": {
+   "1": {
+    "title_words": 5,
+    "body_words": 224,
+    "hist_words": 64,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "2": {
+    "title_words": 1,
+    "body_words": 57,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3": {
+    "title_words": 4,
+    "body_words": 93,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "3.1": {
+    "title_words": 7,
+    "body_words": 261,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "4": {
+    "title_words": 2,
+    "body_words": 35,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "5": {
+    "title_words": 1,
+    "body_words": 91,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "6": {
+    "title_words": 3,
+    "body_words": 43,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "7": {
+    "title_words": 3,
+    "body_words": 562,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "8": {
+    "title_words": 0,
+    "body_words": 8,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "9": {
+    "title_words": 3,
+    "body_words": 1765,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "10": {
+    "title_words": 5,
+    "body_words": 242,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11": {
+    "title_words": 4,
+    "body_words": 34,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.1": {
+    "title_words": 6,
+    "body_words": 782,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.2": {
+    "title_words": 5,
+    "body_words": 221,
+    "hist_words": 28,
+    "note_words": 1437,
+    "agree_two_ways": true
+   },
+   "11.3": {
+    "title_words": 2,
+    "body_words": 1249,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "11.4": {
+    "title_words": 2,
+    "body_words": 370,
+    "hist_words": 5,
+    "note_words": 325,
+    "agree_two_ways": true
+   },
+   "12": {
+    "title_words": 6,
+    "body_words": 76,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.1": {
+    "title_words": 2,
+    "body_words": 161,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.2": {
+    "title_words": 5,
+    "body_words": 731,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.3": {
+    "title_words": 6,
+    "body_words": 117,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.4": {
+    "title_words": 7,
+    "body_words": 2014,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "12.5": {
+    "title_words": 1,
+    "body_words": 71,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "13": {
+    "title_words": 8,
+    "body_words": 169,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14": {
+    "title_words": 6,
+    "body_words": 198,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14_Appx": {
+    "title_words": 7,
+    "body_words": 1054,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "14.1": {
+    "title_words": 4,
+    "body_words": 201,
+    "hist_words": 10,
+    "note_words": 45,
+    "agree_two_ways": true
+   },
+   "15": {
+    "title_words": 7,
+    "body_words": 698,
+    "hist_words": 31,
+    "note_words": 1296,
+    "agree_two_ways": true
+   },
+   "16": {
+    "title_words": 4,
+    "body_words": 234,
+    "hist_words": 10,
+    "note_words": 532,
+    "agree_two_ways": true
+   },
+   "17": {
+    "title_words": 2,
+    "body_words": 637,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "18": {
+    "title_words": 3,
+    "body_words": 1028,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "19": {
+    "title_words": 3,
+    "body_words": 23,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "20": {
+    "title_words": 5,
+    "body_words": 314,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "21": {
+    "title_words": 3,
+    "body_words": 225,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "22": {
+    "title_words": 8,
+    "body_words": 275,
+    "hist_words": 22,
+    "note_words": 1866,
+    "agree_two_ways": true
+   },
+   "23": {
+    "title_words": 5,
+    "body_words": 2728,
+    "hist_words": 34,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "24": {
+    "title_words": 6,
+    "body_words": 486,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "25": {
+    "title_words": 4,
+    "body_words": 939,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "25_Appx": {
+    "title_words": 5,
+    "body_words": 4,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "26": {
+    "title_words": 4,
+    "body_words": 804,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "26_Stds": {
+    "title_words": 4,
+    "body_words": 2213,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "27": {
+    "title_words": 2,
+    "body_words": 800,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "28": {
+    "title_words": 6,
+    "body_words": 225,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "29": {
+    "title_words": 7,
+    "body_words": 2298,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "30": {
+    "title_words": 2,
+    "body_words": 423,
+    "hist_words": 28,
+    "note_words": 914,
+    "agree_two_ways": true
+   },
+   "31": {
+    "title_words": 4,
+    "body_words": 943,
+    "hist_words": 16,
+    "note_words": 794,
+    "agree_two_ways": true
+   },
+   "31.1": {
+    "title_words": 4,
+    "body_words": 4365,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "32": {
+    "title_words": 0,
+    "body_words": 69,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "33": {
+    "title_words": 7,
+    "body_words": 865,
+    "hist_words": 16,
+    "note_words": 101,
+    "agree_two_ways": true
+   },
+   "34": {
+    "title_words": 9,
+    "body_words": 259,
+    "hist_words": 13,
+    "note_words": 492,
+    "agree_two_ways": true
+   },
+   "35": {
+    "title_words": 5,
+    "body_words": 362,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "36": {
+    "title_words": 3,
+    "body_words": 908,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "37": {
+    "title_words": 2,
+    "body_words": 618,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "38": {
+    "title_words": 4,
+    "body_words": 481,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "39": {
+    "title_words": 5,
+    "body_words": 8427,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "40": {
+    "title_words": 5,
+    "body_words": 1916,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": false
+   },
+   "41": {
+    "title_words": 6,
+    "body_words": 174,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "42": {
+    "title_words": 5,
+    "body_words": 511,
+    "hist_words": 5,
+    "note_words": 119,
+    "agree_two_ways": true
+   },
+   "43": {
+    "title_words": 2,
+    "body_words": 77,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "44": {
+    "title_words": 3,
+    "body_words": 224,
+    "hist_words": 5,
+    "note_words": 83,
+    "agree_two_ways": true
+   }
+  },
+  "Thurston Superior (combined)": {
+   "rules": {
+    "LGR 15": {
+     "title_words": 7,
+     "body_words": 306,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LGR 28": {
+     "title_words": 5,
+     "body_words": 340,
+     "hist_words": 13,
+     "note_words": 0
+    },
+    "LGR 29": {
+     "title_words": 8,
+     "body_words": 186,
+     "hist_words": 10,
+     "note_words": 0
+    },
+    "LGR 34": {
+     "title_words": 10,
+     "body_words": 157,
+     "hist_words": 16,
+     "note_words": 0
+    },
+    "LAPR 28": {
+     "title_words": 7,
+     "body_words": 54,
+     "hist_words": 13,
+     "note_words": 0
+    },
+    "LCR 5": {
+     "title_words": 8,
+     "body_words": 736,
+     "hist_words": 60,
+     "note_words": 0
+    },
+    "LCR 11": {
+     "title_words": 8,
+     "body_words": 218,
+     "hist_words": 17,
+     "note_words": 0
+    },
+    "LCR 59": {
+     "title_words": 6,
+     "body_words": 178,
+     "hist_words": 44,
+     "note_words": 0
+    },
+    "LGALR 5.1": {
+     "title_words": 0,
+     "body_words": 221,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LGALR 10": {
+     "title_words": 6,
+     "body_words": 296,
+     "hist_words": 28,
+     "note_words": 0
+    },
+    "LJuCR 4": {
+     "title_words": 6,
+     "body_words": 77,
+     "hist_words": 20,
+     "note_words": 0
+    },
+    "LGR 7": {
+     "title_words": 7,
+     "body_words": 47,
+     "hist_words": 10,
+     "note_words": 0
+    },
+    "LGR 30": {
+     "title_words": 4,
+     "body_words": 580,
+     "hist_words": 28,
+     "note_words": 0
+    },
+    "LGR 33": {
+     "title_words": 6,
+     "body_words": 498,
+     "hist_words": 13,
+     "note_words": 0
+    },
+    "LGR 38": {
+     "title_words": 4,
+     "body_words": 1,
+     "hist_words": 10,
+     "note_words": 0
+    },
+    "LGR 43": {
+     "title_words": 2,
+     "body_words": 120,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCR 1": {
+     "title_words": 3,
+     "body_words": 25,
+     "hist_words": 13,
+     "note_words": 0
+    },
+    "LCR 3": {
+     "title_words": 3,
+     "body_words": 592,
+     "hist_words": 34,
+     "note_words": 0
+    },
+    "LCR 7": {
+     "title_words": 5,
+     "body_words": 1282,
+     "hist_words": 37,
+     "note_words": 0
+    },
+    "LCR 10": {
+     "title_words": 6,
+     "body_words": 281,
+     "hist_words": 26,
+     "note_words": 0
+    },
+    "LCR 12": {
+     "title_words": 3,
+     "body_words": 120,
+     "hist_words": 10,
+     "note_words": 0
+    },
+    "LCR 16": {
+     "title_words": 4,
+     "body_words": 833,
+     "hist_words": 44,
+     "note_words": 0
+    },
+    "LCR 38": {
+     "title_words": 4,
+     "body_words": 25,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCR 40": {
+     "title_words": 3,
+     "body_words": 2100,
+     "hist_words": 47,
+     "note_words": 0
+    },
+    "LCR 41": {
+     "title_words": 3,
+     "body_words": 183,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LCR 42": {
+     "title_words": 3,
+     "body_words": 45,
+     "hist_words": 13,
+     "note_words": 0
+    },
+    "LCR 51": {
+     "title_words": 5,
+     "body_words": 251,
+     "hist_words": 20,
+     "note_words": 0
+    },
+    "LCR 53.2": {
+     "title_words": 2,
+     "body_words": 735,
+     "hist_words": 25,
+     "note_words": 0
+    },
+    "LCR 56": {
+     "title_words": 2,
+     "body_words": 218,
+     "hist_words": 17,
+     "note_words": 108
+    },
+    "LCR 65": {
+     "title_words": 1,
+     "body_words": 97,
+     "hist_words": 32,
+     "note_words": 0
+    },
+    "LCR 77": {
+     "title_words": 5,
+     "body_words": 242,
+     "hist_words": 23,
+     "note_words": 0
+    },
+    "LCR 79": {
+     "title_words": 7,
+     "body_words": 1422,
+     "hist_words": 29,
+     "note_words": 0
+    },
+    "LCR 80": {
+     "title_words": 2,
+     "body_words": 436,
+     "hist_words": 26,
+     "note_words": 0
+    },
+    "LCR 87": {
+     "title_words": 3,
+     "body_words": 1063,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 1.1": {
+     "title_words": 3,
+     "body_words": 131,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 1.2": {
+     "title_words": 4,
+     "body_words": 30,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 2.1": {
+     "title_words": 3,
+     "body_words": 214,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 2.3": {
+     "title_words": 3,
+     "body_words": 280,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 3.1": {
+     "title_words": 1,
+     "body_words": 207,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 3.2": {
+     "title_words": 3,
+     "body_words": 194,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 4.2": {
+     "title_words": 1,
+     "body_words": 368,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 4.4": {
+     "title_words": 1,
+     "body_words": 149,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 5.1": {
+     "title_words": 3,
+     "body_words": 72,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 5.2": {
+     "title_words": 4,
+     "body_words": 52,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 6.1": {
+     "title_words": 5,
+     "body_words": 57,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 7.1": {
+     "title_words": 5,
+     "body_words": 102,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 8.1": {
+     "title_words": 1,
+     "body_words": 53,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCAR 8.6": {
+     "title_words": 3,
+     "body_words": 142,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LSPR 94.00": {
+     "title_words": 0,
+     "body_words": 474,
+     "hist_words": 29,
+     "note_words": 0
+    },
+    "LSPR 94.01": {
+     "title_words": 0,
+     "body_words": 215,
+     "hist_words": 17,
+     "note_words": 0
+    },
+    "LSPR 94.02": {
+     "title_words": 0,
+     "body_words": 247,
+     "hist_words": 8,
+     "note_words": 0
+    },
+    "LSPR 94.03A": {
+     "title_words": 0,
+     "body_words": 90,
+     "hist_words": 16,
+     "note_words": 0
+    },
+    "LSPR 94.03B": {
+     "title_words": 0,
+     "body_words": 1407,
+     "hist_words": 46,
+     "note_words": 0
+    },
+    "LSPR 94.03C": {
+     "title_words": 0,
+     "body_words": 346,
+     "hist_words": 22,
+     "note_words": 0
+    },
+    "LSPR 94.03D": {
+     "title_words": 1,
+     "body_words": 945,
+     "hist_words": 41,
+     "note_words": 0
+    },
+    "LSPR 94.03E": {
+     "title_words": 0,
+     "body_words": 979,
+     "hist_words": 32,
+     "note_words": 0
+    },
+    "LSPR 94.03F": {
+     "title_words": 0,
+     "body_words": 685,
+     "hist_words": 19,
+     "note_words": 0
+    },
+    "LSPR 94.03G": {
+     "title_words": 0,
+     "body_words": 1407,
+     "hist_words": 25,
+     "note_words": 0
+    },
+    "LSPR 94.04": {
+     "title_words": 0,
+     "body_words": 964,
+     "hist_words": 32,
+     "note_words": 0
+    },
+    "LSPR 94.05": {
+     "title_words": 2,
+     "body_words": 354,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LSPR 94.06": {
+     "title_words": 0,
+     "body_words": 425,
+     "hist_words": 14,
+     "note_words": 0
+    },
+    "LSPR 94.07": {
+     "title_words": 0,
+     "body_words": 131,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LSPR 94.08": {
+     "title_words": 0,
+     "body_words": 181,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LSPR 94.11": {
+     "title_words": 0,
+     "body_words": 491,
+     "hist_words": 28,
+     "note_words": 0
+    },
+    "LSPR 94.12": {
+     "title_words": 0,
+     "body_words": 162,
+     "hist_words": 17,
+     "note_words": 0
+    },
+    "LSPR 94.13": {
+     "title_words": 1,
+     "body_words": 26,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LSPR 94.14": {
+     "title_words": 0,
+     "body_words": 35,
+     "hist_words": 23,
+     "note_words": 0
+    },
+    "LSPR 94.15": {
+     "title_words": 1,
+     "body_words": 256,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LSPR 98.04": {
+     "title_words": 0,
+     "body_words": 321,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LSPR 98.06": {
+     "title_words": 0,
+     "body_words": 133,
+     "hist_words": 10,
+     "note_words": 0
+    },
+    "LSPR 98.16W": {
+     "title_words": 4,
+     "body_words": 238,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LSPRC 1": {
+     "title_words": 3,
+     "body_words": 88,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LGALR 5": {
+     "title_words": 5,
+     "body_words": 547,
+     "hist_words": 47,
+     "note_words": 0
+    },
+    "LGALR 7": {
+     "title_words": 2,
+     "body_words": 2116,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LGALR 8": {
+     "title_words": 4,
+     "body_words": 232,
+     "hist_words": 28,
+     "note_words": 0
+    },
+    "LGALR 9": {
+     "title_words": 6,
+     "body_words": 171,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LGALR 11": {
+     "title_words": 6,
+     "body_words": 333,
+     "hist_words": 10,
+     "note_words": 0
+    },
+    "LCrR 1.5": {
+     "title_words": 3,
+     "body_words": 50,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCrR 3.1": {
+     "title_words": 6,
+     "body_words": 266,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCrR 3.2": {
+     "title_words": 3,
+     "body_words": 656,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCrR 3.3": {
+     "title_words": 3,
+     "body_words": 137,
+     "hist_words": 25,
+     "note_words": 0
+    },
+    "LCrR 3.4": {
+     "title_words": 4,
+     "body_words": 11,
+     "hist_words": 21,
+     "note_words": 0
+    },
+    "LCrR 4.2": {
+     "title_words": 1,
+     "body_words": 1,
+     "hist_words": 15,
+     "note_words": 0
+    },
+    "LCrR 4.7": {
+     "title_words": 1,
+     "body_words": 1,
+     "hist_words": 15,
+     "note_words": 0
+    },
+    "LCrR 4.9": {
+     "title_words": 2,
+     "body_words": 13,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCrR 6.15": {
+     "title_words": 3,
+     "body_words": 209,
+     "hist_words": 16,
+     "note_words": 0
+    },
+    "LCrR 7.2": {
+     "title_words": 1,
+     "body_words": 50,
+     "hist_words": 0,
+     "note_words": 0
+    },
+    "LCrR 8.5": {
+     "title_words": 1,
+     "body_words": 32,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LJuCR 3.6": {
+     "title_words": 3,
+     "body_words": 114,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LJuCR 4.2": {
+     "title_words": 1,
+     "body_words": 30,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LJuCR 12": {
+     "title_words": 3,
+     "body_words": 89,
+     "hist_words": 16,
+     "note_words": 0
+    }
+   },
+   "apparatus_words": 1066
+  },
+  "Thurston District (combined)": {
+   "rules": {
+    "LCRLJ 55": {
+     "title_words": 2,
+     "body_words": 140,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LCrRLJ 6.1.1": {
+     "title_words": 2,
+     "body_words": 329,
+     "hist_words": 8,
+     "note_words": 0
+    },
+    "LIRLJ 6.6": {
+     "title_words": 4,
+     "body_words": 63,
+     "hist_words": 4,
+     "note_words": 0
+    },
+    "LCRLJ 5": {
+     "title_words": 6,
+     "body_words": 407,
+     "hist_words": 2,
+     "note_words": 0
+    },
+    "LCRLJ 26": {
+     "title_words": 2,
+     "body_words": 556,
+     "hist_words": 6,
+     "note_words": 0
+    },
+    "LCRLJ 40": {
+     "title_words": 8,
+     "body_words": 588,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LCRLJ 54": {
+     "title_words": 8,
+     "body_words": 94,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LCrRLJ 3.2": {
+     "title_words": 6,
+     "body_words": 205,
+     "hist_words": 7,
+     "note_words": 0
+    },
+    "LCrRLJ 3.4": {
+     "title_words": 5,
+     "body_words": 48,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LCrRLJ 3.7": {
+     "title_words": 2,
+     "body_words": 125,
+     "hist_words": 5,
+     "note_words": 0
+    },
+    "LIRLJ 3.5": {
+     "title_words": 4,
+     "body_words": 58,
+     "hist_words": 4,
+     "note_words": 0
+    }
+   },
+   "apparatus_words": 84
+  },
+  "Thurston Superior (individual PDFs)": {
+   "LGR 7 Local Rules-Filing and Effective Date": {
+    "title_words": 7,
+    "body_words": 55,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 15 Destruction, Sealing, and Redaction of Court Records": {
+    "title_words": 7,
+    "body_words": 304,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 28 Jury Service Postponement, Excusal, and Disqualification": {
+    "title_words": 5,
+    "body_words": 346,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 29 Presiding Judge in Superior Court District and Limited Jurisdiction Court District": {
+    "title_words": 8,
+    "body_words": 184,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 30 Electronic Filing and Service": {
+    "title_words": 4,
+    "body_words": 584,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 33 Requests for Accommodation Under the ADA": {
+    "title_words": 6,
+    "body_words": 504,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 34 Waiver of Court and Clerk's Fees and Charges in Civil Matters on the Basis of Indigency": {
+    "title_words": 10,
+    "body_words": 155,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 38 Open Access to Court [Rescinded]": {
+    "title_words": 4,
+    "body_words": 9,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGR 43 Personal Pronouns": {
+    "title_words": 2,
+    "body_words": 113,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LAPR 28 Limited Practice Rule for Limited License Legal Technicians": {
+    "title_words": 7,
+    "body_words": 46,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 1 Scope of Rules": {
+    "title_words": 3,
+    "body_words": 33,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 3 Commencement of Action": {
+    "title_words": 3,
+    "body_words": 588,
+    "hist_words": 34,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 5 Service and Filing of Pleadings and Other Papers": {
+    "title_words": 8,
+    "body_words": 742,
+    "hist_words": 50,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 7 Pleadings Allowed; Form of Motions": {
+    "title_words": 5,
+    "body_words": 1276,
+    "hist_words": 45,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 10 Form of Pleadings and Other Papers": {
+    "title_words": 6,
+    "body_words": 279,
+    "hist_words": 26,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 11 Signing and Drafting of Pleadings, Motions, and Legal Memoranda; Sanctions": {
+    "title_words": 8,
+    "body_words": 226,
+    "hist_words": 17,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 12 Defenses and Objections": {
+    "title_words": 3,
+    "body_words": 118,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 16 Pretrial Procedure and Motions": {
+    "title_words": 4,
+    "body_words": 837,
+    "hist_words": 44,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 38 Jury Trial of Right": {
+    "title_words": 4,
+    "body_words": 33,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 40 Assignment of Cases": {
+    "title_words": 3,
+    "body_words": 2090,
+    "hist_words": 47,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 41 Dismissal of Actions": {
+    "title_words": 3,
+    "body_words": 181,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 42 Consolidation; Separate Trials": {
+    "title_words": 3,
+    "body_words": 53,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 51 Instructions to Jury and Deliberation": {
+    "title_words": 5,
+    "body_words": 249,
+    "hist_words": 20,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 53.2 Court Commissioners": {
+    "title_words": 2,
+    "body_words": 731,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 56 Summary Judgment": {
+    "title_words": 2,
+    "body_words": 218,
+    "hist_words": 17,
+    "note_words": 106,
+    "agree_two_ways": true
+   },
+   "LCR 59 New Trial, Reconsideration, and Amendment of Judgments": {
+    "title_words": 6,
+    "body_words": 186,
+    "hist_words": 44,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 65 Injunctions": {
+    "title_words": 1,
+    "body_words": 105,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 77 Superior Courts and Judicial Officers": {
+    "title_words": 5,
+    "body_words": 250,
+    "hist_words": 23,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 79 Books and Records Kept by the Clerk": {
+    "title_words": 7,
+    "body_words": 1414,
+    "hist_words": 29,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 80 Court Reporters": {
+    "title_words": 2,
+    "body_words": 442,
+    "hist_words": 26,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCR 87 Alternative Dispute Resolution": {
+    "title_words": 3,
+    "body_words": 1042,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 1.1 Application of Rules": {
+    "title_words": 3,
+    "body_words": 139,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 1.2 Matters Subject to Arbitration": {
+    "title_words": 4,
+    "body_words": 38,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 2.1 Transfer to Arbitration": {
+    "title_words": 3,
+    "body_words": 212,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 2.3 Assignment of Arbitrator": {
+    "title_words": 3,
+    "body_words": 288,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 3.1 Qualifications": {
+    "title_words": 1,
+    "body_words": 205,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 3.2 Authority of Arbitrators": {
+    "title_words": 3,
+    "body_words": 202,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 4.2 Discovery": {
+    "title_words": 1,
+    "body_words": 366,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 4.4 Settlement": {
+    "title_words": 1,
+    "body_words": 147,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 5.1 Notice of Hearing": {
+    "title_words": 3,
+    "body_words": 80,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 5.2 Prehearing Statement of Proof": {
+    "title_words": 4,
+    "body_words": 60,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 6.1 Form and Content of Award": {
+    "title_words": 5,
+    "body_words": 55,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 7.1 Request for Trial de Novo": {
+    "title_words": 5,
+    "body_words": 110,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 8.1 Stipulations": {
+    "title_words": 1,
+    "body_words": 61,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCAR 8.6 Compensation of Arbitrator": {
+    "title_words": 3,
+    "body_words": 132,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.00 FJC Proceedings": {
+    "title_words": 0,
+    "body_words": 470,
+    "hist_words": 29,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.01 Concurrent Jurisdiction Over Family Court": {
+    "title_words": 0,
+    "body_words": 223,
+    "hist_words": 17,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.02 Management of Concurrent Cases": {
+    "title_words": 0,
+    "body_words": 245,
+    "hist_words": 8,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.03A Case Assignment": {
+    "title_words": 0,
+    "body_words": 98,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.03B Motion Practice": {
+    "title_words": 0,
+    "body_words": 1399,
+    "hist_words": 46,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.03C Ex Parte Requests": {
+    "title_words": 0,
+    "body_words": 344,
+    "hist_words": 22,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.03D Settlement and Pretrial Conferences": {
+    "title_words": 1,
+    "body_words": 949,
+    "hist_words": 41,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.03E Trials": {
+    "title_words": 0,
+    "body_words": 983,
+    "hist_words": 32,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.03F Informal Family Law Trials": {
+    "title_words": 0,
+    "body_words": 681,
+    "hist_words": 19,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.03G Family Court Case Schedules": {
+    "title_words": 0,
+    "body_words": 1399,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.04 Finalizing Family Law Actions": {
+    "title_words": 0,
+    "body_words": 958,
+    "hist_words": 32,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.05 Mandatory Mediation for Parenting Plans and Residential Schedules": {
+    "title_words": 2,
+    "body_words": 352,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.06 Parenting Seminars": {
+    "title_words": 0,
+    "body_words": 431,
+    "hist_words": 14,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.07 Appointments of Guardians ad Litem": {
+    "title_words": 0,
+    "body_words": 139,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.08 Judicial Officer Training": {
+    "title_words": 0,
+    "body_words": 179,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.11 Orientation in Family Law Matters": {
+    "title_words": 0,
+    "body_words": 497,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.12 Collaborative Law Process": {
+    "title_words": 0,
+    "body_words": 170,
+    "hist_words": 17,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.13 Parenting Coordination [Rescinded]": {
+    "title_words": 1,
+    "body_words": 24,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.14 Motions for Reconsideration and Revision": {
+    "title_words": 0,
+    "body_words": 43,
+    "hist_words": 23,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 94.15 Review of Papers Subject to Order Restricting Abusive Litigation": {
+    "title_words": 1,
+    "body_words": 253,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 98.04 Hearings": {
+    "title_words": 0,
+    "body_words": 329,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 98.06 Guardianship of Estate Reports": {
+    "title_words": 0,
+    "body_words": 131,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPR 98.16W Estates-Guardianship-Settlement of Claims of Minors and Incapacitated Persons": {
+    "title_words": 4,
+    "body_words": 230,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LSPRC 1 Scope of Rules": {
+    "title_words": 3,
+    "body_words": 81,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGALR 5 Appointments of Guardians Ad Litem": {
+    "title_words": 5,
+    "body_words": 553,
+    "hist_words": 47,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGALR 5.1 GAL Report Review Hearing-Title 26 and Title 11": {
+    "title_words": 0,
+    "body_words": 219,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGALR 7 Grievance Procedures": {
+    "title_words": 2,
+    "body_words": 2114,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGALR 8 Guardian Ad Litem Registries": {
+    "title_words": 4,
+    "body_words": 240,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGALR 9 Title 26 Guardian Ad Litem Requirements": {
+    "title_words": 6,
+    "body_words": 404,
+    "hist_words": 13,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGALR 10 Continuing Requirements for Guardians Ad Litem": {
+    "title_words": 6,
+    "body_words": 294,
+    "hist_words": 28,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LGALR 11 Evaluation of Guardian Ad Litem Work": {
+    "title_words": 6,
+    "body_words": 328,
+    "hist_words": 10,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 1.5 Style and Form": {
+    "title_words": 3,
+    "body_words": 58,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 3.1 Right to and Assignment of Lawyer": {
+    "title_words": 6,
+    "body_words": 264,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 3.2 Release of Accused": {
+    "title_words": 3,
+    "body_words": 662,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 3.3 Time for Trial": {
+    "title_words": 3,
+    "body_words": 145,
+    "hist_words": 25,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 3.4 Presence of the Defendant [Rescinded]": {
+    "title_words": 4,
+    "body_words": 9,
+    "hist_words": 21,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 4.2 Pleas [Rescinded]": {
+    "title_words": 1,
+    "body_words": 9,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 4.7 Discovery [Rescinded]": {
+    "title_words": 1,
+    "body_words": 9,
+    "hist_words": 15,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 4.9 Pretrial Conference [Rescinded]": {
+    "title_words": 2,
+    "body_words": 21,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 6.15 Instructions and Argument": {
+    "title_words": 3,
+    "body_words": 207,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 7.2 Sentencing": {
+    "title_words": 1,
+    "body_words": 58,
+    "hist_words": 0,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LCrR 8.5 Calendars": {
+    "title_words": 1,
+    "body_words": 26,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LJuCR 3.6 Answer to Petition": {
+    "title_words": 3,
+    "body_words": 122,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LJuCR 4 Settlement and Pretrial Conference for Dependency and Termination Cases": {
+    "title_words": 6,
+    "body_words": 85,
+    "hist_words": 20,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LJuCR 4.2 Pleadings": {
+    "title_words": 1,
+    "body_words": 28,
+    "hist_words": 5,
+    "note_words": 0,
+    "agree_two_ways": true
+   },
+   "LJuCR 12 Petitions for Emancipation": {
+    "title_words": 3,
+    "body_words": 87,
+    "hist_words": 16,
+    "note_words": 0,
+    "agree_two_ways": true
+   }
+  }
+ },
+ "books_v2_note": "Combined books re-segmented by rule anchors 2026-12-22 (v2); v1 heading-line segmentation misattributed kinds. Statewide sets and individual PDFs unchanged.",
+ "v3_note": "Corrected 2026-12-22: rule-number heading lines are labels, not body words (stripped, counted apart); terminal \"Comment <number>\" blocks are NOTE kind (ER). Claude caught both against the v2 data."
+}

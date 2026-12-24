@@ -1,0 +1,219 @@
+info: TokenMapRules: no previous manifest, creating one from scratch
+✔ [2/2] Built TokenMapRules.Commands
+Build completed successfully.
+⚠ [3/3] Built TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Words0
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Words1
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Words2
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Words3
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Words4
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Words5
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Occ0
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Occ1
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Occ2
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Occ3
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Occ4
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Occ5
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Cert0
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Cert1
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Cert2
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Cert3
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Cert4
+Build completed successfully.
+⚠ [3/4] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [4/4] Built TokenMapRules.Data.Cert5
+Build completed successfully.
+⚠ [3/10] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [10/10] Built TokenMapRules.Data.Units
+Build completed successfully.
+⚠ [3/10] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [10/10] Built TokenMapRules.Data.Index
+Build completed successfully.
+⚠ [3/10] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [10/10] Built TokenMapRules.Data.Certs
+Build completed successfully.
+⚠ [3/104] Replayed TokenMapRules.Core
+warning: ././././TokenMapRules/Core.lean:320:28: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:553:66: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+warning: ././././TokenMapRules/Core.lean:557:81: `List.get?_map` has been deprecated, use `List.getElem?_map` instead
+✔ [25/104] Built TokenMapRules.Checks.Comp0
+✔ [26/104] Built TokenMapRules.Checks.Comp6
+✔ [27/104] Built TokenMapRules.Checks.Comp1
+✔ [28/104] Built TokenMapRules.Checks.Comp12
+✔ [29/104] Built TokenMapRules.Checks.Comp2
+✔ [30/104] Built TokenMapRules.Checks.Comp13
+✔ [31/104] Built TokenMapRules.Checks.Comp5
+✔ [32/104] Built TokenMapRules.Checks.Comp8
+✔ [33/104] Built TokenMapRules.Checks.Comp3
+✔ [34/104] Built TokenMapRules.Checks.Comp9
+✔ [35/104] Built TokenMapRules.Checks.Comp19
+✔ [36/104] Built TokenMapRules.Checks.Comp4
+✔ [37/104] Built TokenMapRules.Checks.Comp16
+✔ [38/104] Built TokenMapRules.Checks.Comp23
+✔ [39/104] Built TokenMapRules.Checks.Comp24
+✔ [40/104] Built TokenMapRules.Checks.Comp17
+✔ [41/104] Built TokenMapRules.Checks.Comp15
+✔ [42/104] Built TokenMapRules.Checks.Comp28
+✔ [43/104] Built TokenMapRules.Checks.Comp29
+✔ [44/104] Built TokenMapRules.Checks.Comp30
+✔ [45/104] Built TokenMapRules.Checks.Comp14
+✔ [46/104] Built TokenMapRules.Checks.Comp25
+✔ [47/104] Built TokenMapRules.Checks.Comp26
+✔ [48/104] Built TokenMapRules.Checks.Comp21
+✔ [49/104] Built TokenMapRules.Checks.Comp11
+✔ [50/104] Built TokenMapRules.Checks.Comp31
+✔ [51/104] Built TokenMapRules.Checks.Comp38
+✔ [52/104] Built TokenMapRules.Checks.Comp32
+✔ [53/104] Built TokenMapRules.Checks.Comp39
+✔ [54/104] Built TokenMapRules.Checks.Comp36
+✔ [55/104] Built TokenMapRules.Checks.Comp37
+✔ [56/104] Built TokenMapRules.Checks.Comp42
+✔ [57/104] Built TokenMapRules.Checks.Comp41
+✔ [58/104] Built TokenMapRules.Checks.Comp40
+✔ [59/104] Built TokenMapRules.Checks.Comp18
+✔ [60/104] Built TokenMapRules.Checks.Sound0
+✔ [61/104] Built TokenMapRules.Checks.Comp22
+✔ [62/104] Built TokenMapRules.Checks.Comp35
+✔ [63/104] Built TokenMapRules.Checks.Sound1
+✔ [64/104] Built TokenMapRules.Checks.Sound3
+✔ [65/104] Built TokenMapRules.Checks.Sound5
+✔ [66/104] Built TokenMapRules.Checks.Comp34
+✔ [67/104] Built TokenMapRules.Checks.Sound10
+✔ [68/104] Built TokenMapRules.Checks.Sound4
+✔ [69/104] Built TokenMapRules.Checks.Sound12
+✔ [70/104] Built TokenMapRules.Checks.Sound9
+✔ [71/104] Built TokenMapRules.Checks.Comp27
+✔ [72/104] Built TokenMapRules.Checks.Sound2
+✔ [73/104] Built TokenMapRules.Checks.Sound14
+✔ [74/104] Built TokenMapRules.Checks.Sound16
+✔ [75/104] Built TokenMapRules.Checks.Sound8
+✔ [76/104] Built TokenMapRules.Checks.Sound19
+✔ [77/104] Built TokenMapRules.Checks.Sound13
+✔ [78/104] Built TokenMapRules.Checks.Sound18
+✔ [79/104] Built TokenMapRules.Checks.Sound21
+✔ [80/104] Built TokenMapRules.Checks.Sound23
+✔ [81/104] Built TokenMapRules.Checks.Comp10
+✔ [82/104] Built TokenMapRules.Checks.Sound6
+✔ [83/104] Built TokenMapRules.Checks.Sound26
+✔ [84/104] Built TokenMapRules.Checks.Sound27
+✔ [85/104] Built TokenMapRules.Checks.Comp20
+✔ [86/104] Built TokenMapRules.Checks.Sound17
+✔ [87/104] Built TokenMapRules.Checks.Sound20
+✔ [88/104] Built TokenMapRules.Checks.Comp33
+✔ [89/104] Built TokenMapRules.Checks.Comp7
+✔ [90/104] Built TokenMapRules.Checks.Sound24
+✔ [91/104] Built TokenMapRules.Checks.Sound11
+✔ [92/104] Built TokenMapRules.Checks.Sound22
+✔ [93/104] Built TokenMapRules.Checks.Sound30
+✔ [94/104] Built TokenMapRules.Checks.Sound29
+✔ [95/104] Built TokenMapRules.Checks.Sound25
+✔ [96/104] Built TokenMapRules.Checks.Sound33
+✔ [97/104] Built TokenMapRules.Checks.Sound31
+✔ [98/104] Built TokenMapRules.Checks.Sound7
+✔ [99/104] Built TokenMapRules.Checks.Sound28
+✔ [100/104] Built TokenMapRules.Checks.Sound32
+✔ [101/104] Built TokenMapRules.Checks.Sound15
+✔ [102/104] Built TokenMapRules.Proofs
+✔ [103/104] Built TokenMapRules
+Build completed successfully.
+build exit=0
