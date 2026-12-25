@@ -14,4 +14,6 @@ return.
 | `census/run1-census1.tsv.gz` | 98,446,309 | `f660856dfe0ba70c945fe0035a52ce562b07ddf62a0106da3734143c0233ec88` |
 
 Recovery is `gunzip`; the hashes above verify the recovered bytes.
-The untouched return zip is archived with this unit's Zenodo deposit.
+The untouched return zip is archived with this unit's Zenodo deposit:
+version DOI 10.5281/zenodo.25621060, concept DOI 10.5281/zenodo.25621059
+(https://zenodo.org/records/25621060).
