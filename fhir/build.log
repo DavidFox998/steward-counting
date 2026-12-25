@@ -1,0 +1,14 @@
+antlr4-python3-runtime==4.13.2
+fhirpathpy==3.0.3
+python-dateutil==2.9.0.post0
+six==1.17.0
+CENSUS 1: 1737s
+1893 quantities
+REGENERATION: census2.tsv reproduced byte for byte
+2912 16853 1155 1329824 {'PASS': 612062, 'NOT-APPLICABLE': 702767, 'FAIL': 14458, 'NONBOOLEAN': 271, 'UNEVALUATED': 265, 'NO-DEFINITION': 1} 1893 {'NO-CODE': 1278, 'NOT-UCUM': 89, 'INVALID': 24, 'VALID': 501, 'DIMENSION-MISMATCH': 1}
+6c20590c73690c0467655925b98be374e88ccf0decc30a506ad6e8988fbc94b3  census/census1.tsv
+da63508c82c5e2091c35aa4008950a6d969edbdbbfcea06315593a0fc2785d18  census/census2.tsv
+056666220d9c8cece4f0551c19643542af50f9c4790cc619f5103313f7f93b2f  census/census-summary.tsv
+af17b40ecda6e73e4d895652b4a97531db744c304b1c73cac58b3d3caec4f7cf  census/CENSUS.md
+float constructor in the generator: 0 files
+GATE-EXIT 0

@@ -1,0 +1,17 @@
+figure	count
+example files	2912
+resource instances	16853
+invariants (resource type, key)	1155
+checks	1329824
+checks FAIL	14458
+checks NO-DEFINITION	1
+checks NONBOOLEAN	271
+checks NOT-APPLICABLE	702767
+checks PASS	612062
+checks UNEVALUATED	265
+quantities	1893
+quantities DIMENSION-MISMATCH	1
+quantities INVALID	24
+quantities NO-CODE	1278
+quantities NOT-UCUM	89
+quantities VALID	501
