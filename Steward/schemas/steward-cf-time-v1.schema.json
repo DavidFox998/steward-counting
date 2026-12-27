@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DavidFox998/steward-counting/Steward/schemas/steward-cf-time-v1.schema.json",
+  "title": "steward-cf-time-v1",
+  "description": "CF time axis receipt. Shape only: the Lean batch gate (Steward.Batch) is authoritative for semantics (grain, conversion, linkage, label). Where this file and Lean differ, Lean decides and the difference is a bug to print.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "claimLabel",
+    "varName",
+    "sourcePin",
+    "units",
+    "calendar",
+    "stepUnit",
+    "epoch",
+    "calendarGrain"
+  ],
+  "properties": {
+    "schema": {
+      "const": "steward-cf-time-v1"
+    },
+    "claimLabel": {
+      "enum": [
+        "Measured",
+        "Proved"
+      ],
+      "description": "Shape mirrors the Lean schema phase; the semantic phase refuses Proved (runtime validation is Measured)."
+    },
+    "varName": {
+      "type": "string"
+    },
+    "sourcePin": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "units": {
+      "type": "string"
+    },
+    "calendar": {
+      "type": "string"
+    },
+    "stepUnit": {
+      "type": "string"
+    },
+    "epoch": {
+      "type": "string"
+    },
+    "calendarGrain": {
+      "type": "string"
+    }
+  }
+}

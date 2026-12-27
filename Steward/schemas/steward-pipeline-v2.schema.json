@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DavidFox998/steward-counting/Steward/schemas/steward-pipeline-v2.schema.json",
+  "title": "steward-pipeline-v2",
+  "description": "Hash-chained pipeline node v2. Nested sample/lock/socket shapes are checked by Lean only; this file fixes the top-level key set. Shape only: the Lean batch gate (Steward.Batch) is authoritative for semantics (grain, conversion, linkage, label). Where this file and Lean differ, Lean decides and the difference is a bug to print.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "nodeId",
+    "parentHashes",
+    "claimLabel",
+    "op",
+    "input",
+    "output",
+    "samples",
+    "leapSocket",
+    "receiptHash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "steward-pipeline-v2"
+    },
+    "nodeId": {
+      "type": "string"
+    },
+    "parentHashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      }
+    },
+    "claimLabel": {
+      "enum": [
+        "Measured",
+        "Proved"
+      ],
+      "description": "Shape mirrors the Lean schema phase; the semantic phase refuses Proved (runtime validation is Measured)."
+    },
+    "op": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "parameter",
+        "bridgePin"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "parameter": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(/[0-9]+)?$",
+          "description": "Exact rational string; Lean gate also refuses zero denominators and non-exact spellings."
+        },
+        "bridgePin": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "input": {
+      "type": "object"
+    },
+    "output": {
+      "type": "object"
+    },
+    "samples": {
+      "type": "array"
+    },
+    "leapSocket": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "receiptHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

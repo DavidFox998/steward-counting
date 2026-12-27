@@ -1,0 +1,25 @@
+# Python packaging prep (2026-12-27): steward_gate as a
+# single-module distribution. Prep only — nothing published;
+# the PyPI decision is David's. Version locked to the Lean
+# package / schema versions it emits (0.2.0, steward-*-v1/v2).
+# The steward-receipt Lean binary is still required at
+# validation time; no prebuilt binaries are bundled.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steward-gate"
+version = "0.2.0"
+description = "Exact-rational JSONL receipt emission for the Steward Lean batch gate (Measured, never Proved)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+keywords = ["ucum", "fhir", "units-of-measure", "provenance", "receipts"]
+dependencies = []
+
+[tool.setuptools]
+py-modules = ["steward_gate"]
+
+[tool.setuptools.package-dir]
+"" = "scripts"

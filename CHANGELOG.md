@@ -15,6 +15,23 @@ word and a Talitha gate rerun (steps:
 `Steward/docs/V0.3.0-PREP-2026-12-27.md`). Do not cite this
 section as a release.
 
+### UCUM next phase (2026-12-27)
+
+- SpecialSocket registry (complete + unique-id gate, fail-closed
+  apply-by-id) with five-socket synthetic demonstrator registry;
+  affine/log composition sockets (Cel->[degF]->K and
+  [pH]->B->1 fixture chains, codes must meet, compound fence
+  untouched).
+- Batch streaming state machine with proved resume law,
+  checkpoint digest binding stats + seen hashes, tamper refusal;
+  memory policy printed, no throughput claimed, cross-process
+  ChainState serialization still open.
+- JSON Schema files for all nine batch schemas (shape only,
+  Lean authoritative), API stability note, CI example builds,
+  Python packaging prep (`pyproject.toml`, unpublished).
+  Ledger: `Steward/docs/UCUM-NEXT-PHASE-2026-12-27.md`.
+  Audit 583, StewardBench 85 tasks (max 340).
+
 ### UCUM accuracy drive (post-v0.2.0)
 
 - Atom coverage against the pinned official essence (v2.3,

@@ -224,4 +224,320 @@ theorem unparseable_target_not_socketed :
   decide
 
 
+/-! ## Registry + composition (2026-12-27 UCUM next phase)
+
+A registry is a plain list of declared sockets. It is valid
+only when every entry is complete and ids are unique; an
+invalid registry evaluates nothing (fail closed, like an
+incomplete socket). Lookup is by exact id; unknown ids refuse.
+Composition chains two complete sockets whose codes meet
+(`s.targetCode = t.unitCode`) under a fresh declaration for
+the composed socket. This is declared function composition,
+never compound algebra: `Cel/s` still does not parse and no
+socket can be declared over it. The composed receipt is
+Measured, and its provenance is the composition declaration,
+not either leg alone. Printed limit: the kernel checks
+declaration completeness and code meeting; it never verifies
+that a declared `eval` is the true function for its unit. -/
+
+/-- A contributed-socket registry: declaration list only. -/
+abbrev Registry := List Socket
+
+/-- Registry gate: every socket complete, every id unique. -/
+def registryValid (r : Registry) : Bool :=
+  r.all complete &&
+  (r.map Socket.id).all
+    (fun id => (r.map Socket.id).count id == 1)
+
+def lookup (r : Registry) (id : String) : Option Socket :=
+  r.find? (fun s => s.id == id)
+
+/-- Apply by id through a valid registry, or refuse:
+    invalid registry, unknown id, incomplete socket and
+    out-of-domain input all print as `none`. -/
+def applyById (r : Registry) (id : String) (value : Exact) :
+    Option Receipt :=
+  if registryValid r then
+    (lookup r id).bind (fun s => apply s value)
+  else none
+
+theorem applyById_invalid_registry_refused {r : Registry}
+    {id : String} {value : Exact}
+    (h : registryValid r = false) :
+    applyById r id value = none := by
+  simp [applyById, h]
+
+theorem applyById_unknown_refused {r : Registry}
+    {id : String} {value : Exact}
+    (h : lookup r id = none) :
+    applyById r id value = none := by
+  unfold applyById
+  split
+  · simp [h]
+  · rfl
+
+theorem lookup_mem {r : Registry} {id : String} {s : Socket}
+    (h : lookup r id = some s) : s ∈ r ∧ s.id = id := by
+  unfold lookup at h
+  induction r with
+  | nil => simp at h
+  | cons x xs ih =>
+      simp only [List.find?_cons] at h
+      split at h
+      · rename_i hx
+        have hxs : s = x := by simpa using h.symm
+        subst hxs
+        exact ⟨List.mem_cons_self _ _, by
+          simpa using hx⟩
+      · obtain ⟨hmem, hid⟩ := ih h
+        exact ⟨List.mem_cons_of_mem _ hmem, hid⟩
+
+theorem applyById_some_complete {r : Registry} {id : String}
+    {value : Exact} {rc : Receipt}
+    (h : applyById r id value = some rc) :
+    registryValid r = true ∧ rc.socketId = id ∧
+      rc.label = .measured := by
+  unfold applyById at h
+  split at h
+  · rename_i hv
+    cases hl : lookup r id with
+    | none => simp [hl] at h
+    | some s =>
+        rw [hl] at h
+        have hcomp := (apply_some_complete h).2.2.1
+        have hid := (lookup_mem hl).2
+        exact ⟨hv, by rw [hcomp, hid],
+          apply_label_measured s value rc h⟩
+  · simp at h
+
+/-- Fresh declaration carried by a composed socket. -/
+structure ComposeDecl where
+  id : String
+  declarer : String
+  sourcePin : String
+  domain : String
+deriving DecidableEq, Repr
+
+/-- The composed socket value (guarded by `compose`). -/
+def composedSocket (d : ComposeDecl) (s t : Socket) : Socket where
+  id := d.id
+  unitCode := s.unitCode
+  targetCode := t.targetCode
+  declarer := d.declarer
+  sourcePin := d.sourcePin
+  domain := d.domain
+  eval := fun v => (s.eval v).bind t.eval
+
+/-- Compose two complete sockets whose codes meet, under a
+    complete fresh declaration. Any mismatch refuses. -/
+def compose (d : ComposeDecl) (s t : Socket) : Option Socket :=
+  if complete s && complete t &&
+      s.targetCode == t.unitCode &&
+      !d.id.isEmpty && !d.declarer.isEmpty &&
+      !d.domain.isEmpty &&
+      ReceiptJson.canonicalSourcePin d.sourcePin then
+    some (composedSocket d s t)
+  else none
+
+theorem compose_mismatch_refused {d : ComposeDecl}
+    {s t : Socket} (h : s.targetCode ≠ t.unitCode) :
+    compose d s t = none := by
+  simp [compose, beq_iff_eq, h]
+
+theorem compose_incomplete_refused {d : ComposeDecl}
+    {s t : Socket}
+    (h : complete s = false ∨ complete t = false) :
+    compose d s t = none := by
+  cases h with
+  | inl hs => simp [compose, hs]
+  | inr ht => simp [compose, ht]
+
+theorem compose_some_complete {d : ComposeDecl} {s t c : Socket}
+    (h : compose d s t = some c) :
+    complete c = true ∧ c = composedSocket d s t ∧
+      complete s = true ∧ complete t = true ∧
+      s.targetCode = t.unitCode := by
+  unfold compose at h
+  split at h
+  · rename_i hg
+    have hc : c = composedSocket d s t := by simpa using h.symm
+    simp only [Bool.and_eq_true, beq_iff_eq] at hg
+    have hs := hg.1.1.1.1.1.1
+    have ht := hg.1.1.1.1.1.2
+    have hmeet := hg.1.1.1.1.2
+    have hid := hg.1.1.1.2
+    have hdec := hg.1.1.2
+    have hdom := hg.1.2
+    have hpin := hg.2
+    refine ⟨?_, hc, hs, ht, hmeet⟩
+    subst hc
+    unfold complete composedSocket
+    simp only []
+    -- source specialness is s's, target parse is t's
+    have hsrc : (match parseUnit s.unitCode with
+        | some u => isSpecialKind u.kind
+        | none => false) = true := by
+      unfold complete at hs
+      simp only [Bool.and_eq_true] at hs
+      exact hs.1.2
+    have htgt : (parseUnit t.targetCode).isSome = true :=
+      complete_target_parses ht
+    simp [hid, hdec, hdom, hpin, hsrc, htgt]
+  · simp at h
+
+theorem apply_compose {d : ComposeDecl} {s t c : Socket}
+    {value mid out : Exact}
+    (h : compose d s t = some c)
+    (h1 : s.eval value = some mid)
+    (h2 : t.eval mid = some out) :
+    (apply c value).map Receipt.output = some out := by
+  obtain ⟨hcomp, hc, -, -, -⟩ := compose_some_complete h
+  subst hc
+  unfold apply
+  rw [if_pos hcomp]
+  simp [composedSocket, h1, h2]
+
+theorem apply_compose_domain_refusal {d : ComposeDecl}
+    {s t c : Socket} {value : Exact}
+    (h : compose d s t = some c)
+    (h1 : s.eval value = none) :
+    apply c value = none := by
+  obtain ⟨hcomp, hc, -, -, -⟩ := compose_some_complete h
+  subst hc
+  unfold apply
+  rw [if_pos hcomp]
+  simp [composedSocket, h1]
+
+/-! ### Demonstrators (synthetic fixtures, `example.invalid`)
+
+Affine chain Cel -> [degF] -> K and logarithmic chain
+[pH] -> B -> 1, each leg a declared fixture socket with a
+declared domain. These exercise registry + composition end
+to end; they are not bundled definitions and no clinical or
+physical claim rides on the fixture pins (all-zero). -/
+
+def celToDegFFixture : Socket where
+  id := "example.invalid/cel-to-degf-fixture"
+  unitCode := "Cel"
+  targetCode := "[degF]"
+  declarer := "Steward test fixture"
+  sourcePin :=
+    "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  domain := "synthetic fixture: at or above -5463/20 Cel"
+  eval := fun v =>
+    if Exact.le ⟨-5463, 20⟩ v then
+      some ((v.mul ⟨9, 5⟩).add ⟨32, 1⟩)
+    else none
+
+def degFToKFixture : Socket where
+  id := "example.invalid/degf-to-k-fixture"
+  unitCode := "[degF]"
+  targetCode := "K"
+  declarer := "Steward test fixture"
+  sourcePin :=
+    "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  domain := "synthetic fixture: at or above -45967/100 [degF]"
+  eval := fun v =>
+    if Exact.le ⟨-45967, 100⟩ v then
+      some ((v.add ⟨45967, 100⟩).mul ⟨5, 9⟩)
+    else none
+
+def phToBelFixture : Socket where
+  id := "example.invalid/ph-to-bel-fixture"
+  unitCode := "[pH]"
+  targetCode := "B"
+  declarer := "Steward test fixture"
+  sourcePin :=
+    "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  domain := "synthetic fixture: values 0 to 14 inclusive"
+  eval := fun v =>
+    if Exact.le Exact.zero v && Exact.le v ⟨14, 1⟩ then some v
+    else none
+
+def belToOneFixture : Socket where
+  id := "example.invalid/bel-to-one-fixture"
+  unitCode := "B"
+  targetCode := "1"
+  declarer := "Steward test fixture"
+  sourcePin :=
+    "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  domain := "synthetic fixture: values 0 to 14 inclusive"
+  eval := fun v =>
+    if Exact.le Exact.zero v && Exact.le v ⟨14, 1⟩ then some v
+    else none
+
+def fixtureComposeDecl : ComposeDecl where
+  id := "example.invalid/composed-fixture"
+  declarer := "Steward test fixture"
+  sourcePin :=
+    "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  domain := "synthetic fixture: composition of fixture domains"
+
+/-- The demonstrator registry: five complete fixture sockets,
+    unique ids, affine and logarithmic sources. -/
+def demonstratorRegistry : Registry :=
+  [syntheticSocket, celToDegFFixture, degFToKFixture,
+   phToBelFixture, belToOneFixture]
+
+theorem demonstrator_registry_valid :
+    registryValid demonstratorRegistry = true := by decide
+
+theorem demonstrator_registry_apply_affine :
+    ((applyById demonstratorRegistry
+      "example.invalid/cel-to-degf-fixture" ⟨0, 1⟩).map
+        Receipt.output).getD Exact.zero |>.crossEq ⟨32, 1⟩ := by
+  decide
+
+theorem demonstrator_registry_unknown_refused :
+    applyById demonstratorRegistry
+      "example.invalid/no-such-socket" ⟨0, 1⟩ = none := by
+  decide
+
+theorem registry_duplicate_id_invalid :
+    registryValid [syntheticSocket, syntheticSocket] = false := by
+  decide
+
+theorem registry_incomplete_entry_invalid :
+    registryValid
+      [{ syntheticSocket with sourcePin := "" }] = false := by
+  decide
+
+/-- Affine composition demonstrator: 0 Cel through the
+    composed fixture is 5463/20 K (cross-multiplication
+    equality; Exact pairs are not normalized). -/
+theorem affine_compose_demonstrator :
+    (((compose fixtureComposeDecl celToDegFFixture
+        degFToKFixture).bind
+      (fun c => apply c ⟨0, 1⟩)).map Receipt.output).getD
+        Exact.zero |>.crossEq ⟨5463, 20⟩ := by
+  decide
+
+theorem affine_compose_below_domain_refused :
+    (compose fixtureComposeDecl celToDegFFixture
+      degFToKFixture).bind
+        (fun c => apply c ⟨-300, 1⟩) = none := by
+  decide
+
+/-- Logarithmic composition demonstrator (synthetic identity
+    legs): 7 [pH] through [pH] -> B -> 1 is 7, and 15 refuses
+    at the first leg's declared domain. -/
+theorem log_compose_demonstrator :
+    ((compose fixtureComposeDecl phToBelFixture
+        belToOneFixture).bind
+      (fun c => apply c ⟨7, 1⟩)).map Receipt.output =
+        some ⟨7, 1⟩ := by
+  decide
+
+theorem log_compose_domain_refusal :
+    (compose fixtureComposeDecl phToBelFixture
+      belToOneFixture).bind
+        (fun c => apply c ⟨15, 1⟩) = none := by
+  decide
+
+theorem compose_codes_must_meet :
+    (compose fixtureComposeDecl celToDegFFixture
+      belToOneFixture).isNone = true := by
+  decide
+
+
 end Steward.SpecialSocket

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DavidFox998/steward-counting/Steward/schemas/steward-time-v1.schema.json",
+  "title": "steward-time-v1",
+  "description": "Timestamp delta receipt. Shape only: the Lean batch gate (Steward.Batch) is authoritative for semantics (grain, conversion, linkage, label). Where this file and Lean differ, Lean decides and the difference is a bug to print.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "claimLabel",
+    "sourcePin",
+    "leapTablePin",
+    "timescale",
+    "grain",
+    "input",
+    "output",
+    "deltaSeconds"
+  ],
+  "properties": {
+    "schema": {
+      "const": "steward-time-v1"
+    },
+    "claimLabel": {
+      "enum": [
+        "Measured",
+        "Proved"
+      ],
+      "description": "Shape mirrors the Lean schema phase; the semantic phase refuses Proved (runtime validation is Measured)."
+    },
+    "sourcePin": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "leapTablePin": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "timescale": {
+      "type": "string"
+    },
+    "grain": {
+      "type": "string"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "string"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "string"
+        }
+      }
+    },
+    "deltaSeconds": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(/[0-9]+)?$",
+      "description": "Exact rational string; Lean gate also refuses zero denominators and non-exact spellings."
+    }
+  }
+}

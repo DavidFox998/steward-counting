@@ -61,6 +61,7 @@ import Steward.Adapter.CF
 import Steward.Pipeline
 import Steward.UCUM
 import Steward.FHIRUCUM
+import Steward.Sha256
 
 namespace Steward.Batch
 
@@ -714,5 +715,215 @@ theorem annotation_grain_sync :
     ∧ Steward.FHIRUCUM.grainOfAnnotation "creatinine" =
         Steward.FHIRUCUM.ClinicalGrain.counted "creatinine" := by
   refine ⟨rfl, by decide, rfl, rfl⟩
+
+/-! ## Streaming state + partial-batch resume (2026-12-27)
+
+The CLI already streams line by line; this section makes the
+stream a pure state machine so resume is a theorem, not a
+hope: running a batch in two chunks from a checkpointed
+state is exactly running it whole (`runLines_append`).
+Blank lines count as read, evaluate nothing, and preserve
+the chain. A checkpoint binds the stats, the seen-node
+count and a SHA-256 digest of the seen receipt hashes in
+stream order; resuming against a state that does not match
+its checkpoint refuses (`resumeChecked`).
+
+Memory policy, printed: `Stats` is constant-size. The chain
+`seen` list grows by one `SeenNode` per passing pipeline
+node and is never evicted — parent linkage and duplicate
+detection across the whole stream need it. Non-pipeline
+lines do not grow it. Throughput is not claimed (no rows/sec
+number is stated anywhere in this package).
+
+Printed limit: checkpoints verify a handed-in state; they
+do not serialize it. Cross-process resume still needs a
+serialized `ChainState` format, which is not built here —
+a checkpoint alone cannot reconstruct parent locks, and
+pretending otherwise would silently break linkage. -/
+
+/-- Pure streaming state: constant-size stats plus the
+    pipeline chain state. -/
+structure StreamState where
+  stats : Stats := {}
+  chain : Pipeline.ChainState := {}
+deriving Repr
+
+/-- Blank = empty or spaces/tabs/CR only (kernel-decidable
+    spelling; the CLI trims before judging). -/
+def isBlankLine (line : String) : Bool :=
+  line.toList.all (fun c => c == ' ' || c == '\t' || c == '\r')
+
+/-- One stream step. Blank lines are read and skipped;
+    every other line is judged by `checkLineState` and
+    recorded. -/
+def StreamState.step (st : StreamState) (line : String) :
+    StreamState × Option LineVerdict :=
+  let stats' := { st.stats with
+    linesRead := st.stats.linesRead + 1 }
+  if isBlankLine line then
+    ({ st with stats := stats' }, none)
+  else
+    let (verdict, chain') := checkLineState st.chain line
+    ({ stats := stats'.record verdict, chain := chain' },
+      some verdict)
+
+/-- Run a chunk of lines from a state. -/
+def runLines (st : StreamState) (lines : List String) :
+    StreamState :=
+  lines.foldl (fun s line => (s.step line).1) st
+
+theorem runLines_nil (st : StreamState) :
+    runLines st [] = st := rfl
+
+/-- Resume law: chunked running equals whole running, for
+    any split point and any starting state. -/
+theorem runLines_append (st : StreamState)
+    (a b : List String) :
+    runLines st (a ++ b) = runLines (runLines st a) b := by
+  unfold runLines
+  rw [List.foldl_append]
+
+theorem step_blank_preserves_chain (st : StreamState)
+    {line : String} (h : isBlankLine line = true) :
+    (st.step line).1.chain = st.chain ∧
+      (st.step line).2 = none ∧
+      (st.step line).1.stats.linesRead =
+        st.stats.linesRead + 1 ∧
+      (st.step line).1.stats.evaluated =
+        st.stats.evaluated := by
+  unfold StreamState.step
+  rw [if_pos h]
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Stats invariant: every evaluated line is exactly one of
+    pass / semantic fail / schema error. -/
+def Stats.balanced (s : Stats) : Prop :=
+  s.evaluated = s.passed + s.semanticFails + s.schemaErrors
+
+theorem Stats.record_balanced {s : Stats} (v : LineVerdict)
+    (h : s.balanced) : (s.record v).balanced := by
+  cases v <;> unfold Stats.record Stats.balanced at * <;>
+    simp_all <;> omega
+
+theorem step_balanced {st : StreamState} (line : String)
+    (h : st.stats.balanced) :
+    (st.step line).1.stats.balanced := by
+  unfold StreamState.step
+  split
+  · exact h
+  · exact Stats.record_balanced _ h
+
+theorem runLines_balanced {st : StreamState}
+    (lines : List String) (h : st.stats.balanced) :
+    (runLines st lines).stats.balanced := by
+  induction lines generalizing st with
+  | nil => exact h
+  | cons line _rest ih =>
+      exact ih (step_balanced line h)
+
+/-- A resume checkpoint: stats snapshot plus a digest
+    binding the seen-node hashes in stream order. -/
+structure Checkpoint where
+  linesRead : Nat
+  evaluated : Nat
+  passed : Nat
+  semanticFails : Nat
+  schemaErrors : Nat
+  seenCount : Nat
+  seenDigest : String
+deriving DecidableEq, Repr
+
+/-- Digest of seen receipt hashes, stream order, newline
+    separated. Empty chain digests the empty string. -/
+def chainDigest (chain : Pipeline.ChainState) : String :=
+  Sha256.sourcePin
+    (String.intercalate "\n"
+      (chain.seen.map Pipeline.SeenNode.receiptHash)).toUTF8
+
+def Checkpoint.ofState (st : StreamState) : Checkpoint where
+  linesRead := st.stats.linesRead
+  evaluated := st.stats.evaluated
+  passed := st.stats.passed
+  semanticFails := st.stats.semanticFails
+  schemaErrors := st.stats.schemaErrors
+  seenCount := st.chain.seen.length
+  seenDigest := chainDigest st.chain
+
+/-- A state matches its checkpoint exactly, or resume
+    refuses. Counts and digest both bind. -/
+def verifyCheckpoint (st : StreamState) (cp : Checkpoint) :
+    Bool :=
+  Checkpoint.ofState st == cp
+
+theorem verifyCheckpoint_ofState (st : StreamState) :
+    verifyCheckpoint st (Checkpoint.ofState st) = true := by
+  simp [verifyCheckpoint]
+
+/-- Resume a chunk only against a verified checkpoint. -/
+def resumeChecked (st : StreamState) (cp : Checkpoint)
+    (lines : List String) : Option StreamState :=
+  if verifyCheckpoint st cp then some (runLines st lines)
+  else none
+
+theorem resumeChecked_mismatch_refused {st : StreamState}
+    {cp : Checkpoint} {lines : List String}
+    (h : verifyCheckpoint st cp = false) :
+    resumeChecked st cp lines = none := by
+  simp [resumeChecked, h]
+
+theorem resumeChecked_ofState (st : StreamState)
+    (lines : List String) :
+    resumeChecked st (Checkpoint.ofState st) lines =
+      some (runLines st lines) := by
+  simp [resumeChecked, verifyCheckpoint_ofState]
+
+/-- Whole-batch equivalence through a checkpoint: split,
+    checkpoint, verified resume = run whole. -/
+theorem resume_split_eq_whole (st : StreamState)
+    (a b : List String) :
+    resumeChecked (runLines st a)
+        (Checkpoint.ofState (runLines st a)) b =
+      some (runLines st (a ++ b)) := by
+  rw [resumeChecked_ofState, runLines_append]
+
+/-- Demonstrator: a passing measure line, a blank line and
+    a grain-failing line, split after the first line and
+    resumed through its checkpoint, give the whole-run
+    stats and exit code 1. -/
+def streamDemoPass : String :=
+  "{\"schema\":\"steward-measure-v1\",\"claimLabel\":\"Measured\",\"sourcePin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"specVersion\":\"UCUM-2.3-subset\",\"grain\":\"physical\",\"input\":{\"magnitude\":\"95/1\",\"unit\":\"mg/dL\"},\"output\":{\"magnitude\":\"19/20\",\"unit\":\"g/L\"}}"
+
+def streamDemoFail : String :=
+  "{\"schema\":\"steward-measure-v1\",\"claimLabel\":\"Measured\",\"sourcePin\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"specVersion\":\"UCUM-2.3-subset\",\"grain\":\"physical\",\"input\":{\"magnitude\":\"72/1\",\"unit\":\"{beats}/min\"},\"output\":{\"magnitude\":\"72/1\",\"unit\":\"/min\"}}"
+
+theorem stream_demo_whole :
+    let st := runLines {} [streamDemoPass, "", streamDemoFail]
+    st.stats.linesRead = 3 ∧ st.stats.evaluated = 2 ∧
+      st.stats.passed = 1 ∧ st.stats.semanticFails = 1 ∧
+      st.stats.schemaErrors = 0 ∧ st.stats.exitCode = 1 := by
+  decide
+
+theorem stream_demo_resume_eq_whole :
+    (resumeChecked (runLines {} [streamDemoPass])
+      (Checkpoint.ofState (runLines {} [streamDemoPass]))
+      ["", streamDemoFail]).map StreamState.stats =
+    some (runLines {}
+      [streamDemoPass, "", streamDemoFail]).stats := by
+  have h := resume_split_eq_whole ({} : StreamState)
+    [streamDemoPass] ["", streamDemoFail]
+  rw [h]
+  rfl
+
+theorem stream_demo_checkpoint_tamper_refused :
+    (resumeChecked (runLines {} [streamDemoPass])
+      { Checkpoint.ofState (runLines {} [streamDemoPass])
+        with passed := 99 }
+      [streamDemoFail]).isNone = true := by
+  decide
+
+theorem stream_demo_empty_exit_two :
+    (runLines {} ["", "  "]).stats.exitCode = 2 := by
+  decide
+
 
 end Steward.Batch

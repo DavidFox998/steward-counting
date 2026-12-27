@@ -583,3 +583,36 @@ import Steward
 #print axioms Steward.SignedReceipt.resumeCheck_not_accepted_of_prevHash_mismatch
 #print axioms Steward.SignedReceipt.resumeCheck_not_accepted_of_payload_tamper
 #print axioms Steward.SignedReceipt.resumeCheck_signReceipt_accepted
+
+-- UCUM next phase: socket registry/composition + batch resume (2026-12-27)
+#print axioms Steward.SpecialSocket.applyById_invalid_registry_refused
+#print axioms Steward.SpecialSocket.applyById_unknown_refused
+#print axioms Steward.SpecialSocket.lookup_mem
+#print axioms Steward.SpecialSocket.applyById_some_complete
+#print axioms Steward.SpecialSocket.compose_mismatch_refused
+#print axioms Steward.SpecialSocket.compose_incomplete_refused
+#print axioms Steward.SpecialSocket.compose_some_complete
+#print axioms Steward.SpecialSocket.apply_compose
+#print axioms Steward.SpecialSocket.apply_compose_domain_refusal
+#print axioms Steward.SpecialSocket.demonstrator_registry_valid
+#print axioms Steward.SpecialSocket.demonstrator_registry_apply_affine
+#print axioms Steward.SpecialSocket.demonstrator_registry_unknown_refused
+#print axioms Steward.SpecialSocket.registry_duplicate_id_invalid
+#print axioms Steward.SpecialSocket.registry_incomplete_entry_invalid
+#print axioms Steward.SpecialSocket.affine_compose_demonstrator
+#print axioms Steward.SpecialSocket.affine_compose_below_domain_refused
+#print axioms Steward.SpecialSocket.log_compose_demonstrator
+#print axioms Steward.SpecialSocket.log_compose_domain_refusal
+#print axioms Steward.SpecialSocket.compose_codes_must_meet
+#print axioms Steward.Batch.runLines_append
+#print axioms Steward.Batch.step_blank_preserves_chain
+#print axioms Steward.Batch.Stats.record_balanced
+#print axioms Steward.Batch.runLines_balanced
+#print axioms Steward.Batch.verifyCheckpoint_ofState
+#print axioms Steward.Batch.resumeChecked_mismatch_refused
+#print axioms Steward.Batch.resumeChecked_ofState
+#print axioms Steward.Batch.resume_split_eq_whole
+#print axioms Steward.Batch.stream_demo_whole
+#print axioms Steward.Batch.stream_demo_resume_eq_whole
+#print axioms Steward.Batch.stream_demo_checkpoint_tamper_refused
+#print axioms Steward.Batch.stream_demo_empty_exit_two

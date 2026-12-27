@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DavidFox998/steward-counting/Steward/schemas/steward-pipeline-v1.schema.json",
+  "title": "steward-pipeline-v1",
+  "description": "Hash-chained pipeline node v1. Shape only: the Lean batch gate (Steward.Batch) is authoritative for semantics (grain, conversion, linkage, label). Where this file and Lean differ, Lean decides and the difference is a bug to print.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "nodeId",
+    "parentHashes",
+    "claimLabel",
+    "op",
+    "input",
+    "output",
+    "receiptHash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "steward-pipeline-v1"
+    },
+    "nodeId": {
+      "type": "string"
+    },
+    "parentHashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      }
+    },
+    "claimLabel": {
+      "enum": [
+        "Measured",
+        "Proved"
+      ],
+      "description": "Shape mirrors the Lean schema phase; the semantic phase refuses Proved (runtime validation is Measured)."
+    },
+    "op": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "parameter",
+        "bridgePin"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "parameter": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(/[0-9]+)?$",
+          "description": "Exact rational string; Lean gate also refuses zero denominators and non-exact spellings."
+        },
+        "bridgePin": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magnitude",
+        "lock"
+      ],
+      "properties": {
+        "magnitude": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(/[0-9]+)?$",
+          "description": "Exact rational string; Lean gate also refuses zero denominators and non-exact spellings."
+        },
+        "lock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timescale",
+            "durationGrain",
+            "leapTablePin",
+            "horizontalCrs",
+            "verticalDatum",
+            "datumPin",
+            "ucumCode",
+            "unitGrain"
+          ],
+          "properties": {
+            "timescale": {
+              "type": "string"
+            },
+            "durationGrain": {
+              "type": "string"
+            },
+            "leapTablePin": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "horizontalCrs": {
+              "type": "string"
+            },
+            "verticalDatum": {
+              "type": "string"
+            },
+            "datumPin": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "ucumCode": {
+              "type": "string"
+            },
+            "unitGrain": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magnitude",
+        "lock"
+      ],
+      "properties": {
+        "magnitude": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(/[0-9]+)?$",
+          "description": "Exact rational string; Lean gate also refuses zero denominators and non-exact spellings."
+        },
+        "lock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timescale",
+            "durationGrain",
+            "leapTablePin",
+            "horizontalCrs",
+            "verticalDatum",
+            "datumPin",
+            "ucumCode",
+            "unitGrain"
+          ],
+          "properties": {
+            "timescale": {
+              "type": "string"
+            },
+            "durationGrain": {
+              "type": "string"
+            },
+            "leapTablePin": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "horizontalCrs": {
+              "type": "string"
+            },
+            "verticalDatum": {
+              "type": "string"
+            },
+            "datumPin": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "ucumCode": {
+              "type": "string"
+            },
+            "unitGrain": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "receiptHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

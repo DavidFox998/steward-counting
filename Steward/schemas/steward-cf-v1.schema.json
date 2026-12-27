@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DavidFox998/steward-counting/Steward/schemas/steward-cf-v1.schema.json",
+  "title": "steward-cf-v1",
+  "description": "CF variable units mapping receipt. Shape only: the Lean batch gate (Steward.Batch) is authoritative for semantics (grain, conversion, linkage, label). Where this file and Lean differ, Lean decides and the difference is a bug to print.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "claimLabel",
+    "varName",
+    "sourcePin",
+    "udunitsRaw",
+    "ucumCode",
+    "grain",
+    "scaleKind"
+  ],
+  "properties": {
+    "schema": {
+      "const": "steward-cf-v1"
+    },
+    "claimLabel": {
+      "enum": [
+        "Measured",
+        "Proved"
+      ],
+      "description": "Shape mirrors the Lean schema phase; the semantic phase refuses Proved (runtime validation is Measured)."
+    },
+    "varName": {
+      "type": "string"
+    },
+    "sourcePin": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "udunitsRaw": {
+      "type": "string"
+    },
+    "ucumCode": {
+      "type": "string"
+    },
+    "grain": {
+      "type": "string"
+    },
+    "scaleKind": {
+      "type": "string"
+    }
+  }
+}
