@@ -39,7 +39,7 @@ pairs; **1,329,824 checks**:
 **1,893 Quantities.**
 - VALID UCUM: 501.
 - **INVALID: 24.** The codes are `ea`, `mEq` (UCUM spells it `meq`), `mcg` (`ug`), `TAB`, `tbl`, `drop`, `ml/hr`
-  (`h`) and `month` (`mo`).
+  (`mL/h`) and `month` (`mo`).
 - **DIMENSION-MISMATCH: 1.** An Age coded `b` (barn, an area) in the pedigree example.
 - NOT-UCUM: 89. NO-CODE: 1,278, mostly Range bounds and plain counts.
 
