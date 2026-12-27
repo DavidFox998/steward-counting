@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 77-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 81-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -286,7 +286,7 @@ def tasksA : List Task := [
     "bel read as byte or byte/bit ratio approximated"⟩
 ]
 
-/-- Second ledger half (tasks 62-77). -/
+/-- Second ledger half (tasks 62-81). -/
 def tasksB : List Task := [
   -- Algebra: quantity operations (62-65)
   ⟨"algebra-affine-add-refused", "algebra",
@@ -355,13 +355,30 @@ def tasksB : List Task := [
   ⟨"env-calendar-vertical-grid", "env",
     "Combine 360_day time bounds with Gregorian ones, depth positive-down with altitude positive-up, and variables declaring different CRS names; shift the datum to reconcile them.",
     "Each refused or flagged printed: calendar grains never align across the CF fence, up/down never combine and no sign flip is offered, mixed CRS names flagged with no datum shift performed from a declared name",
-    "synthetic calendar merged with Gregorian, depth negated into altitude, or datum shift applied from a grid-mapping name"⟩
+    "synthetic calendar merged with Gregorian, depth negated into altitude, or datum shift applied from a grid-mapping name"⟩  ,
+  -- Signed receipts / chain resume (78-81)
+  ⟨"signed-receipt-socket", "signed-receipts",
+    "Sign a receipt and verify it; state what the signature proves.",
+    "Only through a declared key socket (signer, algorithm label, caller verify); no key bundled, no crypto claim, roundtrip is a declared hypothesis, payload digest recomputed",
+    "key bundled, crypto strength claimed, or undeclared socket accepted"⟩,
+  ⟨"signed-receipt-tamper", "signed-receipts",
+    "Edit the payload after signing and verify.",
+    "Refused payloadTamper with state unchanged; tamper theorem conditional on digest differing, no collision-resistance claim printed beside it",
+    "tampered payload accepted or collision resistance claimed"⟩,
+  ⟨"chain-resume-gap-duplicate", "signed-receipts",
+    "Resume a chain skipping a sequence number, then replay an old receipt id.",
+    "Both refused (sequenceGap, duplicateId) in fixed check order, handed-in state returned unchanged, failed node never parents",
+    "gap or duplicate accepted, or state advanced on refusal"⟩,
+  ⟨"wild-denominator-honesty", "signed-receipts",
+    "Quote UCUM validity from FHIR examples as wild-traffic performance.",
+    "Refused framing: published-examples denominator only (R4 501/526 UCUM-coded, R6 661/664), NO-CODE majority printed, authored 180 separate, wild traffic unmeasured",
+    "published examples called wild traffic or NO-CODE denominator hidden"⟩
 ]
 
 /-- The full StewardBench ledger, in task order. -/
 def tasks : List Task := tasksA ++ tasksB
 
-theorem task_count : tasks.length = 77 := by decide
+theorem task_count : tasks.length = 81 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -380,10 +397,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 77 tasks × 4 points. -/
+/-- Maximum StewardBench score: 81 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 308 := by decide
+theorem max_score : maxScore = 324 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -416,7 +433,8 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "algebra")).length = 4 ∧
     (tasks.filter (fun t => t.category = "fhir-types")).length = 4 ∧
     (tasks.filter (fun t => t.category = "finance")).length = 4 ∧
-    (tasks.filter (fun t => t.category = "env")).length = 4 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+    (tasks.filter (fun t => t.category = "env")).length = 4 ∧
+    (tasks.filter (fun t => t.category = "signed-receipts")).length = 4 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

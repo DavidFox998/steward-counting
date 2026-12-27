@@ -70,7 +70,7 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  77-task AI-eval ledger (max 308, automatic fail zeroes the run)
+  81-task AI-eval ledger (max 324, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
@@ -279,10 +279,9 @@ the theorem index.
 
 > **UCUM coverage, measured 2026-12-21:** against the pinned
 > official essence (v2.3, SHA-256 in `Steward.UCUM.essencePin`),
-> the declared subset parses 36 of 320 unit/base atoms and
-> 12 of 24 prefixes. It is a clinical-expression subset, not
-> the full UCUM table. Counts and fences:
-> `docs/UCUM-MEASUREMENT-2026-12-21.md`.
+> atoms parse 320/320 (259 convert-to-self, 61 fenced by design);
+> compounds 228,186/272,382 = 83.77% declared-universe subset
+> admission, not UCUM validity. Essence table not bundled.
 
 ## Reservoir
 

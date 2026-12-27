@@ -554,3 +554,32 @@ import Steward
 #print axioms Steward.Env.bundle_receipt_counts
 #print axioms Steward.Env.bundle_ancillary_undeclared_example
 #print axioms Steward.Env.bundle_example
+
+-- SignedReceipt / chain resume (2026-12-27)
+#print axioms Steward.SignedReceipt.declared_iff
+#print axioms Steward.SignedReceipt.signReceipt_payloadHash
+#print axioms Steward.SignedReceipt.signReceipt_signer
+#print axioms Steward.SignedReceipt.verifyReceipt_signReceipt
+#print axioms Steward.SignedReceipt.verifyReceipt_false_of_undeclared
+#print axioms Steward.SignedReceipt.verifyReceipt_false_of_signer_mismatch
+#print axioms Steward.SignedReceipt.verifyReceipt_false_of_algorithm_mismatch
+#print axioms Steward.SignedReceipt.verifyReceipt_false_of_payloadHash_mismatch
+#print axioms Steward.SignedReceipt.verifyReceipt_false_of_payload_tamper
+#print axioms Steward.SignedReceipt.verifyReceipt_false_of_signature_rejected
+#print axioms Steward.SignedReceipt.verifyReceipt_true_components
+#print axioms Steward.SignedReceipt.genesisState_count
+#print axioms Steward.SignedReceipt.advance_components
+#print axioms Steward.SignedReceipt.resumeCheck_refused_state_unchanged
+#print axioms Steward.SignedReceipt.resumeCheck_accepted_components
+#print axioms Steward.SignedReceipt.refusal_none_components
+#print axioms Steward.SignedReceipt.resumeCheck_accepted_iff
+#print axioms Steward.SignedReceipt.refusal_duplicateId
+#print axioms Steward.SignedReceipt.refusal_sequenceGap
+#print axioms Steward.SignedReceipt.refusal_prevHashMismatch
+#print axioms Steward.SignedReceipt.refusal_payloadTamper
+#print axioms Steward.SignedReceipt.refusal_signatureRejected
+#print axioms Steward.SignedReceipt.resumeCheck_not_accepted_of_duplicate
+#print axioms Steward.SignedReceipt.resumeCheck_not_accepted_of_gap
+#print axioms Steward.SignedReceipt.resumeCheck_not_accepted_of_prevHash_mismatch
+#print axioms Steward.SignedReceipt.resumeCheck_not_accepted_of_payload_tamper
+#print axioms Steward.SignedReceipt.resumeCheck_signReceipt_accepted
