@@ -111,13 +111,17 @@ schema versions are independent of package version.
 
 ## 6. CI example builds
 
-`.github/workflows/steward-gate.yml` gains an examples step:
-Quickstart, UCUMSmoke, TimeSmoke,
-ScriptureMeasurementAdapter and Example are elaborated on
-every push/PR; a broken example fails the build. All five
-verified locally 2026-12-27 (exit 0 each) before the step
-was added. UCUMConformance/UCUMCompound remain lake exes
-built by `lake build` targets, not in the examples step.
+An examples step for `.github/workflows/steward-gate.yml`
+(Quickstart, UCUMSmoke, TimeSmoke,
+ScriptureMeasurementAdapter, Example elaborated on every
+push/PR; broken example fails the build) is staged in the
+clone and all five examples verified locally 2026-12-27
+(exit 0 each), but the workflow-file push was refused
+403 "Resource not accessible by integration" — the GitHub
+integration cannot write workflow paths (same wall as
+2026-12-21). The step is NOT live until David copies it
+into the workflow. UCUMConformance/UCUMCompound remain
+lake exes, not in the examples step.
 
 ## 7. Python packaging prep
 
@@ -142,6 +146,7 @@ Batch).
   files can drift; Lean authoritative meanwhile).
 - Real contributed sockets with real pins (fixtures only).
 - Wild-traffic denominator (published examples only).
+- CI examples step live (workflow push 403; David copy needed).
 - Prebuilt steward-receipt binaries; PyPI publish decision.
 - v0.3.0 tag/mint on David's word only, after essence-pin
   recheck and Talitha gate on the exact tag commit.
