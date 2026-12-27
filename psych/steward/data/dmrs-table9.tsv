@@ -1,0 +1,46 @@
+D	defense_as_printed	lean_name	items
+D1	Acting out	actingOut	5,76,80,118,144
+D2	Help-rejecting complaining	helpRejectingComplaining	21,84,127,130,149
+D3	Passive aggression	passiveAggression	45,88,89,102,116
+D4	Splitting of object’s image	splittingOfObjectImage	35,61,92,94,114
+D5	Splitting of self-image	splittingOfSelfImage	3,6,98,142,145
+D6	Projective identification	projectiveIdentification	72,75,101,103,113
+D7	Autistic fantasy	autisticFantasy	2,24,106,110,148
+D8	Projection	projection	112,115,123,134,141
+D9	Rationalization	rationalization	19,42,59,86,120
+D10	Denial	denial	20,33,121,124,137
+D11	Omnipotence	omnipotence	7,10,68,126,129
+D12	Idealization self-image	idealizationSelfImage	38,71,87,133,135
+D13	Idealization other’s image	idealizationOtherImage	16,17,95,138,139
+D14	Devaluation self-image	devaluationSelfImage	12,29,34,56,147
+D15	Devaluation other’s image	devaluationOtherImage	54,82,85,111,143
+D16	Displacement	displacement	1,64,69,122,125
+D17	React formation	reactFormation	52,55,74,96,99
+D18	Dissociation	dissociation	8,27,30,41,73
+D19	Repression	repression	13,47,50,108,136
+D20	Undoing	undoing	48,67,70,81,83
+D21	Intellectualization	intellectualization	4,26,53,57,60
+D22	Isolation of affects	isolationOfAffects	28,31,39,107,140
+D23	Affiliation	affiliation	22,25,44,66,93
+D24	Altruism	altruism	11,15,79,104,132
+D25	Anticipation	anticipation	43,46,62,65,78
+D26	Humor	humor	18,37,40,51,119
+D27	Self-assertion	selfAssertion	23,90,105,109,146
+D28	Self-observation	selfObservation	9,32,58,77,91
+D29	Sublimation	sublimation	14,36,63,97,100
+D30	Suppression	suppression	49,117,128,131,150
+L7	High adaptive		D23,D24,D25,D26,D27,D28,D29,D30
+L6	Obsessional		D20,D21,D22
+L5	Neurotic		D16,D17,D18,D19
+L5a	Hysterical		D18,D19
+L5b	Other neurotic		D16,D17
+L4	Minor image-distorting		D11,D12,D13,D14,D15
+L3	Disavowal		D7,D8,D9,D10
+L2	Major image-distorting		D4,D5,D6
+L1	Action		D1,D2,D3
+C3	Mature		D23,D24,D25,D26,D27,D28,D29,D30
+C2	Neurotic		D16,D17,D18,D19,D20,D21,D22
+C1	Immature		D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15
+C1a	Depressive		D1,D2,D3,D4,D5,D6,D8,D14,D15
+C1b	Other immature		D7,D9,D10,D11,D12,D13
+ODF	(L1/100)*1 + (L2/100)*2 + (L3/100)*3 + (L4/100)*4 + (L5/100)*5 + (L6/100)*6 + (L7/100)*7		

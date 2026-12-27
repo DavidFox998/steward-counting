@@ -1,0 +1,522 @@
+{
+ "names": [
+  "regression",
+  "repression",
+  "reaction-formation",
+  "isolation",
+  "undoing",
+  "projection",
+  "introjection",
+  "turning against the self",
+  "reversal",
+  "sublimation",
+  "denial in phantasy",
+  "denial in word and act",
+  "restriction of the ego",
+  "identification with the aggressor",
+  "altruism",
+  "altruistic surrender"
+ ],
+ "patterns": [
+  [
+   [
+    "regression"
+   ],
+   [
+    "regressions"
+   ]
+  ],
+  [
+   [
+    "repression"
+   ],
+   [
+    "repressions"
+   ]
+  ],
+  [
+   [
+    "reaction-formation"
+   ],
+   [
+    "reaction-formations"
+   ],
+   [
+    "reactionformation"
+   ],
+   [
+    "reactionformations"
+   ],
+   [
+    "reaction",
+    "formation"
+   ],
+   [
+    "reaction",
+    "formations"
+   ]
+  ],
+  [
+   [
+    "isolation"
+   ],
+   [
+    "isolations"
+   ]
+  ],
+  [
+   [
+    "undoing"
+   ]
+  ],
+  [
+   [
+    "projection"
+   ],
+   [
+    "projections"
+   ]
+  ],
+  [
+   [
+    "introjection"
+   ],
+   [
+    "introjections"
+   ]
+  ],
+  [
+   [
+    "turning",
+    "against",
+    "the",
+    "self"
+   ]
+  ],
+  [
+   [
+    "reversal"
+   ],
+   [
+    "reversals"
+   ]
+  ],
+  [
+   [
+    "sublimation"
+   ],
+   [
+    "sublimations"
+   ]
+  ],
+  [
+   [
+    "denial",
+    "in",
+    "phantasy"
+   ]
+  ],
+  [
+   [
+    "denial",
+    "in",
+    "word",
+    "and",
+    "act"
+   ]
+  ],
+  [
+   [
+    "restriction",
+    "of",
+    "the",
+    "ego"
+   ]
+  ],
+  [
+   [
+    "identification",
+    "with",
+    "the",
+    "aggressor"
+   ]
+  ],
+  [
+   [
+    "altruism"
+   ]
+  ],
+  [
+   [
+    "altruistic",
+    "surrender"
+   ]
+  ]
+ ],
+ "spans": [
+  {
+   "span": "I",
+   "leaves": "16-23",
+   "words": 1936,
+   "raw_tokens": 1957,
+   "heading": "CHAPTER I THE EGO AS THE SEAT OF OBSERVATION",
+   "heading_words": 9,
+   "names": [
+    0,
+    4,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "II",
+   "leaves": "24-42",
+   "words": 4660,
+   "raw_tokens": 4731,
+   "heading": "CHAPTER II THE APPLICATION OF ANALYTIC TECHNIQUE TO THE STUDY OF THE PSYCHIC INSTITUTIONS",
+   "heading_words": 14,
+   "names": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "III",
+   "leaves": "43-57",
+   "words": 3671,
+   "raw_tokens": 3726,
+   "heading": "CHAPTER III THE EGO’S DEFENSIVE OPERATIONS CONSIDERED AS AN OBJECT OF ANALYSIS",
+   "heading_words": 12,
+   "names": [
+    0,
+    5,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "IV",
+   "leaves": "58-70",
+   "words": 3127,
+   "raw_tokens": 3191,
+   "heading": "CHAPTER IV THE MECHANISMS OF DEFENCE",
+   "heading_words": 6,
+   "names": [
+    4,
+    26,
+    3,
+    3,
+    3,
+    8,
+    7,
+    3,
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "V",
+   "leaves": "71-83",
+   "words": 3227,
+   "raw_tokens": 3274,
+   "heading": "CHAPTER V ORIENTATION OF THE PROCESSES OF DEFENCE ACCORD- ING TO THE SOURCE OF ANXIETY AND DANGER",
+   "heading_words": 17,
+   "names": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "VI",
+   "leaves": "86-101",
+   "words": 4024,
+   "raw_tokens": 4113,
+   "heading": "CHAPTER VI DENIAL IN PHANTASY",
+   "heading_words": 5,
+   "names": [
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "VII",
+   "leaves": "102-112",
+   "words": 2900,
+   "raw_tokens": 2950,
+   "heading": "CHAPTER VII DENIAL IN WORD AND ACT",
+   "heading_words": 7,
+   "names": [
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "VIII",
+   "leaves": "113-126",
+   "words": 3670,
+   "raw_tokens": 3720,
+   "heading": "CHAPTER VIII RESTRICTION OF THE EGO",
+   "heading_words": 6,
+   "names": [
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "IX",
+   "leaves": "130-144",
+   "words": 3652,
+   "raw_tokens": 3714,
+   "heading": "CHAPTER IX IDENTIFICATION WITH THE AGGRESSOR",
+   "heading_words": 6,
+   "names": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    8,
+    3,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "X",
+   "leaves": "145-159",
+   "words": 3912,
+   "raw_tokens": 3954,
+   "heading": "CHAPTER X A FORM OF ALTRUISM",
+   "heading_words": 6,
+   "names": [
+    0,
+    7,
+    1,
+    0,
+    0,
+    13,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "span": "XI",
+   "leaves": "162-178",
+   "words": 4218,
+   "raw_tokens": 4278,
+   "heading": "CHAPTER XI THE EGO AND THE ID AT PUBERTY",
+   "heading_words": 9,
+   "names": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "XII",
+   "leaves": "179-202",
+   "words": 6044,
+   "raw_tokens": 6139,
+   "heading": "CHAPTER XII INSTINCTUAL ANXIETY DURING PUBERTY",
+   "heading_words": 6,
+   "names": [
+    3,
+    12,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "span": "Conclusion",
+   "leaves": "203-206",
+   "words": 810,
+   "raw_tokens": 824,
+   "heading": "CONCLUSION",
+   "heading_words": 1,
+   "names": [
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "span": "Index",
+   "leaves": "208-209",
+   "words": 401,
+   "raw_tokens": 581,
+   "heading": "INDEX",
+   "heading_words": 1,
+   "names": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    3,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  }
+ ]
+}

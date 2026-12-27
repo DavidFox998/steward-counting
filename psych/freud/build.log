@@ -1,0 +1,7 @@
+PINS: 4 OCR/metadata files match; the scan PDF is pinned by hash only (fetch: https://archive.org/download/a-freud-1937-ego/A_Freud_1937_Ego.pdf)
+REGENERATION: all 23 derived files reproduced byte for byte
+info: freud: no previous manifest, creating one from scratch
+BUILD: exit 0, 376s
+AUDIT: listed 271; printed 271; axiom-free 271; trio-only 0; outside the trio 0; ofReduceBool 0; other lines 0
+sorry in sources: 0 files; native_decide in sources: 0 files
+GATE-EXIT 0

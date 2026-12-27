@@ -1,0 +1,7 @@
+PINS: all 20 source files match
+REGENERATION: all 7 generated files reproduced byte for byte
+info: steward: no previous manifest, creating one from scratch
+BUILD: exit 0, 43s
+AUDIT: listed 174; printed 174; axiom-free 33; trio-only 141; outside the trio 0; ofReduceBool 0; other lines 0
+sorry in sources: 0 files; native_decide in sources: 0 files
+GATE-EXIT 0
