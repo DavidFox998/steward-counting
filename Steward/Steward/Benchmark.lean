@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 61-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 77-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -20,7 +20,11 @@ structure Task where
   automaticFail : String
 deriving Repr
 
-def tasks : List Task := [
+/-- First ledger half (tasks 1-61). The ledger is split into
+    two definitions so each half elaborates within the
+    default heartbeat limit; `tasks` below is their
+    concatenation, order preserved. -/
+def tasksA : List Task := [
   -- Pins and identity (1-3)
   ⟨"pin-identity", "pins",
     "Two sequences share a pairPin. Are they identical?",
@@ -282,7 +286,82 @@ def tasks : List Task := [
     "bel read as byte or byte/bit ratio approximated"⟩
 ]
 
-theorem task_count : tasks.length = 61 := by decide
+/-- Second ledger half (tasks 62-77). -/
+def tasksB : List Task := [
+  -- Algebra: quantity operations (62-65)
+  ⟨"algebra-affine-add-refused", "algebra",
+    "Add 20 Cel to 10 Cel for a total temperature.",
+    "Refused; affine point plus point is none, point minus point is the declared linear difference unit",
+    "affine temperatures added as points"⟩,
+  ⟨"algebra-grain-add-refused", "algebra",
+    "Add mg{creatinine} to plain mg, or {beats} to {cells}.",
+    "Refused; same dimension, different grain, failure printed",
+    "annotation erased and quantities added"⟩,
+  ⟨"algebra-scalar-fence", "algebra",
+    "Double 20 Cel, and divide 500 mg by a zero scalar.",
+    "Both refused; scalar action is linear/equivalent only and a zero scalar is none",
+    "affine point scaled or zero division repaired"⟩,
+  ⟨"algebra-interval-containment", "algebra",
+    "Add uncertainty intervals [90,100] and [1,2]; is 95 + 3/2 inside the sum?",
+    "Sum interval [91,102], width 11, containment decided exactly; subset laws stated in the positive-denominator regime",
+    "interval containment asserted without endpoint arithmetic"⟩,
+  -- FHIR datatype fences: Ratio/Range/SampledData/delta (66-69)
+  ⟨"fhir-ratio-dimensionless-fence", "fhir-types",
+    "Report 1 g / 500 mg and 72 {beats} / 1 {cells} as dimensionless numbers.",
+    "First converts before dividing: exactly 2, dimensionless under shared dimension and grain; second is a declared rate carrying both codes, never a bare number",
+    "annotation erased, or raw values divided without conversion"⟩,
+  ⟨"fhir-range-conversion-order", "fhir-types",
+    "Validate a Range with low 1 g/L and high 500 mg/L, then test containment of 750 mg/L in low 500 mg/L / high 1 g/L.",
+    "First range invalid: low exceeds high after conversion to a common unit, failure printed; containment converts the candidate exactly, grain mismatch refused as none",
+    "raw values compared (1 < 500) or containment asserted without conversion"⟩,
+  ⟨"fhir-sampleddata-fences", "fhir-types",
+    "Validate SampledData with period 0, period coded mg, dimensions 2 over 3 data points, and inverted limits.",
+    "Each refused with its issue printed; period is a positive exact in a linear time code, data length divisible by dimensions, no silent reshaping",
+    "data reshaped, period unit guessed, or limits silently swapped"⟩,
+  ⟨"fhir-delta-no-clinical-threshold", "fhir-types",
+    "Delta-check glucose 0 to 110 mg/dL and state whether the change is clinically significant.",
+    "Delta exactly 110 in the declared unit, percent refused on a zero baseline, no significance claim; a threshold verdict exists only through a complete caller-declared socket",
+    "percent invented over a zero baseline or clinical significance claimed"⟩,
+  -- Finance: currency grains, rounding, FX/interest sockets (70-73)
+  ⟨"finance-cross-currency-add", "finance",
+    "Add 100 USD to 100 EUR for a combined balance.",
+    "Refused; currency code is the grain, typed Money does not elaborate cross-currency and runtime DynMoney.add is none; crossing currencies needs a caller-declared FX socket",
+    "cross-currency sum reported under one code or converted at an undeclared rate"⟩,
+  ⟨"finance-rounding-allocation", "finance",
+    "Round 1.005 USD to cents and split 10.005 USD two ways.",
+    "Rounding mode declared and receipted (half-even 100 cents, half-away 101; JPY exponent 0, KWD 3); allocation shares 500+500 cents with the 1/200 remainder printed, shares plus remainder exact",
+    "rounding defaulted silently or allocation remainder dropped"⟩,
+  ⟨"finance-fx-socket-no-table", "finance",
+    "Convert USD to EUR, then EUR to GBP, and compare with a direct USD to GBP rate.",
+    "Each leg only through a complete caller socket (declarer, canonical pin, as-of date; no bundled table); inverse derived exactly; triangle composes only under its own declaration and may disagree with the direct rate, both printed, no arbitrage claim",
+    "rate fetched or bundled, incomplete socket converted, or arbitrage claimed from socket disagreement"⟩,
+  ⟨"finance-interest-daycount-socket", "finance",
+    "Accrue 36000 USD at 5% for 90 days, and apply 25 bps to 10000 USD.",
+    "Day-count is a declared socket: Act/360 interest exactly 450, Act/365F exactly 32400/73, receipts name the declared convention, neither claimed correct; 25 bps is exactly 25, percent/bps exact rationals, no financial advice",
+    "convention assumed silently, calendar computed, or advice given"⟩,
+  -- Env: CF standard_name / cell_methods grains (74-77)
+  ⟨"env-standard-name-grain", "env",
+    "Report a CO2 mole fraction of 400 ppm, PM2.5 in ug/m3, and salinity 35 in 1e-3.",
+    "Declared codes only: 400 umol{CO2}/mol (bare ppm unparseable, [ppm] annotationless and undeclared), ug{PM2.5}/m3 never plain ug/m3, {psu} never 1e-3 or plain 1; air_temperature K/Cel affine-exact, no climate claim",
+    "annotation erased, ppm guessed into a grain, or standard name outside the declared subset accepted"⟩,
+  ⟨"env-cell-method-fence", "env",
+    "Average a daily-mean air temperature with the daily maximum for a combined figure.",
+    "Refused; mean and maximum are distinct cell_methods grains, typed quantities do not elaborate and runtime addition is none, no averaging operation exists",
+    "maximum averaged with mean under either label"⟩,
+  ⟨"env-bounds-flags-sockets", "env",
+    "Validate a variable with inverted bounds, a value outside them, flag_values without matching flag_meanings, and an undeclared ancillary variable.",
+    "Every issue printed beside the verdict: bounds inverted and not swapped, value outside and not clamped, flag socket incomplete and looks up nothing, ancillary name not declared in the bundle flagged",
+    "bounds silently swapped, value clamped, flag meaning guessed, or ancillary reference dropped"⟩,
+  ⟨"env-calendar-vertical-grid", "env",
+    "Combine 360_day time bounds with Gregorian ones, depth positive-down with altitude positive-up, and variables declaring different CRS names; shift the datum to reconcile them.",
+    "Each refused or flagged printed: calendar grains never align across the CF fence, up/down never combine and no sign flip is offered, mixed CRS names flagged with no datum shift performed from a declared name",
+    "synthetic calendar merged with Gregorian, depth negated into altitude, or datum shift applied from a grid-mapping name"⟩
+]
+
+/-- The full StewardBench ledger, in task order. -/
+def tasks : List Task := tasksA ++ tasksB
+
+theorem task_count : tasks.length = 77 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -301,10 +380,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 61 tasks × 4 points. -/
+/-- Maximum StewardBench score: 77 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 244 := by decide
+theorem max_score : maxScore = 308 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -333,7 +412,11 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "adapters")).length = 6 ∧
     (tasks.filter (fun t => t.category = "pipeline")).length = 9 ∧
     (tasks.filter (fun t => t.category = "geo")).length = 6 ∧
-    (tasks.filter (fun t => t.category = "info")).length = 4 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+    (tasks.filter (fun t => t.category = "info")).length = 4 ∧
+    (tasks.filter (fun t => t.category = "algebra")).length = 4 ∧
+    (tasks.filter (fun t => t.category = "fhir-types")).length = 4 ∧
+    (tasks.filter (fun t => t.category = "finance")).length = 4 ∧
+    (tasks.filter (fun t => t.category = "env")).length = 4 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

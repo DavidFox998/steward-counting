@@ -9,11 +9,13 @@ builds clean, and is audited. Failures print beside passes at every step.
 - Steward v0.2.0 tagged `steward-v0.2.0` on `e1fb7b24`, minted
   DOI 10.5281/zenodo.25501297 (concept 25467837); foundation paper
   DOI 10.5281/zenodo.25501446. DOI follow-up commit `117163e1`.
-- 35 modules (2026-12-27 count sweep; 30/30 at the 2026-12-21
+- 39 imported modules incl. the Benchmark ledger
+  (2026-12-27 count sweep; 30/30 at the 2026-12-21
   writing), Lean v4.12.0, zero dependencies, no custom axioms.
-  StewardBench 61 tasks / max 244 (info category added 2026-12-27;
-  57 / 228 before). Audit set 367 theorems (199 at first writing,
-  355 before the Info tranche).
+  StewardBench 77 tasks / max 308 (info + algebra + fhir-types
+  + finance + env categories added 2026-12-27; 57 / 228 before).
+  Audit set 525 theorems (199 at first writing, 355 before the
+  2026-12-27 tranches; the earlier 367 omitted Algebra's 46).
 - Already built: Core, Corpus, Census, Receipt, ReceiptJson (strict schema,
   canonical `sha256:<64 hex>` pins), pure-Lean SHA-256, Measure (exact
   rationals, UCUM subset parser), UCUM (grain-indexed `UnitExpr γ`,
@@ -101,6 +103,20 @@ regression coverage as it lands.
   {tokens}/s does not convert to plain /s.
 
 ### Step 4 — Steward.Finance (ISO 4217 & day-count)
+- Status 2026-12-27: landed post-v0.2.0, unminted
+  (`Steward/Steward/Finance.lean`, Tranche 3). Declared
+  12-code ISO 4217 subset with minor exponents (JPY 0, KWD 3,
+  rest 2; no completeness claim); `Money c` typed by currency,
+  runtime cross-currency add/sub refused `none`; declared
+  rounding modes receipted, allocation remainder printed with
+  split-sum proved; FX socket-only (declarer/pin/as-of, no
+  table, inverse exact, triangle only under its own
+  declaration, no arbitrage claim); interest exact with
+  day-count socket, percent/bps exact. Exit proof met:
+  cross-currency addition refused; synthetic Act/360 (450)
+  vs Act/365F (32400/73) accrual differs and both receipts
+  name their declared convention. Bench finance category
+  70-73; audit +36 (447 -> 483).
 - Build: currency code as non-commensurate grain (USD + EUR refuses);
   exact minor-unit arithmetic with declared rounding/allocation rules;
   basis points exact; day-count conventions (Act/360, Act/365F, 30/360)
@@ -112,6 +128,24 @@ regression coverage as it lands.
   accrual differs and both receipts name their convention.
 
 ### Step 5 — Steward.Env (environmental / hydrology / meteorology)
+- Status 2026-12-27: landed post-v0.2.0, unminted
+  (`Steward/Steward/Env.lean`, Tranche 4) as CF depth:
+  declared 4-name standard_name subset (air_temperature
+  K/Cel affine, sea_water_salinity {psu}, PM2.5
+  ug{PM2.5}/m3, CO2 umol{CO2}/mol; bare ppm does not parse
+  and [ppm] is annotationless, so neither is declared),
+  cell_methods grain (mean/maximum/minimum/point/sum never
+  averaged together), exact bounds containment, flag and
+  grid-mapping sockets (CRS declared, no datum shift),
+  time bounds on CF calendar grains, vertical positive
+  up/down fence, ancillary variables declared in-bundle;
+  env quantities typed by standard name + cell method +
+  calendar, conversion only to declared codes. Exit proof
+  met in CF form: mean + maximum refused, 360_day bounds
+  never align with Gregorian, mixed CRS flagged unshifted.
+  Bench env category 74-77; audit +42 (483 -> 525). The
+  ordinal-scale (Beaufort / Saffir–Simpson) and tidal-datum
+  items below remain unbuilt — not claimed by this tranche.
 - Build: WMO/NOAA-style ordinal scales (Beaufort, Saffir–Simpson) fenced
   like [pH]/dB — parse and receipt, never linear-convert; tidal datum
   readings on Step 2's Geo locks; salinity grain {psu} fenced

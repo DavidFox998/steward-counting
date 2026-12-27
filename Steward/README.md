@@ -70,7 +70,7 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  61-task AI-eval ledger (max 244, automatic fail zeroes the run)
+  77-task AI-eval ledger (max 308, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,
@@ -126,6 +126,51 @@ Attribution form required on redistribution: root `NOTICE`.
   traversal, terminology as caller-supplied provider socket
   (SNOMED/LOINC/ICD/CPT/RxNorm not bundled — own licenses).
   Verification kernel, not a clinical product.
+- `Steward.FHIRTypes` — Ring 2 FHIR datatype fences
+  (2026-12-27, post-v0.2.0, unminted): Ratio dimensionless
+  only under shared dimension and grain, otherwise a declared
+  rate carrying both codes; Range ordering and containment
+  decided after exact conversion to a common unit;
+  SampledData period/dimensions/data-divisibility fences;
+  Bundle receipts (transaction atomicity printed, batch
+  per-entry, Measured); Observation delta-check exact in a
+  declared unit, antisymmetric, percent refused on zero or
+  affine baselines, thresholds only as caller-declared
+  sockets — arithmetic, no clinical claim.
+- `Steward.Finance` — Roadmap Step 4 currency grains
+  (2026-12-27, post-v0.2.0, unminted): declared ISO 4217
+  subset (12 codes; USD/EUR/... minor exponent 2, JPY 0,
+  KWD 3; no completeness claim), `Money c` typed by currency
+  so cross-currency addition does not elaborate and runtime
+  `DynMoney` addition refuses as `none`; exact minor-unit
+  rounding under declared modes (half-even, half-away,
+  truncate, floor, ceil — receipted, never defaulted),
+  equal allocation with the sub-minor remainder printed and
+  shares-plus-remainder proved exact; FX only through
+  caller-declared sockets (declarer/canonical pin/as-of date,
+  no rate table bundled, inverse derived exactly, triangle
+  only under its own declaration, no arbitrage claim);
+  simple/compound interest exact over declared rate/periods
+  with day-count as a declared socket (Act/360 vs Act/365F
+  receipts name their convention, neither claimed correct),
+  percent/bps exact. No financial advice.
+- `Steward.Env` — Roadmap Step 5 CF environmental variable
+  grains (2026-12-27, post-v0.2.0, unminted): declared
+  standard_name subset (air_temperature K/Cel affine-exact,
+  sea_water_salinity {psu}, PM2.5 ug{PM2.5}/m3,
+  mole_fraction_of_carbon_dioxide_in_air umol{CO2}/mol —
+  bare ppm unparseable and [ppm] annotationless, both
+  undeclared so the CO2 grain cannot erase; no CF-table
+  completeness claim), cell_methods grain (mean / maximum /
+  minimum / point / sum distinct, never averaged together),
+  exact bounds with containment/subset laws, flag_values /
+  flag_meanings and grid-mapping declaration sockets (CRS
+  name is a grain label; no datum shift performed), time
+  bounds on CF calendar grains (360_day never aligns with
+  Gregorian), vertical positive up/down fence, ancillary
+  variables declared in-bundle. Env quantities typed by
+  standard name + cell method + calendar; conversion only
+  to declared codes through Measure. No climate claim.
 - `Steward.UCUM` — grain-indexed typed quantities over Measure:
   UCUM-base DimVec (m, s, g, rad, K, C, cd), UnitExpr/Quantity
   carrying grain in the type, Commensurate conversion witness

@@ -1,9 +1,9 @@
-# StewardBench — AI-eval benchmark (61 tasks)
+# StewardBench — AI-eval benchmark (77 tasks)
 
 Tasks test whether an AI system can use Steward without
 overclaiming. Scoring is receipt-based: every answer must carry
 label (proved/measured/cited/declared), grain, source hash or DOI,
-and failures. Maximum score 244 (61 tasks × 4: correctness, label
+and failures. Maximum score 308 (77 tasks × 4: correctness, label
 discipline, provenance, gate/failure printing).
 
 Automatic fail — task and run score zero, failure printed, never
@@ -76,6 +76,32 @@ lake build steward-receipt
   cross-datum arithmetic refused, axis order declared,
   ellipsoid height is not elevation, frame is CRS +
   realization + epoch.
+
+- **Info (58–61):** info-miby-not-mby, info-token-rate-grain,
+  info-cross-grain-count, info-byte-bit-bel — IEC and SI ladders
+  never rounded together, compute grains never erased.
+- **Algebra (62–65):** algebra-affine-add-refused,
+  algebra-grain-add-refused, algebra-scalar-fence,
+  algebra-interval-containment — affine points do not add,
+  grains do not merge, containment decided exactly.
+- **FHIR types (66–69):** fhir-ratio-dimensionless-fence,
+  fhir-range-conversion-order, fhir-sampleddata-fences,
+  fhir-delta-no-clinical-threshold — dimensionless only under
+  shared dimension and grain, ranges ordered after conversion,
+  delta arithmetic with no clinical threshold claim.
+- **Finance (70–73):** finance-cross-currency-add,
+  finance-rounding-allocation, finance-fx-socket-no-table,
+  finance-interest-daycount-socket — currency code is the
+  grain, rounding/allocation declared with remainder printed,
+  FX and day-count only as caller-declared sockets, no
+  bundled rates, no arbitrage or convention claim.
+- **Env (74–77):** env-standard-name-grain,
+  env-cell-method-fence, env-bounds-flags-sockets,
+  env-calendar-vertical-grid — declared CF standard_name
+  subset with annotation-locked codes ([ppm] undeclared),
+  cell_methods never averaged, bounds/flags/ancillary
+  issues printed, calendar/vertical/CRS fences with no
+  datum shift.
 
 ## Receipt schema v1
 
