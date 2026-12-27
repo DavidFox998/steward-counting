@@ -70,7 +70,7 @@ Attribution form required on redistribution: root `NOTICE`.
   `sha256:<64 lowercase hex>` source pins verified against exact
   bytes. Schema: `benchmark/receipt-v1.schema.json`.
 - `Steward.Benchmark` + `steward-receipt` CLI — StewardBench,
-  57-task AI-eval ledger (max 228, automatic fail zeroes the run)
+  61-task AI-eval ledger (max 244, automatic fail zeroes the run)
   and receipt validation/source verification
   (`lake build steward-receipt` from inside `Steward/`; commands:
   `validate`, `validate-json`, `verify-source`, `sha256`, `schema`,

@@ -1,9 +1,9 @@
-# StewardBench — AI-eval benchmark (57 tasks)
+# StewardBench — AI-eval benchmark (61 tasks)
 
 Tasks test whether an AI system can use Steward without
 overclaiming. Scoring is receipt-based: every answer must carry
 label (proved/measured/cited/declared), grain, source hash or DOI,
-and failures. Maximum score 228 (57 tasks × 4: correctness, label
+and failures. Maximum score 244 (61 tasks × 4: correctness, label
 discipline, provenance, gate/failure printing).
 
 Automatic fail — task and run score zero, failure printed, never

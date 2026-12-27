@@ -39,3 +39,4 @@ import Steward.Adapter.GeoJSON
 import Steward.Adapter.CF
 import Steward.Pipeline
 import Steward.Batch
+import Steward.Info

@@ -374,3 +374,17 @@ import Steward
 #print axioms Steward.Measure.convert_annotation_fence
 #print axioms Steward.Measure.convert_grain_erasure_refused
 #print axioms Steward.Measure.convert_annotation_eq_of_success
+
+-- Info / compute grains (2026-12-27, Roadmap Step 3)
+#print axioms Steward.Info.compute_grain_annotations
+#print axioms Steward.Info.count_add_zero
+#print axioms Steward.Info.rate_over_si_second_example
+#print axioms Steward.Info.rate_per_minute_example
+#print axioms Steward.Info.byte_bit_eight_to_one
+#print axioms Steward.Info.iec_ladder_exact
+#print axioms Steward.Info.si_ladder_exact
+#print axioms Steward.Info.miby_not_mby
+#print axioms Steward.Info.iec_prefix_fence
+#print axioms Steward.Info.compute_grains_do_not_convert
+#print axioms Steward.Info.token_rate_not_plain_rate
+#print axioms Steward.Info.prefixed_token_count_within_grain

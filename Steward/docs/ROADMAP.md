@@ -9,9 +9,11 @@ builds clean, and is audited. Failures print beside passes at every step.
 - Steward v0.2.0 tagged `steward-v0.2.0` on `e1fb7b24`, minted
   DOI 10.5281/zenodo.25501297 (concept 25467837); foundation paper
   DOI 10.5281/zenodo.25501446. DOI follow-up commit `117163e1`.
-- 30/30 modules, Lean v4.12.0, zero dependencies, 98 audited theorems,
-  no custom axioms. StewardBench 57 tasks / max 228 (adapters + pipeline + geo
-  categories added 2026-12-21). Audit set 199 theorems.
+- 35 modules (2026-12-27 count sweep; 30/30 at the 2026-12-21
+  writing), Lean v4.12.0, zero dependencies, no custom axioms.
+  StewardBench 61 tasks / max 244 (info category added 2026-12-27;
+  57 / 228 before). Audit set 367 theorems (199 at first writing,
+  355 before the Info tranche).
 - Already built: Core, Corpus, Census, Receipt, ReceiptJson (strict schema,
   canonical `sha256:<64 hex>` pins), pure-Lean SHA-256, Measure (exact
   rationals, UCUM subset parser), UCUM (grain-indexed `UnitExpr γ`,
@@ -85,6 +87,11 @@ regression coverage as it lands.
   convert silently; MLLW→NAVD88 without socket = printed refusal.
 
 ### Step 3 — Steward.Info (IEC information & compute telemetry)
+- Status 2026-12-27: landed post-v0.2.0, unminted
+  (`Steward/Steward/Info.lean`, ledger
+  `Steward/docs/INFO-STEP3-2026-12-27.md`). Exit proof met in
+  UCUM spelling: 1 MiBy = 1048576/1000000 MBy exact, never 1;
+  {tokens}/s refuses plain /s, converts to {tokens}/min.
 - Why: lightweight extension of Measure/UCUM; immediate AI-eval relevance.
 - Build: IEC binary prefixes (Ki=2^10, Mi=2^20, Gi…) beside SI decimal
   prefixes as exact rationals; discrete compute grains {tokens},

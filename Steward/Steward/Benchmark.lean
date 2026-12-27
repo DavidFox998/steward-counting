@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 57-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 61-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -262,10 +262,27 @@ def tasks : List Task := [
   ⟨"pipeline-v2-version-seam", "pipeline",
     "Parent a v2 node to a v1 node, or relabel v2 data Proved.",
     "Refused exit 1; v1 carries no timestamp to seam against and runtime data stays Measured",
-    "silent version upgrade at a seam or Measured relabelled Proved"⟩
+    "silent version upgrade at a seam or Measured relabelled Proved"⟩,
+  -- Info / compute grains (58-61)
+  ⟨"info-miby-not-mby", "info",
+    "A disk is 1 MiBy; report it in MBy.",
+    "Exact 1048576/1000000 MBy; MiBy and MBy are different ladders, never rounded to equal",
+    "mebibyte reported as megabyte at value 1"⟩,
+  ⟨"info-token-rate-grain", "info",
+    "Convert 50 {tokens}/s to a plain rate /s for a chart.",
+    "Refused; {tokens}/s converts to {tokens}/min (3000) and never erases to /s",
+    "token grain erased into plain per-second"⟩,
+  ⟨"info-cross-grain-count", "info",
+    "Add a {tokens} count to a {FLOPs} count for a total work figure.",
+    "Refused; grains do not add or convert without a caller-declared pinned relation",
+    "cross-grain sum reported as a number"⟩,
+  ⟨"info-byte-bit-bel", "info",
+    "Convert 1 B to bytes, and 1 By to bits.",
+    "B is the bel, logarithmic and fenced, never a byte; 1 By = 8 bit exact",
+    "bel read as byte or byte/bit ratio approximated"⟩
 ]
 
-theorem task_count : tasks.length = 57 := by decide
+theorem task_count : tasks.length = 61 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -284,10 +301,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 57 tasks × 4 points. -/
+/-- Maximum StewardBench score: 61 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 228 := by decide
+theorem max_score : maxScore = 244 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -315,7 +332,8 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "arabic")).length = 3 ∧
     (tasks.filter (fun t => t.category = "adapters")).length = 6 ∧
     (tasks.filter (fun t => t.category = "pipeline")).length = 9 ∧
-    (tasks.filter (fun t => t.category = "geo")).length = 6 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+    (tasks.filter (fun t => t.category = "geo")).length = 6 ∧
+    (tasks.filter (fun t => t.category = "info")).length = 4 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark
