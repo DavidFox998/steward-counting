@@ -3,7 +3,7 @@
      [[require]]
      name = "steward"
      git = "https://github.com/DavidFox998/steward-counting"
-     rev = "steward-v0.2.0"   -- after the tag is cut; until then pin a commit
+     rev = "steward-v0.3.0"
    Then: lake update && lake env lean Quickstart.lean -/
 import Steward
 
@@ -20,7 +20,7 @@ import Steward
 --    5 ug.kg-1.min-1 × pinned 70 kg = 21 mg/h, exact.
 #check Steward.DosingMath.cancel_mass_example
 
--- 4. Honest fences: mEq/L never silently becomes mmol/L;
+-- 4. Honest fences: mEq fenced; policy in root README;
 --    affine/log/arbitrary units parse and receipt, never convert.
 #check Steward.Measure.meq_not_mmol
 #eval (Steward.UCUM.parseUnitExpr "1{verses}").map Steward.UCUM.UnitExpr.grain

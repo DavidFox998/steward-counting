@@ -81,7 +81,7 @@ Attribution form required on redistribution: root `NOTICE`.
   printed, Measured receipts). The compound fence stays: sockets
   never compound a special unit (paper §11).
 - `Steward.Geo` — geodesy/datum kernel (roadmap Step 2,
-  post-v0.2.0, unminted): CRS grain tags with EPSG vs GeoJSON
+  v0.3.0): CRS grain tags with EPSG vs GeoJSON
   axis order declared, vertical datum kinds (orthometric /
   tidal / ambiguous MSL / ellipsoidal), exact foot definitions
   ([ft_i] 381/1250 m vs [ft_us] 1200/3937 m, ratio
@@ -127,7 +127,7 @@ Attribution form required on redistribution: root `NOTICE`.
   (SNOMED/LOINC/ICD/CPT/RxNorm not bundled — own licenses).
   Verification kernel, not a clinical product.
 - `Steward.FHIRTypes` — Ring 2 FHIR datatype fences
-  (2026-12-27, post-v0.2.0, unminted): Ratio dimensionless
+  (2026-12-27, v0.3.0): Ratio dimensionless
   only under shared dimension and grain, otherwise a declared
   rate carrying both codes; Range ordering and containment
   decided after exact conversion to a common unit;
@@ -138,7 +138,7 @@ Attribution form required on redistribution: root `NOTICE`.
   affine baselines, thresholds only as caller-declared
   sockets — arithmetic, no clinical claim.
 - `Steward.Finance` — Roadmap Step 4 currency grains
-  (2026-12-27, post-v0.2.0, unminted): declared ISO 4217
+  (2026-12-27, v0.3.0): declared ISO 4217
   subset (12 codes; USD/EUR/... minor exponent 2, JPY 0,
   KWD 3; no completeness claim), `Money c` typed by currency
   so cross-currency addition does not elaborate and runtime
@@ -155,7 +155,7 @@ Attribution form required on redistribution: root `NOTICE`.
   receipts name their convention, neither claimed correct),
   percent/bps exact. No financial advice.
 - `Steward.Env` — Roadmap Step 5 CF environmental variable
-  grains (2026-12-27, post-v0.2.0, unminted): declared
+  grains (2026-12-27, v0.3.0): declared
   standard_name subset (air_temperature K/Cel affine-exact,
   sea_water_salinity {psu}, PM2.5 ug{PM2.5}/m3,
   mole_fraction_of_carbon_dioxide_in_air umol{CO2}/mol —
@@ -198,12 +198,11 @@ Attribution form required on redistribution: root `NOTICE`.
 - `Steward.UCUMCanonical` — semantic canonical form: exact
   normalized coefficient × sorted SI base factors, annotation
   carried, so equivalent units deduplicate (N = kg.m/s2,
-  mg/dL = cg/L) while {beats}/min never joins /min and mEq/L
+  mg/dL = cg/L) while {beats}/min never joins /min and mEq (policy: root README)
   never joins mmol/L. Round-trip and idempotence kernel-decided
   over a declared 38-code suite.
 - `Steward.Time` — timescales and ISO 8601 durations,
-  grain-separated (roadmap Step 1, 2026-12-21; post-v0.2.0,
-  unminted — not covered by the v0.2.0 DOI): `calendar_civil`
+  grain-separated (roadmap Step 1, 2026-12-21; v0.3.0): `calendar_civil`
   durations (any date component, whole) never silently coerce
   to `si_second` elapsed seconds; `P1D` refuses to add to
   `PT86400S`, `P1M` is not `PT1M`. TAI/UTC/GPS/MJD are instant
@@ -219,7 +218,7 @@ Attribution form required on redistribution: root `NOTICE`.
   UCUM expressions kernel-checked (parse, grain, canonical
   round-trip), plus the 7 formerly-failing spellings inspected
   and expanded under declared fences (U/L and fL linear;
-  mEq/L, osmol/kg quantity-kind fenced, never to mol;
+- mEq: see root README mEq policy (one place).
   ug/(kg.min) grouping; [IU]/L compounded arbitrary, never
   converts; mL/(min.1.73_m2) via the declared BSA annotation
   repair), with malformed/outside spellings still printed as
@@ -236,7 +235,7 @@ Toolchain pinned: `leanprover/lean4:v4.12.0`. No dependencies.
 From the repository root (the Reservoir package root):
 
 ```bash
-lake build                             # clean, ~37 s on the build machine
+lake build                             # clean (Talitha fresh-clone gate PASS)
 lake env lean Steward/Audit.lean       # axiom audit
 lake env lean Steward/examples/Example.lean
 ```
@@ -245,10 +244,9 @@ This folder also carries its own `lakefile.toml`, so it builds
 standalone from inside `Steward/` with the same commands minus the
 `Steward/` prefix.
 
-Audit result (2026-12-20 Phase 3): audited theorems depend on no
-axioms or only standard `propext`/`Quot.sound`. No `sorryAx`, no `sorry`, no `native_decide`,
-no axiom declarations, no `:= True` sockets.
-
+Audit result (head `2200c68d`): audit 646, zero sorryAx, trio-only.
+Belts: 232/236 internal beside 214/236 external, 70/70, 24/24, 72/72.
+Limits: root README measured-belts section.
 Theorem index: `THEOREM-INDEX.md`. Dataset card: `DATASET-CARD.md`.
 
 ## Documentation

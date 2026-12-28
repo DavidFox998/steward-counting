@@ -139,7 +139,8 @@ notes: `Steward/docs/V0.3.0-RELEASE-NOTES-2026-12-28.md`.)
   - Belt-1: 73/74 distinct FHIR-example UCUM codes agree with
     essence (occurrence-weighted R4 522/526, R6 664/664, not
     pooled); sole disagreement `mEq` (essence admits only
-    `meq`) printed as declared-extension-as-laxness.
+    `meq`) settled fenced invalid case variant (UCUM case-sensitive;
+    policy in root README, one place).
   - Belt-2: 170/186 = 91.40% conversion agreement vs ucum-lhc
     (wrong-if >=90% frozen before the run); close pass, scorer
     laxness and exact-vs-rounded rows counted against Steward
@@ -175,15 +176,16 @@ notes: `Steward/docs/V0.3.0-RELEASE-NOTES-2026-12-28.md`.)
   version DOI 10.5281/zenodo.25621060 (concept
   10.5281/zenodo.25621059), `fhir/PLACEMENT.md`. HL7 published
   examples only — no hospital or patient data.
-- FHIR R6 census re-verified record placed 2026-12-27
-  (`087f42d9`): corrected ledger 4,116 failures / 26
-  error-severity. **Placed, not minted**; no R6 DOI exists.
+- FHIR R6 census minted 2026-12-28: version DOI
+  10.5281/zenodo.25723457 (concept 10.5281/zenodo.25723456);
+  corrected ledger 4,116 failures / 26 error-severity.
 
 ### Distribution
 
 - Reservoir: still unlisted (discovery cap; core intact).
-  Issue #154 filed 2026-12-22, follow-up posted 2026-12-27;
-  reply awaited. No listing is claimed until verified. Depend
+  Issue #154 filed 2026-12-22, follow-up 2026-12-27;
+  discovery-cap PR #159 submitted 2026-12-28 acknowledging
+  #133; reply awaited. No listing is claimed until verified. Depend
   by git require and cite the DOI meanwhile.
 
 ## [0.2.0] — 2026-12-21 — DOI 10.5281/zenodo.25501297

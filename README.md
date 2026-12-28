@@ -16,7 +16,7 @@ beyond Steward itself. Add to your `lakefile.toml`:
 [[require]]
 name = "steward"
 git = "https://github.com/DavidFox998/steward-counting"
-rev = "steward-v0.2.0"
+rev = "steward-v0.3.0"
 ```
 
 Then `lake update` and either `import Steward` for everything, or the
@@ -26,7 +26,7 @@ units, `import Steward.FHIRUCUM` for the FHIR bridge,
 
 What it feels like: `72 {beats}/min` converts to `4320 {beats}/h` and
 provably refuses to become plain `/min`; `90 mg/dL = 900 g/m3`
-exactly, no floats; `mEq/L` never silently becomes `mmol/L`; verse
+exactly, no floats; `mEq` is fenced (see mEq policy below); verse
 counts never become letter counts. `Steward/examples/Quickstart.lean`
 runs the checks and prints the axiom audit (no custom axioms) in
 seconds. Cite the exact version by its DOI: v0.3.0 is
@@ -37,6 +37,33 @@ v0.1.0–v0.2.0 sit under concept
 The foundation paper, *Steward: a verified empirical-corpus layer
 for Lean 4*, is
 [10.5281/zenodo.25501446](https://doi.org/10.5281/zenodo.25501446).
+
+## Measured belts and limits (head `2200c68d`, audit 646)
+
+Internal beside external, never blended; failures beside passes.
+Belt-3: **232/236 internal beside 214/236 external** (remaining 4
+are scorer faults — `[k]`/`[G]` stale constants, `ph` inverted,
+`[LPF]` drops factor 100; Steward matches pinned essence 4/4).
+Belt-4: **70/70**, addendum **24/24**. Belt-5: **72/72**
+(movement by kind: two expectation corrections, no behavior
+change; one code repair). Audit **646**, zero `sorryAx`.
+Essence pin: UCUM v2.3, SHA-256 `950c302a…d0784`, verifiable
+via `scripts/check_ucum_essence_pin.py`; table never bundled
+in the Lean package. Clone is heavy (full archive) — known
+cost, printed, not fixed in this phase. Reservoir: unlisted,
+issue #154 open, discovery-cap PR #159 submitted; no listing
+claimed. Wild-traffic denominator unmeasured; belt sets are
+declared/frozen, not wild traffic. Prefixed `[car_Au]` fenced
+unruled; raw `Measure.convert` untouched — protection is
+mechanism-dependent, tag-carrying layer is the fence.
+
+### mEq policy (the one place)
+
+UCUM is case-sensitive; essence admits `meq`, not `mEq`.
+`mEq` is a fenced invalid case variant, never silently
+repaired to `meq` or `mmol/L`. Acceptance only via a declared,
+counted alias rule — a separate ruling. Belt-1 sole
+disagreement 73/74. Every other mention points here.
 
 ## What steward counting does
 
@@ -150,7 +177,7 @@ recomputed to Pym. Gate: pair theorems counted two ways at exactly
 
 ## How to verify
 
-1. Read the README in the folder you are in. Every folder has one.
+1. Read the README in the folder you are in. Folder READMEs are the local gate record where present.
 2. Check path + hash for every file you use. Hash is single source of truth.
 3. Re-run the gate in that folder. Do not trust a relay alone.
 4. If a hash differs, stop. Report path + hash + diagnosis.
@@ -174,8 +201,8 @@ See `Theorems/` for each theorem, with its own README and gate.
 Dual-licensed, per the LICENSE file at the root: the code
 (the Lean files and CI) under the Apache License 2.0; the
 data and documents (corpus, Pym, records, documentation)
-under CC BY 4.0. The scripture texts themselves are
-public domain.
+under CC BY 4.0. Scripture-text rights are per-corpus; see LICENSE-MATRIX.md
+and folder records (held/licence carve-outs apply).
 
 ## Use as a Lean package (Reservoir)
 
@@ -191,11 +218,11 @@ that folder.
 [[require]]
 name = "steward"
 git = "https://github.com/DavidFox998/steward-counting"
-rev = "steward-v0.1.0"
+rev = "steward-v0.3.0"
 ```
 
 ```lean
-import Steward              -- Steward.Core + Steward.Psalter
+import Steward              -- all 42 imported modules
 import Steward.Core         -- pins, declared grain, claim labels, receipts
 import Steward.Psalter.Tunes
 import Steward.Psalter.Contrafactum
@@ -210,13 +237,13 @@ lake env lean Steward/examples/Example.lean
 ```
 
 Cite the exact version used, by DOI — see `CITE-STEWARD.md` and
-`CITATION.cff` at this root. Steward Lean package v0.2.0
-(tag `steward-v0.2.0`):
-[10.5281/zenodo.25501297](https://doi.org/10.5281/zenodo.25501297)
-(concept DOI, all versions:
-[10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837);
-v0.1.0:
-[10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838)).
+`CITATION.cff` at this root. Steward Lean package v0.3.0
+(tag `steward-v0.3.0`):
+[10.5281/zenodo.25726155](https://doi.org/10.5281/zenodo.25726155)
+(concept DOI:
+[10.5281/zenodo.25726154](https://doi.org/10.5281/zenodo.25726154);
+v0.1.0–v0.2.0 under concept
+[10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837)).
 Foundation paper:
 [10.5281/zenodo.25501446](https://doi.org/10.5281/zenodo.25501446).
 Psalter flagship:
