@@ -4172,7 +4172,19 @@ def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
     some ⟨(q.toBase.sub target.offset).div target.factor, target⟩
 
 def convertTo (q : Quantity) (code : String) : Option Quantity :=
-  (parseUnit code).bind (convert q)
+  (parseUnit code).bind (fun target =>
+    -- Plain-path angle fence (David ruling 2026-12-27, belt-4):
+    -- lm = cd.sr carries the solid-angle tag; lm -> cd would
+    -- erase it, cd -> lm would invent it. Enforced here, the
+    -- code/plain path (convertValue, FHIR Quantity.convertTo),
+    -- not in raw `convert`: arbitrary-ParsedUnit transitivity
+    -- (`convert_trans`) is stated over canonicals generally and
+    -- a canonical-pair fence there falsifies it as stated.
+    -- lm factor bytes unchanged; lx = lm/m2 untouched.
+    if (q.unit.canonical = "lm" && target.canonical = "cd")
+        || (q.unit.canonical = "cd" && target.canonical = "lm")
+    then none
+    else convert q target)
 
 def convertValue (value : Exact) (fromCode toCode : String) :
     Option Exact :=

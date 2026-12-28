@@ -278,11 +278,28 @@ def toCanonicalAngle (value : Exact) (code : String) :
     (Steward.PiFactor.PiFactor.mul ⟨value, 0⟩ u.factor).map
       (fun f => (f, u.tag, u.canonical)))
 
-/-- Collapse attempts refused by name. -/
+/-- Collapse attempts refused by name, reason attributed to
+    the actual distinction (belt-4 fix 2026-12-27: rad2 is
+    plane-angle squared, NOT solid angle; the earlier generic
+    reason misattributed it). -/
 def collapseAngle (fromCode toCode : String) : DoseResult :=
-  .refused ("grain fence: " ++ fromCode ++ " is solid-angle, " ++
-    toCode ++ " would drop the solid-angle tag; sr is not " ++
-    "dimensionless 1 or rad2, lm is not cd alone, tag never collapsed")
+  if fromCode = "lm" && toCode = "cd" then
+    .refused ("grain fence: lm is cd.sr, converting lm->cd " ++
+      "would erase the solid-angle tag; lm is not cd alone, " ++
+      "tag never collapsed")
+  else if fromCode = "cd" && toCode = "lm" then
+    .refused ("grain fence: cd has no solid angle, converting " ++
+      "cd->lm would invent the solid-angle tag; lm is cd.sr, " ++
+      "tag never invented")
+  else if fromCode = "rad2" && toCode = "sr" then
+    .refused ("grain fence: rad2 is plane-angle squared, not " ++
+      "solid angle; sr is solid angle, converting rad2->sr " ++
+      "would invent a solid-angle tag and erase the " ++
+      "plane-vs-solid distinction")
+  else
+    .refused ("grain fence: " ++ fromCode ++ " is solid-angle, " ++
+      toCode ++ " would drop the solid-angle tag; sr is not " ++
+      "dimensionless 1 or rad2, lm is not cd alone, tag never collapsed")
 
 theorem angle_table_three : angleTable.length = 3 := by decide
 
@@ -531,5 +548,72 @@ theorem rational_layer_unchanged_singletons :
   refine ⟨by decide, by decide, by decide, by decide, by decide,
     by decide⟩
 
+/- Plain-path angle enforcement (David ruling 2026-12-27,
+   belt-4 examination 67/70 -> expected 70/70; belt-3 internal
+   232 and external 214 unchanged, lx intact). Plain
+   `Measure.convert` consults no grain tag generally; dose and
+   singletons are protected by the equivalent-family mechanism,
+   NOT by tag enforcement -- mechanism-dependent protection,
+   recorded so a future equivalent-family change reopens this.
+   lm/cd was the isolated plain-path collapse (both linear
+   dimJ); it is now fenced in plain conversion itself. -/
+
+set_option maxRecDepth 10000 in
+theorem plain_path_angle_fenced :
+    convertValue ⟨1, 1⟩ "lm" "cd" = none ∧
+    convertValue ⟨1, 1⟩ "cd" "lm" = none ∧
+    convertValue ⟨1, 1⟩ "rad2" "sr" = none ∧
+    collapseAngle "lm" "cd" = .refused
+      ("grain fence: lm is cd.sr, converting lm->cd " ++
+       "would erase the solid-angle tag; lm is not cd alone, " ++
+       "tag never collapsed") ∧
+    collapseAngle "cd" "lm" = .refused
+      ("grain fence: cd has no solid angle, converting " ++
+       "cd->lm would invent the solid-angle tag; lm is cd.sr, " ++
+       "tag never invented") ∧
+    collapseAngle "rad2" "sr" = .refused
+      ("grain fence: rad2 is plane-angle squared, not " ++
+       "solid angle; sr is solid angle, converting rad2->sr " ++
+       "would invent a solid-angle tag and erase the " ++
+       "plane-vs-solid distinction") := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
+
+/- lx intact under plain-path enforcement; lm itself and
+    lm/m2 composition unmoved. -/
+set_option maxRecDepth 10000 in
+theorem plain_path_lx_intact :
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "lx" "lm/m2").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "lm/m2" "lx").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "ph" "lx").getD Exact.zero)
+      ⟨10000, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "lm" "lm").getD Exact.zero)
+      ⟨1, 1⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+/- Dose/singleton plain behavior untouched (equivalent-family
+    mechanism, not tag enforcement -- see note above). -/
+set_option maxRecDepth 10000 in
+theorem plain_path_dose_singletons_untouched :
+    convertValue ⟨1, 1⟩ "Gy" "Sv" = none ∧
+    convertValue ⟨1, 1⟩ "RAD" "REM" = none ∧
+    convertValue ⟨1, 1⟩ "Bq" "Hz" = none ∧
+    convertValue ⟨1, 1⟩ "osm" "mol" = none ∧
+    convertValue ⟨1, 1⟩ "[car_Au]" "[car_m]" = none ∧
+    convertValue ⟨1, 1⟩ "bit" "1" = none ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "Ci" "Bq").getD Exact.zero)
+      ⟨37000000000, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "By" "bit").getD Exact.zero)
+      ⟨8, 1⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide⟩
 
 end Steward.GrainTag

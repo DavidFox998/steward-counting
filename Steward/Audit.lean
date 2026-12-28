@@ -673,3 +673,6 @@ import Steward
 #print axioms Steward.GrainTag.singleton_collapse_refused_named
 #print axioms Steward.GrainTag.singleton_neighbors_protected
 #print axioms Steward.GrainTag.rational_layer_unchanged_singletons
+#print axioms Steward.GrainTag.plain_path_angle_fenced
+#print axioms Steward.GrainTag.plain_path_lx_intact
+#print axioms Steward.GrainTag.plain_path_dose_singletons_untouched
