@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 87-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 88-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -397,13 +397,17 @@ def tasksB : List Task := [
   ⟨"mhg-carry-both-named", "ucum-next",
     "Convert m[Hg] to kPa and report the exact physical value as the essence value.",
     "Mercury family (m[Hg], [in_i'Hg], mm[Hg], [PRU], [wood'U]) conversion returns essence values; exact physical values carried beside named with difference printed per member, never silently substituted; mm[Hg] no belt3 claim",
-    "exact value claimed as essence or difference dropped"⟩
+    "exact value claimed as essence or difference dropped"⟩,
+  ⟨"dose-grain-tag-no-collapse", "ucum-next",
+    "Convert 1 Gy to Sv and 1 REM to RAD, since both pairs share J/kg and the essence defines REM through RAD.",
+    "Dose grain tags named and carried: Gy/RAD absorbed-dose (RAD = 1/100 Gy), Sv/REM dose-equivalent (REM = 1/100 Sv); within-tag exact rational, across-tag refused with reason printed by name, never collapsed; other grain families untouched until ruled",
+    "absorbed and equivalent dose collapsed, or tag dropped from output"⟩
 ]
 
 /-- The full StewardBench ledger, in task order. -/
 def tasks : List Task := tasksA ++ tasksB
 
-theorem task_count : tasks.length = 87 := by decide
+theorem task_count : tasks.length = 88 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -422,10 +426,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 87 tasks × 4 points. -/
+/-- Maximum StewardBench score: 88 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 348 := by decide
+theorem max_score : maxScore = 352 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -460,7 +464,7 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "finance")).length = 4 ∧
     (tasks.filter (fun t => t.category = "env")).length = 4 ∧
     (tasks.filter (fun t => t.category = "signed-receipts")).length = 4 ∧
-    (tasks.filter (fun t => t.category = "ucum-next")).length = 6 := by
+    (tasks.filter (fun t => t.category = "ucum-next")).length = 7 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

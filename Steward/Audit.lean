@@ -645,3 +645,16 @@ import Steward
 #print axioms Steward.Measure.woodU_conversion_returns_essence
 #print axioms Steward.Measure.woodU_exact_carried_beside
 #print axioms Steward.Measure.woodU_difference_printed
+
+-- Dose grain-tag layer, dose family first (2026-12-27)
+#print axioms Steward.GrainTag.dose_table_four
+#print axioms Steward.GrainTag.dose_tags_named
+#print axioms Steward.GrainTag.dose_factors_exact
+#print axioms Steward.GrainTag.within_tag_exact
+#print axioms Steward.GrainTag.across_tag_refused_named
+#print axioms Steward.GrainTag.tags_preserved_all_pairs
+#print axioms Steward.GrainTag.essence_rows_exact_tagged
+#print axioms Steward.GrainTag.rad_essence_magnitude
+#print axioms Steward.GrainTag.rational_layer_unchanged_dose
+#print axioms Steward.GrainTag.other_grain_fences_untouched
+#print axioms Steward.GrainTag.non_dose_refused_named
