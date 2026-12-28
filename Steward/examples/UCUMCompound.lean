@@ -9,8 +9,8 @@
 
   Declared universe (denominators are the generation rules):
   * atoms    = every code in Steward.Measure.unitTable
-               (330 entries: the 320 essence atoms plus declared
-               aliases such as `l`, `Ohm`).
+               (331 entries: the 320 essence atoms plus declared
+               aliases such as `l`, `Ohm`, `ly`).
   * core     = 24 common codes listed below.
   * prefixes = every entry of Steward.Measure.prefixTable (24).
 
@@ -324,7 +324,7 @@ def report : String :=
         failLine "pairQuotient" (classifyPair "/")])
 
 /-- Declared denominators, kernel-decided where the kernel
-    reaches; atoms.length = 330 is printed in the report
+    reaches; atoms.length = 331 is printed in the report
     header (decide on the full table hits maxRecDepth, and
     native_decide is not house style). -/
 theorem core_count : core.length = 24 := by decide

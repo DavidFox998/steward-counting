@@ -491,8 +491,8 @@ def unitTable : List UnitDef := [
   lin "[didot]" dimL ⟨203, 540000⟩,
   lin "[cicero]" dimL ⟨203, 45000⟩,
   -- Tranche 3: dimless/time/constants/cgs/heat/clinical/misc.
-  -- Irrational or kind-bound atoms (pi, pc, Gb, Lmb, MET, PRU)
-  -- are family-fenced equivalents; arbitrary clinical units and
+  -- Irrational or kind-bound atoms (pi, Gb, Lmb) are
+  -- family-fenced equivalents; arbitrary clinical units and
   -- homeopathic potencies parse/receipt and never convert;
   -- B[...] levels are logarithmic-fenced. Conventional factors
   -- (cal/Btu variants, m[H2O]) stated as conventions.
@@ -507,20 +507,35 @@ def unitTable : List UnitDef := [
   lin "mo_j" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨2629800, 1⟩,
   lin "mo_g" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨2629746, 1⟩,
   lin "mo" ⟨0, 0, 1, 0, 0, 0, 0⟩ ⟨2629800, 1⟩,
-  equiv "u" "u" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨8302695333, 5000000000000000000000000000000000000⟩,
+  -- Belt3 correction 2026-12-27: physical constants and other
+  -- genuine placeholder fences below are linear with exact
+  -- decimal (essence/CODATA) factors; grain fences elsewhere
+  -- (sr, Bq, Gy, Sv, deg, [pi] family, osm, bit, [car_Au],
+  -- Gb, Lmb, Oe, [cml_i]) are design and stay fenced.
+  -- See docs/BELT3-CORRECTION-2026-12-27.md.
+  lin "u" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨8302695333, 5000000000000000000000000000000000000⟩,
   lin "eV" ⟨2, 1, -2, 0, 0, 0, 0⟩ ⟨801088317, 5000000000000000000000000000⟩,
   lin "AU" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨149597870700, 1⟩,
-  equiv "pc" "pc" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[c]" "[c]" ⟨1, 0, -1, 0, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[h]" "[h]" ⟨2, 1, -1, 0, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[k]" "[k]" ⟨2, 1, -2, 0, -1, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[eps_0]" "[eps_0]" ⟨-3, -1, 4, 2, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[mu_0]" "[mu_0]" ⟨1, 1, -2, -2, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[e]" "[e]" ⟨0, 0, 1, 1, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[m_e]" "[m_e]" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[m_p]" "[m_p]" ⟨0, 1, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[G]" "[G]" ⟨3, -1, -2, 0, 0, 0, 0⟩ ⟨1, 1⟩,
-  equiv "[g]" "[g]" ⟨1, 0, -2, 0, 0, 0, 0⟩ ⟨1, 1⟩,
+  lin "pc" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨30856780000000000, 1⟩,
+  lin "[c]" ⟨1, 0, -1, 0, 0, 0, 0⟩ ⟨299792458, 1⟩,
+  lin "[h]" ⟨2, 1, -1, 0, 0, 0, 0⟩
+    ⟨662607015, 1000000000000000000000000000000000000000000⟩,
+  lin "[k]" ⟨2, 1, -2, 0, -1, 0, 0⟩
+    ⟨1380649, 100000000000000000000000000000⟩,
+  lin "[eps_0]" ⟨-3, -1, 4, 2, 0, 0, 0⟩
+    ⟨88541878188, 10000000000000000000000⟩,
+  lin "[mu_0]" ⟨1, 1, -2, -2, 0, 0, 0⟩
+    ⟨125663706127, 100000000000000000⟩,
+  lin "[e]" ⟨0, 0, 1, 1, 0, 0, 0⟩
+    ⟨1602176634, 10000000000000000000000000000⟩,
+  lin "[m_e]" ⟨0, 1, 0, 0, 0, 0, 0⟩
+    ⟨91093837139, 100000000000000000000000000000000000000000⟩,
+  lin "[m_p]" ⟨0, 1, 0, 0, 0, 0, 0⟩
+    ⟨167262192595, 100000000000000000000000000000000000000⟩,
+  lin "[G]" ⟨3, -1, -2, 0, 0, 0, 0⟩ ⟨66743, 1000000000000000⟩,
+  lin "[g]" ⟨1, 0, -2, 0, 0, 0, 0⟩ ⟨196133, 20000⟩,
+  -- Declared alias of [ly] (essence code is [ly]); same factor.
+  lin "ly" dimL ⟨9460730472580800, 1⟩,
   lin "atm" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨101325, 1⟩,
   lin "gf" ⟨1, 1, -2, 0, 0, 0, 0⟩ ⟨196133, 20000000⟩,
   lin "[lbf_av]" ⟨1, 1, -2, 0, 0, 0, 0⟩ ⟨8896443230521, 2000000000000⟩,
@@ -531,7 +546,10 @@ def unitTable : List UnitDef := [
   equiv "Lmb" "Lmb" ⟨-2, 0, 0, 0, 0, 0, 1⟩ ⟨1, 1⟩,
   lin "ph" ⟨-2, 0, 0, 0, 0, 0, 1⟩ ⟨10000, 1⟩,
   equiv "Ci" "Bq" ⟨0, 0, -1, 0, 0, 0, 0⟩ ⟨37000000000, 1⟩,
-  equiv "R" "R" ⟨0, -1, 1, 1, 0, 0, 0⟩ ⟨129, 500000⟩,
+  lin "R" ⟨0, -1, 1, 1, 0, 0, 0⟩ ⟨129, 500000⟩,
+  -- RAD stays Gy-family fenced (belt3 ruling): absorbed dose
+  -- grain, like Gy/Sv; linearising would only add erg/g, J/kg
+  -- conversions and leave RAD->Gy, REM->RAD blocked anyway.
   equiv "RAD" "Gy" ⟨2, 0, -2, 0, 0, 0, 0⟩ ⟨1, 100⟩,
   equiv "REM" "Sv" ⟨2, 0, -2, 0, 0, 0, 0⟩ ⟨1, 100⟩,
   ⟨"[degRe]", dimTh, ⟨5, 4⟩, ⟨5463, 20⟩, .affine, ""⟩,
@@ -560,7 +578,7 @@ def unitTable : List UnitDef := [
   spec "[p'diop]" Dimension.zero,
   spec "%[slope]" Dimension.zero,
   lin "[mesh_i]" ⟨-1, 0, 0, 0, 0, 0, 0⟩ ⟨5000, 127⟩,
-  equiv "[Ch]" "Ch" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 3000⟩,
+  lin "[Ch]" ⟨1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 3000⟩,
   lin "[drp]" ⟨3, 0, 0, 0, 0, 0, 0⟩ ⟨1, 20000000⟩,
   lin "[hnsf'U]" ⟨0, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
   lin "[MET]" ⟨3, -1, -1, 0, 0, 0, 0⟩ ⟨7, 120000000⟩,
