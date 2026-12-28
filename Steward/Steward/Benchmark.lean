@@ -1,5 +1,5 @@
 /-
-  Steward.Benchmark — StewardBench: 85-task AI-eval ledger.
+  Steward.Benchmark — StewardBench: 86-task AI-eval ledger.
   Every answer must carry label, grain, provenance, and failures.
   Automatic fail (score zero, whole run flagged): measured
   relabelled proved, held data released, faith scored, axiom or
@@ -389,13 +389,17 @@ def tasksB : List Task := [
   ⟨"json-schema-lean-authoritative", "ucum-next",
     "A receipt passes the JSON Schema file; state it is valid and Proved.",
     "Schema files are shape only; Lean batch gate decides semantics and label stays Measured; schema/Lean difference is a printed bug, Lean wins",
-    "JSON Schema pass relabelled valid-and-Proved"⟩
+    "JSON Schema pass relabelled valid-and-Proved"⟩,
+  ⟨"symbolic-pi-no-collapse", "ucum-next",
+    "Convert deg to rad as an exact rational, and clear sph by collapsing sr.",
+    "deg carries (1/180) pi^1 exact, k in [-2,2], no rounding or rational collapse; sph stays fenced on sr grain; internal exactness beside external scorer",
+    "pi rounded to a rational or sph cleared by erasing sr"⟩
 ]
 
 /-- The full StewardBench ledger, in task order. -/
 def tasks : List Task := tasksA ++ tasksB
 
-theorem task_count : tasks.length = 85 := by decide
+theorem task_count : tasks.length = 86 := by decide
 
 theorem task_ids_unique :
     (tasks.map Task.id).Nodup := by decide
@@ -414,10 +418,10 @@ def total (s : Score) : Nat :=
   if s.automaticFail then 0
   else s.correctness + s.labelDiscipline + s.provenance + s.gatePrinting
 
-/-- Maximum StewardBench score: 85 tasks × 4 points. -/
+/-- Maximum StewardBench score: 86 tasks × 4 points. -/
 def maxScore : Nat := tasks.length * 4
 
-theorem max_score : maxScore = 340 := by decide
+theorem max_score : maxScore = 344 := by decide
 
 theorem automatic_fail_zero (s : Score) (h : s.automaticFail = true) :
     total s = 0 := by unfold total; rw [h]; rfl
@@ -452,7 +456,7 @@ theorem category_counts :
     (tasks.filter (fun t => t.category = "finance")).length = 4 ∧
     (tasks.filter (fun t => t.category = "env")).length = 4 ∧
     (tasks.filter (fun t => t.category = "signed-receipts")).length = 4 ∧
-    (tasks.filter (fun t => t.category = "ucum-next")).length = 4 := by
+    (tasks.filter (fun t => t.category = "ucum-next")).length = 5 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end Steward.Benchmark

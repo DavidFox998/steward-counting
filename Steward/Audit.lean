@@ -616,3 +616,14 @@ import Steward
 #print axioms Steward.Batch.stream_demo_resume_eq_whole
 #print axioms Steward.Batch.stream_demo_checkpoint_tamper_refused
 #print axioms Steward.Batch.stream_demo_empty_exit_two
+
+-- Symbolic pi layer (ruling B, 2026-12-27)
+#print axioms Steward.PiFactor.pi_table_seven
+#print axioms Steward.PiFactor.pi_table_in_scope
+#print axioms Steward.PiFactor.sph_stays_fenced
+#print axioms Steward.PiFactor.deg_factor_exact
+#print axioms Steward.PiFactor.pi_no_rational_collapse
+#print axioms Steward.PiFactor.pi_cancel_to_rational
+#print axioms Steward.PiFactor.pi_k_bound_refused
+#print axioms Steward.PiFactor.circ_over_deg_exact
+#print axioms Steward.PiFactor.rational_layer_unchanged
