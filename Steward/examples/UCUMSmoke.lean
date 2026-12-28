@@ -101,11 +101,13 @@ theorem smoke_mmol_to_umol :
       (fun t => t.2.value)).getD Steward.Measure.Exact.zero
       |>.crossEq ⟨5000, 1⟩ := by decide
 
-/-- 120 mm[Hg] in kPa, exact conventional factor, no rounding. -/
+/-- 120 mm[Hg] in kPa at the essence factor (ruling C
+    family), no rounding; exact physical value carried
+    beside in Measure. -/
 theorem smoke_mmhg_to_kpa :
     (Steward.Measure.convertValue ⟨120, 1⟩ "mm[Hg]" "kPa").getD
         Steward.Measure.Exact.zero
-      |>.crossEq ⟨159986864898, 10000000000⟩ := by decide
+      |>.crossEq ⟨1599864, 100000⟩ := by decide
 
 /-- 37 Cel = 98.6 [degF] exactly (affine, in Measure). -/
 theorem smoke_cel_to_degf :

@@ -136,7 +136,7 @@ def lab : List Case := [
   { stratum := "lab", expr := "kPa", convTo := "Pa",
     convVal := some ⟨1000, 1⟩ },
   { stratum := "lab", expr := "mm[Hg]", convTo := "kPa",
-    convVal := some ⟨133322387415, 1000000000000⟩ },
+    convVal := some ⟨133322, 1000000⟩ },  -- essence (ruling C family); exact carried beside in Measure
   { stratum := "lab", expr := "mol/L", convTo := "mmol/L",
     convVal := some ⟨1000, 1⟩ },
   { stratum := "lab", expr := "mol", convTo := "1",

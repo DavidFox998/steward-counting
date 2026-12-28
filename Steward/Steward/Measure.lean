@@ -277,8 +277,9 @@ private def spec (code : String) (dim : Dimension) : UnitDef :=
 
 /-- Declared unit table (subset). Factors are exact: gram to
     kilogram, litre to cubic metre, minute/hour/day to second,
-    inch/pound by their exact definitions, mmHg by the conventional
-    exact value 133.322387415 Pa. -/
+    inch/pound by their exact definitions, mm[Hg] by the essence
+    value 133.322 Pa (ruling C family; exact physical value
+    carried beside, named, in `mmHgCarriedExact`). -/
 def unitTable : List UnitDef := [
   lin "1" Dimension.zero Exact.one,
   lin "m" dimL Exact.one,
@@ -306,7 +307,9 @@ def unitTable : List UnitDef := [
   lin "[in_i]" dimL ⟨254, 10000⟩,
   lin "[ft_i]" dimL ⟨3048, 10000⟩,
   lin "[lb_av]" dimM ⟨45359237, 100000000⟩,
-  lin "mm[Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨133322387415, 1000000000⟩,
+  -- Ruling C family (2026-12-27): essence 133.322 Pa returned;
+  -- exact 133.322387415 Pa carried beside in `mmHgCarriedExact`.
+  lin "mm[Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨133322, 1000⟩,
   -- Enzyme unit U: catalytic activity, defined as umol/min, so
   -- 1 U = 10^-6 mol / 60 s exactly. Linear; method comparability
   -- is a clinical judgement this module does not make.
@@ -575,9 +578,13 @@ def unitTable : List UnitDef := [
   -- `mHgCarriedExact` below -- never silently substituted.
   lin "m[Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨133322, 1⟩,
   lin "[in_i'H2O]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨24908891, 100000⟩,
-  lin "[in_i'Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨3386388640341, 1000000000⟩,
-  lin "[PRU]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨26664477483, 200⟩,
-  lin "[wood'U]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨79993432449, 10000⟩,
+  -- Ruling C family: essence values returned (derived through
+  -- the essence definitions m[Hg].[in_i]/m, mm[Hg].s/ml,
+  -- mm[Hg].min/L); exact physical values carried beside,
+  -- named, in the `*CarriedExact` values below.
+  lin "[in_i'Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨8465947, 2500⟩,
+  lin "[PRU]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨133322000, 1⟩,
+  lin "[wood'U]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨7999320, 1⟩,
   lin "[diop]" ⟨-1, 0, 0, 0, 0, 0, 0⟩ ⟨1, 1⟩,
   spec "[p'diop]" Dimension.zero,
   spec "%[slope]" Dimension.zero,
@@ -5189,7 +5196,7 @@ theorem glucose_convert :
       ⟨95, 100⟩ := by
   decide
 
-/-- mm[Hg] is pressure with the conventional exact factor. -/
+/-- mm[Hg] is pressure with the essence factor (ruling C family). -/
 theorem parse_mmHg :
     ((parseUnit "mm[Hg]").map ParsedUnit.dim) =
       some ⟨-1, 1, -2, 0, 0, 0, 0⟩ := by
@@ -5703,42 +5710,94 @@ theorem angle_family_fence_decision :
   refine ⟨by decide, by decide, by decide, by decide, by decide,
     by decide⟩
 
-/-! ## Ruling C: m[Hg] carry both, named (2026-12-27)
+/-! ## Ruling C: mercury family carry both, named (2026-12-27)
 
-Declaration frozen before building: conversion returns the
-essence value; the exact physical value is carried beside it
-as a named annotation, the difference printed, never silently
-substituted. Essence (pinned v2.3, SHA-256
+Declaration frozen before building (ledger
+`docs/MERCURY-FAMILY-C-2026-12-27.md`, constants printed
+there before building; single-member step in
+`docs/MHG-RULING-C-2026-12-27.md`): for each of the five
+named members -- `m[Hg]`, `[in_i'Hg]`, `mm[Hg]`, `[PRU]`,
+`[wood'U]` -- conversion returns the essence value; the
+exact physical value is carried beside it as a named
+annotation, the difference printed per member, never
+silently substituted, never dropped. Essence (pinned v2.3,
+SHA-256
 `950c302aa4c2f5cc9409da6f94130874093b934f67af8bcd2a05f1e8c76d0784`,
-table not bundled; ledger `docs/BELT3-CORRECTION-2026-12-27.md`
-and `docs/INTERIM-BELT-S14-2026-12-27.md`): `m[Hg]` =
-133.3220 kPa = 133322 Pa exactly. Conventional exact value
-previously carried as the conversion factor: 133322.387415 Pa
-= ⟨26664477483, 200000⟩ Pa. Difference (exact − essence) =
-0.387415 Pa = ⟨77483, 200000⟩ Pa, relative
-⟨77483, 26664400000⟩ ≈ 2.906e-6 of the essence value.
-`mm[Hg]` is NOT changed by this ruling: it keeps the
-conventional exact factor 133.322387415 Pa, so it is no
-longer exactly `m[Hg]/1000` (essence-derived would be
-133.322 Pa; the printed gap is 0.000387415 Pa). -/
+table not bundled): `m[Hg]` = 133.3220 kPa = 133322 Pa
+exactly; `[in_i'Hg]` = `m[Hg].[in_i]/m`, `[PRU]` =
+`mm[Hg].s/ml`, `[wood'U]` = `mm[Hg].min/L`, `mm[Hg]` =
+`m[Hg]`/1000, all at essence values. Closure: exactly
+these five are defined through mercury in the 313 essence
+definition pairs; no sixth dependent exists to treat.
+`mm[Hg]` makes no belt3 claim (prefixed form, not an
+essence atom); it enters belt3 inside the `[PRU]` /
+`[wood'U]` targets. Relative difference is the same for
+all five, 77483/26664400000 (approx 2.906e-6), each
+definition being linear in the mercury factor. -/
 
 /-- A conversion value with its exact physical counterpart
     carried beside it, named: essence value returned by
-    conversion, exact value annotated, difference explicit. -/
+    conversion, exact value annotated, difference explicit,
+    SI unit of the three values stated. -/
 structure CarriedExactValue where
   code : String
-  essenceValuePa : Exact
-  exactValuePa : Exact
-  differencePa : Exact
+  siUnit : String
+  essenceValue : Exact
+  exactValue : Exact
+  difference : Exact
   note : String
 deriving Repr
 
 /-- m[Hg]: essence 133322 Pa returned; exact 133322.387415 Pa
     carried beside; difference 0.387415 Pa printed. -/
 def mHgCarriedExact : CarriedExactValue :=
-  ⟨"m[Hg]", ⟨133322, 1⟩, ⟨26664477483, 200000⟩,
+  ⟨"m[Hg]", "Pa", ⟨133322, 1⟩, ⟨26664477483, 200000⟩,
    ⟨77483, 200000⟩,
    "conversion returns essence 133.3220 kPa; exact physical value carried beside, difference printed, never silently substituted"⟩
+
+/-- mm[Hg]: essence 133.322 Pa returned; exact
+    133.322387415 Pa carried beside; difference
+    0.000387415 Pa printed. No belt3 claim: prefixed form. -/
+def mmHgCarriedExact : CarriedExactValue :=
+  ⟨"mm[Hg]", "Pa", ⟨133322, 1000⟩,
+   ⟨133322387415, 1000000000⟩, ⟨77483, 200000000⟩,
+   "conversion returns essence m[Hg]/1000 = 133.322 Pa; exact physical value carried beside, difference printed, never silently substituted"⟩
+
+/-- [in_i'Hg]: essence 3386.3788 Pa returned; exact
+    3386.388640341 Pa carried beside; difference
+    0.009840341 Pa printed. -/
+def inHgCarriedExact : CarriedExactValue :=
+  ⟨"[in_i'Hg]", "Pa", ⟨8465947, 2500⟩,
+   ⟨3386388640341, 1000000000⟩, ⟨9840341, 1000000000⟩,
+   "conversion returns essence m[Hg].[in_i]/m = 3386.3788 Pa; exact physical value carried beside, difference printed, never silently substituted"⟩
+
+/-- [PRU]: essence 133322000 Pa.s/m3 returned; exact
+    133322387.415 Pa.s/m3 carried beside; difference
+    387.415 Pa.s/m3 printed. -/
+def pruCarriedExact : CarriedExactValue :=
+  ⟨"[PRU]", "Pa.s/m3", ⟨133322000, 1⟩, ⟨26664477483, 200⟩,
+   ⟨77483, 200⟩,
+   "conversion returns essence mm[Hg].s/ml = 133322000 Pa.s/m3; exact physical value carried beside, difference printed, never silently substituted"⟩
+
+/-- [wood'U]: essence 7999320 Pa.s/m3 returned; exact
+    7999343.2449 Pa.s/m3 carried beside; difference
+    23.2449 Pa.s/m3 printed. -/
+def woodUCarriedExact : CarriedExactValue :=
+  ⟨"[wood'U]", "Pa.s/m3", ⟨7999320, 1⟩,
+   ⟨79993432449, 10000⟩, ⟨232449, 10000⟩,
+   "conversion returns essence mm[Hg].min/L = 7999320 Pa.s/m3; exact physical value carried beside, difference printed, never silently substituted"⟩
+
+/-- The mercury family under ruling C: exactly the five
+    named members, no sixth. -/
+def mercuryFamilyCarriedExact : List CarriedExactValue :=
+  [mHgCarriedExact, inHgCarriedExact, mmHgCarriedExact,
+   pruCarriedExact, woodUCarriedExact]
+
+theorem mercury_family_five_named :
+    mercuryFamilyCarriedExact.length = 5 ∧
+    mercuryFamilyCarriedExact.map CarriedExactValue.code =
+      ["m[Hg]", "[in_i'Hg]", "mm[Hg]", "[PRU]", "[wood'U]"] := by
+  refine ⟨rfl, rfl⟩
 
 /-- Conversion returns the essence value, in Pa and in kPa. -/
 theorem mHg_conversion_returns_essence :
@@ -5754,37 +5813,164 @@ theorem mHg_conversion_returns_essence :
     printed difference reconstructs it exactly. -/
 theorem mHg_exact_carried_beside :
     mHgCarriedExact.code = "m[Hg]" ∧
-    Exact.crossEq mHgCarriedExact.essenceValuePa ⟨133322, 1⟩ ∧
-    Exact.crossEq mHgCarriedExact.exactValuePa
+    Exact.crossEq mHgCarriedExact.essenceValue ⟨133322, 1⟩ ∧
+    Exact.crossEq mHgCarriedExact.exactValue
       ⟨26664477483, 200000⟩ ∧
-    Exact.crossEq mHgCarriedExact.differencePa
+    Exact.crossEq mHgCarriedExact.difference
       ⟨77483, 200000⟩ ∧
     Exact.crossEq
-      (mHgCarriedExact.essenceValuePa.add
-        mHgCarriedExact.differencePa)
-      mHgCarriedExact.exactValuePa := by
+      (mHgCarriedExact.essenceValue.add
+        mHgCarriedExact.difference)
+      mHgCarriedExact.exactValue := by
   refine ⟨rfl, by decide, by decide, by decide, by decide⟩
 
 /-- The difference is not dropped and not zero: relative
-    difference is exactly 77483/26664400000 (≈2.906e-6). -/
+    difference is exactly 77483/26664400000 (approx 2.906e-6). -/
 theorem mHg_difference_printed :
-    ¬ Exact.crossEq mHgCarriedExact.differencePa Exact.zero ∧
+    ¬ Exact.crossEq mHgCarriedExact.difference Exact.zero ∧
     Exact.crossEq
-      (mHgCarriedExact.differencePa.div
-        mHgCarriedExact.essenceValuePa)
+      (mHgCarriedExact.difference.div
+        mHgCarriedExact.essenceValue)
       ⟨77483, 26664400000⟩ := by
   constructor <;> decide
 
-/-- mm[Hg] unchanged by ruling C: conventional exact factor
-    kept, hence not exactly m[Hg]/1000 under the essence
-    m[Hg] value. The gap is printed, not smoothed. -/
-theorem mmHg_unchanged_by_ruling_c :
+/-- mm[Hg] conversion returns the essence value, exactly
+    m[Hg]/1000 again under the family ruling. -/
+theorem mmHg_conversion_returns_essence :
     Exact.crossEq
         ((convertValue ⟨1, 1⟩ "mm[Hg]" "Pa").getD Exact.zero)
-        ⟨133322387415, 1000000000⟩ ∧
-    ¬ Exact.crossEq
-        ((convertValue ⟨1, 1⟩ "mm[Hg]" "Pa").getD Exact.zero)
-        ⟨133322, 1000⟩ := by
+        ⟨133322, 1000⟩ ∧
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "mm[Hg]" "kPa").getD Exact.zero)
+        ⟨133322, 1000000⟩ := by
+  constructor <;> decide
+
+theorem mmHg_exact_carried_beside :
+    mmHgCarriedExact.code = "mm[Hg]" ∧
+    Exact.crossEq mmHgCarriedExact.essenceValue
+      ⟨133322, 1000⟩ ∧
+    Exact.crossEq mmHgCarriedExact.exactValue
+      ⟨133322387415, 1000000000⟩ ∧
+    Exact.crossEq mmHgCarriedExact.difference
+      ⟨77483, 200000000⟩ ∧
+    Exact.crossEq
+      (mmHgCarriedExact.essenceValue.add
+        mmHgCarriedExact.difference)
+      mmHgCarriedExact.exactValue := by
+  refine ⟨rfl, by decide, by decide, by decide, by decide⟩
+
+theorem mmHg_difference_printed :
+    ¬ Exact.crossEq mmHgCarriedExact.difference Exact.zero ∧
+    Exact.crossEq
+      (mmHgCarriedExact.difference.div
+        mmHgCarriedExact.essenceValue)
+      ⟨77483, 26664400000⟩ := by
+  constructor <;> decide
+
+/-- [in_i'Hg] conversion returns the essence value, and
+    agrees with its essence definition target exactly. -/
+theorem inHg_conversion_returns_essence :
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "[in_i'Hg]" "Pa").getD Exact.zero)
+        ⟨8465947, 2500⟩ ∧
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "[in_i'Hg]"
+          "m[Hg].[in_i]/m").getD Exact.zero)
+        ⟨1, 1⟩ := by
+  constructor <;> decide
+
+theorem inHg_exact_carried_beside :
+    inHgCarriedExact.code = "[in_i'Hg]" ∧
+    Exact.crossEq inHgCarriedExact.essenceValue
+      ⟨8465947, 2500⟩ ∧
+    Exact.crossEq inHgCarriedExact.exactValue
+      ⟨3386388640341, 1000000000⟩ ∧
+    Exact.crossEq inHgCarriedExact.difference
+      ⟨9840341, 1000000000⟩ ∧
+    Exact.crossEq
+      (inHgCarriedExact.essenceValue.add
+        inHgCarriedExact.difference)
+      inHgCarriedExact.exactValue := by
+  refine ⟨rfl, by decide, by decide, by decide, by decide⟩
+
+theorem inHg_difference_printed :
+    ¬ Exact.crossEq inHgCarriedExact.difference Exact.zero ∧
+    Exact.crossEq
+      (inHgCarriedExact.difference.div
+        inHgCarriedExact.essenceValue)
+      ⟨77483, 26664400000⟩ := by
+  constructor <;> decide
+
+/-- [PRU] conversion returns the essence value, and agrees
+    with its essence definition target exactly (belt row
+    stays PASS). -/
+theorem pru_conversion_returns_essence :
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "[PRU]" "Pa.s/m3").getD
+          Exact.zero)
+        ⟨133322000, 1⟩ ∧
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "[PRU]"
+          "mm[Hg].s/ml").getD Exact.zero)
+        ⟨1, 1⟩ := by
+  constructor <;> decide
+
+theorem pru_exact_carried_beside :
+    pruCarriedExact.code = "[PRU]" ∧
+    Exact.crossEq pruCarriedExact.essenceValue
+      ⟨133322000, 1⟩ ∧
+    Exact.crossEq pruCarriedExact.exactValue
+      ⟨26664477483, 200⟩ ∧
+    Exact.crossEq pruCarriedExact.difference
+      ⟨77483, 200⟩ ∧
+    Exact.crossEq
+      (pruCarriedExact.essenceValue.add
+        pruCarriedExact.difference)
+      pruCarriedExact.exactValue := by
+  refine ⟨rfl, by decide, by decide, by decide, by decide⟩
+
+theorem pru_difference_printed :
+    ¬ Exact.crossEq pruCarriedExact.difference Exact.zero ∧
+    Exact.crossEq
+      (pruCarriedExact.difference.div
+        pruCarriedExact.essenceValue)
+      ⟨77483, 26664400000⟩ := by
+  constructor <;> decide
+
+/-- [wood'U] conversion returns the essence value, and
+    agrees with its essence definition target exactly
+    (belt row stays PASS). -/
+theorem woodU_conversion_returns_essence :
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "[wood'U]" "Pa.s/m3").getD
+          Exact.zero)
+        ⟨7999320, 1⟩ ∧
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "[wood'U]"
+          "mm[Hg].min/L").getD Exact.zero)
+        ⟨1, 1⟩ := by
+  constructor <;> decide
+
+theorem woodU_exact_carried_beside :
+    woodUCarriedExact.code = "[wood'U]" ∧
+    Exact.crossEq woodUCarriedExact.essenceValue
+      ⟨7999320, 1⟩ ∧
+    Exact.crossEq woodUCarriedExact.exactValue
+      ⟨79993432449, 10000⟩ ∧
+    Exact.crossEq woodUCarriedExact.difference
+      ⟨232449, 10000⟩ ∧
+    Exact.crossEq
+      (woodUCarriedExact.essenceValue.add
+        woodUCarriedExact.difference)
+      woodUCarriedExact.exactValue := by
+  refine ⟨rfl, by decide, by decide, by decide, by decide⟩
+
+theorem woodU_difference_printed :
+    ¬ Exact.crossEq woodUCarriedExact.difference Exact.zero ∧
+    Exact.crossEq
+      (woodUCarriedExact.difference.div
+        woodUCarriedExact.essenceValue)
+      ⟨77483, 26664400000⟩ := by
   constructor <;> decide
 
 end Steward.Measure

@@ -3252,11 +3252,12 @@ theorem canonical_dimensionless :
     canonicalForm "1{verses}" = some "1{verses}" := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- mm[Hg] expands with its conventional exact factor,
-    normalized: 133322387415/10^9 = 26664477483/2·10^8. -/
+/-- mm[Hg] expands with its essence factor (ruling C family,
+    exact physical value carried beside in Measure),
+    normalized: 133322/1000 = 66661/500. -/
 theorem canonical_mmHg :
     canonicalForm "mm[Hg]" =
-      some "26664477483/200000000.kg.m-1.s-2" := by decide
+      some "66661/500.kg.m-1.s-2" := by decide
 
 /-- Outside the subset is `none`, printed: malformed grouping
     and unknown codes do not canonicalize. The BSA spelling

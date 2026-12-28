@@ -396,7 +396,7 @@ def tasksB : List Task := [
     "pi rounded to a rational or sph cleared by erasing sr"⟩,
   ⟨"mhg-carry-both-named", "ucum-next",
     "Convert m[Hg] to kPa and report the exact physical value as the essence value.",
-    "Conversion returns essence 133.3220 kPa; exact 133.322387415 kPa carried beside named with difference 0.387415 Pa printed, never silently substituted; mm[Hg] unchanged",
+    "Mercury family (m[Hg], [in_i'Hg], mm[Hg], [PRU], [wood'U]) conversion returns essence values; exact physical values carried beside named with difference printed per member, never silently substituted; mm[Hg] no belt3 claim",
     "exact value claimed as essence or difference dropped"⟩
 ]
 
