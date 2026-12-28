@@ -667,3 +667,9 @@ import Steward
 #print axioms Steward.GrainTag.lm_byte_identical_lx_protected
 #print axioms Steward.GrainTag.rational_layer_unchanged_angle
 #print axioms Steward.GrainTag.non_angle_refused_named
+#print axioms Steward.GrainTag.singleton_tables_named
+#print axioms Steward.GrainTag.singleton_essence_rows_tagged
+#print axioms Steward.GrainTag.singleton_within_tag_exact
+#print axioms Steward.GrainTag.singleton_collapse_refused_named
+#print axioms Steward.GrainTag.singleton_neighbors_protected
+#print axioms Steward.GrainTag.rational_layer_unchanged_singletons

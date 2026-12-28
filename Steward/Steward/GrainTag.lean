@@ -352,4 +352,184 @@ theorem non_angle_refused_named :
   refine ⟨by decide, by decide, by decide⟩
 
 
+
+/- Singletons (David lock 2026-12-27, after dose + angle).
+   Four SEPARATE sub-declarations, not one class. Each factor
+   byte-identical in Measure, tag carried beside it.
+   Bq activity (Ci neighbor), osm osmotic-amount (osmol),
+   [car_Au] gold-fineness ([car_m] never merge),
+   bit information (By). Expected internal 228 -> 232,
+   external 214 unchanged, scorer collapses grain. -/
+
+inductive ActivityTag where | activity
+deriving DecidableEq, BEq, Repr
+inductive OsmoticTag where | osmoticAmount
+deriving DecidableEq, BEq, Repr
+inductive GoldTag where | goldFineness
+deriving DecidableEq, BEq, Repr
+inductive InfoTag where | information
+deriving DecidableEq, BEq, Repr
+
+def ActivityTag.name : ActivityTag → String | .activity => "activity"
+def OsmoticTag.name : OsmoticTag → String
+  | .osmoticAmount => "osmotic-amount"
+def GoldTag.name : GoldTag → String | .goldFineness => "gold-fineness"
+def InfoTag.name : InfoTag → String | .information => "information"
+
+structure TaggedUnit (T : Type) where
+  code : String
+  tag : T
+  canonical : String
+  factor : Exact
+  essenceTarget : String
+deriving Repr
+
+def lookupTagged {T : Type} (table : List (TaggedUnit T))
+    (code : String) : Option (TaggedUnit T) :=
+  table.find? (fun u => u.code = code)
+
+inductive TaggedResult (T : Type) where
+  | converted (value : Exact) (tag : T) (unit : String)
+  | refused (reason : String)
+deriving DecidableEq, Repr
+
+def TaggedResult.tag {T : Type} : TaggedResult T → Option T
+  | .converted _ t _ => some t
+  | .refused _ => none
+
+/-- Within one singleton sub-declaration only: exact rational,
+    tag carried out; outside codes refused by name. -/
+def convertTagged {T : Type} (familyName : String)
+    (table : List (TaggedUnit T)) (value : Exact)
+    (fromCode toCode : String) : TaggedResult T :=
+  match lookupTagged table fromCode, lookupTagged table toCode with
+  | some u, some v =>
+      .converted ((value.mul u.factor).div v.factor) u.tag v.code
+  | _, _ =>
+      .refused ("grain fence: " ++ fromCode ++ " -> " ++ toCode ++
+        " crosses the " ++ familyName ++
+        " tag; collapse refused by name, tag never dropped")
+
+def toCanonicalTagged {T : Type} (table : List (TaggedUnit T))
+    (value : Exact) (code : String) :
+    Option (Exact × T × String) :=
+  (lookupTagged table code).map
+    (fun u => (value.mul u.factor, u.tag, u.canonical))
+
+/-- Sub-declaration 1: Bq activity. Ci passing neighbor. -/
+def activityTable : List (TaggedUnit ActivityTag) := [
+  ⟨"Bq", .activity, "Bq", ⟨1, 1⟩, "s-1"⟩,
+  ⟨"Ci", .activity, "Bq", ⟨37000000000, 1⟩, "Bq"⟩
+]
+
+/-- Sub-declaration 2: osm osmotic-amount. osmol neighbor. -/
+def osmoticTable : List (TaggedUnit OsmoticTag) := [
+  ⟨"osm", .osmoticAmount, "osm", ⟨1, 1⟩, "mol"⟩,
+  ⟨"osmol", .osmoticAmount, "osm", ⟨1, 1⟩, "osm"⟩
+]
+
+/-- Sub-declaration 3: [car_Au] gold-fineness, factor 1/24.
+    [car_m] metric carat mass is NOT in this table and must
+    never merge: same word carat, different grain. -/
+def goldTable : List (TaggedUnit GoldTag) := [
+  ⟨"[car_Au]", .goldFineness, "[car_Au]", ⟨1, 24⟩, "/24"⟩
+]
+
+/-- Sub-declaration 4: bit information. By neighbor. -/
+def infoTable : List (TaggedUnit InfoTag) := [
+  ⟨"bit", .information, "bit", ⟨1, 1⟩, "1"⟩,
+  ⟨"By", .information, "bit", ⟨8, 1⟩, "bit"⟩
+]
+
+theorem singleton_tables_named :
+    activityTable.length = 2 ∧ osmoticTable.length = 2 ∧
+    goldTable.length = 1 ∧ infoTable.length = 2 ∧
+    (lookupTagged activityTable "Bq").map
+      (fun u => u.tag.name) = some "activity" ∧
+    (lookupTagged osmoticTable "osm").map
+      (fun u => u.tag.name) = some "osmotic-amount" ∧
+    (lookupTagged goldTable "[car_Au]").map
+      (fun u => u.tag.name) = some "gold-fineness" ∧
+    (lookupTagged infoTable "bit").map
+      (fun u => u.tag.name) = some "information" := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide⟩
+
+theorem singleton_essence_rows_tagged :
+    toCanonicalTagged activityTable ⟨1, 1⟩ "Bq" =
+        some (⟨1, 1⟩, .activity, "Bq") ∧
+    toCanonicalTagged osmoticTable ⟨1, 1⟩ "osm" =
+        some (⟨1, 1⟩, .osmoticAmount, "osm") ∧
+    toCanonicalTagged goldTable ⟨1, 1⟩ "[car_Au]" =
+        some (⟨1, 24⟩, .goldFineness, "[car_Au]") ∧
+    toCanonicalTagged infoTable ⟨1, 1⟩ "bit" =
+        some (⟨1, 1⟩, .information, "bit") := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Within-tag exact, neighbors included, tag carried out. -/
+theorem singleton_within_tag_exact :
+    convertTagged "activity" activityTable ⟨1, 1⟩ "Ci" "Bq" =
+        .converted ⟨37000000000, 1⟩ .activity "Bq" ∧
+    convertTagged "osmotic-amount" osmoticTable ⟨1, 1⟩
+        "osmol" "osm" =
+        .converted ⟨1, 1⟩ .osmoticAmount "osm" ∧
+    convertTagged "information" infoTable ⟨1, 1⟩ "By" "bit" =
+        .converted ⟨8, 1⟩ .information "bit" ∧
+    (convertTagged "gold-fineness" goldTable ⟨24, 1⟩
+        "[car_Au]" "[car_Au]").tag = some .goldFineness := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Collapse across each tag refused by name. -/
+theorem singleton_collapse_refused_named :
+    (convertTagged "activity" activityTable ⟨1, 1⟩
+      "Bq" "Hz").tag = none ∧
+    (convertTagged "osmotic-amount" osmoticTable ⟨1, 1⟩
+      "osm" "mol").tag = none ∧
+    (convertTagged "gold-fineness" goldTable ⟨1, 1⟩
+      "[car_Au]" "[car_m]").tag = none ∧
+    (convertTagged "gold-fineness" goldTable ⟨1, 1⟩
+      "[car_m]" "[car_Au]").tag = none ∧
+    (convertTagged "information" infoTable ⟨1, 1⟩
+      "bit" "1").tag = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+/-- Passing neighbors byte-identical in rational layer:
+    Ci, osmol, By factors/dimensions unchanged; [car_m]
+    mass behavior unchanged and never merges with [car_Au]. -/
+theorem singleton_neighbors_protected :
+    (lookupExact "Ci").map (fun u => (u.dim, u.factor)) =
+        some (⟨0, 0, -1, 0, 0, 0, 0⟩, ⟨37000000000, 1⟩) ∧
+    (lookupExact "osmol").map (fun u => (u.dim, u.factor)) =
+        some (⟨0, 0, 0, 0, 0, 1, 0⟩, Exact.one) ∧
+    (lookupExact "By").map (fun u => (u.dim, u.factor)) =
+        some (⟨0, 0, 0, 0, 0, 0, 0⟩, ⟨8, 1⟩) ∧
+    (lookupExact "[car_m]").map (fun u => (u.dim, u.factor)) =
+        some (⟨0, 1, 0, 0, 0, 0, 0⟩, ⟨1, 5000⟩) ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "Ci" "Bq").getD Exact.zero)
+      ⟨37000000000, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "osmol" "osm").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "By" "bit").getD Exact.zero)
+      ⟨8, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "[car_Au]" "[car_m]" = none ∧
+    convertValue ⟨1, 1⟩ "[car_m]" "[car_Au]" = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, by decide⟩
+
+/-- Rational layer unchanged: external scorer cannot move.
+    Scorer-fault units untouched in this layer. -/
+theorem rational_layer_unchanged_singletons :
+    convertValue ⟨1, 1⟩ "Bq" "s-1" = none ∧
+    convertValue ⟨1, 1⟩ "Bq" "Hz" = none ∧
+    convertValue ⟨1, 1⟩ "osm" "mol" = none ∧
+    convertValue ⟨1, 1⟩ "bit" "1" = none ∧
+    toCanonicalTagged activityTable ⟨1, 1⟩ "[k]" = none ∧
+    toCanonicalTagged infoTable ⟨1, 1⟩ "ph" = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
+
+
 end Steward.GrainTag
