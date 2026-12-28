@@ -683,3 +683,9 @@ import Steward
 #print axioms Steward.GrainTag.tag_carrying_sanctioned_crossings
 #print axioms Steward.GrainTag.tag_carrying_prefixes
 #print axioms Steward.GrainTag.tag_carrying_bare_and_untagged
+
+-- Belt-5 movement by kind (2026-12-28): 2 expectation
+-- corrections (no behavior change) + T6 partial-cancellation
+-- code repair
+#print axioms Steward.GrainTag.belt5_expectation_corrections
+#print axioms Steward.GrainTag.belt5_partial_cancellation

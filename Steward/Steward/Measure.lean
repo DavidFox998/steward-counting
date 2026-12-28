@@ -883,9 +883,13 @@ def parseNatChars : List Char → Nat
     [car_Au] gold-fineness, bit/By information; plus the
     derived atoms lx/ph carrying solid-angle (lx = lm/m2).
     Prefixes are scalars: tag unchanged (mGy, mSv, kBq,
-    mosm, KiBy, mRAD, mREM, msph), EXCEPT prefixed
+    mosm, KiBy, mRAD, mREM), EXCEPT prefixed
     [car_Au], fenced unruled (gold fineness is a purity
-    ratio; prefixing it is not a ruled scalar operation) --
+    ratio; prefixing it is not a ruled scalar operation), and
+    prefixed sph, which essence marks isMetric="no" (belt-5
+    T4.10 expectation correction 2026-12-28: parser right,
+    prefixed-sph scalar ruling amended; msph parse-refuses,
+    no behavior change) --
     it derives a distinct unruled tag, so it converts to
     nothing ruled, printed, never silently accepted.
     Compounds carry tags algebraically with exponent:
@@ -1565,6 +1569,61 @@ private def sortStrings : List String → List String
   | [] => []
   | s :: rest => insertSorted s (sortStrings rest)
 
+
+/-- Split a family factor at `^`, structurally (kernel-
+    reducible for `decide`; `List.span` is not). -/
+private def splitCaret : List Char → List Char × List Char
+  | [] => ([], [])
+  | '^' :: rest => ([], rest)
+  | c :: rest =>
+    match splitCaret rest with
+    | (base, exp) => (c :: base, exp)
+
+/-- Exponent chars after `^`: optional `-`, then digits. -/
+private def familyExponent : List Char → Int
+  | '-' :: digits => -(parseNatChars digits : Int)
+  | [] => 1
+  | digits => (parseNatChars digits : Int)
+
+/-- One equivalent-family factor split at `^`: base family and
+    exponent (`Gy^-1` -> (`Gy`, -1); bare `Gy` -> (`Gy`, 1)). -/
+private def familyFactor (fam : String) : String × Int :=
+  match splitCaret fam.toList with
+  | (base, exp) => (String.mk base, familyExponent exp)
+
+private def memString (b : String) : List String → Bool
+  | [] => false
+  | x :: rest => decide (b = x) || memString b rest
+
+private def familyBases : List (String × Int) → List String
+  | [] => []
+  | p :: rest =>
+    let bs := familyBases rest
+    if memString p.1 bs then bs else p.1 :: bs
+
+private def familyTotal (b : String) :
+    List (String × Int) → Int
+  | [] => 0
+  | p :: rest =>
+    (if p.1 = b then p.2 else 0) + familyTotal b rest
+
+/-- Equivalent families compose algebraically (belt-5 T6.2/T6.3
+    repair, David ruling 2026-12-28): same-family exponents
+    sum, zero drops, so partial same-tag cancellation reduces
+    (`Gy^-1*Gy^2` -> `Gy`, `Gy*Gy^-2` -> `Gy^-1`) with the
+    grain-tag exponent intact in the canonical form. Distinct
+    families keep every factor, sorted; nothing is erased
+    silently -- a fully cancelled family renders empty while
+    kind stays equivalent, so it still fences against linear. -/
+private def reduceFamilies (fams : List String) : String :=
+  let pairs := fams.map familyFactor
+  String.intercalate "*" ((sortStrings (familyBases pairs)).filterMap
+    (fun b =>
+      let total := familyTotal b pairs
+      if total = 0 then none
+      else if total = 1 then some b
+      else some (b ++ "^" ++ toString total)))
+
 /-- Parse a UCUM expression in the declared subset. Affine,
     logarithmic and special (non-ratio) units take part in no
     product, quotient or power (UCUM §22.1): `Cel/s`, `[pH].m`,
@@ -1639,10 +1698,9 @@ def parseUnit (expr : String) : Option ParsedUnit :=
               | _ => .equivalent
           let family :=
             if cancelled then ""
-            else String.intercalate "*"
-              (sortStrings (fenced.filterMap (fun f =>
+            else reduceFamilies (fenced.filterMap (fun f =>
                 if f.kind = .equivalent then some f.family
-                else none)))
+                else none))
           -- Only an affine factor carries a nonzero offset, and
           -- it stands alone or with dimensionless scalars, whose
           -- offsets are zero: the sum is the unscaled offset.
@@ -3556,7 +3614,8 @@ theorem parseUnit_of_strip_signed {expr : String}
         fs.foldl (fun a f => a.add f.offset) Exact.zero,
         .linear, ""⟩, by
         simp only [hspecials, hfenced]
-        simp [sortStrings, String.intercalate], rfl, rfl, rfl,
+        simp [sortStrings, String.intercalate, reduceFamilies,
+          familyBases], rfl, rfl, rfl,
       Exact.crossEq_refl _, rfl, rfl,
       foldl_add_offset_zero fs hoffset⟩
 

@@ -758,8 +758,9 @@ set_option maxRecDepth 10000 in
 /-- Addendum rows 19-21, prefixes scalar except [car_Au]:
     mGy -> Gy passes absorbed; prefixed [car_Au] fenced
     unruled (parse refuses, derived tag distinct);
-    msph derives solid-angle (prefix scalar, sph archaic
-    name does not change grain). -/
+    msph derives solid-angle in the tag layer only -- essence
+    marks sph isMetric="no", so msph parse-refuses (belt-5
+    T4.10 expectation correction, ruling amended). -/
 theorem tag_carrying_prefixes :
     Exact.crossEq
       ((convertValue ⟨1000, 1⟩ "mGy" "Gy").getD Exact.zero)
@@ -791,5 +792,48 @@ theorem tag_carrying_bare_and_untagged :
     convertValue ⟨1, 1⟩ "[car_Au]" "[car_m]" = none := by
   refine ⟨by decide, by decide, by decide, by decide, by decide,
     by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Belt-5 expectation corrections (David ruling 2026-12-28),
+    NO code/behavior change: T1.1 explicit same-tag
+    cancellation lm/m2/sr -> cd/m2 was already allowed
+    (identical canonical to T1.8; silent lx -> cd/m2 stays
+    fenced), and T4.10 msph parse-refuses because essence
+    marks sph isMetric="no" (prefixed [car_Au] likewise
+    refuses). Movement by correction, not repair. -/
+theorem belt5_expectation_corrections :
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "lm/m2/sr" "cd/m2").getD
+        Exact.zero) ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "lm/sr/m2" "cd/m2").getD
+        Exact.zero) ⟨1, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "lx" "cd/m2" = none ∧
+    (parseUnit "msph").isNone = true ∧
+    (parseUnit "m[car_Au]").isNone = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Belt-5 T6.2/T6.3 code repair (David ruling 2026-12-28):
+    partial same-tag cancellation reduces algebraically --
+    Gy2/Gy -> Gy and Gy/Gy2 -> /Gy at value 1, family
+    reduced to Gy / Gy^-1, absorbed-dose tag exponent
+    intact (^1 / ^-1), and the reduced unit still fences
+    against the other dose tag (tag not dropped). -/
+theorem belt5_partial_cancellation :
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "Gy2/Gy" "Gy").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "Gy/Gy2" "/Gy").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    ((parseUnit "Gy2/Gy").map ParsedUnit.family) = some "Gy" ∧
+    ((parseUnit "Gy/Gy2").map ParsedUnit.family) =
+      some "Gy^-1" ∧
+    grainTagsOfCanonical "Gy-1.Gy2" = [(.absorbedDose, 1)] ∧
+    grainTagsOfCanonical "Gy.Gy-2" = [(.absorbedDose, -1)] ∧
+    convertValue ⟨1, 1⟩ "Gy2/Gy" "Sv" = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide⟩
 
 end Steward.GrainTag
