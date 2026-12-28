@@ -5,15 +5,22 @@ cited by their Zenodo version DOI; the concept DOI
 10.5281/zenodo.25467837 resolves to the latest minted version.
 Measured, never relabelled Proved; limits print beside passes.
 
-## [Unreleased] — v0.3.0 prep (2026-12-27, staged, NOT tagged, NOT minted)
+## [0.3.0] — 2026-12-28 (bump staged, NOT tagged, NOT minted)
 
 Everything below landed after v0.2.0 and is **not** covered by
-DOI 10.5281/zenodo.25501297. The package version in
-`lakefile.toml` and `CITATION.cff` still reads `0.2.0`; the bump
-to `0.3.0`, the `steward-v0.3.0` tag, and any mint await David's
-word and a Talitha gate rerun (steps:
-`Steward/docs/V0.3.0-PREP-2026-12-27.md`). Do not cite this
-section as a release.
+DOI 10.5281/zenodo.25501297. This section is the staged bump
+commit prepared from head `2200c68d` on 2026-12-28: package
+version `0.3.0` in both `lakefile.toml` files and in
+`CITATION.cff`, whose doi field carries the concept DOI
+10.5281/zenodo.25467837 as a placeholder — no v0.3.0 version
+DOI exists until mint. The `steward-v0.3.0` tag and any mint
+await David's word for the exact package and Talitha's gate on
+the exact commit to be tagged (steps:
+`Steward/docs/V0.3.0-PREP-2026-12-27.md`; release notes:
+`Steward/docs/V0.3.0-RELEASE-NOTES-2026-12-28.md`). If the mint
+lands on a later day, update this date and rerun the same-day
+essence-pin recheck that day. Do not cite this section as a
+minted release until the version DOI is recorded here.
 
 ### UCUM next phase (2026-12-27)
 
@@ -30,7 +37,9 @@ section as a release.
   Lean authoritative), API stability note, CI example builds,
   Python packaging prep (`pyproject.toml`, unpublished).
   Ledger: `Steward/docs/UCUM-NEXT-PHASE-2026-12-27.md`.
-  Audit 583, StewardBench 85 tasks (max 340).
+  Counts at that tranche: audit 583, StewardBench 85 tasks
+  (max 340) — superseded by the head ledger below (audit 646,
+  StewardBench 89 tasks / max 356).
 
 ### UCUM accuracy drive (post-v0.2.0)
 
@@ -56,13 +65,15 @@ section as a release.
 - Essence-pin cadence declared: monthly check, mandatory
   recheck before any release/mint/public framing, drift freezes
   claims (`Steward/docs/UCUM-ESSENCE-PIN-CADENCE.md`; measured
-  match 2026-12-22).
+  match 2026-12-22 and rechecked match 2026-12-28: 84,949
+  bytes, SHA-256 `950c302a…d0784`, v2.3 rev 2026-12-08, table
+  not stored; same-day recheck still required on release day).
 - Limits: authored conformance corpus, not wild FHIR traffic;
   wild-traffic denominator still unmeasured. Canonical form
   drops coefficients (declared); canonical strings are not
   magnitudes.
 
-### New measurement domains (post-v0.2.0, unminted)
+### New measurement domains (post-v0.2.0)
 
 - `Steward.Time` — timescales (TAI/UTC/GPS/MJD) and ISO 8601
   durations with grain separation (civil Y/M/D vs si_second
@@ -98,11 +109,64 @@ section as a release.
   fence. Limits: header metadata only, no netCDF/Zarr parsing;
   Beaufort/Saffir–Simpson/tidal-datum items unbuilt; no
   climate/weather/regulatory claim.
-- Counts after the 2026-12-27 tranches: 39 imported modules,
-  axiom audit 525 theorems (zero sorryAx; standard
-  propext/Quot.sound only, Classical.choice only in
-  pre-existing UCUMCanonical entries), StewardBench 77 tasks /
-  max 308. Lean v4.12.0, zero dependencies, no custom axioms.
+- Counts after the 2026-12-27 tranches (historical, superseded
+  by the head ledger below): 39 imported modules, axiom audit
+  525 theorems, StewardBench 77 tasks / max 308. Lean v4.12.0,
+  zero dependencies, no custom axioms.
+
+### Grain-tag belts and head ledger (2026-12-27/28, head `2200c68d`)
+
+- Grain-tag layers, each fenced, within-tag exact and
+  across-tag refused by name, never collapsed: dose (Gy/RAD
+  absorbed-dose vs Sv/REM dose-equivalent), angle/light (sr
+  solid-angle root, lm/sph inherit, sph 4pi exact, lx
+  protected), singletons (Bq, osm, [car_Au], bit), symbolic-pi
+  exact layer, mercury family ruling C (essence conversion,
+  exact value carried beside, difference printed per member),
+  plain-path angle fence (lm->cd erased / cd->lm invented
+  fenced), tag-carrying conversion (tag derived from canonical;
+  a hand-built untagged value cannot launder a tag; prefixes
+  scalar except prefixed [car_Au] and prefixed sph fenced,
+  both essence isMetric=no/misc; raw `Measure.convert`
+  untouched by design — the tag-carrying layer is the fence).
+- Signed receipts + chain resume: declared key socket only, no
+  key bundled, no crypto/HMAC or collision-resistance claim.
+  Published-examples denominator honestly named: R4 VALID
+  501/526 UCUM-coded, R6 661/664; wild traffic unmeasured.
+- Belts, failures beside passes, internal beside external,
+  never blended:
+  - Belt-1: 73/74 distinct FHIR-example UCUM codes agree with
+    essence (occurrence-weighted R4 522/526, R6 664/664, not
+    pooled); sole disagreement `mEq` (essence admits only
+    `meq`) printed as declared-extension-as-laxness.
+  - Belt-2: 170/186 = 91.40% conversion agreement vs ucum-lhc
+    (wrong-if >=90% frozen before the run); close pass, scorer
+    laxness and exact-vs-rounded rows counted against Steward
+    where declared, not excluded.
+  - Belt-3 frozen: internal 232/236 beside external 214/236;
+    remaining internal 4 are declared scorer faults ([k], [G]
+    stale constants, ph inverted, [LPF] drops factor 100) —
+    Steward matches pinned essence 4/4, genuine bugs 0/4.
+    Full scorer file hashes are prefixes only, printed
+    MISSING, not smoothed.
+  - Belt-4: 70/70 after the plain-path angle fence; addendum
+    24/24 theorem-decided.
+  - Belt-5: 72/72 at head (68/72 at examination; movement by
+    kind: two expectation corrections with no behavior change
+    — T1.1 explicit cancellation, T4.10 msph essence
+    isMetric=no — and one code repair, partial same-tag
+    cancellation family reduction, tag exponent intact).
+- Head ledger at `2200c68d` (2026-12-28): 42 imported
+  modules, axiom audit 646 `#print axioms` lines (zero
+  sorryAx; standard axioms only, Classical.choice only in
+  pre-existing UCUMCanonical entries), StewardBench 89 tasks /
+  max 356. Lean v4.12.0, zero dependencies, no custom axioms,
+  tables never bundled.
+- Limits: wild-traffic denominator unmeasured; canonical form
+  drops coefficients (canonical strings are not magnitudes);
+  annotation concatenation lossy at the Measure layer;
+  prefixed [car_Au] fenced unruled; belt denominators are
+  declared/frozen sets, not wild traffic.
 
 ### FHIR census (separate packages, for the record)
 
@@ -128,6 +192,6 @@ Tagged `steward-v0.2.0`. Foundation paper DOI
 Quantity bridge ({beats}/min never erases to /min), Measure,
 Clinical sockets, DosingMath, UCUMCanonical, Arabic/Hijri,
 StewardBench — clean build, zero dependencies, tables not
-bundled. Superseded in working tree by the Unreleased section
-above; still the latest minted version until David rules
-otherwise.
+bundled. Superseded in the working tree by the [0.3.0] section above;
+still the latest minted version until the v0.3.0 tag and mint
+land on David's word.

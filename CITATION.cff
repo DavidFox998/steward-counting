@@ -1,8 +1,12 @@
 cff-version: 1.2.0
 message: >-
   If you use the Steward Lean package, cite the exact version by its
-  version DOI (v0.2.0 below; concept DOI 10.5281/zenodo.25467837
-  resolves to the latest version). Foundation paper DOI
+  version DOI. v0.3.0 below is staged, NOT yet tagged or minted:
+  no v0.3.0 version DOI exists yet, so the doi field carries the
+  concept DOI 10.5281/zenodo.25467837 as a placeholder (it
+  resolves to the latest minted version, v0.2.0, DOI
+  10.5281/zenodo.25501297) until the mint follow-up commit
+  records the v0.3.0 version DOI. Foundation paper DOI
   10.5281/zenodo.25501446. See CITE-STEWARD.md at the repository
   root for every package.
 title: "Steward (Lean package): verified counting and verified measurement"
@@ -14,8 +18,10 @@ authors:
     affiliation: "Entangled Technologies LLC"
 repository-code: "https://github.com/DavidFox998/steward-counting"
 license: Apache-2.0
-version: "0.2.0"
-doi: "10.5281/zenodo.25501297"
+version: "0.3.0"
+# Placeholder: concept DOI, not a v0.3.0 version DOI (none exists
+# until mint; replace in the DOI follow-up commit).
+doi: "10.5281/zenodo.25467837"
 keywords:
   - Lean 4
   - UCUM
