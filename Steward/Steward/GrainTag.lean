@@ -34,6 +34,7 @@
   rows clear in this tagged layer internally.
 -/
 import Steward.Measure
+import Steward.PiFactor
 
 namespace Steward.GrainTag
 
@@ -235,5 +236,120 @@ theorem non_dose_refused_named :
     (convertDose ⟨1, 1⟩ "Gy" "Bq").tag = none ∧
     (convertDose ⟨1, 1⟩ "lx" "lm").tag = none := by
   refine ⟨by decide, by decide, by decide⟩
+
+/- Angle/light family (David lock 2026-12-27, after dose).
+   sr solid-angle root (the tag itself, never dimensionless 1);
+   lm inherits via cd.sr; sph inherits with 4*pi exact.
+   lm rational factor/dimension byte-identical in Measure
+   (lin "lm" dimJ factor 1 untouched); tag beside it, not
+   inside it, protecting lx = lm/m2 sole passing dependent.
+   Expected internal 225 -> 228, external 214 unchanged. -/
+
+inductive AngleTag where
+  | solidAngle
+deriving DecidableEq, BEq, Repr
+
+def AngleTag.name : AngleTag → String
+  | .solidAngle => "solid-angle"
+
+structure AngleUnit where
+  code : String
+  tag : AngleTag
+  inheritance : String
+  canonical : String
+  factor : Steward.PiFactor.PiFactor
+  essenceTarget : String
+deriving Repr
+
+def angleTable : List AngleUnit := [
+  ⟨"sr", .solidAngle, "root", "sr", ⟨⟨1, 1⟩, 0⟩, "rad2"⟩,
+  ⟨"lm", .solidAngle, "lm = cd.sr", "cd.sr", ⟨⟨1, 1⟩, 0⟩, "cd.sr"⟩,
+  ⟨"sph", .solidAngle, "sph = 4pi.sr", "sr", ⟨⟨4, 1⟩, 1⟩, "[pi].sr"⟩
+]
+
+def lookupAngle (code : String) : Option AngleUnit :=
+  angleTable.find? (fun u => u.code = code)
+
+/-- Tagged canonical form: exact rational x pi^k value with
+    solid-angle tag carried beside it, never dropped. -/
+def toCanonicalAngle (value : Exact) (code : String) :
+    Option (Steward.PiFactor.PiFactor × AngleTag × String) :=
+  (lookupAngle code).bind (fun u =>
+    (Steward.PiFactor.PiFactor.mul ⟨value, 0⟩ u.factor).map
+      (fun f => (f, u.tag, u.canonical)))
+
+/-- Collapse attempts refused by name. -/
+def collapseAngle (fromCode toCode : String) : DoseResult :=
+  .refused ("grain fence: " ++ fromCode ++ " is solid-angle, " ++
+    toCode ++ " would drop the solid-angle tag; sr is not " ++
+    "dimensionless 1 or rad2, lm is not cd alone, tag never collapsed")
+
+theorem angle_table_three : angleTable.length = 3 := by decide
+
+theorem angle_tags_named :
+    (lookupAngle "sr").map (fun u => u.tag.name) = some "solid-angle" ∧
+    (lookupAngle "lm").map (fun u => u.tag.name) = some "solid-angle" ∧
+    (lookupAngle "sph").map (fun u => u.tag.name) = some "solid-angle" := by
+  refine ⟨by decide, by decide, by decide⟩
+
+theorem angle_factors_exact :
+    (lookupAngle "sr").map (fun u => (u.factor.coeff, u.factor.k)) =
+        some (⟨1, 1⟩, 0) ∧
+    (lookupAngle "lm").map (fun u => (u.factor.coeff, u.factor.k)) =
+        some (⟨1, 1⟩, 0) ∧
+    (lookupAngle "sph").map (fun u => (u.factor.coeff, u.factor.k)) =
+        some (⟨4, 1⟩, 1) := by
+  refine ⟨by decide, by decide, by decide⟩
+
+theorem angle_essence_rows_tagged :
+    toCanonicalAngle ⟨1, 1⟩ "sr" =
+        some (⟨⟨1, 1⟩, 0⟩, .solidAngle, "sr") ∧
+    toCanonicalAngle ⟨1, 1⟩ "lm" =
+        some (⟨⟨1, 1⟩, 0⟩, .solidAngle, "cd.sr") ∧
+    toCanonicalAngle ⟨1, 1⟩ "sph" =
+        some (⟨⟨4, 1⟩, 1⟩, .solidAngle, "sr") := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-- sph pi exactness: 4 pi^1, in scope, no rational collapse. -/
+theorem sph_pi_exact :
+    Steward.PiFactor.PiFactor.inScope ⟨⟨4, 1⟩, 1⟩ = true ∧
+    Steward.PiFactor.PiFactor.toRational ⟨⟨4, 1⟩, 1⟩ = none := by
+  refine ⟨by decide, by decide⟩
+
+theorem angle_collapse_refused_named :
+    (collapseAngle "sr" "1").tag = none ∧
+    (collapseAngle "sr" "rad2").tag = none ∧
+    (collapseAngle "lm" "cd").tag = none := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-- lm byte-identical in rational layer; lx protected. -/
+theorem lm_byte_identical_lx_protected :
+    (lookupExact "lm").map (fun u => (u.dim, u.factor)) =
+        some (⟨0, 0, 0, 0, 0, 0, 1⟩, Exact.one) ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "lx" "lm/m2").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "ph" "lx").getD Exact.zero)
+      ⟨10000, 1⟩ := by
+  refine ⟨by decide, by decide, by decide⟩
+
+/-- Rational layer unchanged: external scorer cannot move. -/
+theorem rational_layer_unchanged_angle :
+    convertValue ⟨1, 1⟩ "sr" "rad2" = none ∧
+    convertValue ⟨1, 1⟩ "lm" "cd.sr" = none ∧
+    convertValue ⟨1, 1⟩ "sph" "sr" = none ∧
+    convertValue ⟨1, 1⟩ "Bq" "s-1" = none ∧
+    convertValue ⟨1, 1⟩ "osm" "mol" = none ∧
+    convertValue ⟨1, 1⟩ "bit" "1" = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
+
+theorem non_angle_refused_named :
+    toCanonicalAngle ⟨1, 1⟩ "Bq" = none ∧
+    toCanonicalAngle ⟨1, 1⟩ "lx" = none ∧
+    toCanonicalAngle ⟨1, 1⟩ "[car_Au]" = none := by
+  refine ⟨by decide, by decide, by decide⟩
+
 
 end Steward.GrainTag

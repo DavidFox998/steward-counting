@@ -658,3 +658,12 @@ import Steward
 #print axioms Steward.GrainTag.rational_layer_unchanged_dose
 #print axioms Steward.GrainTag.other_grain_fences_untouched
 #print axioms Steward.GrainTag.non_dose_refused_named
+#print axioms Steward.GrainTag.angle_table_three
+#print axioms Steward.GrainTag.angle_tags_named
+#print axioms Steward.GrainTag.angle_factors_exact
+#print axioms Steward.GrainTag.angle_essence_rows_tagged
+#print axioms Steward.GrainTag.sph_pi_exact
+#print axioms Steward.GrainTag.angle_collapse_refused_named
+#print axioms Steward.GrainTag.lm_byte_identical_lx_protected
+#print axioms Steward.GrainTag.rational_layer_unchanged_angle
+#print axioms Steward.GrainTag.non_angle_refused_named
