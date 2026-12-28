@@ -627,3 +627,9 @@ import Steward
 #print axioms Steward.PiFactor.pi_k_bound_refused
 #print axioms Steward.PiFactor.circ_over_deg_exact
 #print axioms Steward.PiFactor.rational_layer_unchanged
+
+-- m[Hg] carry both named (ruling C, 2026-12-27)
+#print axioms Steward.Measure.mHg_conversion_returns_essence
+#print axioms Steward.Measure.mHg_exact_carried_beside
+#print axioms Steward.Measure.mHg_difference_printed
+#print axioms Steward.Measure.mmHg_unchanged_by_ruling_c

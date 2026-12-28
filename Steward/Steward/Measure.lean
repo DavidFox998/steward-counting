@@ -569,7 +569,11 @@ def unitTable : List UnitDef := [
   lin "tex" ⟨-1, 1, 0, 0, 0, 0, 0⟩ ⟨1, 1000000⟩,
   lin "[den]" ⟨-1, 1, 0, 0, 0, 0, 0⟩ ⟨1, 9000000⟩,
   lin "m[H2O]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨196133, 20⟩,
-  lin "m[Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨26664477483, 200000⟩,
+  -- Ruling C (2026-12-27): conversion returns the essence
+  -- value 133.3220 kPa = 133322 Pa exactly; the conventional
+  -- exact physical value is carried beside it, named, in
+  -- `mHgCarriedExact` below -- never silently substituted.
+  lin "m[Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨133322, 1⟩,
   lin "[in_i'H2O]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨24908891, 100000⟩,
   lin "[in_i'Hg]" ⟨-1, 1, -2, 0, 0, 0, 0⟩ ⟨3386388640341, 1000000000⟩,
   lin "[PRU]" ⟨-4, 1, -1, 0, 0, 0, 0⟩ ⟨26664477483, 200⟩,
@@ -5698,5 +5702,89 @@ theorem angle_family_fence_decision :
         ⟨9, 1⟩ := by
   refine ⟨by decide, by decide, by decide, by decide, by decide,
     by decide⟩
+
+/-! ## Ruling C: m[Hg] carry both, named (2026-12-27)
+
+Declaration frozen before building: conversion returns the
+essence value; the exact physical value is carried beside it
+as a named annotation, the difference printed, never silently
+substituted. Essence (pinned v2.3, SHA-256
+`950c302aa4c2f5cc9409da6f94130874093b934f67af8bcd2a05f1e8c76d0784`,
+table not bundled; ledger `docs/BELT3-CORRECTION-2026-12-27.md`
+and `docs/INTERIM-BELT-S14-2026-12-27.md`): `m[Hg]` =
+133.3220 kPa = 133322 Pa exactly. Conventional exact value
+previously carried as the conversion factor: 133322.387415 Pa
+= ⟨26664477483, 200000⟩ Pa. Difference (exact − essence) =
+0.387415 Pa = ⟨77483, 200000⟩ Pa, relative
+⟨77483, 26664400000⟩ ≈ 2.906e-6 of the essence value.
+`mm[Hg]` is NOT changed by this ruling: it keeps the
+conventional exact factor 133.322387415 Pa, so it is no
+longer exactly `m[Hg]/1000` (essence-derived would be
+133.322 Pa; the printed gap is 0.000387415 Pa). -/
+
+/-- A conversion value with its exact physical counterpart
+    carried beside it, named: essence value returned by
+    conversion, exact value annotated, difference explicit. -/
+structure CarriedExactValue where
+  code : String
+  essenceValuePa : Exact
+  exactValuePa : Exact
+  differencePa : Exact
+  note : String
+deriving Repr
+
+/-- m[Hg]: essence 133322 Pa returned; exact 133322.387415 Pa
+    carried beside; difference 0.387415 Pa printed. -/
+def mHgCarriedExact : CarriedExactValue :=
+  ⟨"m[Hg]", ⟨133322, 1⟩, ⟨26664477483, 200000⟩,
+   ⟨77483, 200000⟩,
+   "conversion returns essence 133.3220 kPa; exact physical value carried beside, difference printed, never silently substituted"⟩
+
+/-- Conversion returns the essence value, in Pa and in kPa. -/
+theorem mHg_conversion_returns_essence :
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "m[Hg]" "Pa").getD Exact.zero)
+        ⟨133322, 1⟩ ∧
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "m[Hg]" "kPa").getD Exact.zero)
+        ⟨133322, 1000⟩ := by
+  constructor <;> decide
+
+/-- The exact value is carried beside, named, and essence +
+    printed difference reconstructs it exactly. -/
+theorem mHg_exact_carried_beside :
+    mHgCarriedExact.code = "m[Hg]" ∧
+    Exact.crossEq mHgCarriedExact.essenceValuePa ⟨133322, 1⟩ ∧
+    Exact.crossEq mHgCarriedExact.exactValuePa
+      ⟨26664477483, 200000⟩ ∧
+    Exact.crossEq mHgCarriedExact.differencePa
+      ⟨77483, 200000⟩ ∧
+    Exact.crossEq
+      (mHgCarriedExact.essenceValuePa.add
+        mHgCarriedExact.differencePa)
+      mHgCarriedExact.exactValuePa := by
+  refine ⟨rfl, by decide, by decide, by decide, by decide⟩
+
+/-- The difference is not dropped and not zero: relative
+    difference is exactly 77483/26664400000 (≈2.906e-6). -/
+theorem mHg_difference_printed :
+    ¬ Exact.crossEq mHgCarriedExact.differencePa Exact.zero ∧
+    Exact.crossEq
+      (mHgCarriedExact.differencePa.div
+        mHgCarriedExact.essenceValuePa)
+      ⟨77483, 26664400000⟩ := by
+  constructor <;> decide
+
+/-- mm[Hg] unchanged by ruling C: conventional exact factor
+    kept, hence not exactly m[Hg]/1000 under the essence
+    m[Hg] value. The gap is printed, not smoothed. -/
+theorem mmHg_unchanged_by_ruling_c :
+    Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "mm[Hg]" "Pa").getD Exact.zero)
+        ⟨133322387415, 1000000000⟩ ∧
+    ¬ Exact.crossEq
+        ((convertValue ⟨1, 1⟩ "mm[Hg]" "Pa").getD Exact.zero)
+        ⟨133322, 1000⟩ := by
+  constructor <;> decide
 
 end Steward.Measure
