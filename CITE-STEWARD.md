@@ -10,8 +10,15 @@ you used, by its version DOI:
 
 ## Minted packages (cite these)
 
+Concept DOIs: the package v0.1.0–v0.2.0 sit under concept
+10.5281/zenodo.25467837; v0.3.0 sits under concept
+10.5281/zenodo.25726154 (new concept from the 2026-12-28 Zenodo
+GitHub re-authorization). Always cite the version DOI of the
+exact version you used.
+
 | Package | Version DOI |
 |---|---|
+| Steward Lean package v0.3.0 (the grain, carried; belts closed, audit 646, tag `steward-v0.3.0`) | [10.5281/zenodo.25726155](https://doi.org/10.5281/zenodo.25726155) |
 | Steward Lean package v0.2.0 (verified counting + UCUM/FHIR measurement, tag `steward-v0.2.0`) | [10.5281/zenodo.25501297](https://doi.org/10.5281/zenodo.25501297) |
 | Steward foundation paper — *Steward: a verified empirical-corpus layer for Lean 4* (2026-12-21) | [10.5281/zenodo.25501446](https://doi.org/10.5281/zenodo.25501446) |
 | Steward Lean package (Core + Psalter, v0.1.0, tag `steward-v0.1.0`) | [10.5281/zenodo.25467838](https://doi.org/10.5281/zenodo.25467838) |

@@ -1,26 +1,27 @@
 # Changelog — Steward (Lean package)
 
 All notable changes to the `steward` Lean package. Versions are
-cited by their Zenodo version DOI; the concept DOI
-10.5281/zenodo.25467837 resolves to the latest minted version.
+cited by their Zenodo version DOI. Concept DOIs: v0.1.0–v0.2.0
+sit under 10.5281/zenodo.25467837; v0.3.0 sits under
+10.5281/zenodo.25726154 (see the [0.3.0] section for why).
 Measured, never relabelled Proved; limits print beside passes.
 
-## [0.3.0] — 2026-12-28 (bump staged, NOT tagged, NOT minted)
+## [0.3.0] — 2026-12-28 — DOI 10.5281/zenodo.25726155
 
 Everything below landed after v0.2.0 and is **not** covered by
-DOI 10.5281/zenodo.25501297. This section is the staged bump
-commit prepared from head `2200c68d` on 2026-12-28: package
-version `0.3.0` in both `lakefile.toml` files and in
-`CITATION.cff`, whose doi field carries the concept DOI
-10.5281/zenodo.25467837 as a placeholder — no v0.3.0 version
-DOI exists until mint. The `steward-v0.3.0` tag and any mint
-await David's word for the exact package and Talitha's gate on
-the exact commit to be tagged (steps:
-`Steward/docs/V0.3.0-PREP-2026-12-27.md`; release notes:
-`Steward/docs/V0.3.0-RELEASE-NOTES-2026-12-28.md`). If the mint
-lands on a later day, update this date and rerun the same-day
-essence-pin recheck that day. Do not cite this section as a
-minted release until the version DOI is recorded here.
+DOI 10.5281/zenodo.25501297. Minted on Zenodo on 2026-12-28 as
+version DOI 10.5281/zenodo.25726155 (record 25726155): tag
+`steward-v0.3.0` at commit
+`3b9dfd5b15b24f477970118c8ab52ea35392d7d3`, gated on that exact
+commit before tagging (build exit 0; audit 646, trio-only;
+essence pin rechecked the same day). The mint landed under a
+new concept DOI, 10.5281/zenodo.25726154: re-authorizing
+Zenodo's GitHub app reset the repository linkage, so the
+release minted as the first version of a fresh concept instead
+of a fourth version of concept 10.5281/zenodo.25467837, which
+carries v0.1.0 and v0.2.0. Cite v0.3.0 by its version DOI.
+(Steps: `Steward/docs/V0.3.0-PREP-2026-12-27.md`; release
+notes: `Steward/docs/V0.3.0-RELEASE-NOTES-2026-12-28.md`.)
 
 ### UCUM next phase (2026-12-27)
 

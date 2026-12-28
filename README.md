@@ -29,9 +29,10 @@ provably refuses to become plain `/min`; `90 mg/dL = 900 g/m3`
 exactly, no floats; `mEq/L` never silently becomes `mmol/L`; verse
 counts never become letter counts. `Steward/examples/Quickstart.lean`
 runs the checks and prints the axiom audit (no custom axioms) in
-seconds. Cite the exact version by its DOI: v0.2.0 is
-[10.5281/zenodo.25501297](https://doi.org/10.5281/zenodo.25501297)
-(concept DOI, all versions:
+seconds. Cite the exact version by its DOI: v0.3.0 is
+[10.5281/zenodo.25726155](https://doi.org/10.5281/zenodo.25726155)
+(concept DOI: [10.5281/zenodo.25726154](https://doi.org/10.5281/zenodo.25726154);
+v0.1.0–v0.2.0 sit under concept
 [10.5281/zenodo.25467837](https://doi.org/10.5281/zenodo.25467837)).
 The foundation paper, *Steward: a verified empirical-corpus layer
 for Lean 4*, is
