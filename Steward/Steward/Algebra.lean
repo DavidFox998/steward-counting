@@ -66,7 +66,8 @@ open Steward.DosingMath (combineUnit divideUnit mulTyped divTyped
 
 /-! ## Addition and subtraction of quantities -/
 
-/-- Addable pair: same grain (annotation), same dimension,
+/-- Addable pair: same grain (annotation and derived grain
+    tag set, tag-carrying ruling 2026-12-27), same dimension,
     both linear or both equivalent in one declared family.
     Affine, logarithmic, arbitrary and special kinds are not
     addable, ever, in this tranche. -/
@@ -78,6 +79,7 @@ def Addable (a b : Quantity) : Prop :=
     ∧ ((a.unit.kind = .equivalent ∨ b.unit.kind = .equivalent) →
         a.unit.kind = .equivalent ∧ b.unit.kind = .equivalent
           ∧ a.unit.family = b.unit.family)
+    ∧ a.unit.grainTags = b.unit.grainTags
 
 instance (a b : Quantity) : Decidable (Addable a b) := by
   unfold Addable; infer_instance
@@ -154,7 +156,7 @@ theorem addQ_dim_mismatch {a b : Quantity}
     dimension, kind and family agree. -/
 theorem addQ_some_of_addable {a b : Quantity}
     (h : Addable a b) : ∃ q, addQ a b = some q := by
-  obtain ⟨hann, hdim, hka, hkb, heq⟩ := h
+  obtain ⟨hann, hdim, hka, hkb, heq, htags⟩ := h
   have hconv : ∃ b', convert b a.unit = some b' := by
     unfold convert
     rw [if_neg (by simp [hann.symm]), if_neg (by simp [hdim.symm])]
@@ -164,16 +166,16 @@ theorem addQ_some_of_addable {a b : Quantity}
     rw [if_neg (by
       by_cases h1 : b.unit.kind = .equivalent
       · have h2 := heq (Or.inr h1)
-        simp [h1, h2.1, h2.2.2]
+        simp [h1, h2.1, h2.2.2, htags.symm]
       · by_cases h2 : a.unit.kind = .equivalent
         · exact absurd (heq (Or.inl h2)).2.1 h1
-        · simp [h1, h2])]
+        · simp [h1, h2, htags.symm])]
     split
     · exact ⟨b, rfl⟩
     · exact ⟨_, rfl⟩
   obtain ⟨b', hb'⟩ := hconv
   exact ⟨⟨a.value.add b'.value, a.unit⟩, by
-    unfold addQ; rw [if_pos ⟨hann, hdim, hka, hkb, heq⟩, hb']; rfl⟩
+    unfold addQ; rw [if_pos ⟨hann, hdim, hka, hkb, heq, htags⟩, hb']; rfl⟩
 
 /-- Characterization of a successful addition: result unit
     is the left unit, the pair was addable, and the value is

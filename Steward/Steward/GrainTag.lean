@@ -616,4 +616,180 @@ theorem plain_path_dose_singletons_untouched :
   refine ⟨by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, by decide⟩
 
+/- Tag-carrying conversion (David lock 2026-12-27, after
+   belt-4 raw-path examination falsified pair-fencing:
+   hand-built arbitrary ParsedUnit "x" gave lm -> x -> cd).
+   Tag derived from canonical form in Measure
+   (`grainTagsOfCanonical`): 14 tagged entries, prefixes
+   scalar except prefixed [car_Au] fenced unruled,
+   compounds algebraic, same-tag cancellation only,
+   cross-tag carries both, bare target and lx -> cd/m2
+   fenced by name, sanctioned crossings Ci<->Bq, By<->bit,
+   osmol<->osm via equivalent-family mechanism untouched,
+   hand-built untagged intermediate cannot launder a tag,
+   ~308 untagged entries untouched.
+
+   Belt-4 addendum denominator declared before measuring:
+   24 rows -- direct raw 2, chain 4, compound 4,
+   cancellation/cross-tag 5, sanctioned 3, prefix 3,
+   bare 3. Expected belt-3 internal 232/236 and external
+   214/236 unchanged, belt-4 70/70 unchanged. Wrong-if:
+   false fence in compounds, Ci/By/osmol crossing breaks,
+   lx flips, untagged conversion fences, [car_Au] prefix
+   silently accepted, ambiguous form treated unruled. -/
+
+/-- Hand-built untagged intermediate, canonical "x",
+    luminous dimension: the belt-4 laundering candidate. -/
+def untaggedX : ParsedUnit :=
+  ⟨"x", "x", "", ⟨0, 0, 0, 0, 0, 0, 1⟩, Exact.one,
+    Exact.zero, .linear, ""⟩
+
+/-- Refusal reason by name for a grain tag mismatch:
+    erased, invented, or mismatched, tags printed. -/
+def grainFenceReason (fromCode toCode : String) : String :=
+  let ft := grainTagsOfCanonical fromCode
+  let tt := grainTagsOfCanonical toCode
+  if ft = tt then
+    "grain tags match: " ++ fromCode ++ " -> " ++ toCode
+  else if tt.isEmpty then
+    "grain fence: " ++ fromCode ++ " carries " ++
+      String.intercalate ", " (ft.map (fun p => p.1.name)) ++
+      ", converting " ++ fromCode ++ " -> " ++ toCode ++
+      " would erase the tag; tag never collapsed"
+  else if ft.isEmpty then
+    "grain fence: " ++ fromCode ++ " is untagged, converting " ++
+      fromCode ++ " -> " ++ toCode ++ " would invent the " ++
+      String.intercalate ", " (tt.map (fun p => p.1.name)) ++
+      " tag; tag never invented"
+  else
+    "grain fence: " ++ fromCode ++ " carries " ++
+      String.intercalate ", " (ft.map (fun p => p.1.name)) ++
+      ", " ++ toCode ++ " carries " ++
+      String.intercalate ", " (tt.map (fun p => p.1.name)) ++
+      "; tags differ, conversion only to an identical tag set"
+
+set_option maxRecDepth 10000 in
+/-- Addendum rows 1-2, direct raw: lm<->cd fenced in raw
+    `convert` itself now, not only the plain path. -/
+theorem tag_carrying_direct_raw :
+    ((quantity ⟨1, 1⟩ "lm").bind
+      (fun q => (parseUnit "cd").bind (convert q))).isNone
+        = true ∧
+    ((quantity ⟨1, 1⟩ "cd").bind
+      (fun q => (parseUnit "lm").bind (convert q))).isNone
+        = true ∧
+    grainFenceReason "lm" "cd" =
+      ("grain fence: lm carries solid-angle, converting " ++
+       "lm -> cd would erase the tag; tag never collapsed") ∧
+    grainFenceReason "cd" "lm" =
+      ("grain fence: cd is untagged, converting cd -> lm " ++
+       "would invent the solid-angle tag; tag never invented") := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Addendum rows 3-6, chain: untagged x cannot launder.
+    lm -> x erases, x -> lm invents, cd -> x passes
+    (both untagged), and the two-step chain is none. -/
+theorem tag_carrying_chain_no_launder :
+    ((quantity ⟨1, 1⟩ "lm").bind
+      (fun q => convert q untaggedX)).isNone = true ∧
+    (convert ⟨⟨1, 1⟩, untaggedX⟩
+      ((parseUnit "lm").getD untaggedX)).isNone = true ∧
+    (convert ⟨⟨1, 1⟩, untaggedX⟩
+      ((parseUnit "cd").getD untaggedX)).isSome = true ∧
+    (((quantity ⟨1, 1⟩ "lm").bind
+        (fun q => convert q untaggedX)).bind
+      (fun q => (parseUnit "cd").bind (convert q))).isNone
+        = true := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Addendum rows 7-10, compounds algebraic: lx -> cd/m2
+    fenced (lm->cd in compound clothes), lx -> lm/m2
+    passes, osmol/kg -> mol/kg fenced, mosm/kg -> osmol/kg
+    passes with osmotic tag carried through division. -/
+theorem tag_carrying_compounds :
+    convertValue ⟨1, 1⟩ "lx" "cd/m2" = none ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "lx" "lm/m2").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "osmol/kg" "mol/kg" = none ∧
+    Exact.crossEq
+      ((convertValue ⟨1000, 1⟩ "mosm/kg" "osmol/kg").getD
+        Exact.zero) ⟨1, 1⟩ := by
+  refine ⟨by decide, by decide, by decide, by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Addendum rows 11-15, cancellation and cross-tag:
+    Gy/Gy untagged ratio converts to 1 and to Sv/Sv;
+    Gy/Sv cross-tag never bare; Gy.sr -> Sv.sr dose tags
+    differ with angle carried; Gy/Gy tag set empty. -/
+theorem tag_carrying_cancellation_cross :
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "Gy/Gy" "1").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "Gy/Gy" "Sv/Sv").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "Gy/Sv" "1" = none ∧
+    convertValue ⟨1, 1⟩ "Gy.sr" "Sv.sr" = none ∧
+    grainTagsOfCanonical "Gy.Gy-1" = [] ∧
+    grainCancelledCanonical "Gy.Gy-1" = true := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Addendum rows 16-18, sanctioned crossings named:
+    Ci<->Bq, By<->bit, osmol<->osm pass exact, equivalent
+    mechanism untouched. -/
+theorem tag_carrying_sanctioned_crossings :
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "Ci" "Bq").getD Exact.zero)
+      ⟨37000000000, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "By" "bit").getD Exact.zero)
+      ⟨8, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "osmol" "osm").getD Exact.zero)
+      ⟨1, 1⟩ := by
+  refine ⟨by decide, by decide, by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Addendum rows 19-21, prefixes scalar except [car_Au]:
+    mGy -> Gy passes absorbed; prefixed [car_Au] fenced
+    unruled (parse refuses, derived tag distinct);
+    msph derives solid-angle (prefix scalar, sph archaic
+    name does not change grain). -/
+theorem tag_carrying_prefixes :
+    Exact.crossEq
+      ((convertValue ⟨1000, 1⟩ "mGy" "Gy").getD Exact.zero)
+      ⟨1, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "m[car_Au]" "[car_Au]" = none ∧
+    grainTagsOfCanonical "m[car_Au]" =
+      [(.goldFinenessPrefixedUnruled, 1)] ∧
+    grainTagsOfCanonical "msph" = [(.solidAngle, 1)] ∧
+    grainTagsOfCanonical "mRAD" = [(.absorbedDose, 1)] ∧
+    grainTagsOfCanonical "mREM" = [(.doseEquivalent, 1)] := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
+
+set_option maxRecDepth 10000 in
+/-- Addendum rows 22-24, bare targets fenced by name:
+    Bq -> Hz, bit -> 1, osm -> mol erase; untagged
+    ordinary conversion m -> cm still passes (no false
+    fence), lx/ph neighbors intact. -/
+theorem tag_carrying_bare_and_untagged :
+    convertValue ⟨1, 1⟩ "Bq" "Hz" = none ∧
+    convertValue ⟨1, 1⟩ "bit" "1" = none ∧
+    convertValue ⟨1, 1⟩ "osm" "mol" = none ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "m" "cm").getD Exact.zero)
+      ⟨100, 1⟩ ∧
+    Exact.crossEq
+      ((convertValue ⟨1, 1⟩ "ph" "lx").getD Exact.zero)
+      ⟨10000, 1⟩ ∧
+    convertValue ⟨1, 1⟩ "[car_Au]" "[car_m]" = none := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
+
 end Steward.GrainTag

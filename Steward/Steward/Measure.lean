@@ -870,6 +870,162 @@ def parseNatChars : List Char → Nat
   | [] => 0
   | c :: rest => digitVal c * 10 ^ rest.length + parseNatChars rest
 
+/-! ## Grain tags, derived from canonical form (David ruling
+    2026-12-27, tag-carrying conversion; belt-4 raw-path
+    examination: pair-fencing falsified by hand-built
+    arbitrary `ParsedUnit` lm -> x -> cd, so the tag is a
+    property of the unit itself, derived from its canonical
+    form, and conversion preserves it or refuses).
+
+    Fourteen tagged entries: Gy/RAD absorbed-dose,
+    Sv/REM dose-equivalent, sr/lm/sph solid-angle,
+    Bq/Ci activity, osm/osmol osmotic-amount,
+    [car_Au] gold-fineness, bit/By information; plus the
+    derived atoms lx/ph carrying solid-angle (lx = lm/m2).
+    Prefixes are scalars: tag unchanged (mGy, mSv, kBq,
+    mosm, KiBy, mRAD, mREM, msph), EXCEPT prefixed
+    [car_Au], fenced unruled (gold fineness is a purity
+    ratio; prefixing it is not a ruled scalar operation) --
+    it derives a distinct unruled tag, so it converts to
+    nothing ruled, printed, never silently accepted.
+    Compounds carry tags algebraically with exponent:
+    numerator present, denominator present inverted
+    (lx/lm.m-2 solid-angle, osmol/kg osmotic, Ci/s
+    activity, By/s information). Same-tag cancellation
+    only, same exponent: Gy/Gy is an untagged ratio, the
+    one legitimate tag disappearance. Cross-tag compounds
+    carry both tags and convert only to an identical tag
+    set. Bare targets fence: tagged -> bare erases,
+    bare -> tagged invents. Hand-built untagged units
+    (canonical "x") are untagged by default and cannot
+    launder a tag through a chain. The equivalent-family
+    mechanism stays untouched as the sanctioned crossing
+    (Ci<->Bq, By<->bit, osmol<->osm); ~308 untagged table
+    entries derive the empty tag set and are untouched. -/
+
+/-- A named grain distinction a unit carries. -/
+inductive UnitGrain where
+  | absorbedDose
+  | doseEquivalent
+  | solidAngle
+  | activity
+  | osmoticAmount
+  | goldFineness
+  | goldFinenessPrefixedUnruled
+  | information
+deriving DecidableEq, BEq, Repr
+
+def UnitGrain.name : UnitGrain → String
+  | .absorbedDose => "absorbed-dose"
+  | .doseEquivalent => "dose-equivalent"
+  | .solidAngle => "solid-angle"
+  | .activity => "activity"
+  | .osmoticAmount => "osmotic-amount"
+  | .goldFineness => "gold-fineness"
+  | .goldFinenessPrefixedUnruled =>
+      "gold-fineness-prefixed-unruled"
+  | .information => "information"
+
+/-- Canonical tag order for normalized tag sets. -/
+def grainTagOrder : List UnitGrain := [
+  .absorbedDose, .doseEquivalent, .solidAngle, .activity,
+  .osmoticAmount, .goldFineness,
+  .goldFinenessPrefixedUnruled, .information
+]
+
+/-- The fourteen tagged entries, plus derived lx/ph. -/
+def grainBaseTag : String → Option UnitGrain
+  | "Gy" => some .absorbedDose
+  | "RAD" => some .absorbedDose
+  | "Sv" => some .doseEquivalent
+  | "REM" => some .doseEquivalent
+  | "sr" => some .solidAngle
+  | "lm" => some .solidAngle
+  | "sph" => some .solidAngle
+  | "lx" => some .solidAngle
+  | "ph" => some .solidAngle
+  | "Bq" => some .activity
+  | "Ci" => some .activity
+  | "osm" => some .osmoticAmount
+  | "osmol" => some .osmoticAmount
+  | "[car_Au]" => some .goldFineness
+  | "bit" => some .information
+  | "By" => some .information
+  | _ => none
+
+/-- Tag of one atom code: exact tagged entry, else one
+    scalar prefix stripped (tag unchanged), except prefixed
+    [car_Au] which derives the unruled tag, fenced. -/
+def grainAtomTag (code : String) : Option UnitGrain :=
+  match grainBaseTag code with
+  | some t => some t
+  | none =>
+    prefixTable.findSome? (fun (p, _) =>
+      if hasPrefixChars p code.toList then
+        let rest := String.mk (code.toList.drop p.length)
+        match grainBaseTag rest with
+        | some .goldFineness =>
+            some .goldFinenessPrefixedUnruled
+        | some t => some t
+        | none => none
+      else none)
+
+/-- Tag and exponent of one canonical factor (`Gy`, `Gy-1`,
+    `Gy2`, `lm.m-2` factor `m-2` untagged): trailing digits
+    are the exponent only when the remaining base is tagged
+    (or carries the `-` sign), so untagged codes ending in
+    digits are never misread. -/
+def grainFactorTag (factor : String) :
+    Option (UnitGrain × Int) :=
+  let chars := factor.toList
+  let digits := List.reverse
+      (List.takeWhile isDigitC (List.reverse chars))
+  let rest := chars.take (chars.length - digits.length)
+  if digits.isEmpty then
+    (grainAtomTag factor).map (fun t => (t, 1))
+  else if rest.getLast? = some '-' then
+    let base := String.mk (rest.take (rest.length - 1))
+    (grainAtomTag base).map
+      (fun t => (t, -(parseNatChars digits : Int)))
+  else
+    match grainAtomTag (String.mk rest) with
+    | some t => some (t, (parseNatChars digits : Int))
+    | none => (grainAtomTag factor).map (fun t => (t, 1))
+
+/-- Structural split on `.` (kernel-reducible for `decide`;
+    `String.splitOn` is not). -/
+def splitDotChars : List Char → List (List Char)
+  | [] => [[]]
+  | '.' :: rest => [] :: splitDotChars rest
+  | c :: rest =>
+    match splitDotChars rest with
+    | [] => [[c]]
+    | h :: t => (c :: h) :: t
+
+def grainTagsRawOfCanonical (canonical : String) :
+    List (UnitGrain × Int) :=
+  ((splitDotChars canonical.toList).map String.mk).filterMap
+    grainFactorTag
+
+/-- Normalized tag set: exponents summed per tag, zero
+    dropped (same-tag cancellation, the one legitimate
+    disappearance), in canonical tag order. Cross-tag
+    compounds keep every tag; conversion requires an
+    identical set. -/
+def grainTagsOfCanonical (canonical : String) :
+    List (UnitGrain × Int) :=
+  let raw := grainTagsRawOfCanonical canonical
+  grainTagOrder.filterMap (fun t =>
+    let total := (raw.filter (fun p => p.1 = t)).foldl
+      (fun a p => a + p.2) 0
+    if total = 0 then none else some (t, total))
+
+/-- A canonical form whose tags all cancelled same-tag:
+    an untagged ratio (Gy/Gy), not a bare dimension. -/
+def grainCancelledCanonical (canonical : String) : Bool :=
+  !(grainTagsRawOfCanonical canonical).isEmpty
+    && (grainTagsOfCanonical canonical).isEmpty
+
 theorem digitVal_digitChar {d : Nat} (h : d < 10) :
     digitVal (Nat.digitChar d) = d := by
   have hd : d = 0 ∨ d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨
@@ -1463,15 +1619,27 @@ def parseUnit (expr : String) : Option ParsedUnit :=
         else
           let dim := fs.foldl (fun d f => d.add f.dim) Dimension.zero
           let factor := fs.foldl (fun a f => a.mul f.factor) Exact.one
+          let canonical :=
+            String.intercalate "."
+              (sortStrings (fs.map ParsedFactor.canonical))
+          -- Same-tag cancellation (David ruling 2026-12-27):
+          -- a compound whose grain tags all cancel same-tag
+          -- (Gy/Gy) is an untagged ratio, linear, no family.
+          -- Cross-tag compounds keep every tag and the
+          -- equivalent fence; nothing is erased silently.
+          let cancelled := grainCancelledCanonical canonical
+            && !(fenced.any (fun f => f.kind = .arbitrary))
           let kind :=
-            if fenced.any (fun f => f.kind = .arbitrary) then
+            if cancelled then .linear
+            else if fenced.any (fun f => f.kind = .arbitrary) then
               .arbitrary
             else match fenced with
               | [] => .linear
               | [f] => f.kind
               | _ => .equivalent
           let family :=
-            String.intercalate "*"
+            if cancelled then ""
+            else String.intercalate "*"
               (sortStrings (fenced.filterMap (fun f =>
                 if f.kind = .equivalent then some f.family
                 else none)))
@@ -1480,9 +1648,6 @@ def parseUnit (expr : String) : Option ParsedUnit :=
           -- offsets are zero: the sum is the unscaled offset.
           let offset := fs.foldl
             (fun a f => a.add f.offset) Exact.zero
-          let canonical :=
-            String.intercalate "."
-              (sortStrings (fs.map ParsedFactor.canonical))
           some ⟨expr, canonical, String.mk ann, dim, factor, offset,
             kind, family⟩
 
@@ -4146,6 +4311,15 @@ def quantity (value : Exact) (code : String) : Option Quantity :=
 def Quantity.toBase (q : Quantity) : Exact :=
   (q.value.mul q.unit.factor).add q.unit.offset
 
+/-- The grain tag set a parsed unit carries, derived from
+    its canonical form (tag-carrying ruling 2026-12-27).
+    Hand-built units derive from whatever canonical they
+    declare: canonical "x" is untagged, canonical "lm"
+    inherits the solid-angle tag. -/
+def ParsedUnit.grainTags (u : ParsedUnit) :
+    List (UnitGrain × Int) :=
+  grainTagsOfCanonical u.canonical
+
 /-- Convert, or `none`: dimension mismatch; a logarithmic or
     arbitrary unit on either side (fenced, never converted, even
     compounded); or an equivalent unit converting outside its
@@ -4154,7 +4328,14 @@ def Quantity.toBase (q : Quantity) : Exact :=
     /min, /min never gains {beats}, {verses} never becomes
     {letters} — conformance-corpus finding 2026-12-22: this
     fence previously lived only in Batch/Pipeline/Python,
-    while Measure.convert alone was annotation-blind). -/
+    while Measure.convert alone was annotation-blind); or a
+    grain tag mismatch (tag-carrying ruling 2026-12-27: the
+    tag set derived from the canonical form must match
+    exactly -- tagged -> bare would erase, bare -> tagged
+    would invent, cross-tag compounds convert only to an
+    identical set, and no untagged intermediate launders a
+    tag through a chain; the equivalent-family mechanism
+    remains the sanctioned crossing inside a tag). -/
 def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
   if q.unit.annotation ≠ target.annotation then none
   else if q.unit.dim ≠ target.dim then none
@@ -4162,9 +4343,10 @@ def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
       || q.unit.kind = .special
       || target.kind = .logarithmic || target.kind = .arbitrary
       || target.kind = .special then none
-  else if (q.unit.kind = .equivalent || target.kind = .equivalent)
+  else if ((q.unit.kind = .equivalent || target.kind = .equivalent)
       && !(q.unit.kind = .equivalent && target.kind = .equivalent
-        && q.unit.family = target.family) then none
+        && q.unit.family = target.family))
+      || q.unit.grainTags ≠ target.grainTags then none
   else if target.canonical = q.unit.canonical
       ∧ target.factor = q.unit.factor
       ∧ target.offset = q.unit.offset then some q
@@ -4172,19 +4354,12 @@ def convert (q : Quantity) (target : ParsedUnit) : Option Quantity :=
     some ⟨(q.toBase.sub target.offset).div target.factor, target⟩
 
 def convertTo (q : Quantity) (code : String) : Option Quantity :=
-  (parseUnit code).bind (fun target =>
-    -- Plain-path angle fence (David ruling 2026-12-27, belt-4):
-    -- lm = cd.sr carries the solid-angle tag; lm -> cd would
-    -- erase it, cd -> lm would invent it. Enforced here, the
-    -- code/plain path (convertValue, FHIR Quantity.convertTo),
-    -- not in raw `convert`: arbitrary-ParsedUnit transitivity
-    -- (`convert_trans`) is stated over canonicals generally and
-    -- a canonical-pair fence there falsifies it as stated.
-    -- lm factor bytes unchanged; lx = lm/m2 untouched.
-    if (q.unit.canonical = "lm" && target.canonical = "cd")
-        || (q.unit.canonical = "cd" && target.canonical = "lm")
-    then none
-    else convert q target)
+  -- Tag-carrying ruling 2026-12-27 supersedes the plain-path
+  -- lm/cd pair fence: raw `convert` itself now consults the
+  -- derived grain tag set, so plain and raw agree and no
+  -- untagged intermediate launders a tag. lm factor bytes
+  -- unchanged; lx = lm/m2 untouched.
+  (parseUnit code).bind (fun target => convert q target)
 
 def convertValue (value : Exact) (fromCode toCode : String) :
     Option Exact :=
@@ -4717,9 +4892,10 @@ theorem convert_success_cases {q : Quantity} {target : ParsedUnit}
       ∧ q.unit.kind ≠ .special
     ∧ target.kind ≠ .logarithmic ∧ target.kind ≠ .arbitrary
       ∧ target.kind ≠ .special
-    ∧ ((q.unit.kind = .equivalent ∨ target.kind = .equivalent) →
+    ∧ (((q.unit.kind = .equivalent ∨ target.kind = .equivalent) →
         q.unit.kind = .equivalent ∧ target.kind = .equivalent
           ∧ q.unit.family = target.family)
+      ∧ q.unit.grainTags = target.grainTags)
     ∧ ((q' = q ∧ target.canonical = q.unit.canonical
           ∧ target.factor = q.unit.factor
           ∧ target.offset = q.unit.offset)
@@ -4748,6 +4924,11 @@ theorem convert_success_cases {q : Quantity} {target : ParsedUnit}
           simp only [Bool.or_eq_true, Bool.and_eq_true,
             Bool.not_eq_true, decide_eq_true_eq, not_or, not_and]
             at hfence hequiv
+          obtain ⟨hequiv0, htags0⟩ := hequiv
+          have htags : q.unit.grainTags = target.grainTags := by
+            by_cases hc : q.unit.grainTags = target.grainTags
+            · exact hc
+            · exact (htags0 hc).elim
           obtain ⟨⟨⟨⟨⟨hf1, hf2⟩, hf3⟩, hf4⟩, hf5⟩, hf6⟩ := hfence
           have hequiv' : (q.unit.kind = .equivalent
                 ∨ target.kind = .equivalent) →
@@ -4755,7 +4936,7 @@ theorem convert_success_cases {q : Quantity} {target : ParsedUnit}
                 ∧ target.kind = .equivalent
                 ∧ q.unit.family = target.family := by
             intro hor
-            have h := hequiv hor
+            have h := hequiv0 hor
             by_cases h1 : q.unit.kind = .equivalent
             · by_cases h2 : target.kind = .equivalent
               · refine ⟨h1, h2, ?_⟩
@@ -4766,7 +4947,7 @@ theorem convert_success_cases {q : Quantity} {target : ParsedUnit}
             · cases hor with
               | inl hk => exact absurd hk h1
               | inr hk => simp [h1, hk] at h
-          refine ⟨hdim', hf1, hf2, hf3, hf4, hf5, hf6, hequiv', ?_⟩
+          refine ⟨hdim', hf1, hf2, hf3, hf4, hf5, hf6, ⟨hequiv', htags⟩, ?_⟩
           split at h
           · rename_i hcanon
             injection h with h
@@ -4878,6 +5059,9 @@ theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
     (hfactor : target.factor = q.unit.factor)
     (hoffset : target.offset = q.unit.offset) :
     convert q target = some q := by
+  have htags : q.unit.grainTags = target.grainTags := by
+    unfold ParsedUnit.grainTags
+    rw [hcanon]
   unfold convert
   rw [if_neg (by simp [hann]),
     if_neg (by simp [hdim]),
@@ -4885,11 +5069,11 @@ theorem convert_canonical_self {q : Quantity} {target : ParsedUnit}
     if_neg (by
       by_cases h1 : q.unit.kind = .equivalent
       · by_cases h2 : target.kind = .equivalent
-        · simp [h1, h2, (hequiv (Or.inl h1)).2.2]
+        · simp [h1, h2, (hequiv (Or.inl h1)).2.2, htags]
         · exact False.elim (h2 (hequiv (Or.inl h1)).2.1)
       · by_cases h2 : target.kind = .equivalent
         · exact False.elim (h1 (hequiv (Or.inr h2)).1)
-        · simp [h1, h2]),
+        · simp [h1, h2, htags]),
     if_pos ⟨hcanon, hfactor, hoffset⟩]
 
 /-- Convert preserves base value: `q'.toBase` is crossEq
@@ -4988,14 +5172,15 @@ theorem convert_roundtrip {q : Quantity} {target : ParsedUnit}
           hcases.2.2.2.2.2.2.1, hcases.2.1, hcases.2.2.1,
           hcases.2.2.2.1]),
         if_neg (by
-          have heq := hcases.2.2.2.2.2.2.2.1
+          have heq := hcases.2.2.2.2.2.2.2.1.1
+          have htags := hcases.2.2.2.2.2.2.2.1.2
           by_cases h1 : target.kind = .equivalent
           · by_cases h2 : q.unit.kind = .equivalent
-            · simp [h1, h2, (heq (Or.inr h1)).2.2.symm]
+            · simp [h1, h2, (heq (Or.inr h1)).2.2.symm, htags.symm]
             · exact False.elim (h2 (heq (Or.inr h1)).1)
           · by_cases h2 : q.unit.kind = .equivalent
             · exact False.elim (h1 (heq (Or.inl h2)).2.1)
-            · simp [h1, h2]),
+            · simp [h1, h2, htags.symm]),
         if_neg (by
           intro hc
           exact hcanon ⟨hc.1.symm, hc.2.1.symm, hc.2.2.symm⟩)]
@@ -5045,21 +5230,27 @@ theorem convert_trans {q : Quantity} {t₁ t₂ : ParsedUnit}
     intro hor
     cases hor with
     | inl hk =>
-      have h1 := hc₁.2.2.2.2.2.2.2.1 (Or.inl hk)
+      have h1 := hc₁.2.2.2.2.2.2.2.1.1 (Or.inl hk)
       have hq₁eq : q₁.unit.kind = .equivalent
           ∧ q₁.unit.family = q.unit.family := by
         rcases hq₁mem with h | h
         · rw [h]; exact ⟨hk, rfl⟩
         · rw [h]; exact ⟨h1.2.1, h1.2.2.symm⟩
-      have h2 := hc₂.2.2.2.2.2.2.2.1 (Or.inl hq₁eq.1)
+      have h2 := hc₂.2.2.2.2.2.2.2.1.1 (Or.inl hq₁eq.1)
       exact ⟨hk, h2.2.1, hq₁eq.2.symm.trans h2.2.2⟩
     | inr hk =>
-      have h2 := hc₂.2.2.2.2.2.2.2.1 (Or.inr hk)
+      have h2 := hc₂.2.2.2.2.2.2.2.1.1 (Or.inr hk)
       rcases hq₁mem with h | h
       · rw [h] at h2; exact ⟨h2.1, hk, h2.2.2⟩
       · rw [h] at h2
-        have h1 := hc₁.2.2.2.2.2.2.2.1 (Or.inr h2.1)
+        have h1 := hc₁.2.2.2.2.2.2.2.1.1 (Or.inr h2.1)
         exact ⟨h1.1, hk, h1.2.2.trans h2.2.2⟩
+  have htags_direct : q.unit.grainTags = t₂.grainTags := by
+    have hq₁tags : q₁.unit.grainTags = q.unit.grainTags := by
+      rcases hq₁mem with h | h
+      · rw [h]
+      · rw [h]; exact hc₁.2.2.2.2.2.2.2.1.2.symm
+    exact hq₁tags.symm.trans hc₂.2.2.2.2.2.2.2.1.2
   have hdirect_ne : convert q t₂ ≠ none := by
     unfold convert
     rw [if_neg (by
@@ -5078,11 +5269,11 @@ theorem convert_trans {q : Quantity} {t₁ t₂ : ParsedUnit}
       if_neg (by
         by_cases h1 : q.unit.kind = .equivalent
         · by_cases h2 : t₂.kind = .equivalent
-          · simp [h1, h2, (hequiv_direct (Or.inl h1)).2.2]
+          · simp [h1, h2, (hequiv_direct (Or.inl h1)).2.2, htags_direct]
           · exact False.elim (h2 (hequiv_direct (Or.inl h1)).2.1)
         · by_cases h2 : t₂.kind = .equivalent
           · exact False.elim (h1 (hequiv_direct (Or.inr h2)).1)
-          · simp [h1, h2])]
+          · simp [h1, h2, htags_direct])]
     split <;> simp
   obtain ⟨q₂', hdirect⟩ : ∃ q₂', convert q t₂ = some q₂' := by
     cases hd : convert q t₂ with

@@ -676,3 +676,10 @@ import Steward
 #print axioms Steward.GrainTag.plain_path_angle_fenced
 #print axioms Steward.GrainTag.plain_path_lx_intact
 #print axioms Steward.GrainTag.plain_path_dose_singletons_untouched
+#print axioms Steward.GrainTag.tag_carrying_direct_raw
+#print axioms Steward.GrainTag.tag_carrying_chain_no_launder
+#print axioms Steward.GrainTag.tag_carrying_compounds
+#print axioms Steward.GrainTag.tag_carrying_cancellation_cross
+#print axioms Steward.GrainTag.tag_carrying_sanctioned_crossings
+#print axioms Steward.GrainTag.tag_carrying_prefixes
+#print axioms Steward.GrainTag.tag_carrying_bare_and_untagged
