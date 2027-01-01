@@ -162,6 +162,12 @@ recomputed to Pym. Gate: pair theorems counted two ways at exactly
   stucco census across the Met, V&A and British Museum shelves, and the
   Herzfeld documents catalogue, including the entry (n. 6) recovered
   from the author's corrected page proofs.
+- `CelestialHolography/` — the steward count of Pasterski's *Lectures
+  on Celestial Amplitudes* (EPJC 81 (2021) 1062, arXiv:2108.04801v1):
+  17,689 tokens, 358 chunks of 50, 3,018 distinct, with the full token
+  map; gated 2027-01-01 (build exit 0, sorry 0, axioms trio-only or
+  less). With it, the Tier-1 Lean/Mathlib scaffolding of the celestial
+  dictionary (17 theorems, all trio-only) and the complete plan.
 - `Liturgy/` — the Psalter census series: divine names, genre,
   vocabulary, verb stems, word fields, parallelism, refrains, seams,
   assignments and more, each under a declaration fixed before counting,

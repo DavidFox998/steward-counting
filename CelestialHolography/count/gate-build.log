@@ -1,0 +1,7 @@
+'front_count' depends on axioms: [propext]
+'sec1_count' depends on axioms: [propext]
+'sec4_count' depends on axioms: [propext]
+'paper_count' depends on axioms: [propext, Quot.sound]
+'sec1_c1_first' does not depend on any axioms
+'refs_c59_last' does not depend on any axioms
+EXIT: 0
